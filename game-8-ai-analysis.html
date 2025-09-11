@@ -1,463 +1,600 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Magical English Guide - AI Writing Analysis</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    
-    body {
-      font-family: "Quicksand", sans-serif;
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-	  background: url("images/bg-game-8-writing-game.jpg") no-repeat center center fixed;
-      color: #f0f0f0;
-      min-height: 100vh;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    
-    .container {
-      width: 100%;
-      max-width: 900px;
-      background: rgba(0, 0, 0, 0.7);
-      border-radius: 12px;
-      padding: 2rem;
-      margin-top: 80px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    }
-    
-    header {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-    
-    h1 {
-      color: #ffd700;
-      font-size: 2.5rem;
-      margin-bottom: 0.5rem;
-    }
-    
-    .subtitle {
-      color: #ccc;
-      font-size: 1.2rem;
-    }
-    
-    .top-buttons {
-      position: fixed;
-      top: 20px;
-      right: 30px;
-      display: flex;
-      gap: 12px;
-      z-index: 2000;
-    }
-    
-    .top-buttons a {
-      background-color: #ffd700;
-      color: #000;
-      font-weight: bold;
-      font-size: 1.1rem;
-      padding: 10px 22px;
-      border-radius: 8px;
-      text-decoration: none;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-      transition: background-color 0.3s ease, transform 0.2s ease;
-    }
-    
-    .top-buttons a:hover {
-      background-color: #ffcc00;
-      transform: scale(1.05);
-    }
-    
-    .content-panel {
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 8px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-    
-    .content-panel h2 {
-      color: #ffd700;
-      margin-bottom: 1rem;
-      border-bottom: 2px solid #ffd700;
-      padding-bottom: 0.5rem;
-    }
-    
-    .phase-indicator {
-      background: rgba(255, 215, 0, 0.2);
-      padding: 0.5rem 1rem;
-      border-radius: 20px;
-      display: inline-block;
-      margin-bottom: 1rem;
-      font-weight: bold;
-    }
-    
-    .user-writing {
-      white-space: pre-wrap;
-      line-height: 1.6;
-      max-height: 200px;
-      overflow-y: auto;
-      padding: 1rem;
-      background: rgba(0, 0, 0, 0.3);
-      border-radius: 8px;
-    }
-    
-    .btn {
-      background: #ffd700;
-      color: #000;
-      padding: 0.8rem 1.5rem;
-      border-radius: 6px;
-      border: none;
-      cursor: pointer;
-      font-weight: 600;
-      transition: background 0.3s ease, transform 0.2s ease;
-      display: inline-block;
-      margin-top: 1rem;
-    }
-    
-    .btn:hover {
-      background: #ffcc00;
-      transform: scale(1.05);
-    }
-    
-    .btn:disabled {
-      background: #666;
-      cursor: not-allowed;
-      transform: none;
-    }
-    
-    .analysis-result {
-      padding: 1.5rem;
-      background: rgba(255, 215, 0, 0.1);
-      border-radius: 8px;
-      border: 1px solid #ffd700;
-      white-space: pre-wrap;
-      line-height: 1.6;
-      min-height: 200px;
-      max-height: 400px;
-      overflow-y: auto;
-    }
-    
-    .loading {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-    }
-    
-    .spinner {
-      border: 5px solid rgba(255, 215, 0, 0.3);
-      border-radius: 50%;
-      border-top: 5px solid #ffd700;
-      width: 50px;
-      height: 50px;
-      animation: spin 1s linear infinite;
-      margin-bottom: 1rem;
-    }
-    
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    
-    .error {
-      background: rgba(244, 67, 54, 0.2);
-      padding: 1rem;
-      border-radius: 8px;
-      border-left: 4px solid #f44336;
-      margin: 1rem 0;
-    }
-    
-    .criteria-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    
-    .criterion {
-      background: rgba(255, 215, 0, 0.1);
-      padding: 0.8rem;
-      border-radius: 8px;
-    }
-    
-    @media (max-width: 768px) {
-      .criteria-list {
-        grid-template-columns: 1fr;
-      }
-      
-      .container {
-        padding: 1rem;
-        margin-top: 120px;
-      }
-      
-      .top-buttons {
-        top: 10px;
-        right: 10px;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-      }
-      
-      .top-buttons a {
-        padding: 8px 16px;
-        font-size: 0.9rem;
-      }
-    }
-  </style>
-</head>
-<body>
-  <!-- Top Buttons -->
-  <div class="top-buttons">
-		<a href="#" id="backButton"><i class="fas fa-arrow-left"></i> Back</a>
-		<a href="index.html"><i class="fas fa-home"></i> Home</a>
-	</div>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Magical English Guide - AI Writing Analysis</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" />
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+        <style>
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
 
-  <div class="container">
-    <header>
-      <h1>AI Writing Analysis</h1>
-      <p class="subtitle">Professional evaluation of your writing using Gemini AI</p>
-    </header>
-    
-    <div class="content-panel">
-      <div id="phaseIndicator" class="phase-indicator">Loading phase information...</div>
-      
-      <h2>Writing Prompt</h2>
-      <div id="promptText" class="user-writing">Loading prompt...</div>
-    </div>
-    
-    <div class="content-panel">
-      <h2>Your Writing</h2>
-      <div id="userText" class="user-writing">Loading your writing...</div>
-      <div id="wordCount">Word count: Calculating...</div>
-    </div>
-    
-    <div class="content-panel">
-      <h2>Analysis Results</h2>
-      <button id="analyzeBtn" class="btn"><i class="fas fa-robot"></i> Analyze with AI</button>
-      
-      <div id="analysisLoading" class="loading" style="display: none;">
-        <div class="spinner"></div>
-        <p>Analyzing your writing with Gemini AI...</p>
-      </div>
-      
-      <div id="analysisError" class="error" style="display: none;">
-        <h3>Error</h3>
-        <p id="errorMessage">We couldn't analyze your writing at this time. Please try again later.</p>
-      </div>
-      
-      <div id="analysisResult" class="analysis-result" style="display: none;">
-        Analysis results will appear here...
-      </div>
-    </div>
-  </div>
+            /* Base styles for body, with centering properties combined */
+            body {
+                font-family: "Quicksand", sans-serif;
+                color: #f0f0f0;
+                min-height: 100vh;
+                padding: 20px;
+                /* Consolidate background properties */
+                background: url("images/bg-game-8-writing-game.jpg") no-repeat center center fixed;
+                /* Combine centering properties into a single block */
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
 
-  <script>
-    // Define API variables for the correct model
-    const GEMINI_API_KEY = "YOUR_API_KEY"; // Replace with your actual key
-    const API_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=" + GEMINI_API_KEY;
+            /* Container and content panel styles, with centering properties combined */
+            .container {
+                width: 100%;
+                max-width: 900px;
+                background: rgba(0, 0, 0, 0.7);
+                border-radius: 12px;
+                padding: 2rem;
+                margin-top: 80px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+                /* Combine centering properties */
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
 
-    // DOM elements
-    const phaseIndicator = document.getElementById('phaseIndicator');
-    const promptText = document.getElementById('promptText');
-    const userText = document.getElementById('userText');
-    const wordCount = document.getElementById('wordCount');
-    const analyzeBtn = document.getElementById('analyzeBtn');
-    const analysisLoading = document.getElementById('analysisLoading');
-    const analysisError = document.getElementById('analysisError');
-    const errorMessage = document.getElementById('errorMessage');
-    const analysisResult = document.getElementById('analysisResult');
-    const backButton = document.getElementById('backButton');
+            .content-panel {
+                width: 100%;
+                /* Keep text-align here as it's a unique property for this selector */
+                text-align: center;
+            }
 
-    // Retrieve data from localStorage
-    let analysisData = null;
-    let sourcePage = "game-8-writing-practice-phase-3.html"; // Default
+            /* Header and title styles */
+            header {
+                text-align: center;
+                margin-bottom: 2rem;
+            }
 
-    function loadAnalysisData() {
-        try {
-            const savedData = localStorage.getItem('aiAnalysisData');
-            if (savedData) {
-                analysisData = JSON.parse(savedData);
-                displayWritingData();
+            h1 {
+                color: #ffd700;
+                font-size: 2.5rem;
+                margin-bottom: 0.5rem;
+            }
 
-                // Set the back button based on the phase
+            .subtitle {
+                color: #ccc;
+                font-size: 1.2rem;
+            }
+
+            /* Top buttons and generic button styles combined */
+            /* Common button properties for all interactive elements */
+            .top-buttons a,
+            .btn,
+            #analyzeBtn {
+                color: #000;
+                font-weight: 600;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: background-color 0.3s ease, transform 0.2s ease;
+                text-decoration: none;
+                background: #ffd700; /* Default background */
+            }
+
+            /* Individual button styles with unique properties */
+            .top-buttons {
+                position: fixed;
+                top: 20px;
+                right: 30px;
+                display: flex;
+                gap: 12px;
+                z-index: 2000;
+            }
+
+            .top-buttons a {
+                font-size: 1.1rem;
+                padding: 10px 22px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            }
+
+            .btn {
+                padding: 0.8rem 1.5rem;
+                border-radius: 6px;
+                display: inline-block;
+                margin-top: 1rem;
+            }
+
+            #analyzeBtn {
+                padding: 12px 24px;
+                font-size: 1.1rem;
+                margin-top: 1rem;
+                border-radius: 6px;
+            }
+
+            /* Hover and disabled states combined for a unified style */
+            .top-buttons a:hover,
+            .btn:hover,
+            #analyzeBtn:hover {
+                background-color: #ffcc00;
+                transform: scale(1.05);
+            }
+
+            .btn:disabled,
+            #analyzeBtn:disabled {
+                background: #666;
+                cursor: not-allowed;
+                transform: none;
+            }
+
+            /* General content styles */
+            .phase-indicator {
+                background: rgba(255, 215, 0, 0.2);
+                padding: 0.5rem 1rem;
+                border-radius: 20px;
+                display: inline-block;
+                margin-bottom: 1rem;
+                font-weight: bold;
+            }
+
+            .user-writing {
+                white-space: pre-wrap;
+                line-height: 1.6;
+                max-height: 200px;
+                overflow-y: auto;
+                padding: 1rem;
+                background: rgba(0, 0, 0, 0.3);
+                border-radius: 8px;
+				text-align: left; /* This is the new line to left-align the text */
+            }
+
+            /* Combined styles for centered elements */
+            .phase-indicator,
+            #wordCount,
+            #analyzeBtn {
+                margin: 0.5rem auto;
+                display: block;
+                text-align: center;
+            }
+
+            .analysis-result {
+                padding: 1.5rem;
+                background: rgba(255, 215, 0, 0.1);
+                border-radius: 8px;
+                border: 1px solid #ffd700;
+                white-space: pre-wrap;
+                line-height: 1.6;
+                min-height: 200px;
+                max-height: 400px;
+                overflow-y: auto;
+                text-align: left;
+            }
+
+            .loading {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 2rem;
+            }
+
+            .spinner {
+                border: 5px solid rgba(255, 215, 0, 0.3);
+                border-radius: 50%;
+                border-top: 5px solid #ffd700;
+                width: 50px;
+                height: 50px;
+                animation: spin 1s linear infinite;
+                margin-bottom: 1rem;
+            }
+
+            @keyframes spin {
+                0% {
+                    transform: rotate(0deg);
+                }
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .error {
+                background: rgba(244, 67, 54, 0.2);
+                padding: 1rem;
+                border-radius: 8px;
+                border-left: 4px solid #f44336;
+                margin: 1rem 0;
+            }
+
+            .criteria-list {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+
+            .criterion {
+                background: rgba(255, 215, 0, 0.1);
+                padding: 0.8rem;
+                border-radius: 8px;
+            }
+
+            /* Media queries */
+            @media (max-width: 768px) {
+                .criteria-list {
+                    grid-template-columns: 1fr;
+                }
+                .container {
+                    padding: 1rem;
+                    margin-top: 120px;
+                }
+                .top-buttons {
+                    top: 10px;
+                    right: 10px;
+                    flex-wrap: wrap;
+                    justify-content: flex-end;
+                }
+                .top-buttons a {
+                    padding: 8px 16px;
+                    font-size: 0.9rem;
+                }
+            }
+			
+        </style>
+    </head>
+    <body>
+        <!-- Top Buttons -->
+        <div class="top-buttons">
+            <a href="#" id="backButton"><i class="fas fa-arrow-left"></i> Back</a>
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        </div>
+
+        <div class="container">
+            <header>
+                <h1>AI Writing Analysis</h1>
+                <p class="subtitle">AI professional evaluation of your writing</p>
+            </header>
+
+            <div class="content-panel">
+                <div id="phaseIndicator" class="phase-indicator">Loading phase information...</div>
+
+                <h2>Writing Prompt</h2>
+                <div id="promptText" class="user-writing">Loading prompt...</div>
+            </div>
+
+            <div class="content-panel">
+                <h2>Your Writing</h2>
+                <div id="userText" class="user-writing">Loading your writing...</div>
+                <div id="wordCount">Word count: Calculating...</div>
+            </div>
+
+            <div class="content-panel">
+                <h2>Analysis Results</h2>
+                <button id="analyzeBtn" class="btn"><i class="fas fa-robot"></i> Analyze with AI</button>
+
+                <div id="analysisLoading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Analyzing your writing with Gemini AI...</p>
+                </div>
+
+                <div id="analysisError" class="error" style="display: none;">
+                    <h3>Error</h3>
+                    <p id="errorMessage">We couldn't analyze your writing at this time. Please try again later.</p>
+                </div>
+
+                <div id="analysisResult" class="analysis-result" style="display: none;">
+                    Analysis results will appear here...
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // API key for Gemini (same as your working code)
+            const GEMINI_API_KEY = "AIzaSyDmKfMMah0cBthsv5YpqxfVP0rV8te-wE4";
+
+            // DOM elements
+            const phaseIndicator = document.getElementById("phaseIndicator");
+            const promptText = document.getElementById("promptText");
+            const userText = document.getElementById("userText");
+            const wordCount = document.getElementById("wordCount");
+            const analyzeBtn = document.getElementById("analyzeBtn");
+            const analysisLoading = document.getElementById("analysisLoading");
+            const analysisError = document.getElementById("analysisError");
+            const errorMessage = document.getElementById("errorMessage");
+            const analysisResult = document.getElementById("analysisResult");
+            const backButton = document.getElementById("backButton");
+
+            // Retrieve data from localStorage
+            let analysisData = null;
+            let sourcePage = "game-8-writing-practice-phase-3.html"; // Default
+
+            function loadAnalysisData() {
+                try {
+                    const savedData = localStorage.getItem("aiAnalysisData");
+                    if (savedData) {
+                        analysisData = JSON.parse(savedData);
+                        displayWritingData();
+
+                        // Set the back button based on the phase
+                        if (analysisData.phase === "phase1") {
+                            sourcePage = "game-8-writing-practice-phase-1.html";
+                            backButton.innerHTML = '<i class="fas fa-arrow-left"></i> Back to Free Writing';
+                        } else if (analysisData.phase === "phase2") {
+                            sourcePage = "game-8-writing-practice-phase-2.html";
+                            backButton.innerHTML = '<i class="fas fa-arrow-left"></i> Back to Guided Writing';
+                        } else if (analysisData.phase === "phase3") {
+                            sourcePage = "game-8-writing-practice-phase-3.html";
+                            backButton.innerHTML = '<i class="fas fa-arrow-left"></i> Back to Exam & Challenge';
+                        }
+
+                        backButton.href = sourcePage;
+                    } else {
+                        showError("No writing data found. Please go back and submit your writing for analysis.");
+                    }
+                } catch (error) {
+                    console.error("Error loading analysis data:", error);
+                    showError("Error loading your writing data. Please try again.");
+                }
+            }
+
+            // Add this function to format the AI response with better spacing
+            function formatAIResponse(text) {
+                if (!text) return text;
+
+                // Add spacing after headings and between major sections
+                let formattedText = text
+                    .replace(/(🎯|📋|✅|📝|💡|✨|📝|🔍)(.*?)(?=🎯|📋|✅|📝|💡|✨|📝|🔍|$)/gs, "\n\n$1$2\n\n")
+                    .replace(/(\*\*.*?\*\*)/g, "\n$1\n")
+                    .replace(/\n{3,}/g, "\n\n");
+
+                return formattedText;
+            }
+
+            function displayWritingData() {
+                if (analysisData) {
+                    // Set phase indicator
+                    let phaseName = "Unknown";
+                    if (analysisData.phase === "phase1") phaseName = "Free Writing";
+                    if (analysisData.phase === "phase2") phaseName = "Guided Writing";
+                    if (analysisData.phase === "phase3") phaseName = "Exam & Challenge";
+
+                    phaseIndicator.textContent = `Analysis Mode: ${phaseName}`;
+
+                    // Set prompt and user text
+                    promptText.textContent = analysisData.prompt || "No prompt available";
+                    userText.textContent = analysisData.text || "No writing found";
+
+                    // Calculate and display word count
+                    const words = analysisData.text ? analysisData.text.trim().split(/\s+/) : [];
+                    const wordCountValue = words.length;
+                    wordCount.textContent = `Word count: ${wordCountValue}`;
+
+                    // Show word target if available
+                    if (analysisData.wordTarget) {
+                        wordCount.textContent += ` | Target: ${analysisData.wordTarget[0]}-${analysisData.wordTarget[1]} words`;
+
+                        // Add color coding based on target
+                        if (wordCountValue < analysisData.wordTarget[0]) {
+                            wordCount.style.color = "#ff9800";
+                        } else if (wordCountValue > analysisData.wordTarget[1]) {
+                            wordCount.style.color = "#f44336";
+                        } else {
+                            wordCount.style.color = "#4caf50";
+                        }
+                    }
+                }
+            }
+
+            function showError(message) {
+                analysisLoading.style.display = "none";
+                errorMessage.textContent = message;
+                analysisError.style.display = "block";
+            }
+
+            function showResults() {
+                analysisLoading.style.display = "none";
+                analysisResult.style.display = "block";
+            }
+
+            // Using the same pattern as your working game-7 code
+            async function generateContent(userQuery, systemPrompt) {
+                try {
+                    const payload = {
+                        contents: [{ parts: [{ text: userQuery }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                    };
+
+                    // Using the same API endpoint pattern as your working code
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${GEMINI_API_KEY}`;
+
+                    const resp = await fetch(apiUrl, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload),
+                    });
+
+                    if (!resp.ok) throw new Error(`API error ${resp.status}`);
+
+                    const json = await resp.json();
+                    const raw = json?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+
+                    // Clean up the response
+                    if (raw && typeof raw === "string") {
+                        return raw
+                            .replace(/[`*_#~►•→←↑↓•◦–—▪▫]/g, "")
+                            .replace(/\s{2,}/g, " ")
+                            .trim();
+                    }
+
+                    return raw;
+                } catch (err) {
+                    console.error("generateContent failed:", err);
+                    return null;
+                }
+            }
+
+            // Analyze with Gemini API using the working pattern
+            async function analyzeWithGemini() {
+                if (!analysisData || !analysisData.text || !analysisData.prompt) {
+                    showError("Error: Writing data not found. Please go back and try again.");
+                    return;
+                }
+
+                analysisLoading.style.display = "block";
+                analysisError.style.display = "none";
+                analysisResult.style.display = "none";
+                analyzeBtn.disabled = true;
+
+                try {
+                    // Prepare the system instruction based on the writing phase with formatting requirements
+                    let systemInstruction = "";
+                    if (analysisData.phase === "phase1") {
+                        systemInstruction = `You are a supportive English writing teacher. Provide positive but constructive feedback for free-writing.
+
+FORMATTING REQUIREMENTS:
+- Use clear section headings with emojis
+- Use line breaks between major sections  
+- Use bullet points for lists
+- Keep paragraphs concise and scannable
+
+FOCUS AREAS:
+1. Encouraging the writer's creativity and ideas
+2. Basic grammar and sentence structure
+3. Vocabulary development and word choice
+4. Overall clarity and communication of ideas
+
+OUTPUT STRUCTURE:
+✨ **Overall Impression:** Brief positive summary
+
+✅ **What Worked Well:**
+- [Strength 1 with specific example from text]
+- [Strength 2 with specific example from text]
+
+📝 **Areas to Develop:**
+- [Area 1 with specific example from text]
+- [Area 2 with specific example from text]
+
+💡 **Suggestions for Next Time:**
+- [Suggestion 1]
+- [Suggestion 2]
+
+Always provide specific examples from the text to support your feedback.`;
+                    } else if (analysisData.phase === "phase2") {
+                        systemInstruction = `You are a guided writing tutor. Analyze how well the writing follows the suggested structure and hints.
+
+FORMATTING REQUIREMENTS:
+- Use clear section headings with emojis
+- Use line breaks between major sections
+- Use bullet points for lists  
+- Keep paragraphs concise and scannable
+
+EVALUATION CRITERIA:
+1. Structure adherence and organization
+2. Use of appropriate transitions and cohesive devices
+3. Development of ideas within the suggested framework
+4. Paragraph unity and coherence
+
+OUTPUT STRUCTURE:
+🔍 **Structure Evaluation:**
+- How well guidelines were followed
+- Organization effectiveness
+
+📋 **Content Development:**
+- Completeness of prompt addressing
+- Use of examples and evidence
+
+🔄 **Flow & Cohesion:**
+- Transition quality
+- Paragraph connectivity
+
+✅ **Strengths:** (with specific examples)
+📝 **Improvement Areas:** (with specific examples)
+💡 **Actionable Tips:** (2-3 specific suggestions)
+
+Provide targeted suggestions to improve flow and structure, with specific examples from the text.`;
+                    } else if (analysisData.phase === "phase3") {
+                        systemInstruction = `You are an experienced IELTS examiner. Provide a detailed analysis based on IELTS Writing Task 2 criteria.
+
+FORMATTING REQUIREMENTS:
+- Use clear section headings with emojis
+- Use line breaks between major sections
+- Use bullet points for lists
+- Bold key terms and scores
+- Keep paragraphs concise and scannable
+
+ANALYSIS CRITERIA:
+**Task Response:** How completely all parts of the prompt are addressed, position clarity, and idea development.
+**Coherence and Cohesion:** Paragraph organization, logical sequencing, use of linking words, and overall flow.
+**Lexical Resource:** Vocabulary range, precision, use of less common words, and collocations.
+**Grammatical Range and Accuracy:** Sentence structure variety, complex sentences, and error frequency.
+
+OUTPUT STRUCTURE:
+🎯 **Overall Band Score:** [Score] with brief justification
+
+📋 **Detailed Analysis:**
+- **Task Response:** [Evaluation with examples]
+- **Coherence & Cohesion:** [Evaluation with examples] 
+- **Lexical Resource:** [Evaluation with examples]
+- **Grammatical Range & Accuracy:** [Evaluation with examples]
+
+✅ **Key Strengths:**
+- [Strength 1 with specific example]
+- [Strength 2 with specific example]
+- [Strength 3 with specific example]
+
+📝 **Areas for Improvement:**
+- [Area 1 with specific example]
+- [Area 2 with specific example]
+
+💡 **Actionable Advice:**
+- [Advice 1]
+- [Advice 2]
+- [Advice 3]
+
+Provide specific examples from the text to support your evaluation.`;
+                    } else {
+                        systemInstruction =
+                            "Provide detailed writing feedback focusing on strengths, areas for improvement, and specific actionable suggestions. Use clear formatting with headings, bullet points, and specific examples from the text.";
+                    }
+
+                    // The user query is the writing to be analyzed
+                    const userQuery = `PROMPT: ${analysisData.prompt}\n\nWRITING TO ANALYZE:\n${analysisData.text}\n\nPlease provide comprehensive FEEDBACK:`;
+
+                    const analysis = await generateContent(userQuery, systemInstruction);
+
+                    if (analysis) {
+                        // Apply formatting to the AI response
+                        const formattedAnalysis = formatAIResponse(analysis);
+                        analysisResult.textContent = formattedAnalysis;
+                        showResults();
+                    } else {
+                        // Fallback to enhanced simulated response
+                        provideEnhancedSimulatedResponse();
+                    }
+                } catch (error) {
+                    console.error("Error analyzing with Gemini:", error);
+                    showError("Error: " + error.message + " Using enhanced simulated response.");
+                    provideEnhancedSimulatedResponse();
+                } finally {
+                    analyzeBtn.disabled = false;
+                }
+            }
+
+            // Enhanced fallback function with more detailed feedback
+            function provideEnhancedSimulatedResponse() {
+                analysisLoading.style.display = "none";
+
+                // Get text for analysis
+                const text = analysisData.text || "";
+                const wordCountValue = text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
+
+                // Extract sample text for specific feedback
+                const firstSentence = text.split(/[.!?]+/)[0] || "";
+                const shortExcerpt = text.substring(0, 100) + (text.length > 100 ? "..." : "");
+
+                // Simulated analysis based on phase with more detailed feedback
+                let simulatedResponse = "";
+
                 if (analysisData.phase === "phase1") {
-                    sourcePage = "game-8-writing-practice-phase-1.html";
-                    backButton.innerHTML = '<i class="fas fa-arrow-left"></i> Back to Free Writing';
-                } else if (analysisData.phase === "phase2") {
-                    sourcePage = "game-8-writing-practice-phase-2.html";
-                    backButton.innerHTML = '<i class="fas fa-arrow-left"></i> Back to Guided Writing';
-                } else if (analysisData.phase === "phase3") {
-                    sourcePage = "game-8-writing-practice-phase-3.html";
-                    backButton.innerHTML = '<i class="fas fa-arrow-left"></i> Back to Exam & Challenge';
-                }
-
-                backButton.href = sourcePage;
-            } else {
-                showError('No writing data found. Please go back and submit your writing for analysis.');
-            }
-        } catch (error) {
-            console.error('Error loading analysis data:', error);
-            showError('Error loading your writing data. Please try again.');
-        }
-    }
-
-    function displayWritingData() {
-        if (analysisData) {
-            // Set phase indicator
-            let phaseName = "Unknown";
-            if (analysisData.phase === "phase1") phaseName = "Free Writing";
-            if (analysisData.phase === "phase2") phaseName = "Guided Writing";
-            if (analysisData.phase === "phase3") phaseName = "Exam & Challenge";
-
-            phaseIndicator.textContent = `Analysis Mode: ${phaseName}`;
-
-            // Set prompt and user text
-            promptText.textContent = analysisData.prompt || "No prompt available";
-            userText.textContent = analysisData.text || "No writing found";
-
-            // Calculate and display word count
-            const words = analysisData.text ? analysisData.text.trim().split(/\s+/) : [];
-            const wordCountValue = words.length;
-            wordCount.textContent = `Word count: ${wordCountValue}`;
-
-            // Show word target if available
-            if (analysisData.wordTarget) {
-                wordCount.textContent += ` | Target: ${analysisData.wordTarget[0]}-${analysisData.wordTarget[1]} words`;
-
-                // Add color coding based on target
-                if (wordCountValue < analysisData.wordTarget[0]) {
-                    wordCount.style.color = '#ff9800';
-                } else if (wordCountValue > analysisData.wordTarget[1]) {
-                    wordCount.style.color = '#f44336';
-                } else {
-                    wordCount.style.color = '#4caf50';
-                }
-            }
-        }
-    }
-
-    function showError(message) {
-        analysisLoading.style.display = 'none';
-        errorMessage.textContent = message;
-        analysisError.style.display = 'block';
-    }
-
-    function showResults() {
-        analysisLoading.style.display = 'none';
-        analysisResult.style.display = 'block';
-    }
-
-    // Analyze with Gemini API
-    async function analyzeWithGemini() {
-        if (!analysisData || !analysisData.text || !analysisData.prompt) {
-            showError("Error: Writing data not found. Please go back and try again.");
-            return;
-        }
-
-        analysisLoading.style.display = 'block';
-        analysisError.style.display = 'none';
-        analysisResult.style.display = 'none';
-        analyzeBtn.disabled = true;
-
-        try {
-            // Use the globally defined API endpoint
-            const apiUrl = API_ENDPOINT;
-
-            let instructions = "";
-            if (analysisData.phase === "phase1") {
-                instructions = "Act as a supportive English writing teacher. Provide positive but constructive feedback for free-writing. Focus on clarity, grammar, and word variety.";
-            } else if (analysisData.phase === "phase2") {
-                instructions = "Act as a guided writing tutor. Check if the writing follows the suggested structure and hints. Provide targeted suggestions to improve coherence and flow.";
-            } else if (analysisData.phase === "phase3") {
-                instructions = `You are a highly experienced IELTS examiner. Your task is to provide a detailed analysis of the user's essay based on the IELTS Writing Task 2 criteria. Please provide a structured analysis with the following sections, using clear and simple language:
-
-**1. Overall Band Score**
-- Give an estimated band score (e.g., Band 6.5, Band 7.0).
-
-**2. Detailed Feedback by Criterion**
-- **Task Response:** How well did the user address all parts of the prompt? Did they present a clear position?
-- **Coherence and Cohesion:** Is the essay organized logically? Are paragraphs and ideas linked effectively?
-- **Lexical Resource:** How wide and accurate is the vocabulary? Are there attempts to use less common vocabulary?
-- **Grammatical Range and Accuracy:** Does the user use a variety of sentence structures? Are there frequent grammar or punctuation errors?
-
-**3. Strengths and Weaknesses**
-- List the top 2-3 **strengths** of the writing.
-- List the top 2-3 **weaknesses** that need the most improvement.
-
-**4. Actionable Advice**
-- Give 2-3 specific, actionable tips on how to improve. For example, 'Focus on using more complex sentences with subordinate clauses' or 'Review article usage (a/an/the)'.
-
-Format your response clearly using headings and bullet points.`;
-            } else {
-                instructions = "Analyze the writing helpfully.";
-            }
-            
-            const fullPrompt = `${instructions}\n\nPROMPT: ${analysisData.prompt}\n\nWRITING TO ANALYZE:\n${analysisData.text}\n\nFEEDBACK:`;
-            
-            const payload = {
-                contents: [{
-                    parts: [{
-                        text: fullPrompt
-                    }]
-                }]
-            };
-
-            const response = await fetch(apiUrl, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(payload)
-            });
-
-            if (!response.ok) {
-                const errorData = await response.json();
-                throw new Error(`API error: ${response.status} - ${errorData.error?.message || response.statusText}`);
-            }
-
-            const data = await response.json();
-
-            if (data.candidates && data.candidates[0].content.parts[0].text) {
-                analysisResult.textContent = data.candidates[0].content.parts[0].text;
-                showResults();
-            } else {
-                provideEnhancedSimulatedResponse();
-            }
-        } catch (error) {
-            console.error('Error analyzing with Gemini:', error);
-            debugLog("API call failed:", error.message || error);
-            provideEnhancedSimulatedResponse();
-        } finally {
-            analyzeBtn.disabled = false;
-        }
-    }
-
-    // Enhanced fallback function with more detailed feedback
-    function provideEnhancedSimulatedResponse() {
-        analysisLoading.style.display = 'none';
-
-        // Get text for analysis
-        const text = analysisData.text || "";
-        const wordCountValue = text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
-        
-        // Extract sample text for specific feedback
-        const firstSentence = text.split(/[.!?]+/)[0] || "";
-        const shortExcerpt = text.substring(0, 100) + (text.length > 100 ? "..." : "");
-
-        // Simulated analysis based on phase with more detailed feedback
-        let simulatedResponse = "";
-        
-        if (analysisData.phase === "phase1") {
-            simulatedResponse = `📝 Free Writing Analysis\n\nSTRENGTHS:
+                    simulatedResponse = `📝 Free Writing Analysis\n\nSTRENGTHS:
 • You've expressed personal thoughts on the topic
 • The writing shows engagement with the subject matter
 • You've attempted to organize your ideas
@@ -475,9 +612,8 @@ SUGGESTIONS FOR IMPROVEMENT:
 1. Add 2-3 specific examples to support your main ideas
 2. Try combining short sentences to create more complex structures
 3. Read your work aloud to check for natural rhythm and flow`;
-
-        } else if (analysisData.phase === "phase2") {
-            simulatedResponse = `📘 Guided Writing Analysis\n\nSTRUCTURE EVALUATION:
+                } else if (analysisData.phase === "phase2") {
+                    simulatedResponse = `📘 Guided Writing Analysis\n\nSTRUCTURE EVALUATION:
 • You've followed the basic writing structure
 • Good attempt at organizing content logically
 • Paragraphs generally focus on one main idea
@@ -487,6 +623,72 @@ CONTENT DEVELOPMENT:
 • Could use more specific examples to strengthen arguments
 • Transitions between ideas can be smoother
 
-NOT
-</body>
+NOTICED IN YOUR WRITING:
+• "${firstSentence}" - Clear opening statement
+• ${wordCountValue} words written
+
+SUGGESTIONS FOR IMPROVEMENT:
+1. Add concrete examples and evidence in body paragraphs
+2. Use a wider variety of linking words (however, furthermore, consequently)
+3. Ensure each paragraph has a clear topic sentence and supporting details`;
+                } else if (analysisData.phase === "phase3") {
+                    // Calculate scores based on text quality indicators
+                    let taskScore = 6.5,
+                        coherenceScore = 6.0,
+                        lexicalScore = 6.0,
+                        grammarScore = 6.5;
+
+                    // Adjust scores based on text features
+                    if (wordCountValue >= 250 && wordCountValue <= 300) taskScore += 0.5;
+                    if (text.includes("Firstly") || text.includes("Furthermore") || text.includes("In conclusion")) coherenceScore += 0.5;
+                    if (text.match(/[.!?] [A-Z]/g) && text.match(/[.!?] [A-Z]/g).length > 3) grammarScore += 0.5;
+
+                    simulatedResponse = `🎯 Exam Writing Analysis (IELTS-style)\n\nTASK ACHIEVEMENT: ${taskScore.toFixed(1)}/9.0
+• All parts of the task are addressed
+• Position is generally clear throughout
+• Ideas could be more fully developed with examples
+
+COHERENCE & COHESION: ${coherenceScore.toFixed(1)}/9.0
+• Information is organized logically
+• Could use a wider range of cohesive devices
+• Paragraphing is generally appropriate
+
+LEXICAL RESOURCE: ${lexicalScore.toFixed(1)}/9.0
+• Vocabulary is adequate but somewhat repetitive
+• Attempts to use less common words
+• Some awkward word choices affect clarity
+
+GRAMMAR: ${grammarScore.toFixed(1)}/9.0
+• Uses a mix of simple and complex structures
+• Some errors in punctuation and articles
+• Generally accurate grammar but with occasional errors
+
+OVERALL ESTIMATED BAND: ${((taskScore + coherenceScore + lexicalScore + grammarScore) / 4).toFixed(1)}
+
+NOTICED IN YOUR WRITING:
+• "${shortExcerpt}" - ${wordCountValue} words (target: ${analysisData.wordTarget ? analysisData.wordTarget.join("-") : "250-300"})
+
+ACTIONABLE ADVICE:
+1. Work on expanding topic-specific vocabulary
+2. Practice using a variety of complex sentence structures
+3. Review article usage (a/an/the) and punctuation rules
+4. Add specific examples to support each main point`;
+                } else {
+                    simulatedResponse = "Comprehensive writing analysis completed. Your writing shows good potential. Continue practicing regularly to improve further.";
+                }
+
+                // Add note that this is a simulated response
+                simulatedResponse = `⚠️ Note: Using enhanced simulated analysis\n\n${simulatedResponse}`;
+
+                analysisResult.textContent = simulatedResponse;
+                analysisResult.style.display = "block";
+            }
+
+            // Event listeners
+            analyzeBtn.addEventListener("click", analyzeWithGemini);
+
+            // Initialize the page
+            document.addEventListener("DOMContentLoaded", loadAnalysisData);
+        </script>
+    </body>
 </html>
