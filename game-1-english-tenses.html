@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Magical English Guide - English Tenses</title>
+        <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Sacramento&display=swap" rel="stylesheet" />
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+        <script src="https://cdn.tailwindcss.com"></script>
+        <style>
+            body {
+                font-family: "Quicksand", sans-serif;
+                background-color: #0d0d0d;
+                color: #f0f0f0;
+                line-height: 1.6;
+                background-image: url("images/bg-game-1-english-tenses.jpeg");
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .hero-section {
+                text-align: center;
+                padding: 4rem 1rem 2rem;
+            }
+
+            .main-heading {
+                font-size: 3rem;
+                font-weight: 700;
+                color: #fff;
+                text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+            }
+
+            .sub-heading {
+                font-size: 1.25rem;
+                font-weight: 600;
+                color: #fff; /* Changed to white as requested */
+                text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+                margin-top: 0.8rem;
+            }
+
+            .tense-grid {
+				display: grid;
+				grid-template-columns: repeat(6, minmax(200px, 1fr)); /* 6 per row on large screens */
+				gap: 1.5rem;
+				margin: 2rem auto;
+				max-width: 1600px;
+				justify-content: center; /* ✅ centers whole grid */
+				padding: 0 2rem; /* ✅ keeps spacing on small screens */
+			}
+
+			/* Tablet (≤ 1200px) → 3 per row */
+			@media (max-width: 1200px) {
+				.tense-grid {
+					grid-template-columns: repeat(3, minmax(200px, 1fr));
+				}
+			}
+
+			/* Mobile landscape (≤ 768px) → 2 per row */
+			@media (max-width: 768px) {
+				.tense-grid {
+					grid-template-columns: repeat(2, minmax(180px, 1fr));
+				}
+			}
+
+			/* Small phones (≤ 480px) → 1 per row */
+			@media (max-width: 480px) {
+				.tense-grid {
+					grid-template-columns: 1fr;
+				}
+			}
+
+            .tense-card {
+                background-color: rgba(30, 30, 30, 0.8);
+                backdrop-filter: blur(5px);
+                padding: 2rem;
+                border-radius: 1.5rem;
+                text-align: center;
+                cursor: pointer;
+                transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+                border: 2px solid transparent;
+                position: relative;
+            }
+
+            .tense-card:hover {
+                transform: translateY(-10px) scale(1.05);
+                box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
+                border-color: #ffd700;
+            }
+
+            .tense-card h3 {
+                font-size: 1.5rem;
+                font-weight: 600;
+                color: #ffd700;
+                margin-bottom: 0.5rem;
+            }
+
+            .tense-card p {
+                color: #aaa;
+                font-size: 0.9rem;
+            }
+
+            .tense-card .icon {
+                font-size: 2.5rem;
+                color: #ffd700;
+                margin-bottom: 1rem;
+                animation: pulse 2s infinite;
+            }
+
+            @keyframes pulse {
+                0%,
+                100% {
+                    transform: scale(1);
+                }
+                50% {
+                    transform: scale(1.1);
+                }
+            }
+
+            .modal-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.7);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.3s ease, visibility 0.3s ease;
+            }
+
+            .modal-overlay.open {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .modal-content {
+                background: #1a1a1a;
+                padding: 2rem;
+                border-radius: 1.5rem;
+                max-width: 800px;
+                width: 90%;
+                max-height: 80vh;
+                overflow-y: auto;
+                position: relative;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+                transform: translateY(-20px);
+                transition: transform 0.3s ease;
+            }
+
+            .modal-overlay.open .modal-content {
+                transform: translateY(0);
+            }
+
+            .modal-close-btn {
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                color: #ffd700;
+                cursor: pointer;
+            }
+
+            .modal-title {
+                font-size: 2rem;
+                font-weight: 700;
+                color: #ffd700;
+                margin-bottom: 1rem;
+            }
+
+            .modal-section {
+                margin-bottom: 1.5rem;
+            }
+
+            .modal-section h4 {
+                font-size: 1.25rem;
+                font-weight: 600;
+                color: #fff;
+                border-left: 4px solid #ffd700;
+                padding-left: 0.75rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .modal-section p,
+            .modal-section li {
+                font-size: 1rem;
+                color: #ccc;
+                margin-bottom: 0.5rem;
+            }
+
+            .modal-section .table-container {
+                overflow-x: auto;
+                margin-top: 1rem;
+            }
+
+            .modal-section table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 1rem 0;
+            }
+            .modal-section th,
+            .modal-section td {
+                border: 1px solid #444;
+                padding: 0.75rem;
+                text-align: left;
+            }
+            .modal-section th {
+                background-color: #333;
+                color: #ffd700;
+            }
+            .lang-button {
+                padding: 0.5rem 1rem;
+                border-radius: 9999px;
+                background-color: #ffd700;
+                color: #0d0d0d;
+                font-weight: 600;
+                cursor: pointer;
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+                margin-top: 1rem;
+            }
+
+            .lang-button:hover {
+                transform: scale(1.05);
+                box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            }
+			
+			.home-button {
+				position: absolute;
+				top: 20px;
+				right: 30px;
+				background-color: #ffd700;
+				color: #000;
+				font-weight: bold;
+				font-size: 1.2rem;
+				padding: 12px 24px;
+				border-radius: 8px;
+				text-decoration: none;
+				box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+				transition: background-color 0.3s ease, transform 0.2s ease;
+				z-index: 2000; /* ensures it stays on top */
+			}
+
+			.home-button:hover {
+				background-color: #ffcc00;
+				transform: scale(1.05);
+			}
+			
+        </style>
+    </head>
+    <body>
+        <!-- Hero Section -->
+		<a href="index.html" class="home-button"><i class="fas fa-home"></i>  Home</a>
+
+        <header class="hero-section">
+            <h1 id="main-heading-text" class="main-heading">Explore the Tenses</h1>
+            <p id="sub-heading-text" class="sub-heading">A magical journey through the building blocks of English.</p>
+            <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;">
+				<a id="mode-button" href="game-1-english-tenses-quiz-mode.html" class="lang-button" style="text-decoration: none;">
+					<i class="fas fa-exchange-alt"></i> Switch Mode
+				</a>
+				<button id="lang-button" class="lang-button">
+				  <i class="fas fa-language"></i> Switch to Vietnamese
+				</button>
+            </div>
+        </header>
+
+        <!-- Tenses Grid -->
+        <main id="tenses-grid" class="tense-grid">
+            <!-- Tense cards will be generated here by JavaScript -->
+        </main>
+
+        <!-- Tense Details Modal -->
+        <div id="tense-modal" class="modal-overlay">
+            <div class="modal-content">
+                <button id="modal-close-btn" class="modal-close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h2 id="modal-title" class="modal-title"></h2>
+                <div id="modal-body">
+                    <!-- Detailed tense content will be injected here -->
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Data for the 12 tenses
+            const tensesData = [
+                { key: "presentSimple", en: "Present Simple", vn: "Thì Hiện Tại Đơn" },
+                { key: "presentContinuous", en: "Present Continuous", vn: "Thì Hiện Tại Tiếp Diễn" },
+                { key: "presentPerfect", en: "Present Perfect", vn: "Thì Hiện Tại Hoàn Thành" },
+                { key: "presentPerfectContinuous", en: "Present Perfect Continuous", vn: "Thì Hiện Tại Hoàn Thành Tiếp Diễn" },
+                { key: "pastSimple", en: "Past Simple", vn: "Thì Quá Khứ Đơn" },
+                { key: "pastContinuous", en: "Past Continuous", vn: "Thì Quá Khứ Tiếp Diễn" },
+                { key: "pastPerfect", en: "Past Perfect", vn: "Thì Quá Khứ Hoàn Thành" },
+                { key: "pastPerfectContinuous", en: "Past Perfect Continuous", vn: "Thì Quá Khứ Hoàn Thành Tiếp Diễn" },
+                { key: "futureSimple", en: "Future Simple", vn: "Thì Tương Lai Đơn" },
+                { key: "futureContinuous", en: "Future Continuous", vn: "Thì Tương Lai Tiếp Diễn" },
+                { key: "futurePerfect", en: "Future Perfect", vn: "Thì Tương Lai Hoàn Thành" },
+                { key: "futurePerfectContinuous", en: "Future Perfect Continuous", vn: "Thì Tương Lai Hoàn Thành Tiếp Diễn" },
+            ];
+
+            // Detailed content for each tense in both English and Vietnamese
+            const tenseDetails = {
+                presentSimple: {
+                    en: {
+                        title: "Present Simple",
+                        content: `
+                        <div class="modal-section">
+                            <h4>When to Use (Usage)</h4>
+                            <ul>
+                                <li><strong>Habits and Routines:</strong> Describes actions that are done regularly.
+                                    <br>- I "drink" coffee every morning.
+                                    <br>- She "walks" her dog in the evening.
+                                    <br>- We "go" to the gym on Mondays.
+                                </li>
+                                <li><strong>General Truths and Facts:</strong> For things that are always true or factual.
+                                    <br>- The sun "rises" in the east.
+                                    <br>- Water "boils" at 100°C.
+                                    <br>- The Earth "revolves" around the Sun.
+                                </li>
+                                <li><strong>Scheduled Events:</strong> For future events that are part of a schedule.
+                                    <br>- The train "leaves" at 7 PM.
+                                    <br>- The movie "starts" at 8:30.
+                                </li>
+                                <li><strong>Feelings and States:</strong> For describing states, feelings, and opinions.
+                                    <br>- She "likes" chocolate.
+                                    <br>- He "feels" sad today.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Form: Subject + V1 (s/es)</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Form</th>
+                                            <th>I / You / We / They</th>
+                                            <th>He / She / It</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Affirmative</strong></td>
+                                            <td>I "work" at a hospital.</td>
+                                            <td>He "works" at a hospital.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Negative</strong></td>
+                                            <td>I "do not" (don't) work.</td>
+                                            <td>He "does not" (doesn't) work.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Question</strong></td>
+                                            <td>"Do" you work here?</td>
+                                            <td>"Does" he work here?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Note:</strong> We add 's' or 'es' to the verb for "He", "She", and "It" in the affirmative form.</p>
+                        </div>
+                    `,
+                    },
+                    vn: {
+                        title: "Thì Hiện Tại Đơn",
+                        content: `
+                        <div class="modal-section">
+                            <h4>Cách dùng (Công dụng)</h4>
+                            <ul>
+                                <li><strong>Thói quen và hành động lặp lại:</strong> Diễn tả các hành động lặp lại thường xuyên.
+                                    <br>- Tôi "uống" cà phê mỗi sáng.
+                                    <br>- Cô ấy "dắt" chó đi dạo vào buổi tối.
+                                    <br>- Chúng tôi "đi" tập gym vào thứ Hai.
+                                </li>
+                                <li><strong>Sự thật hiển nhiên và quy luật:</strong> Diễn tả những điều luôn đúng.
+                                    <br>- Mặt trời "mọc" ở phía đông.
+                                    <br>- Nước "sôi" ở 100°C.
+                                    <br>- Trái Đất "quay" quanh Mặt Trời.
+                                </li>
+                                <li><strong>Lịch trình cố định:</strong> Dùng cho các sự kiện đã được lên lịch.
+                                    <br>- Chuyến tàu "khởi hành" lúc 7 giờ tối.
+                                    <br>- Bộ phim "bắt đầu" lúc 8 giờ 30.
+                                </li>
+                                <li><strong>Cảm xúc và trạng thái:</strong> Diễn tả trạng thái, cảm xúc và ý kiến.
+                                    <br>- Cô ấy "thích" sô-cô-la.
+                                    <br>- Hôm nay anh ấy "cảm thấy" buồn.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Cấu trúc: Chủ ngữ + V1 (s/es)</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Thể</th>
+                                            <th>I / You / We / They</th>
+                                            <th>He / She / It</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Khẳng định</strong></td>
+                                            <td>I "work" at a hospital. (Tôi làm việc tại bệnh viện.)</td>
+                                            <td>He "works" at a hospital. (Anh ấy làm việc tại bệnh viện.)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Phủ định</strong></td>
+                                            <td>I "do not" (don't) work.</td>
+                                            <td>He "does not" (doesn't) work.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Nghi vấn</strong></td>
+                                            <td>"Do" you work here?</td>
+                                            <td>"Does" he work here?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Chú ý:</strong> Chúng ta thêm 's' hoặc 'es' vào động từ cho "He", "She" và "It" ở thể khẳng định.</p>
+                        </div>
+                    `,
+                    },
+                },
+                presentContinuous: {
+                    en: {
+                        title: "Present Continuous",
+                        content: `
+                        <div class="modal-section">
+                            <h4>When to Use (Usage)</h4>
+                            <ul>
+                                <li><strong>Actions Happening Now:</strong> Describes actions that are in progress at the moment of speaking.
+                                    <br>- I "am studying" English right now.
+                                    <br>- They "are watching" TV.
+                                </li>
+                                <li><strong>Temporary Actions:</strong> For actions that are happening over a temporary period.
+                                    <br>- She "is living" with her friends this week.
+                                    <br>- I "am working" on a special project.
+                                </li>
+                                <li><strong>Annoying Habits (with 'always'):</strong> To express an annoying or irritating habit.
+                                    <br>- He "is always complaining".
+                                    <br>- My brother "is constantly interrupting" me.
+                                </li>
+                                <li><strong>Planned Future Actions:</strong> For definite plans in the near future.
+                                    <br>- We "are meeting" at 8 PM tonight.
+                                    <br>- They "are flying" to London tomorrow.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Form: Subject + is/am/are + V-ing</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Form</th>
+                                            <th>I</th>
+                                            <th>He / She / It</th>
+                                            <th>You / We / They</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Affirmative</strong></td>
+                                            <td>I "am working" right now.</td>
+                                            <td>He "is working" right now.</td>
+                                            <td>They "are working" right now.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Negative</strong></td>
+                                            <td>I "am not" working.</td>
+                                            <td>He "is not" (isn't) working.</td>
+                                            <td>They "are not" (aren't) working.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Question</strong></td>
+                                            <td>"Am" I working?</td>
+                                            <td>"Is" he working?</td>
+                                            <td>"Are" they working?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                    vn: {
+                        title: "Thì Hiện Tại Tiếp Diễn",
+                        content: `
+                        <div class="modal-section">
+                            <h4>Cách dùng (Công dụng)</h4>
+                            <ul>
+                                <li><strong>Hành động đang diễn ra:</strong> Diễn tả các hành động đang xảy ra tại thời điểm nói.
+                                    <br>- Tôi "đang học" tiếng Anh ngay bây giờ.
+                                    <br>- Họ "đang xem" TV.
+                                </li>
+                                <li><strong>Hành động tạm thời:</strong> Diễn tả các hành động xảy ra trong một giai đoạn tạm thời.
+                                    <br>- Cô ấy "đang ở" với bạn bè tuần này.
+                                    <br>- Tôi "đang làm" một dự án đặc biệt.
+                                </li>
+                                <li><strong>Thói quen gây khó chịu (với "always"):</strong> Để diễn tả một thói quen gây phiền phức.
+                                    <br>- Anh ấy "luôn luôn phàn nàn".
+                                    <br>- Em trai tôi "liên tục ngắt lời" tôi.
+                                </li>
+                                <li><strong>Hành động tương lai đã lên kế hoạch:</strong> Dùng cho các kế hoạch chắc chắn trong tương lai gần.
+                                    <br>- Chúng tôi "sẽ gặp" nhau lúc 8 giờ tối nay.
+                                    <br>- Họ "sẽ bay" đến London ngày mai.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Cấu trúc: Chủ ngữ + is/am/are + V-ing</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Thể</th>
+                                            <th>I</th>
+                                            <th>He / She / It</th>
+                                            <th>You / We / They</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Khẳng định</strong></td>
+                                            <td>I "am working" right now. (Tôi đang làm việc ngay bây giờ.)</td>
+                                            <td>He "is working" right now. (Anh ấy đang làm việc ngay bây giờ.)</td>
+                                            <td>They "are working" right now. (Họ đang làm việc ngay bây giờ.)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Phủ định</strong></td>
+                                            <td>I "am not" working.</td>
+                                            <td>He "is not" working.</td>
+                                            <td>They "are not" working.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Nghi vấn</strong></td>
+                                            <td>"Am" I working?</td>
+                                            <td>"Is" he working?</td>
+                                            <td>"Are" they working?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                },
+                presentPerfect: {
+                    en: {
+                        title: "Present Perfect",
+                        content: `
+                        <div class="modal-section">
+                            <h4>When to Use (Usage)</h4>
+                            <ul>
+                                <li><strong>Unspecified Past Actions:</strong> Describes an action that happened at an unspecified time in the past. The exact time is not important.
+                                    <br>- I "have visited" Paris. (We don't know when, just that it happened).
+                                    <br>- She "has lost" her keys.
+                                </li>
+                                <li><strong>Experience:</strong> To talk about an experience at some point in your life.
+                                    <br>- "Have" you ever "eaten" sushi?
+                                    <br>- He "has seen" that movie three times.
+                                </li>
+                                <li><strong>Change Over Time:</strong> To describe a change that has happened over a period.
+                                    <br>- The town "has grown" a lot since I was a child.
+                                </li>
+                                <li><strong>Actions that started in the past and continue to the present:</strong> Used with "for" and "since".
+                                    <br>- He "has lived" here for ten years. (He still lives here).
+                                    <br>- We "have been" friends since high school.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Form: Subject + have/has + V3 (Past Participle)</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Form</th>
+                                            <th>I / You / We / They</th>
+                                            <th>He / She / It</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Affirmative</strong></td>
+                                            <td>I "have worked" on this project.</td>
+                                            <td>He "has worked" on this project.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Negative</strong></td>
+                                            <td>I "have not" (haven't) worked.</td>
+                                            <td>He "has not" (hasn't) worked.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Question</strong></td>
+                                            <td>"Have" you worked here before?</td>
+                                            <td>"Has" he worked here before?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                    vn: {
+                        title: "Thì Hiện Tại Hoàn Thành",
+                        content: `
+                        <div class="modal-section">
+                            <h4>Cách dùng (Công dụng)</h4>
+                            <ul>
+                                <li><strong>Hành động đã xảy ra trong quá khứ nhưng không rõ thời gian:</strong> Thời gian cụ thể không quan trọng.
+                                    <br>- Tôi "đã đến thăm" Paris. (Không quan trọng là khi nào, chỉ là đã từng đến.)
+                                    <br>- Cô ấy "đã làm mất" chìa khóa.
+                                </li>
+                                <li><strong>Kinh nghiệm sống:</strong> Diễn tả một kinh nghiệm đã trải qua.
+                                    <br>- Bạn "đã bao giờ ăn" sushi chưa?
+                                    <br>- Anh ấy "đã xem" bộ phim đó ba lần.
+                                </li>
+                                <li><strong>Thay đổi theo thời gian:</strong> Diễn tả sự thay đổi đã xảy ra.
+                                    <br>- Thị trấn "đã phát triển" rất nhiều kể từ khi tôi còn nhỏ.
+                                </li>
+                                <li><strong>Hành động bắt đầu trong quá khứ và kéo dài đến hiện tại:</strong> Thường dùng với "for" và "since".
+                                    <br>- Anh ấy "đã sống" ở đây được mười năm. (Và hiện tại vẫn đang sống ở đó.)
+                                    <br>- Chúng tôi "đã là" bạn bè từ thời trung học.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Cấu trúc: Chủ ngữ + have/has + V3 (Quá khứ phân từ)</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Thể</th>
+                                            <th>I / You / We / They</th>
+                                            <th>He / She / It</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Khẳng định</strong></td>
+                                            <td>I "have worked" on this project. (Tôi đã làm việc trong dự án này.)</td>
+                                            <td>He "has worked" on this project. (Anh ấy đã làm việc trong dự án này.)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Phủ định</strong></td>
+                                            <td>I "have not" (haven't) worked.</td>
+                                            <td>He "has not" (hasn't) worked.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Nghi vấn</strong></td>
+                                            <td>"Have" you worked here before?</td>
+                                            <td>"Has" he worked here before?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                },
+                presentPerfectContinuous: {
+                    en: {
+                        title: "Present Perfect Continuous",
+                        content: `
+                        <div class="modal-section">
+                            <h4>When to Use (Usage)</h4>
+                            <ul>
+                                <li><strong>Action started in the past and still happening now:</strong> Focuses on the duration of an ongoing action.
+                                    <br>- I "have been studying" for three hours. (I am still studying).
+                                    <br>- She "has been waiting" for you all day.
+                                </li>
+                                <li><strong>Action has just stopped, but its result is visible:</strong> The result of the action is what we see now.
+                                    <br>- Her eyes are red because she "has been crying".
+                                    <br>- The ground is wet because it "has been raining".
+                                </li>
+                                <li><strong>Repeated actions from the past to the present:</strong>
+                                    <br>- I "have been going" to this coffee shop for a year now.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Form: Subject + have/has + been + V-ing</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Form</th>
+                                            <th>I / You / We / They</th>
+                                            <th>He / She / It</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Affirmative</strong></td>
+                                            <td>I "have been working" since 9 AM.</td>
+                                            <td>He "has been working" since 9 AM.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Negative</strong></td>
+                                            <td>I "have not been" (haven't been) working.</td>
+                                            <td>He "has not been" (hasn't been) working.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Question</strong></td>
+                                            <td>"Have" you "been" working all day?</td>
+                                            <td>"Has" he "been" working all day?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                    vn: {
+                        title: "Thì Hiện Tại Hoàn Thành Tiếp Diễn",
+                        content: `
+                        <div class="modal-section">
+                            <h4>Cách dùng (Công dụng)</h4>
+                            <ul>
+                                <li><strong>Hành động bắt đầu trong quá khứ và vẫn tiếp tục đến hiện tại:</strong> Nhấn mạnh khoảng thời gian của một hành động.
+                                    <br>- Tôi "đã học" được tiga tiếng rồi. (Và tôi vẫn đang học.)
+                                    <br>- Cô ấy "đã đợi" bạn cả ngày rồi.
+                                </li>
+                                <li><strong>Hành động vừa kết thúc, nhưng có kết quả rõ ràng:</strong> Kết quả của hành động có thể thấy được ở hiện tại.
+                                    <br>- Mắt cô ấy đỏ vì cô ấy "đã khóc".
+                                    <br>- Mặt đất ướt vì trời "đã mưa" suốt.
+                                </li>
+                                <li><strong>Hành động lặp đi lặp lại từ quá khứ đến hiện tại:</strong>
+                                    <br>- Tôi "đã đến" quán cà phê này được một năm rồi.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Cấu trúc: Chủ ngữ + have/has + been + V-ing</h4>
+                            <div class="table-container">
+                                                               <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Thể</th>
+                                            <th>I / You / We / They</th>
+                                            <th>He / She / It</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Khẳng định</strong></td>
+                                            <td>I "have been working" since 9 AM. (Tôi đã làm việc từ 9 giờ sáng.)</td>
+                                            <td>He "has been working" since 9 AM. (Anh ấy đã làm việc từ 9 giờ sáng.)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Phủ định</strong></td>
+                                            <td>I "have not been" working.</td>
+                                            <td>He "has not been" working.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Nghi vấn</strong></td>
+                                            <td>"Have" you "been" working all day?</td>
+                                            <td>"Has" he "been" working all day?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                },
+                pastSimple: {
+                    en: {
+                        title: "Past Simple",
+                        content: `
+                        <div class="modal-section">
+                            <h4>When to Use (Usage)</h4>
+                            <ul>
+                                <li><strong>Completed action in the past:</strong> Describes an action that started and finished at a specific time in the past.
+                                    <br>- I "went" to the store yesterday.
+                                    <br>- She "finished" her homework an hour ago.
+                                </li>
+                                <li><strong>Series of completed actions in the past:</strong> To narrate a sequence of events.
+                                    <br>- I "woke up", "had" breakfast, and "left" for work.
+                                    <br>- She "came" in, "sat" down, and "started" to read.
+                                </li>
+                                <li><strong>Past habits:</strong> To describe a habit or routine that is no longer happening.
+                                    <br>- When I was a child, I "played" with dolls.
+                                    <br>- He "used to" smoke.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Form: Subject + V2/ed</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Form</th>
+                                            <th>All Subjects</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Affirmative</strong></td>
+                                            <td>I "worked" yesterday.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Negative</strong></td>
+                                            <td>I "did not" (didn't) work.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Question</strong></td>
+                                            <td>"Did" you work?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Note:</strong> Regular verbs add "-ed". Irregular verbs change their form (e.g., "go" becomes "went").</p>
+                        </div>
+                    `,
+                    },
+                    vn: {
+                        title: "Thì Quá Khứ Đơn",
+                        content: `
+                        <div class="modal-section">
+                            <h4>Cách dùng (Công dụng)</h4>
+                            <ul>
+                                <li><strong>Hành động đã hoàn thành trong quá khứ:</strong> Diễn tả một hành động đã bắt đầu và kết thúc tại một thời điểm cụ thể trong quá khứ.
+                                    <br>- Tôi "đã đi" đến cửa hàng ngày hôm qua.
+                                    <br>- Cô ấy "đã hoàn thành" bài tập về nhà một giờ trước.
+                                </li>
+                                <li><strong>Chuỗi các hành động đã hoàn thành trong quá khứ:</strong> Dùng để kể một chuỗi sự kiện.
+                                    <br>- Tôi "thức dậy", "ăn" sáng, và "rời đi" làm.
+                                    <br>- Cô ấy "vào", "ngồi" xuống, và "bắt đầu" đọc.
+                                </li>
+                                <li><strong>Thói quen trong quá khứ:</strong> Diễn tả một thói quen không còn diễn ra ở hiện tại.
+                                    <br>- Kho tôi còn là một đứa trẻ, tôi "đã chơi" với búp bê.
+                                    <br>- Anh ấy "đã từng" hút thuốc.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Cấu trúc: Chủ ngữ + V2/ed</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Thể</th>
+                                            <th>Tất cả chủ ngữ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Khẳng định</strong></td>
+                                            <td>I "worked" yesterday. (Tôi đã làm việc ngày hôm qua.)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Phủ định</strong></td>
+                                            <td>I "did not" (didn't) work.</td>
+                                            <td>He "does not" (doesn't) work.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Nghi vấn</strong></td>
+                                            <td>"Did" you work?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Chú ý:</strong> Động từ có quy tắc thêm "-ed". Động từ bất quy tắc thay đổi hình thức (ví dụ: "go" thành "went").</p>
+                        </div>
+                    `,
+                    },
+                },
+                pastContinuous: {
+                    en: {
+                        title: "Past Continuous",
+                        content: `
+                        <div class="modal-section">
+                            <h4>When to Use (Usage)</h4>
+                            <ul>
+                                <li><strong>Action in progress at a specific time in the past:</strong> Describes an action that was ongoing at a certain time.
+                                    <br>- At 8 PM last night, I "was watching" a movie.
+                                    <br>- This time last year, she "was living" in New York.
+                                </li>
+                                <li><strong>Interrupted action in the past:</strong> To describe a longer action that was interrupted by a shorter one.
+                                    <br>- I "was walking" home when it started to rain.
+                                    <br>- He "was cooking" dinner when the phone rang.
+                                </li>
+                                <li><strong>Parallel actions in the past:</strong> For two or more actions happening at the same time.
+                                    <br>- While I "was cooking", he "was reading" a book.
+                                    <br>- The sun "was shining" and the birds "were singing".
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Form: Subject + was/were + V-ing</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Form</th>
+                                            <th>I / He / She / It</th>
+                                            <th>You / We / They</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Affirmative</strong></td>
+                                            <td>I "was working".</td>
+                                            <td>They "were working".</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Negative</strong></td>
+                                            <td>I "was not" (wasn't) working.</td>
+                                            <td>They "were not" (weren't) working.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Question</strong></td>
+                                            <td>"Was" he working?</td>
+                                            <td>"Were" they working?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                    vn: {
+                        title: "Thì Quá Khứ Tiếp Diễn",
+                        content: `
+                        <div class="modal-section">
+                            <h4>Cách dùng (Công dụng)</h4>
+                            <ul>
+                                <li><strong>Hành động đang diễn ra tại một thời điểm cụ thể trong quá khứ:</strong> Diễn tả một hành động đang tiếp diễn vào một thời điểm nhất định trong quá khứ.
+                                    <br>- Lúc 8 giờ tối qua, tôi "đang xem" phim.
+                                    <br>- Thời điểm này năm ngoái, cô ấy "đang sống" ở New York.
+                                </li>
+                                <li><strong>Hành động đang diễn ra thì bị một hành động khác cắt ngang:</strong> Diễn tả một hành động dài hơn bị một hành động ngắn hơn làm gián đoạn.
+                                    <br>- Tôi "đang đi bộ" về nhà thì trời bắt đầu mưa.
+                                    <br>- Anh ấy "đang nấu" bữa tối thì điện thoại reo.
+                                </li>
+                                <li><strong>Các hành động song song trong quá khứ:</strong> Cho hai hoặc nhiều hành động xảy ra cùng lúc.
+                                    <br>- Trong khi tôi "đang nấu ăn", anh ấy "đang đọc" sách.
+                                    <br>- Mặt trời "đang chiếu" sáng và chim chóc "đang hót".
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Cấu trúc: Chủ ngữ + was/were + V-ing</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Thể</th>
+                                            <th>I / He / She / It</th>
+                                            <th>You / We / They</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Khẳng định</strong></td>
+                                            <td>I "was working". (Tôi đang làm việc.)</td>
+                                            <td>They "were working". (Họ đang làm việc.)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Phủ định</strong></td>
+                                            <td>I "was not" (wasn't) working.</td>
+                                            <td>They "were not" (weren't) working.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Nghi vấn</strong></td>
+                                            <td>"Was" he working?</td>
+                                            <td>"Were" they working?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                },
+                pastPerfect: {
+                    en: {
+                        title: "Past Perfect",
+                        content: `
+                        <div class="modal-section">
+                            <h4>When to Use (Usage)</h4>
+                            <ul>
+                                <li><strong>An action completed before another past action:</strong> The first action uses the past perfect, the second uses the past simple.
+                                    <br>- By the time I arrived, the movie "had already started".
+                                    <br>- She "had finished" her report before the deadline.
+                                </li>
+                                <li><strong>Duration before a past event:</strong> Used with "for" to show how long something had been happening.
+                                    <br>- We "had been" married for 5 years when we moved.
+                                    <br>- He "had worked" at that company for a decade before he retired.
+                                </li>
+                                <li><strong>Cause and effect in the past:</strong> To explain why something happened.
+                                    <br>- She was tired because she "had not slept".
+                                    <br>- He failed the test because he "hadn't studied".
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Form: Subject + had + V3 (Past Participle)</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Form</th>
+                                            <th>All Subjects</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Affirmative</strong></td>
+                                            <td>I "had worked".</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Negative</strong></td>
+                                            <td>I "had not" (hadn't) worked.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Question</strong></td>
+                                            <td>"Had" you worked before he arrived?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                    vn: {
+                        title: "Thì Quá Khứ Hoàn Thành",
+                        content: `
+                        <div class="modal-section">
+                            <h4>Cách dùng (Công dụng)</h4>
+                            <ul>
+                                <li><strong>Hành động hoàn thành trước một hành động khác trong quá khứ:</strong> Hành động xảy ra trước dùng thì quá khứ hoàn thành, hành động xảy ra sau dùng quá khứ đơn.
+                                    <br>- Khi tôi đến, bộ phim "đã bắt đầu" rồi.
+                                    <br>- Cô ấy "đã hoàn thành" báo cáo của mình trước thời hạn.
+                                </li>
+                                <li><strong>Khoảng thời gian trước một sự kiện trong quá khứ:</strong> Dùng với "for" để diễn tả một việc đã kéo dài bao lâu.
+                                    <br>- Chúng tôi "đã kết hôn" được 5 năm khi chúng tôi chuyển nhà.
+                                    <br>- Anh ấy "đã làm việc" ở công ty đó được một thập kỷ trước khi nghỉ hưu.
+                                </li>
+                                <li><strong>Nguyên nhân và kết quả trong quá khứ:</strong> Để giải thích tại sao một việc xảy ra.
+                                    <br>- Cô ấy mệt vì cô ấy "đã không ngủ".
+                                    <br>- Anh ấy trượt bài kiểm tra vì anh ấy "đã không học".
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Cấu trúc: Chủ ngữ + had + V3 (Quá khứ phân từ)</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Thể</th>
+                                            <th>Tất cả chủ ngữ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Khẳng định</strong></td>
+                                            <td>I "had worked". (Tôi đã làm việc.)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Phủ định</strong></td>
+                                            <td>I "had not" (hadn't) worked.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Nghi vấn</strong></td>
+                                            <td>"Had" you worked before he arrived?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                },
+                pastPerfectContinuous: {
+                    en: {
+                        title: "Past Perfect Continuous",
+                        content: `
+                        <div class="modal-section">
+                            <h4>When to Use (Usage)</h4>
+                            <ul>
+                                <li><strong>Action started and continued up to another point in the past:</strong> Focuses on the duration of an activity that preceded another past event.
+                                    <br>- He was tired because he "had been jogging".
+                                    <br>- She was happy because she "had been practicing" for her concert for months.
+                                </li>
+                                <li><strong>Cause of a past event:</strong> To explain why something was the way it was.
+                                    <br>- The ground was wet because it "had been raining" all morning.
+                                    <br>- The students were exhausted because they "had been studying" for the exam all night.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Form: Subject + had been + V-ing</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Form</th>
+                                            <th>All Subjects</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Affirmative</strong></td>
+                                            <td>I "had been working" for hours.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Negative</strong></td>
+                                            <td>I "had not been" (hadn't been) working.</td>
+                                        </tr>
+                                        <tr>
+                                            <
+                                        <tr>
+                                            <td><strong>Question</strong></td>
+                                            <td>"Had" you "been" working before you went home?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                    vn: {
+                        title: "Thì Quá Khứ Hoàn Thành Tiếp Diễn",
+                        content: `
+                        <div class="modal-section">
+                            <h4>Cách dùng (Công dụng)</h4>
+                            <ul>
+                                <li><strong>Hành động bắt đầu và tiếp diễn đến một thời điểm trong quá khứ:</strong> Nhấn mạnh khoảng thời gian của một hoạt động đã xảy ra trước một sự kiện khác trong quá khứ.
+                                    <br>- Anh ấy mệt vì anh ấy "đã chạy bộ".
+                                    <br>- Cô ấy hạnh phúc vì cô ấy "đã luyện tập" cho buổi hòa nhạc của mình suốt nhiều tháng.
+                                </li>
+                                <li><strong>Nguyên nhân của một sự kiện trong quá khứ:</strong> Để giải thích tại sao một việc xảy ra.
+                                    <br>- Mặt đất ướt vì trời "đã mưa" suốt cả buổi sáng.
+                                    <br>- Các học sinh kiệt sức vì họ "đã học" cho kỳ thi suốt đêm.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Cấu trúc: Chủ ngữ + had been + V-ing</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Thể</th>
+                                            <th>Tất cả chủ ngữ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Khẳng định</strong></td>
+                                            <td>I "had been working" for hours. (Tôi đã làm việc nhiều giờ.)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Phủ định</strong></td>
+                                            <td>I "had not been" working.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Nghi vấn</strong></td>
+                                            <td>"Had" you "been" working before you went home?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                },
+                futureSimple: {
+                    en: {
+                        title: "Future Simple",
+                        content: `
+                        <div class="modal-section">
+                            <h4>When to Use (Usage)</h4>
+                            <ul>
+                                <li><strong>Spontaneous Decisions:</strong> For decisions made at the moment of speaking.
+                                    <br>- I'm hungry. I "will make" a sandwich.
+                                    <br>- It's cold in here. I "will close" the window.
+                                </li>
+                                <li><strong>Predictions:</strong> To make a prediction about the future, often with "I think," "I believe," "probably," etc.
+                                    <br>- I think it "will rain" tomorrow.
+                                    <br>- She "will probably" win the competition.
+                                </li>
+                                <li><strong>Promises:</strong> To make a promise or offer.
+                                    <br>- I "will help" you with your homework.
+                                    <br>- We "will call" you when we arrive.
+                                </li>
+                                <li><strong>Offers:</strong> To offer to do something for someone.
+                                    <br>- I "will carry" that bag for you.
+                                    <br>- "Will" you "help" me with this box?
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Form: Subject + will + V1 (base form)</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Form</th>
+                                            <th>All Subjects</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Affirmative</strong></td>
+                                            <td>I "will work" tomorrow.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Negative</strong></td>
+                                            <td>I "will not" (won't) work.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Question</strong></td>
+                                            <td>"Will" you work?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                    vn: {
+                        title: "Thì Tương Lai Đơn",
+                        content: `
+                        <div class="modal-section">
+                            <h4>Cách dùng (Công dụng)</h4>
+                            <ul>
+                                <li><strong>Quyết định tức thời:</strong> Dùng cho các quyết định được đưa ra ngay tại thời điểm nói.
+                                    <br>- Tôi đói bụng. Tôi "sẽ làm" một cái bánh sandwich.
+                                    <br>- Ở đây lạnh quá. Tôi "sẽ đóng" cửa sổ lại.
+                                </li>
+                                <li><strong>Dự đoán:</strong> Để đưa ra một dự đoán về tương lai, thường đi kèm với "I think," "I believe," "probably," v.v.
+                                    <br>- Tôi nghĩ trời "sẽ mưa" ngày mai.
+                                    <br>- Cô ấy "có lẽ sẽ" chiến thắng cuộc thi.
+                                </li>
+                                <li><strong>Lời hứa:</strong> Dùng để đưa ra một lời hứa hoặc đề nghị.
+                                    <br>- Tôi "sẽ giúp" bạn làm bài tập về nhà.
+                                    <br>- Chúng tôi "sẽ gọi" cho bạn khi chúng tôi đến.
+                                </li>
+                                <li><strong>Lời đề nghị:</strong> Để đề nghị làm một việc gì đó cho ai.
+                                    <br>- Tôi "sẽ xách" cái túi đó giúp bạn.
+                                    <br>- "Bạn sẽ giúp" tôi với cái hộp này chứ?
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Cấu trúc: Chủ ngữ + will + V1 (nguyên thể)</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Thể</th>
+                                            <th>Tất cả chủ ngữ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Khẳng định</strong></td>
+                                            <td>I "will work" tomorrow. (Tôi sẽ làm việc vào ngày mai.)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Phủ định</strong></td>
+                                            <td>I "will not" (won't) work.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Nghi vấn</strong></td>
+                                            <td>"Will" you work?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                },
+                futureContinuous: {
+                    en: {
+                        title: "Future Continuous",
+                        content: `
+                        <div class="modal-section">
+                            <h4>When to Use (Usage)</h4>
+                            <ul>
+                                <li><strong>Action in progress at a specific time in the future:</strong> Describes an ongoing action at a specific point in the future.
+                                    <br>- At 9 PM tomorrow, I "will be watching" a movie.
+                                    <br>- This time next week, we "will be flying" to Paris.
+                                </li>
+                                <li><strong>Interrupted action in the future:</strong> A longer action that will be interrupted by a shorter one.
+                                    <br>- He "will be waiting" when we arrive.
+                                    <br>- She "will be sleeping" when you call her.
+                                </li>
+                                <li><strong>Parallel actions in the future:</strong> For two actions happening at the same time in the future.
+                                    <br>- While I "will be cooking", he "will be reading".
+                                    <br>- He "will be watching" the game while she "will be studying".
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Form: Subject + will be + V-ing</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Form</th>
+                                            <th>All Subjects</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Affirmative</strong></td>
+                                            <td>I "will be working" tomorrow.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Negative</strong></td>
+                                            <td>I "will not be" (won't be) working.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Question</strong></td>
+                                            <td>"Will" you "be" working when I call?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                    vn: {
+                        title: "Thì Tương Lai Tiếp Diễn",
+                        content: `
+                        <div class="modal-section">
+                            <h4>Cách dùng (Công dụng)</h4>
+                            <ul>
+                                <li><strong>Hành động đang diễn ra tại một thời điểm cụ thể trong tương lai:</strong> Diễn tả một hành động đang tiếp diễn vào một thời điểm nhất định trong tương lai.
+                                    <br>- Lúc 9 giờ tối mai, tôi "sẽ đang xem" phim.
+                                    <br>- Thời điểm này tuần tới, chúng tôi "sẽ đang bay" đến Paris.
+                                </li>
+                                <li><strong>Hành động đang diễn ra thì bị một hành động khác cắt ngang:</strong> Một hành động dài hơn sẽ bị một hành động ngắn hơn làm gián đoạn.
+                                    <br>- Anh ấy "sẽ đang đợi" khi chúng ta đến.
+                                    <br>- Cô ấy "sẽ đang ngủ" khi bạn gọi cho cô ấy.
+                                </li>
+                                <li><strong>Các hành động song song trong tương lai:</strong> Cho hai hành động xảy ra cùng lúc trong tương lai.
+                                    <br>- Trong khi tôi "sẽ đang nấu ăn", anh ấy "sẽ đang đọc" sách.
+                                    <br>- Anh ấy "sẽ đang xem" trận đấu trong khi cô ấy "sẽ đang học".
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Cấu trúc: Chủ ngữ + will be + V-ing</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Thể</th>
+                                            <th>Tất cả chủ ngữ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Khẳng định</strong></td>
+                                            <td>I "will be working" tomorrow. (Tôi sẽ đang làm việc vào ngày mai.)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Phủ định</strong></td>
+                                            <td>I "will not be" working.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Nghi vấn</strong></td>
+                                            <td>"Will" you "be" working when I call?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                },
+                futurePerfect: {
+                    en: {
+                        title: "Future Perfect",
+                        content: `
+                        <div class="modal-section">
+                            <h4>When to Use (Usage)</h4>
+                            <ul>
+                                <li><strong>An action that will be completed before a specific time in the future:</strong> Describes an action that will be finished before a certain point in time.
+                                    <br>- By 2030, I "will have graduated" from university.
+                                    <br>- By the time you get home, I "will have cooked" dinner.
+                                </li>
+                                <li><strong>Duration before a future event:</strong> Used with "for" to show how long something will have been happening.
+                                    <br>- By next month, she "will have lived" here for ten years.
+                                    <br>- By the end of this year, they "will have been" married for a decade.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Form: Subject + will have + V3 (Past Participle)</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Form</th>
+                                            <th>All Subjects</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Affirmative</strong></td>
+                                            <td>I "will have worked" for 10 hours.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Negative</strong></td>
+                                            <td>I "will not have" (won't have) worked.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Question</strong></td>
+                                            <td>"Will" you "have" finished by then?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                    vn: {
+                        title: "Thì Tương Lai Hoàn Thành",
+                        content: `
+                        <div class="modal-section">
+                            <h4>Cách dùng (Công dụng)</h4>
+                            <ul>
+                                <li><strong>Hành động sẽ hoàn thành trước một thời điểm cụ thể trong tương lai:</strong> Diễn tả một hành động sẽ kết thúc trước một mốc thời gian nào đó.
+                                    <br>- Trước năm 2030, tôi "sẽ tốt nghiệp" đại học.
+                                    <br>- Khi bạn về nhà, tôi "sẽ đã nấu" xong bữa tối.
+                                </li>
+                                <li><strong>Khoảng thời gian trước một sự kiện trong tương lai:</strong> Dùng với "for" để diễn tả một việc sẽ kéo dài bao lâu.
+                                    <br>- Trước tháng sau, cô ấy "sẽ sống" ở đây được mười năm.
+                                    <br>- Trước cuối năm nay, họ "sẽ kết hôn" được một thập kỷ.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Cấu trúc: Chủ ngữ + will have + V3 (Quá khứ phân từ)</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Thể</th>
+                                            <th>Tất cả chủ ngữ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Khẳng định</strong></td>
+                                            <td>I "will have worked" for 10 hours. (Tôi sẽ đã làm việc trong 10 giờ.)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Phủ định</strong></td>
+                                            <td>I "will not have" worked.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Nghi vấn</strong></td>
+                                            <td>"Will" you "have" finished by then?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                },
+                futurePerfectContinuous: {
+                    en: {
+                        title: "Future Perfect Continuous",
+                        content: `
+                        <div class="modal-section">
+                            <h4>When to Use (Usage)</h4>
+                            <ul>
+                                <li><strong>Action that will continue up to a specific time in the future:</strong> Emphasizes the duration of a future action leading up to a specific point.
+                                    <br>- By 5 PM, I "will have been studying" for three hours.
+                                    <br>- By the end of the month, she "will have been teaching" for twenty years.
+                                </li>
+                                <li><strong>Cause of a future event:</strong> To explain why a future event will happen.
+                                    <br>- My feet will hurt because I "will have been jogging" all day.
+                                    <br>- The garden will be very green because it "will have been raining" for weeks.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Form: Subject + will have been + V-ing</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Form</th>
+                                            <th>All Subjects</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Affirmative</strong></td>
+                                            <td>I "will have been working" for 12 hours.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Negative</strong></td>
+                                            <td>I "will not have been" (won't have been) working.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Question</strong></td>
+                                            <td>"Will" he "have been" waiting long when you arrive?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                    vn: {
+                        title: "Thì Tương Lai Hoàn Thành Tiếp Diễn",
+                        content: `
+                        <div class="modal-section">
+                            <h4>Cách dùng (Công dụng)</h4>
+                            <ul>
+                                <li><strong>Hành động sẽ tiếp diễn cho đến một thời điểm cụ thể trong tương lai:</strong> Nhấn mạnh khoảng thời gian của một hành động sẽ tiếp tục cho đến một thời điểm cụ thể.
+                                    <br>- Trước 5 giờ chiều, tôi "sẽ đã học" được ba tiếng.
+                                    <br>- Trước cuối tháng, cô ấy "sẽ đã dạy" được hai mươi năm.
+                                </li>
+                                <li><strong>Nguyên nhân của một sự kiện trong tương lai:</strong> Để giải thích lý do tại sao một sự kiện trong tương lai sẽ xảy ra.
+                                    <br>- Chân tôi sẽ đau vì tôi "sẽ đã chạy bộ" cả ngày.
+                                    <br>- Khu vườn sẽ rất xanh vì trời "sẽ đã mưa" trong nhiều tuần.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="modal-section">
+                            <h4>Cấu trúc: Chủ ngữ + will have been + V-ing</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Thể</th>
+                                            <th>Tất cả chủ ngữ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Khẳng định</strong></td>
+                                            <td>I "will have been working" for 12 hours. (Tôi sẽ đã làm việc trong 12 giờ.)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Phủ định</strong></td>
+                                            <td>I "will not have been" working.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Nghi vấn</strong></td>
+                                            <td>"Will" he "have been" waiting long when you arrive?</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `,
+                    },
+                },
+            };
+
+            let currentLang = "en";
+
+            const mainHeading = document.getElementById("main-heading-text");
+            const subHeading = document.getElementById("sub-heading-text");
+            const langButton = document.getElementById("lang-button");
+            const modeButton = document.getElementById("mode-button");
+            const tensesGrid = document.getElementById("tenses-grid");
+            const modal = document.getElementById("tense-modal");
+            const modalTitle = document.getElementById("modal-title");
+            const modalBody = document.getElementById("modal-body");
+            const modalCloseBtn = document.getElementById("modal-close-btn");
+
+            // Function to get a unique icon for each tense
+            const getTenseIcon = (index) => {
+                const icons = [
+                    "fas fa-sun",
+                    "fas fa-running",
+                    "fas fa-check-circle",
+                    "fas fa-history",
+                    "fas fa-clock",
+                    "fas fa-stream",
+                    "fas fa-hourglass-end",
+                    "fas fa-sync-alt",
+                    "fas fa-arrow-right",
+                    "fas fa-road",
+                    "fas fa-rocket",
+                    "fas fa-hourglass-start",
+                ];
+                return icons[index % icons.length];
+            };
+
+            // Function to render the tense cards
+            const renderTenseCards = () => {
+                tensesGrid.innerHTML = "";
+                tensesData.forEach((tense, index) => {
+                    const card = document.createElement("div");
+                    card.className = "tense-card";
+                    card.onclick = () => showTenseDetails(tense.key);
+                    card.innerHTML = `
+                    <div class="icon"><i class="${getTenseIcon(index)}"></i></div>
+                    <h3>${tense[currentLang]}</h3>
+                    <p>${currentLang === "en" ? "Click to learn more" : "Nhấn để tìm hiểu thêm"}</p>
+                `;
+                    tensesGrid.appendChild(card);
+                });
+            };
+
+            // Function to show the modal with detailed information
+            const showTenseDetails = (tenseKey) => {
+                const details = tenseDetails[tenseKey][currentLang];
+                if (details) {
+                    modalTitle.textContent = details.title;
+                    modalBody.innerHTML = details.content;
+                    modal.classList.add("open");
+                }
+            };
+
+            // Function to close the modal
+            const closeModal = () => {
+                modal.classList.remove("open");
+            };
+
+            // Event listener for language toggle
+            langButton.addEventListener("click", () => {
+                currentLang = currentLang === "en" ? "vn" : "en";
+                langButton.innerHTML =
+            currentLang === "en"
+                ? '<i class="fas fa-language"></i> Switch to Vietnamese'
+                : '<i class="fas fa-language"></i> Chuyển sang Tiếng Anh';
+
+			modeButton.innerHTML =
+				currentLang === "en"
+					? '<i class="fas fa-exchange-alt"></i> Switch Mode'
+					: '<i class="fas fa-exchange-alt"></i> Chuyển chế độ';
+
+                // Update the main heading and subheading text
+                mainHeading.textContent = currentLang === "en" ? "Explore the Tenses" : "Khám phá các Thì";
+                subHeading.textContent = currentLang === "en" ? "A magical journey through the building blocks of English." : "Một cuộc hành trình kỳ diệu qua các viên gạch xây nên Tiếng Anh.";
+                renderTenseCards();
+            });
+
+            // Event listeners for closing the modal
+            modalCloseBtn.addEventListener("click", closeModal);
+            modal.addEventListener("click", (event) => {
+                if (event.target.id === "tense-modal") {
+                    closeModal();
+                }
+            });
+
+            // Initial render on page load
+            document.addEventListener("DOMContentLoaded", renderTenseCards);
+        </script>
+    </body>
+</html>

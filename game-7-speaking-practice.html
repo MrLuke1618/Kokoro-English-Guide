@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Magical English Guide - Speaking Practice</title>
+        <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+        <style>
+            :root {
+                --black: #0b0b0b;
+                --panel: rgba(20, 20, 20, 0.92);
+                --yellow: #ffd700;
+                --muted-text: #dcdcdc;
+                --glass: rgba(255, 255, 255, 0.03);
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: "Quicksand", sans-serif;
+                color: #fff;
+                background: url("./images/bg-game-7-speaking-practice.jpg") center/cover no-repeat;
+                padding: 20px;
+            }
+
+            .overlay {
+                width: 100%;
+                max-width: 1000px;
+                background: rgba(0, 0, 0, 0.62);
+                padding: 28px;
+                border-radius: 14px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+            }
+
+            .game-container {
+                background: var(--panel);
+                padding: 2rem;
+                border-radius: 12px;
+                position: relative;
+                min-height: 600px;
+            }
+
+            .home-btn {
+                position: absolute;
+                top: 18px;
+                right: 18px;
+                background: var(--yellow);
+                color: #000;
+                border: none;
+                padding: 8px 16px;
+                border-radius: 8px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+            .home-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(253, 219, 0, 0.4);
+            }
+
+            h1 {
+                text-align: center;
+                color: var(--yellow);
+                margin: 0 0 1.5rem 0;
+                font-size: 2.2rem;
+            }
+
+            .section {
+                margin-bottom: 1.5rem;
+                background: var(--glass);
+                padding: 1.5rem;
+                border-radius: 10px;
+            }
+            .section-title {
+                color: var(--yellow);
+                font-size: 1.1rem;
+                font-weight: 600;
+                margin: 0 0 1rem 0;
+                text-align: center;
+            }
+
+            .btn-row {
+                display: flex;
+                justify-content: center;
+                gap: 1rem;
+                margin: 0.5rem 0;
+                flex-wrap: wrap;
+            }
+            .btn {
+                background: var(--yellow);
+                color: #000;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 8px;
+                font-weight: 600;
+                cursor: pointer;
+                font-size: 0.9rem;
+                transition: all 0.2s ease;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                min-width: 120px;
+                justify-content: center;
+            }
+            .btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 15px rgba(253, 219, 0, 0.4);
+            }
+            .btn:disabled {
+                background: #666;
+                color: #999;
+                cursor: not-allowed;
+                transform: none;
+                box-shadow: none;
+            }
+            .btn.secondary {
+                background: #333;
+                color: var(--yellow);
+            }
+            .btn.small {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+                min-width: 100px;
+            }
+
+            .text-area {
+                width: 100%;
+                min-height: 80px;
+                padding: 1rem;
+                background: #222;
+                color: #fff;
+                border: 1px solid var(--yellow);
+                border-radius: 8px;
+                font-size: 0.9rem;
+                font-family: inherit;
+                text-align: center;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                word-wrap: break-word;
+                line-height: 1.4;
+            }
+
+            .text-area.model-answer {
+                min-height: 200px; /* Bigger height for AI-generated answers */
+                max-height: 400px; /* Allow scrolling if content is very long */
+                overflow-y: auto;
+                text-align: left; /* left align for multi-line content */
+                padding: 1rem;
+                line-height: 1.5;
+            }
+            .text-area:focus {
+                outline: none;
+                box-shadow: 0 0 10px rgba(253, 219, 0, 0.3);
+            }
+
+            .category-select {
+                background: #222;
+                color: #fff;
+                border: 1px solid var(--yellow);
+                border-radius: 8px;
+                padding: 8px 12px;
+                font-size: 0.9rem;
+                margin: 0 0.5rem;
+            }
+
+            .recording-status {
+                text-align: center;
+                font-weight: 600;
+                color: var(--yellow);
+                margin: 1rem 0;
+                min-height: 20px;
+            }
+
+            .audio-visualizer {
+                width: 100%;
+                height: 120px;
+                background: #222;
+                border-radius: 8px;
+                margin: 1rem 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                border: 1px solid var(--yellow);
+                padding: 10px;
+                position: relative;
+            }
+
+            .visualizer-canvas {
+                width: 100%;
+                height: 100%;
+                background: transparent;
+            }
+
+            .visualizer-placeholder {
+                position: absolute;
+                color: var(--muted-text);
+                font-size: 0.9rem;
+                opacity: 0.6;
+                pointer-events: none;
+            }
+
+            .recording .visualizer-placeholder {
+                display: none;
+            }
+
+            .evaluation-results {
+                background: #222;
+                padding: 1.5rem;
+                border-radius: 8px;
+                display: none;
+                border: 1px solid var(--yellow);
+            }
+            .evaluation-results h3 {
+                color: var(--yellow);
+                margin: 0 0 1rem 0;
+                text-align: center;
+            }
+            .score-item {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin: 0.5rem 0;
+            }
+            .score-label {
+                font-weight: 600;
+            }
+            .score-value {
+                color: var(--yellow);
+                font-weight: 700;
+            }
+            .score-details {
+                font-size: 0.85rem;
+                color: var(--muted-text);
+                margin-top: 0.25rem;
+                padding-left: 1rem;
+            }
+
+            .loading-spinner {
+                border: 2px solid rgba(0, 0, 0, 0.3);
+                border-top: 2px solid #000;
+                border-radius: 50%;
+                width: 1rem;
+                height: 1rem;
+                animation: spin 1s linear infinite;
+            }
+            @keyframes spin {
+                0% {
+                    transform: rotate(0deg);
+                }
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .status-display {
+                text-align: center;
+                padding: 10px;
+                margin-bottom: 1rem;
+                border-radius: 8px;
+                font-weight: 600;
+                transition: all 0.3s ease;
+            }
+            .status-display.loading {
+                background: rgba(255, 215, 0, 0.1);
+                color: var(--yellow);
+                border: 1px solid var(--yellow);
+            }
+            .status-display.success {
+                background: rgba(40, 167, 69, 0.1);
+                color: #28a745;
+                border: 1px solid #28a745;
+            }
+            .status-display.error {
+                background: rgba(220, 53, 69, 0.1);
+                color: #dc3545;
+                border: 1px solid #dc3545;
+            }
+            .status-display.hidden {
+                display: none;
+            }
+
+            .centered-text {
+                text-align: center;
+            }
+            .centered-content {
+                text-align: center;
+            }
+            .scores-grid {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            /* Help modal */
+            .help-modal {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                z-index: 1000;
+                justify-content: center;
+                align-items: center;
+            }
+            .help-content {
+                background: var(--panel);
+                padding: 2rem;
+                border-radius: 12px;
+                max-width: 600px;
+                width: 90%;
+                max-height: 70vh;
+                overflow-y: auto;
+                position: relative;
+                border: 2px solid var(--yellow);
+                scrollbar-width: thin;
+                scrollbar-color: var(--yellow) #222;
+            }
+            .help-content::-webkit-scrollbar {
+                width: 8px;
+            }
+            .help-content::-webkit-scrollbar-track {
+                background: #222;
+                border-radius: 8px;
+            }
+            .help-content::-webkit-scrollbar-thumb {
+                background-color: var(--yellow);
+                border-radius: 8px;
+            }
+            .help-close {
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+                background: var(--yellow);
+                color: #000;
+                border: none;
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                cursor: pointer;
+                font-weight: bold;
+            }
+            .help-content h2 {
+                color: var(--yellow);
+                margin-top: 0;
+            }
+            .help-content ul {
+                text-align: left;
+                line-height: 1.6;
+            }
+            .help-content li {
+                margin: 0.5rem 0;
+            }
+
+            @media (max-width: 768px) {
+                .game-container {
+                    padding: 1.5rem;
+                }
+                h1 {
+                    font-size: 1.8rem;
+                }
+                .btn {
+                    min-width: 100px;
+                    padding: 8px 16px;
+                    font-size: 0.85rem;
+                }
+                .btn-row {
+                    gap: 0.5rem;
+                }
+                .section {
+                    padding: 1rem;
+                }
+            }
+
+            .evaluation-results p,
+            .evaluation-results .score-details,
+            .evaluation-results .ai-extra p {
+                text-align: left;
+                line-height: 1.6;
+            }
+
+            /* Corrected transcript box style */
+            #corrected-transcript {
+                text-align: left;
+                min-height: 80px;
+                max-height: 300px;
+                overflow-y: auto;
+                padding: 1rem;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="overlay">
+            <div class="game-container">
+                <button class="home-btn" onclick="location.href='index.html'"><i class="fas fa-home"></i> Home</button>
+
+                <h1>Speaking Practice</h1>
+                <div id="status-display" class="status-display">
+                    <span id="status-text">Loading questions database...</span>
+                </div>
+
+                <!-- Question Section -->
+                <div class="section">
+                    <div class="section-title">Question Setup</div>
+                    <div class="btn-row">
+                        <select id="category-select" class="category-select">
+                            <option value="Daily Life">Daily Life</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Work">Work</option>
+                            <option value="Health">Health</option>
+                            <option value="Study">Study</option>
+                            <option value="Food">Food</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Technology">Technology</option>
+                        </select>
+
+                        <button id="load-question-btn" class="btn small"><i class="fas fa-dice"></i> Load Question</button>
+                        <button id="help-btn" class="btn small"><i class="fas fa-question-circle"></i> Help</button>
+                    </div>
+                    <textarea id="question-text" class="text-area" readonly placeholder="Your question will appear here."></textarea>
+                </div>
+
+                <!-- Help modal (single canonical element used by JS) -->
+                <div id="help-modal" class="help-modal" aria-hidden="true">
+                    <div class="help-content" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+                        <button class="help-close" id="help-close" aria-label="Close help">&times;</button>
+                        <h2 id="helpTitle">How to Use Speaking Practice</h2>
+                        <div id="helpText">
+                            <ul>
+                                <li><strong>Load Question:</strong> Select a category and click "Load Question" to get a random question.</li>
+                                <li><strong>AI Answer:</strong> Click "Generate AI Answer" to get a sample response for reference.</li>
+                                <li><strong>Listen (AI Voice):</strong> Uses online AI voice (requires internet connection).</li>
+                                <li><strong>Listen (Browser):</strong> Uses your browser's built-in voice (works offline).</li>
+                                <li><strong>Recording:</strong> Click "Start Recording" to record your answer, then "Stop" when finished.</li>
+                                <li><strong>Audio Visualizer:</strong> Shows microphone activity while recording.</li>
+                                <li><strong>Playback:</strong> Use "Play" to listen to your recording.</li>
+                                <li><strong>Save WAV:</strong> Downloads your recording as a .wav file.</li>
+                                <li><strong>Automatic Transcription:</strong> You can also edit your transcription before evaluation.</li>
+                                <li><strong>Quick Evaluate:</strong> Local heuristic (no API) that gives fast 0–10 scores.</li>
+                                <li><strong>AI Deep Evaluation:</strong> Uses Gemini (or configured API) to provide a more detailed analysis (requires API).</li>
+                            </ul>
+                            <p><strong>Tips:</strong></p>
+                            <ul>
+                                <li>Use Chrome for best compatibility with speech recognition.</li>
+                                <li>Allow microphone access when prompted.</li>
+                                <li>Edit transcripts manually for more accurate scoring before requesting AI evaluation.</li>
+                                <li>Practice regularly for improvement.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Answer Section -->
+                <div class="section">
+                    <div class="section-title">Model Answer</div>
+                    <textarea id="model-answer-text" class="text-area model-answer centered-text" placeholder="Click 'Generate AI Answer' to get a sample response."></textarea>
+                    <div class="btn-row">
+                        <button id="generate-ai-btn" class="btn"><i class="fas fa-magic"></i> Generate AI Answer</button>
+                        <button id="listen-tts-btn" class="btn"><i class="fas fa-volume-up"></i> Listen (AI Voice)</button>
+                        <button id="listen-browser-tts-btn" class="btn"><i class="fas fa-microphone-alt"></i> Listen (Browser)</button>
+                    </div>
+                </div>
+
+                <!-- Recording Section -->
+                <div class="section">
+                    <div class="section-title">Your Recording</div>
+                    <div class="audio-visualizer" id="audio-visualizer" aria-hidden="true">
+                        <canvas id="visualizer-canvas" class="visualizer-canvas"></canvas>
+                        <div id="visualizer-placeholder" class="visualizer-placeholder">Microphone inactive</div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button id="start-record-btn" class="btn"><i class="fas fa-microphone"></i> Start Recording</button>
+                        <button id="stop-record-btn" class="btn" disabled><i class="fas fa-stop"></i> Stop Recording</button>
+                        <button id="play-back-btn" class="btn secondary" disabled><i class="fas fa-play"></i> Play Audio</button>
+                        <button id="save-wav-btn" class="btn secondary" disabled><i class="fas fa-download"></i> Save Audio</button>
+                    </div>
+
+                    <div id="recording-status" class="recording-status"></div>
+                </div>
+
+                <!-- Transcript & Evaluation Section -->
+                <div class="section">
+                    <div class="section-title">Transcript & Evaluation</div>
+
+                    <!-- two-column transcript: raw (live) + corrected (auto) -->
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <textarea id="user-transcript" class="text-area" placeholder="Raw transcript (live) will appear here..."></textarea>
+
+                        <textarea id="corrected-transcript" class="text-area" placeholder="Corrected transcript (auto-punctuated) will appear here..." readonly></textarea>
+                    </div>
+
+                    <div class="btn-row">
+                        <button id="apply-correction-btn" class="btn small secondary" title="Copy corrected -> raw"><i class="fas fa-edit"></i> Edit Transcription</button>
+                        <button id="quick-evaluate-btn" class="btn" disabled><i class="fas fa-bolt"></i> Quick Evaluate</button>
+                        <button id="evaluate-btn" class="btn" disabled><i class="fas fa-award"></i> AI Deep Evaluation</button>
+                    </div>
+
+                    <div id="evaluation-results" class="evaluation-results centered-content" aria-live="polite">
+                        <h3>Evaluation Results</h3>
+                        <p id="evaluationMethod" style="font-style: italic; color: var(--yellow); margin-bottom: 0.5rem; text-align: center;">Awaiting evaluation...</p>
+                        <p style="text-align: center; color: var(--muted-text); font-size: 0.9rem;">Edit transcript before evaluating for more accurate scoring.</p>
+
+                        <div class="scores-grid">
+                            <div id="pronunciation-score" class="score-item"><span class="score-label">Pronunciation:</span><span class="score-value">—</span></div>
+                            <p id="pronunciation-feedback" class="score-details"></p>
+
+                            <div id="fluency-score" class="score-item"><span class="score-label">Fluency:</span><span class="score-value">—</span></div>
+                            <p id="fluency-feedback" class="score-details"></p>
+
+                            <div id="grammar-score" class="score-item"><span class="score-label">Grammar:</span><span class="score-value">—</span></div>
+                            <p id="grammar-feedback" class="score-details"></p>
+
+                            <div id="content-score" class="score-item"><span class="score-label">Content:</span><span class="score-value">—</span></div>
+                            <p id="content-feedback" class="score-details"></p>
+
+                            <div id="overall-score" class="score-item"><span class="score-label">Overall:</span><span class="score-value">—</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Debug Log Section -->
+                <div id="debugSection" style="margin-top: 1rem; background: #222; padding: 1rem; border-radius: 8px; color: #ccc; font-size: 0.9em;">
+                    <div style="display: flex; gap: 0.5rem; align-items: center; justify-content: space-between;">
+                        <h3 style="color: var(--yellow); margin: 0 0 0.5rem 0;">Debug Console</h3>
+                        <div>
+                            <button id="clearDebugBtn" class="btn small" style="background: #333; color: var(--yellow);"><i class="fas fa-broom"></i> Clear Console</button>
+                        </div>
+                    </div>
+                    <pre id="debugLogArea" style="white-space: pre-wrap; max-height: 200px; overflow-y: auto; background: #111; padding: 0.5rem; border-radius: 6px;"></pre>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // --- Globals ---
+            let questionsData = [];
+            let mediaRecorder = null;
+            let audioChunks = [];
+            let audioBlob = null;
+            let audioURL = null;
+            let modelAnswerAudioURL = null;
+            let recognizing = false;
+            let audioContext = null;
+            let analyser = null;
+            let animationId = null;
+            let audioDuration = null;
+            let recognitionConfidence = null;
+            let currentAudio = null;
+            let storedTranscript = "";
+
+            // Web Speech recognition (if available)
+            let recognition = null;
+            if (window.SpeechRecognition || window.webkitSpeechRecognition) {
+                recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            } else {
+                console.warn("SpeechRecognition not available in this browser");
+            }
+
+            // --- DOM references (guarded) ---
+            const $ = (id) => document.getElementById(id);
+            const categorySelect = $("category-select");
+            const loadQuestionBtn = $("load-question-btn");
+            const questionTextarea = $("question-text");
+            const modelAnswerTextarea = $("model-answer-text");
+            const generateAiBtn = $("generate-ai-btn");
+            const listenTtsBtn = $("listen-tts-btn");
+            const listenBrowserTtsBtn = $("listen-browser-tts-btn");
+            const startRecordBtn = $("start-record-btn");
+            const stopRecordBtn = $("stop-record-btn");
+            const playBackBtn = $("play-back-btn");
+            const saveWavBtn = $("save-wav-btn");
+            const quickEvaluateBtn = $("quick-evaluate-btn");
+            const evaluateBtn = $("evaluate-btn");
+            const userTranscriptTextarea = $("user-transcript");
+            const correctedTranscriptTextarea = $("corrected-transcript");
+            const applyCorrectionBtn = $("apply-correction-btn");
+            const editTranscriptBtn = $("editTranscriptBtn");
+            const evaluationResultsDiv = $("evaluation-results");
+            const recordingStatusDiv = $("recording-status");
+            const audioVisualizer = $("audio-visualizer");
+            const visualizerCanvas = $("visualizer-canvas");
+            const statusDisplay = $("status-display");
+            const statusText = $("status-text");
+            const debugLogArea = $("debugLogArea");
+            const clearDebugBtn = $("clearDebugBtn");
+            const helpModal = $("help-modal");
+            const helpBtn = $("help-btn");
+            const helpClose = $("help-close");
+            const evaluationMethodEl = $("evaluationMethod");
+
+            // --- Debug logger ---
+            function debugLog(...args) {
+                try {
+                    if (debugLogArea) {
+                        const ts = new Date().toLocaleTimeString();
+                        debugLogArea.textContent = (debugLogArea.textContent || "") + `[${ts}] ${args.map((a) => (typeof a === "object" ? JSON.stringify(a) : String(a))).join(" ")}\n`;
+                        debugLogArea.scrollTop = debugLogArea.scrollHeight;
+                    }
+                } catch (e) {}
+                console.debug(...args);
+            }
+            if (clearDebugBtn)
+                clearDebugBtn.addEventListener("click", () => {
+                    if (debugLogArea) debugLogArea.textContent = "";
+                });
+
+            // --- Fetch questions database ---
+            async function loadQuestionsData() {
+                if (statusDisplay) {
+                    statusDisplay.className = "status-display loading";
+                }
+                if (statusText) statusText.textContent = "Loading questions database...";
+                debugLog("Attempting to fetch JSON: ./JSON/game-7-speaking-practice-database.json");
+
+                try {
+                    const resp = await fetch("./JSON/game-7-speaking-practice-database.json", { cache: "no-cache" });
+                    debugLog("Fetch status:", resp.status);
+                    if (!resp.ok) throw new Error(`HTTP ${resp.status} ${resp.statusText}`);
+                    const data = await resp.json();
+
+                    let arr = [];
+                    if (Array.isArray(data)) arr = data;
+                    else if (data && typeof data === "object") {
+                        arr = data.questions || data.items || data.data || data.list || [];
+                        if (!Array.isArray(arr)) arr = [];
+                    }
+                    if (!Array.isArray(arr)) throw new Error("JSON root is not an array");
+
+                    questionsData = arr.filter(Boolean);
+                    const cats = [...new Set(questionsData.map((q) => q.category || "Uncategorized"))];
+                    if (statusDisplay) statusDisplay.className = "status-display success";
+                    if (statusText) statusText.textContent = `✓ Successfully loaded ${questionsData.length} questions from ${cats.length} categories`;
+                    debugLog("Loaded", questionsData.length, "questions", "categories:", cats);
+                    if (categorySelect) categorySelect.innerHTML = cats.map((c) => `<option value="${c}">${c}</option>`).join("");
+                    return true;
+                } catch (err) {
+                    console.error("Error loading JSON:", err);
+                    debugLog("Error loading JSON:", err.message || err);
+                    questionsData = [];
+                    if (statusDisplay) statusDisplay.className = "status-display error";
+                    if (statusText) {
+                        if (err.message && err.message.startsWith("HTTP")) statusText.textContent = `✗ Error: ${err.message}. Check JSON path & server.`;
+                        else statusText.textContent = `✗ Error loading database: ${err.message || String(err)}`;
+                    }
+                    if (questionTextarea) questionTextarea.value = "Database loading failed. See debug console.";
+                    return false;
+                }
+            }
+
+            // --- Load a random question from selected category ---
+            function loadRandomQuestion() {
+                if (!questionsData || questionsData.length === 0) {
+                    if (questionTextarea) questionTextarea.value = "No questions loaded.";
+                    return;
+                }
+                const category = categorySelect ? categorySelect.value : null;
+                const pool = category ? questionsData.filter((q) => (q.category || "Uncategorized") === category) : questionsData.slice();
+                if (!pool.length) {
+                    if (questionTextarea) questionTextarea.value = "No questions available for this category.";
+                    return;
+                }
+                const choice = pool[Math.floor(Math.random() * pool.length)];
+                if (questionTextarea) questionTextarea.value = choice.question || "";
+                if (modelAnswerTextarea) modelAnswerTextarea.value = choice.aiAnswer || choice.modelAnswer || "";
+                if (userTranscriptTextarea) userTranscriptTextarea.value = "";
+                if (evaluationResultsDiv) evaluationResultsDiv.style.display = "none";
+                resetRecordingState();
+                debugLog("Loaded question:", { category, question: choice.question || "(empty)" });
+            }
+
+            // --- Reset UI recording state ---
+            function resetRecordingState() {
+                if (startRecordBtn) startRecordBtn.disabled = false;
+                if (stopRecordBtn) stopRecordBtn.disabled = true;
+                if (playBackBtn) playBackBtn.disabled = true;
+                if (saveWavBtn) saveWavBtn.disabled = true;
+                if (quickEvaluateBtn) quickEvaluateBtn.disabled = true;
+                if (evaluateBtn) evaluateBtn.disabled = true;
+                if (recordingStatusDiv) recordingStatusDiv.textContent = "";
+                audioChunks = [];
+                audioBlob = null;
+                audioURL = null;
+                modelAnswerAudioURL = null;
+                audioDuration = null;
+                recognitionConfidence = null;
+                stopFullVisualizer();
+                stopLiveTranscription();
+                storedTranscript = "";
+                if (userTranscriptTextarea) userTranscriptTextarea.value = "";
+                if (evaluationResultsDiv) evaluationResultsDiv.style.display = "none";
+                if (currentAudio && !currentAudio.paused) {
+                    currentAudio.pause();
+                    currentAudio = null;
+                }
+                if (playBackBtn) playBackBtn.innerHTML = '<i class="fas fa-play"></i> Play';
+            }
+
+            // --- Sanitize AI Text (remove fences/backticks/noisy extras) ---
+            function sanitizeAIText(text) {
+                if (!text || typeof text !== "string") return text;
+                let t = text;
+                // remove triple-backtick code fences
+                t = t.replace(/```(?:json)?\s*([\s\S]*?)\s*```/gi, "$1");
+                // remove stray backticks
+                t = t.replace(/`+/g, "");
+                // remove leading/trailing quotes/spaces
+                t = t.replace(/^["'\s]+|["'\s]+$/g, "");
+                // remove control chars
+                t = t.replace(/[\x00-\x1F\x7F]/g, " ");
+                // collapse multiple newlines and spaces
+                t = t
+                    .replace(/\r\n/g, "\n")
+                    .replace(/\n{2,}/g, "\n\n")
+                    .replace(/\s{2,}/g, " ")
+                    .trim();
+
+                // try to extract top-level JSON if present (object or array)
+                const firstBrace = t.indexOf("{");
+                const firstBracket = t.indexOf("[");
+                if (firstBrace !== -1) {
+                    const lastBrace = t.lastIndexOf("}");
+                    if (lastBrace > firstBrace) {
+                        const maybe = t.slice(firstBrace, lastBrace + 1);
+                        if (/^\s*\{[\s\S]*\}\s*$/.test(maybe)) return maybe;
+                    }
+                }
+                if (firstBracket !== -1) {
+                    const lastBracket = t.lastIndexOf("]");
+                    if (lastBracket > firstBracket) {
+                        const maybe = t.slice(firstBracket, lastBracket + 1);
+                        if (/^\s*\[[\s\S]*\]\s*$/.test(maybe)) return maybe;
+                    }
+                }
+
+                return t;
+            }
+
+            // --- Generate content (AI) ---
+            // NOTE: keeps the API key inline as earlier; for production, move key server-side!
+            async function generateContent(userQuery, systemPrompt) {
+                try {
+                    const payload = {
+                        contents: [{ parts: [{ text: userQuery }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                    };
+                    const apiKey = "AIzaSyDmKfMMah0cBthsv5YpqxfVP0rV8te-wE4"; // <-- keep safe
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                    const resp = await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+                    if (!resp.ok) throw new Error(`API error ${resp.status}`);
+                    const json = await resp.json();
+                    const raw = json?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+                    const cleaned = sanitizeAIText(raw);
+                    debugLog("AI raw (preview):", raw ? raw.substring(0, 600) : raw);
+                    debugLog("AI cleaned (preview):", cleaned ? cleaned.substring(0, 600) : cleaned);
+                    return cleaned;
+                } catch (err) {
+                    console.error("generateContent failed:", err);
+                    debugLog("generateContent failed:", err.message || err);
+                    return null;
+                }
+            }
+
+            // --- Generate TTS via Gemini (optional) ---
+            async function generateTTS(text) {
+                try {
+                    const payload = {
+                        contents: [{ parts: [{ text }] }],
+                        generationConfig: {
+                            responseModalities: ["AUDIO"],
+                            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Zephyr" } } },
+                        },
+                    };
+                    const apiKey = "AIzaSyDmKfMMah0cBthsv5YpqxfVP0rV8te-wE4";
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+                    const resp = await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+                    if (!resp.ok) throw new Error(`TTS API ${resp.status}`);
+                    const json = await resp.json();
+                    const part = json?.candidates?.[0]?.content?.parts?.[0];
+                    const audioData = part?.inlineData?.data;
+                    const mimeType = part?.inlineData?.mimeType || "";
+                    if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                        const sampleRateMatch = mimeType.match(/rate=(\d+)/);
+                        const sampleRate = parseInt(sampleRateMatch?.[1] || "24000", 10);
+                        const pcm = base64ToArrayBuffer(audioData);
+                        const pcm16 = new Int16Array(pcm);
+                        const wav = pcmToWav(pcm16, sampleRate);
+                        return URL.createObjectURL(wav);
+                    }
+                } catch (err) {
+                    console.error("generateTTS failed:", err);
+                    debugLog("TTS failed:", err.message || err);
+                }
+                return null;
+            }
+
+            // --- Generate model answer (UI wrapper) ---
+            async function generateAiAnswer() {
+                if (!generateAiBtn) return;
+                generateAiBtn.disabled = true;
+                generateAiBtn.innerHTML = '<span class="loading-spinner"></span> Generating...';
+                const question = questionTextarea ? questionTextarea.value : "";
+                if (!question) {
+                    if (modelAnswerTextarea) modelAnswerTextarea.value = "Please load a question first.";
+                    generateAiBtn.disabled = false;
+                    generateAiBtn.innerHTML = '<i class="fas fa-magic"></i> Generate AI Answer';
+                    return;
+                }
+                const systemPrompt = `You are an English tutor. Provide a natural, conversational model answer for the question: "${question}". Use simple clear sentences. Do not include code fences, markdown, or special characters. Keep it human-like.`;
+                const ans = await generateContent(question, systemPrompt);
+                let cleaned = ans || "Failed to generate an answer. Try again.";
+                if (cleaned && typeof cleaned === "string") {
+                    cleaned = cleaned
+                        .replace(/[`*_#~►•→←↑↓•◦–—▪▫]/g, "")
+                        .replace(/\s{2,}/g, " ")
+                        .trim();
+                }
+                if (modelAnswerTextarea) modelAnswerTextarea.value = cleaned;
+                generateAiBtn.disabled = false;
+                generateAiBtn.innerHTML = '<i class="fas fa-magic"></i> Generate AI Answer';
+            }
+
+            // --- Listen using AI TTS wrapper ---
+            async function listenModelAnswer() {
+                if (!modelAnswerTextarea || !modelAnswerTextarea.value) return;
+                if (!listenTtsBtn) return;
+                listenTtsBtn.disabled = true;
+                listenTtsBtn.innerHTML = '<span class="loading-spinner"></span> Loading...';
+                if (!modelAnswerAudioURL) modelAnswerAudioURL = await generateTTS(modelAnswerTextarea.value);
+                if (modelAnswerAudioURL) {
+                    const a = new Audio(modelAnswerAudioURL);
+                    a.play();
+                    a.onended = () => {
+                        listenTtsBtn.disabled = false;
+                        listenTtsBtn.innerHTML = '<i class="fas fa-volume-up"></i> Listen (AI TTS)';
+                    };
+                } else {
+                    listenTtsBtn.disabled = false;
+                    listenTtsBtn.innerHTML = '<i class="fas fa-volume-up"></i> Listen (AI TTS)';
+                }
+            }
+
+            // --- Browser TTS ---
+            function listenBrowserTTS() {
+                if (!modelAnswerTextarea || !modelAnswerTextarea.value) return;
+                const u = new SpeechSynthesisUtterance(modelAnswerTextarea.value);
+                u.lang = "en-US";
+                u.rate = 0.95;
+                speechSynthesis.speak(u);
+            }
+
+            // --- Audio recording & processing ---
+            async function startRecording() {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    setupFullVisualizer(stream);
+                    startFullVisualizer();
+
+                    try {
+                        mediaRecorder = new MediaRecorder(stream, { mimeType: "audio/webm; codecs=opus" });
+                    } catch (e) {
+                        debugLog("Opus not supported, fallback to default MediaRecorder");
+                        mediaRecorder = new MediaRecorder(stream);
+                    }
+
+                    audioChunks = [];
+                    mediaRecorder.ondataavailable = (e) => audioChunks.push(e.data);
+
+                    mediaRecorder.onstart = () => {
+                        if (startRecordBtn) startRecordBtn.disabled = true;
+                        if (stopRecordBtn) stopRecordBtn.disabled = false;
+                        if (playBackBtn) playBackBtn.disabled = true;
+                        if (saveWavBtn) saveWavBtn.disabled = true;
+                        if (quickEvaluateBtn) quickEvaluateBtn.disabled = true;
+                        if (evaluateBtn) evaluateBtn.disabled = true;
+                        if (recordingStatusDiv) recordingStatusDiv.textContent = "Recording and transcribing live...";
+                        if (audioVisualizer) audioVisualizer.classList.add("recording");
+                        if (userTranscriptTextarea) userTranscriptTextarea.value = "Listening for speech...";
+                    };
+
+                    // When recording stops: convert to WAV, compute duration and enable controls
+                    mediaRecorder.onstop = async () => {
+                        if (recordingStatusDiv) recordingStatusDiv.textContent = "Processing audio...";
+                        if (stopRecordBtn) stopRecordBtn.disabled = true;
+                        if (audioVisualizer) audioVisualizer.classList.remove("recording");
+                        stopFullVisualizer();
+                        stopLiveTranscription();
+
+                        const blobWebm = new Blob(audioChunks, { type: "audio/webm" });
+                        try {
+                            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                            const response = await fetch(URL.createObjectURL(blobWebm));
+                            const arrayBuffer = await response.arrayBuffer();
+                            const decoded = await ctx.decodeAudioData(arrayBuffer);
+                            audioDuration = decoded.duration;
+                            debugLog("Audio decoded duration (s):", audioDuration);
+
+                            const ch = decoded.getChannelData(0);
+                            const pcm16 = new Int16Array(ch.length);
+                            for (let i = 0; i < ch.length; i++) pcm16[i] = Math.max(-1, Math.min(1, ch[i])) * 32767;
+                            audioBlob = pcmToWav(pcm16, decoded.sampleRate);
+                            audioURL = URL.createObjectURL(audioBlob);
+
+                            if (playBackBtn) playBackBtn.disabled = false;
+                            if (saveWavBtn) saveWavBtn.disabled = false;
+                            if (quickEvaluateBtn) quickEvaluateBtn.disabled = false;
+                            if (evaluateBtn) evaluateBtn.disabled = false;
+                            if (startRecordBtn) startRecordBtn.disabled = false;
+                            if (recordingStatusDiv) recordingStatusDiv.textContent = "Recording complete. Transcript ready for evaluation.";
+                            debugLog("Audio processed", { size: audioBlob.size, sampleRate: decoded.sampleRate });
+
+                            // update corrected transcript automatically (use storedTranscript if available)
+                            try {
+                                const corrected = autoPunctuate((storedTranscript || userTranscriptTextarea.value || "").trim());
+                                if (correctedTranscriptTextarea) correctedTranscriptTextarea.value = corrected;
+                            } catch (err) {
+                                debugLog("autoPunctuate onstop failed:", err.message || err);
+                            }
+                        } catch (err) {
+                            console.error("Error processing audio:", err);
+                            debugLog("Audio processing error:", err.message || err);
+                            if (recordingStatusDiv) recordingStatusDiv.textContent = "Error processing audio.";
+                            if (startRecordBtn) startRecordBtn.disabled = false;
+                        } finally {
+                            try {
+                                stream.getTracks().forEach((t) => t.stop());
+                            } catch (e) {}
+                        }
+                    };
+
+                    mediaRecorder.start();
+                    startLiveTranscription(); // start continuous live transcription while recording
+                } catch (err) {
+                    console.error("startRecording failed:", err);
+                    debugLog("getUserMedia error:", err.message || err);
+                    if (recordingStatusDiv) recordingStatusDiv.textContent = `Error: ${err.message || err}`;
+                    if (startRecordBtn) startRecordBtn.disabled = false;
+                }
+            }
+
+            function stopRecording() {
+                if (mediaRecorder && mediaRecorder.state === "recording") mediaRecorder.stop();
+            }
+
+            // --- Playback ---
+            function playRecording() {
+                if (!audioURL) return;
+                if (currentAudio && !currentAudio.paused) {
+                    currentAudio.pause();
+                    if (playBackBtn) playBackBtn.innerHTML = '<i class="fas fa-play"></i> Play';
+                    return;
+                }
+                if (currentAudio) {
+                    currentAudio.pause();
+                    currentAudio.currentTime = 0;
+                }
+                currentAudio = new Audio(audioURL);
+                if (playBackBtn) playBackBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+                currentAudio.play();
+                currentAudio.onended = () => {
+                    if (playBackBtn) playBackBtn.innerHTML = '<i class="fas fa-play"></i> Play';
+                    currentAudio = null;
+                };
+                currentAudio.onerror = () => {
+                    if (playBackBtn) playBackBtn.innerHTML = '<i class="fas fa-play"></i> Play';
+                    currentAudio = null;
+                };
+            }
+
+            // --- Save WAV (download) ---
+            function saveWAV() {
+                if (!audioBlob) return;
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(audioBlob);
+                link.download = "speaking-practice.wav";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+
+            // --- Visualizer ---
+            function setupFullVisualizer(stream) {
+                try {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    analyser = audioContext.createAnalyser();
+                    const source = audioContext.createMediaStreamSource(stream);
+                    source.connect(analyser);
+                    analyser.fftSize = 2048;
+                    analyser.smoothingTimeConstant = 0.3;
+                } catch (e) {
+                    debugLog("setupFullVisualizer error:", e.message || e);
+                }
+            }
+
+            function startFullVisualizer() {
+                if (!visualizerCanvas || !analyser) return;
+                const ctx = visualizerCanvas.getContext("2d");
+                if (!ctx) return;
+                visualizerCanvas.width = visualizerCanvas.offsetWidth;
+                visualizerCanvas.height = visualizerCanvas.offsetHeight;
+                const bufferLength = analyser.frequencyBinCount;
+                const dataArray = new Uint8Array(bufferLength);
+
+                function draw() {
+                    if (!analyser) return;
+                    analyser.getByteFrequencyData(dataArray);
+                    ctx.fillStyle = "#222";
+                    ctx.fillRect(0, 0, visualizerCanvas.width, visualizerCanvas.height);
+                    const barWidth = (visualizerCanvas.width / bufferLength) * 2;
+                    let x = 0;
+                    for (let i = 0; i < bufferLength; i++) {
+                        const barHeight = (dataArray[i] / 255) * visualizerCanvas.height * 0.8;
+                        const grad = ctx.createLinearGradient(0, visualizerCanvas.height - barHeight, 0, visualizerCanvas.height);
+                        grad.addColorStop(0, "#ffd700");
+                        grad.addColorStop(1, "#ffed4a");
+                        ctx.fillStyle = grad;
+                        ctx.fillRect(x, visualizerCanvas.height - barHeight, barWidth, barHeight);
+                        x += barWidth + 1;
+                    }
+                    animationId = requestAnimationFrame(draw);
+                }
+                draw();
+            }
+
+            function stopFullVisualizer() {
+                try {
+                    if (animationId) {
+                        cancelAnimationFrame(animationId);
+                        animationId = null;
+                    }
+                    if (visualizerCanvas) {
+                        const ctx = visualizerCanvas.getContext("2d");
+                        ctx.fillStyle = "#222";
+                        ctx.fillRect(0, 0, visualizerCanvas.width, visualizerCanvas.height);
+                    }
+                } catch (e) {
+                    debugLog("stopFullVisualizer error:", e.message || e);
+                }
+            }
+
+            // --- Auto punctuation (pattern-based) ---
+            function autoPunctuate(text) {
+                if (!text || !text.trim()) return "";
+                let t = text.replace(/\s+/g, " ").trim();
+                const conj = new Set([
+                    "and",
+                    "but",
+                    "or",
+                    "nor",
+                    "for",
+                    "so",
+                    "yet",
+                    "because",
+                    "although",
+                    "though",
+                    "since",
+                    "unless",
+                    "whereas",
+                    "while",
+                    "if",
+                    "as",
+                    "after",
+                    "before",
+                    "until",
+                    "once",
+                    "even",
+                    "rather",
+                    "than",
+                    "however",
+                    "therefore",
+                    "moreover",
+                    "instead",
+                    "then",
+                    "when",
+                    "whenever",
+                    "where",
+                    "wherever",
+                ]);
+                const words = t.split(" ");
+                const out = [];
+                let count = 0;
+                for (let i = 0; i < words.length; i++) {
+                    const raw = words[i];
+                    const clean = raw.replace(/^[^\w']+|[^\w']+$/g, "");
+                    out.push(clean);
+                    count++;
+                    // comma before next conjunction
+                    if (i < words.length - 1) {
+                        const next = words[i + 1].replace(/^[^\w']+|[^\w']+$/g, "").toLowerCase();
+                        if (conj.has(next) && clean.length > 0) {
+                            out[out.length - 1] = out[out.length - 1] + ",";
+                        }
+                    }
+                    // insert period after ~12 words
+                    if (count >= 12 && i < words.length - 1) {
+                        out[out.length - 1] = out[out.length - 1] + ".";
+                        count = 0;
+                    }
+                }
+                let sentence = out.join(" ").replace(/\s+([.,!?])/g, "$1");
+                sentence = sentence.replace(/(^\s*\w|[.!?]\s*\w)/g, (c) => c.toUpperCase());
+                if (!/[.!?]$/.test(sentence)) sentence = sentence.trim() + ".";
+                sentence = sentence.replace(/[.]{2,}/g, ".").replace(/,\./g, ".");
+                return sentence;
+            }
+
+            // --- Live transcription (continuous) ---
+            function startLiveTranscription() {
+                if (!recognition) {
+                    if (userTranscriptTextarea) userTranscriptTextarea.value = "Speech recognition not supported in this browser (use Chrome).";
+                    debugLog("SpeechRecognition not available");
+                    return;
+                }
+                recognition.continuous = true;
+                recognition.interimResults = true;
+                recognition.lang = "en-US";
+                recognition.maxAlternatives = 1;
+                let finalTranscript = "";
+                recognition.onresult = (event) => {
+                    let interim = "";
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        const t = event.results[i][0].transcript;
+                        if (event.results[i].isFinal) {
+                            finalTranscript += t + " ";
+                            if (typeof event.results[i][0].confidence === "number") recognitionConfidence = event.results[i][0].confidence;
+                        } else {
+                            interim += t;
+                        }
+                    }
+                    const display = (finalTranscript + interim).trim();
+                    if (userTranscriptTextarea) userTranscriptTextarea.value = display;
+                    storedTranscript = finalTranscript.trim();
+                    // update corrected transcript live
+                    try {
+                        const corrected = autoPunctuate(storedTranscript || display || "");
+                        if (correctedTranscriptTextarea) correctedTranscriptTextarea.value = corrected;
+                    } catch (e) {
+                        debugLog("autoPunctuate error:", e.message || e);
+                    }
+                };
+                recognition.onerror = (ev) => {
+                    debugLog("recognition error:", ev.error);
+                    if (ev.error !== "no-speech" && userTranscriptTextarea) userTranscriptTextarea.value += `\n[Transcription error: ${ev.error}]`;
+                };
+                recognition.onend = () => {
+                    // if recording still in progress, restart
+                    if (mediaRecorder && mediaRecorder.state === "recording") {
+                        try {
+                            recognition.start();
+                        } catch (e) {}
+                    } else {
+                        recognizing = false;
+                    }
+                };
+                recognising = true;
+                try {
+                    recognition.start();
+                } catch (e) {
+                    debugLog("recognition start fail:", e.message || e);
+                }
+                recognizing = true;
+            }
+
+            function stopLiveTranscription() {
+                try {
+                    if (recognition && recognizing) {
+                        recognition.stop();
+                        recognizing = false;
+                    }
+                } catch (e) {
+                    debugLog("stopLiveTranscription error:", e.message || e);
+                }
+            }
+
+            // --- Quick local evaluation (0..10) ---
+            function quickEvaluateResponse() {
+                const correctedPrefer = correctedTranscriptTextarea && correctedTranscriptTextarea.value ? correctedTranscriptTextarea.value.trim() : "";
+                const transcript = correctedPrefer || storedTranscript || (userTranscriptTextarea ? userTranscriptTextarea.value : "");
+                const modelAnswer = modelAnswerTextarea ? modelAnswerTextarea.value : "";
+
+                if (!transcript || !transcript.trim()) {
+                    if (recordingStatusDiv) recordingStatusDiv.textContent = "Please transcribe your recording first before evaluating.";
+                    debugLog("QuickEval aborted: no transcript");
+                    return;
+                }
+                if (!modelAnswer || !modelAnswer.trim()) {
+                    if (recordingStatusDiv) recordingStatusDiv.textContent = "Please generate a model answer first.";
+                    debugLog("QuickEval aborted: no model answer");
+                    return;
+                }
+
+                debugLog("QuickEval using transcript (corrected if present):", !!correctedPrefer);
+                debugLog("Transcript preview:", transcript.substring(0, 300));
+
+                // normalization
+                const normalize = (s) =>
+                    s
+                        .toLowerCase()
+                        .replace(/[\u2018\u2019\u201c\u201d]/g, "'")
+                        .replace(/[^\w\s'-]/g, " ")
+                        .replace(/\s+/g, " ")
+                        .trim();
+                const tokens = (s) => normalize(s).split(" ").filter(Boolean);
+                const ngrams = (arr, n) => {
+                    const out = [];
+                    for (let i = 0; i <= arr.length - n; i++) out.push(arr.slice(i, i + n).join(" "));
+                    return out;
+                };
+
+                const modelRaw = (modelAnswer || "").trim();
+                const userRaw = (transcript || "").trim();
+                const modelTokens = tokens(modelRaw);
+                const userTokens = tokens(userRaw);
+
+                // content similarity (jaccard + bigram)
+                const setModel = new Set(modelTokens),
+                    setUser = new Set(userTokens);
+                const commonWords = [...setUser].filter((w) => setModel.has(w)).length;
+                const unionSize = new Set([...setUser, ...setModel]).size || 1;
+                const jaccard = commonWords / unionSize;
+
+                const modelBigrams = new Set(ngrams(modelTokens, 2));
+                const userBigrams = new Set(ngrams(userTokens, 2));
+                const commonBigrams = [...userBigrams].filter((b) => modelBigrams.has(b)).length;
+                const bigramRatio = commonBigrams / Math.max(1, modelBigrams.size);
+
+                const contentSimilarity = Math.min(1, jaccard * 0.75 + bigramRatio * 0.25);
+                const contentScore = Math.round(contentSimilarity * 10);
+
+                // fluency: compare length
+                let fluencyScore;
+                const ratio = userTokens.length / Math.max(1, modelTokens.length);
+                const val = Math.max(0, 1 - Math.abs(1 - ratio));
+                fluencyScore = Math.round(val * 10);
+
+                // grammar (forgiving): punctuation, capitalization, sentence-like length
+                let grammarScore = 5;
+                if (/[.!?]/.test(userRaw)) grammarScore = 9;
+                else if (userTokens.length > 6) grammarScore = 6;
+                else grammarScore = 3;
+
+                // pronunciation proxy
+                let pronScore = 5;
+                if (typeof recognitionConfidence === "number" && !isNaN(recognitionConfidence)) pronScore = Math.round(Math.min(1, recognitionConfidence) * 10);
+                else pronScore = userTokens.length > 3 ? 9 : 5;
+
+                const overall = Math.round((contentScore + fluencyScore + grammarScore + pronScore) / 4);
+
+                debugLog("QuickEval (10):", {
+                    jaccard: jaccard.toFixed(3),
+                    bigramRatio: bigramRatio.toFixed(3),
+                    contentScore,
+                    fluencyScore,
+                    grammarScore,
+                    pronScore,
+                    overall,
+                    modelTokens: modelTokens.length,
+                    userTokens: userTokens.length,
+                    audioDuration,
+                    recognitionConfidence,
+                });
+
+                // UI updates (friendly labels)
+                const setEl = (id, score, feedback) => {
+                    const el = $(id);
+                    if (!el) return;
+                    if (el.children && el.children[1]) el.children[1].textContent = score;
+                    const fb = $(id.replace("-score", "-feedback"));
+                    if (fb) fb.textContent = feedback;
+                };
+
+                setEl("pronunciation-score", pronScore, "Based on clarity and word match.");
+                setEl("fluency-score", fluencyScore, "Based on response length and flow.");
+                setEl("grammar-score", grammarScore, "Based on sentence structure and correctness.");
+                setEl("content-score", contentScore, "Based on similarity with model answer.");
+
+                const overallEl = $("overall-score");
+                if (overallEl && overallEl.children && overallEl.children[1]) overallEl.children[1].textContent = `${overall} / 10`;
+
+                if (evaluationResultsDiv) evaluationResultsDiv.style.display = "block";
+
+                // mark method
+                if (evaluationMethodEl) evaluationMethodEl.textContent = "Quick Evaluation (local) — 10pt";
+            }
+
+            // --- AI evaluation (Gemini) ---
+            async function evaluateResponse() {
+                const correctedPrefer = correctedTranscriptTextarea && correctedTranscriptTextarea.value ? correctedTranscriptTextarea.value.trim() : "";
+                const transcript = correctedPrefer || storedTranscript || (userTranscriptTextarea ? userTranscriptTextarea.value : "");
+                if (!transcript || !transcript.trim()) {
+                    if (recordingStatusDiv) recordingStatusDiv.textContent = "Please transcribe your recording first before evaluating.";
+                    return;
+                }
+                if (!modelAnswerTextarea || !modelAnswerTextarea.value.trim()) {
+                    if (recordingStatusDiv) recordingStatusDiv.textContent = "Please generate a model answer first.";
+                    return;
+                }
+
+                if (evaluateBtn) {
+                    evaluateBtn.disabled = true;
+                    evaluateBtn.innerHTML = '<span class="loading-spinner"></span> Evaluating...';
+                }
+
+                const systemPrompt = `You are a professional English tutor. Evaluate the student's response compared to the model answer. Provide scores from 1-10 and brief feedback for pronunciation, fluency, grammar, content, plus strengths and weaknesses. Output as JSON.`;
+                const userQuery = `Model Answer: "${modelAnswerTextarea.value}"\n\nStudent's Transcript: "${transcript}"`;
+
+                const evaluationText = await generateContent(userQuery, systemPrompt);
+                if (!evaluationText) {
+                    debugLog("AI evaluation empty");
+                    if (evaluationResultsDiv) evaluationResultsDiv.style.display = "block";
+                    const overallEl = $("overall-score");
+                    if (overallEl && overallEl.children && overallEl.children[1]) overallEl.children[1].textContent = "Error";
+                    if (evaluateBtn) {
+                        evaluateBtn.disabled = false;
+                        evaluateBtn.innerHTML = '<i class="fas fa-award"></i> AI Deep Evaluation';
+                    }
+                    return;
+                }
+
+                const sanitized = sanitizeAIText(evaluationText);
+                debugLog("AI eval sanitized (preview):", sanitized ? sanitized.substring(0, 1200) : sanitized);
+
+                let parsed = null;
+                try {
+                    parsed = JSON.parse(sanitized);
+                } catch (e) {
+                    // attempt to extract JSON substring
+                    const m = sanitized.match(/(\{[\s\S]*\})/);
+                    if (m && m[1]) {
+                        try {
+                            parsed = JSON.parse(m[1]);
+                        } catch (err2) {
+                            debugLog("Second parse failed:", err2.message || err2);
+                        }
+                    } else {
+                        debugLog("No JSON object found in AI response.");
+                    }
+                }
+
+                if (!parsed) {
+                    debugLog("Evaluation parse failed. Full sanitized output written to debug. You can copy/paste into JSON validator.");
+                    debugLog("Full sanitized AI eval:", sanitized);
+                    if (evaluationResultsDiv) evaluationResultsDiv.style.display = "block";
+                    const overallEl = $("overall-score");
+                    if (overallEl && overallEl.children && overallEl.children[1]) overallEl.children[1].textContent = "Error";
+                    if (evaluateBtn) {
+                        evaluateBtn.disabled = false;
+                        evaluateBtn.innerHTML = '<i class="fas fa-award"></i> AI Deep Evaluation';
+                    }
+                    return;
+                }
+
+                // populate UI
+                if (parsed.pronunciation) {
+                    const el = $("pronunciation-score");
+                    if (el && el.children[1]) el.children[1].textContent = parsed.pronunciation.score ?? "—";
+                    const fb = $("pronunciation-feedback");
+                    if (fb) fb.textContent = parsed.pronunciation.feedback ?? "";
+                }
+                if (parsed.fluency) {
+                    const el = $("fluency-score");
+                    if (el && el.children[1]) el.children[1].textContent = parsed.fluency.score ?? "—";
+                    const fb = $("fluency-feedback");
+                    if (fb) fb.textContent = parsed.fluency.feedback ?? "";
+                }
+                if (parsed.grammar) {
+                    const el = $("grammar-score");
+                    if (el && el.children[1]) el.children[1].textContent = parsed.grammar.score ?? "—";
+                    const fb = $("grammar-feedback");
+                    if (fb) fb.textContent = parsed.grammar.feedback ?? "";
+                }
+                if (parsed.content) {
+                    const el = $("content-score");
+                    if (el && el.children[1]) el.children[1].textContent = parsed.content.score ?? "—";
+                    const fb = $("content-feedback");
+                    if (fb) fb.textContent = parsed.content.feedback ?? "";
+                }
+
+                const overallEl = $("overall-score");
+                if (overallEl && overallEl.children && overallEl.children[1]) overallEl.children[1].textContent = parsed.overall_score !== undefined ? `${parsed.overall_score} / 10` : "—";
+
+                if (evaluationMethodEl) evaluationMethodEl.textContent = "AI Deep Evaluation (Gemini)";
+
+                evaluationResultsDiv.style.display = "block";
+
+                // append strengths/weaknesses
+                try {
+                    const existing = evaluationResultsDiv.querySelector(".ai-extra");
+                    if (existing) existing.remove();
+                    if (parsed.strengths || parsed.weaknesses) {
+                        const div = document.createElement("div");
+                        div.className = "ai-extra";
+                        div.style.marginTop = "0.75rem";
+                        div.innerHTML = `<h4 style="color:var(--yellow);margin-bottom:0.25rem;">Strengths</h4><p style="color:var(--muted-text);margin:0">${
+                            parsed.strengths || "—"
+                        }</p><h4 style="color:var(--yellow);margin-top:0.5rem;margin-bottom:0.25rem;">Weaknesses</h4><p style="color:var(--muted-text);margin:0">${parsed.weaknesses || "—"}</p>`;
+                        evaluationResultsDiv.appendChild(div);
+                    }
+                } catch (e) {
+                    debugLog("append strengths error:", e.message || e);
+                }
+
+                if (evaluateBtn) {
+                    evaluateBtn.disabled = false;
+                    evaluateBtn.innerHTML = '<i class="fas fa-award"></i> AI Deep Evaluation';
+                }
+            }
+
+            // --- Utility: PCM -> WAV & base64 helper ---
+            function pcmToWav(pcm16, sampleRate) {
+                const numChannels = 1,
+                    bitDepth = 16;
+                const buffer = new ArrayBuffer(44 + pcm16.length * 2);
+                const view = new DataView(buffer);
+                let offset = 0;
+                function writeString(s) {
+                    for (let i = 0; i < s.length; i++) view.setUint8(offset + i, s.charCodeAt(i));
+                    offset += s.length;
+                }
+                writeString("RIFF");
+                view.setUint32(offset, 36 + pcm16.length * 2, true);
+                offset += 4;
+                writeString("WAVE");
+                writeString("fmt ");
+                view.setUint32(offset, 16, true);
+                offset += 4;
+                view.setUint16(offset, 1, true);
+                offset += 2;
+                view.setUint16(offset, numChannels, true);
+                offset += 2;
+                view.setUint32(offset, sampleRate, true);
+                offset += 4;
+                view.setUint32(offset, sampleRate * numChannels * (bitDepth / 8), true);
+                offset += 4;
+                view.setUint16(offset, numChannels * (bitDepth / 8), true);
+                offset += 2;
+                view.setUint16(offset, bitDepth, true);
+                offset += 2;
+                writeString("data");
+                view.setUint32(offset, pcm16.length * 2, true);
+                offset += 4;
+                for (let i = 0; i < pcm16.length; i++) {
+                    view.setInt16(offset, pcm16[i], true);
+                    offset += 2;
+                }
+                return new Blob([view], { type: "audio/wav" });
+            }
+            function base64ToArrayBuffer(base64) {
+                const binary = window.atob(base64);
+                const len = binary.length;
+                const buffer = new ArrayBuffer(len);
+                const view = new Uint8Array(buffer);
+                for (let i = 0; i < len; i++) view[i] = binary.charCodeAt(i);
+                return buffer;
+            }
+
+            // --- Apply corrected transcript to raw (button) ---
+            if (applyCorrectionBtn) {
+                applyCorrectionBtn.addEventListener("click", () => {
+                    if (!correctedTranscriptTextarea) return;
+                    if (userTranscriptTextarea) userTranscriptTextarea.value = correctedTranscriptTextarea.value || "";
+                    if (recordingStatusDiv) recordingStatusDiv.textContent = "Corrected transcript applied to raw transcript (editable).";
+                    if (quickEvaluateBtn) quickEvaluateBtn.disabled = false;
+                    if (evaluateBtn) evaluateBtn.disabled = false;
+                });
+            }
+
+            // --- Edit corrected transcript (unlock) ---
+            if (editTranscriptBtn && correctedTranscriptTextarea) {
+                editTranscriptBtn.addEventListener("click", () => {
+                    correctedTranscriptTextarea.removeAttribute("readonly");
+                    correctedTranscriptTextarea.focus();
+                    debugLog("Corrected transcript unlocked for manual editing.");
+                });
+            } else {
+                debugLog("Edit transcript control missing - manual edit disabled");
+            }
+
+            // --- Copy to clipboard + toast ---
+            function showToast(msg = "Copied!", duration = 1500) {
+                let toast = document.querySelector(".simple-toast");
+                if (!toast) {
+                    toast = document.createElement("div");
+                    toast.className = "simple-toast";
+                    toast.style.position = "fixed";
+                    toast.style.bottom = "110px";
+                    toast.style.right = "20px";
+                    toast.style.background = "var(--yellow)";
+                    toast.style.color = "#000";
+                    toast.style.padding = "8px 12px";
+                    toast.style.borderRadius = "6px";
+                    toast.style.zIndex = "9999";
+                    toast.style.boxShadow = "0 6px 20px rgba(0,0,0,0.3)";
+                    toast.style.opacity = "0";
+                    toast.style.transition = "opacity 0.25s ease";
+                    document.body.appendChild(toast);
+                }
+                toast.textContent = msg;
+                toast.style.opacity = "1";
+                setTimeout(() => {
+                    toast.style.opacity = "0";
+                }, duration);
+            }
+            function copyToClipboard(text) {
+                if (!text) return;
+                navigator.clipboard.writeText(text).then(
+                    () => showToast("Copied!"),
+                    (e) => {
+                        debugLog("Clipboard write failed:", e);
+                    }
+                );
+            }
+
+            // --- Safety wiring for event listeners (only if element exists) ---
+            function safeAdd(el, ev, fn) {
+                if (el) el.addEventListener(ev, fn);
+                else debugLog(`Element missing for event ${ev}`);
+            }
+            safeAdd(loadQuestionBtn, "click", loadRandomQuestion);
+            safeAdd(generateAiBtn, "click", generateAiAnswer);
+            safeAdd(listenTtsBtn, "click", listenModelAnswer);
+            safeAdd(listenBrowserTtsBtn, "click", listenBrowserTTS);
+            safeAdd(startRecordBtn, "click", startRecording);
+            safeAdd(stopRecordBtn, "click", stopRecording);
+            safeAdd(playBackBtn, "click", playRecording);
+            safeAdd(saveWavBtn, "click", saveWAV);
+            safeAdd(quickEvaluateBtn, "click", quickEvaluateResponse);
+            safeAdd(evaluateBtn, "click", evaluateResponse);
+            safeAdd(helpBtn, "click", () => {
+                if (helpModal) helpModal.style.display = "flex";
+            });
+            safeAdd(helpClose, "click", () => {
+                if (helpModal) helpModal.style.display = "none";
+            });
+
+            // close help modal on backdrop click
+            if (helpModal)
+                helpModal.addEventListener("click", (e) => {
+                    if (e.target === helpModal) helpModal.style.display = "none";
+                });
+
+            // --- DOMContentLoaded initialize ---
+            document.addEventListener("DOMContentLoaded", async () => {
+                debugLog("DOMContentLoaded — loading questions");
+                await loadQuestionsData();
+                // UI initial states
+                resetRecordingState();
+                if (statusText && (!questionsData || questionsData.length === 0)) statusText.textContent = statusText.textContent || "No questions loaded.";
+            });
+
+            /* End of unified script */
+        </script>
+    </body>
+</html>

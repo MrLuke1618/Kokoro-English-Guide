@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Magical English Guide - Reading Practice</title>
+        <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Sacramento&display=swap" rel="stylesheet" />
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+        <style>
+            :root {
+                --gold: #ffd700;
+                --gold-2: #ffcf4d;
+                --panel: rgba(20, 20, 20, 0.92);
+                --muted: #dcdcdc;
+                --success: #28a745;
+                --danger: #b71c1c;
+                --glass: rgba(255, 255, 255, 0.03);
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: "Quicksand", system-ui, Arial;
+                color: var(--muted);
+                background: url("./images/bg-game-5-reading-practice.jpg") center/cover no-repeat;
+                padding: 20px;
+            }
+
+            .overlay {
+                width: 100%;
+                max-width: 1200px;
+                background: rgba(0, 0, 0, 0.62);
+                padding: 28px;
+                border-radius: 14px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+            }
+            .game-container {
+                background: var(--panel);
+                padding: 28px;
+                border-radius: 12px;
+                position: relative;
+                min-height: 560px;
+            }
+
+            .home-btn {
+                position: absolute;
+                top: 18px;
+                right: 18px;
+                background: var(--gold);
+                color: #000;
+                border: none;
+                padding: 8px 12px;
+                border-radius: 8px;
+                font-weight: 700;
+                cursor: pointer;
+            }
+            .home-btn:hover {
+                background: #e6c200;
+            }
+
+            header h1 {
+                text-align: center;
+                color: var(--gold);
+                margin: 0;
+                font-size: 2.4rem;
+            }
+
+            .controls {
+                display: flex;
+                justify-content: center;
+                gap: 10px;
+                margin-top: 12px;
+            }
+            .lang-btn {
+                background: #222;
+                color: var(--gold);
+                padding: 8px 12px;
+                border-radius: 8px;
+                border: none;
+                cursor: pointer;
+                font-weight: 700;
+            }
+            .lang-btn.active {
+                background: var(--gold);
+                color: #000;
+            }
+            .toggle-btn {
+                background: #2a2a2a;
+                color: var(--gold);
+                padding: 8px 12px;
+                border-radius: 8px;
+                border: none;
+                cursor: pointer;
+                font-weight: 700;
+            }
+
+            .status-row {
+                display: flex;
+                gap: 12px;
+                align-items: center;
+                justify-content: space-between;
+                margin-top: 18px;
+                position: relative;
+            }
+            .progress-bar {
+                flex: 1;
+                height: 18px;
+                background: #222;
+                border-radius: 12px;
+                overflow: hidden;
+                margin-right: 14px;
+            }
+            .progress-fill {
+                height: 100%;
+                width: 0;
+                background: linear-gradient(90deg, var(--gold), var(--gold-2));
+                transition: width 0.35s ease;
+            }
+            .score {
+                min-width: 130px;
+                color: var(--gold);
+                font-weight: 700;
+                text-align: right;
+                position: relative;
+            }
+            .bonus-indicator {
+                position: absolute;
+                right: 0;
+                top: -20px;
+                font-weight: 800;
+                font-size: 1rem;
+                color: #28a745;
+                opacity: 0;
+                transform: translateY(0);
+                transition: opacity 0.6s ease, transform 0.6s ease;
+            }
+            .bonus-indicator.show {
+                opacity: 1;
+                transform: translateY(-18px);
+            }
+
+            .reading-area {
+                background: var(--glass);
+                padding: 20px;
+                border-radius: 10px;
+                margin-top: 18px;
+            }
+            .reading-area h2 {
+                color: var(--gold);
+                text-align: center;
+                font-size: 1.7rem;
+                margin: 0;
+            }
+            .reading-area p {
+                margin-top: 12px;
+                font-size: 1.18rem;
+                line-height: 1.7;
+                text-align: justify;
+                color: #eaeaea;
+            }
+
+            .question-area {
+                margin-top: 22px;
+                text-align: center;
+            }
+            .question-text {
+                font-size: 1.45rem;
+                color: #fff;
+                font-weight: 700;
+                margin-bottom: 10px;
+                text-align: center;
+            }
+            .instruction {
+                color: #cfcfcf;
+                margin-bottom: 12px;
+                font-size: 0.98rem;
+                text-align: center;
+            }
+
+            .timer-block {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin-bottom: 12px;
+            }
+            .timer-ring {
+                width: 78px;
+                height: 78px;
+            }
+            .timer-ring circle {
+                fill: none;
+                stroke-width: 3.8;
+                stroke-linecap: round;
+            }
+            .timer-ring .bg {
+                stroke: #333;
+            }
+            .timer-ring .progress {
+                transition: stroke-dashoffset 0.9s linear, stroke 0.4s linear;
+                transform: rotate(-90deg);
+                transform-origin: 50% 50%;
+            }
+            .pulse-red {
+                animation: pulseGlow 1s infinite alternate;
+            }
+            @keyframes pulseGlow {
+                from {
+                    filter: drop-shadow(0 0 2px #ff4d4d);
+                }
+                to {
+                    filter: drop-shadow(0 0 6px #ff1a1a);
+                }
+            }
+            #timerText {
+                font-family: "Quicksand", sans-serif;
+                font-weight: 700;
+                fill: var(--gold);
+                font-size: 7px;
+            }
+
+            .options {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+            .option-btn {
+                width: 78%;
+                max-width: 720px;
+                background: #2b2b2b;
+                color: var(--gold);
+                border: none;
+                padding: 12px 16px;
+                border-radius: 10px;
+                cursor: pointer;
+                text-align: left;
+                font-size: 1.06rem;
+            }
+            .option-btn:hover {
+                background: #3a3a3a;
+                transform: translateY(-2px);
+            }
+            .option-btn.correct {
+                background: #1e6f2e;
+                color: #eaffea;
+                border: 2px solid rgba(255, 215, 0, 0.28);
+            }
+            .option-btn.incorrect {
+                background: #8b1e1e;
+                color: #fff;
+            }
+
+            .explanation {
+                margin-top: 12px;
+                color: #ddd;
+                background: rgba(0, 0, 0, 0.12);
+                padding: 10px 12px;
+                border-radius: 8px;
+                display: none;
+                text-align: left;
+            }
+
+            .actions {
+                display: flex;
+                justify-content: center;
+                gap: 12px;
+                margin-top: 16px;
+            }
+            .action-btn {
+                background: var(--gold);
+                border: none;
+                padding: 10px 16px;
+                border-radius: 8px;
+                color: #000;
+                font-weight: 800;
+                cursor: pointer;
+            }
+            .action-btn.secondary {
+                background: #444;
+                color: var(--gold);
+            }
+            .action-btn:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+
+            .modal {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.78);
+                align-items: center;
+                justify-content: center;
+                z-index: 9999;
+            }
+            .modal-card {
+                background: #111;
+                padding: 20px;
+                border-radius: 10px;
+                width: min(780px, 92%);
+                color: #fff;
+            }
+            .modal-card h3 {
+                color: var(--gold);
+                margin: 0 0 10px 0;
+            }
+            .modal-card ul {
+                padding-left: 18px;
+                margin: 0;
+            }
+            .modal-card li {
+                margin: 8px 0;
+                line-height: 1.45;
+            }
+            .modal-close {
+                margin-top: 14px;
+                background: var(--gold);
+                border: none;
+                padding: 8px 12px;
+                border-radius: 8px;
+                font-weight: 700;
+                cursor: pointer;
+                color: #000;
+            }
+
+            @media (max-width: 900px) {
+                .option-btn {
+                    width: 92%;
+                }
+                header h1 {
+                    font-size: 2rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="overlay">
+            <div class="game-container">
+                <button class="home-btn" onclick="location.href='index.html'"><i class="fas fa-home"></i> Home</button>
+
+                <header><h1>Reading Practice</h1></header>
+
+                <div class="controls">
+                    <div class="lang-group">
+                        <button id="btnEN" class="lang-btn"><i class="fas fa-flag-usa"></i> EN</button>
+                        <button id="btnVI" class="lang-btn"><i class="fas fa-flag"></i> VI</button>
+                    </div>
+                    <button id="timerToggle" class="toggle-btn"><i class="fas fa-stopwatch"></i> Timer: Off</button>
+                    <button id="helpBtn" class="toggle-btn"><i class="fas fa-question-circle"></i> Help</button>
+                </div>
+
+                <div class="status-row">
+                    <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+                    <div class="score" id="scoreDisplay">
+                        Score: 0
+                        <span id="bonusIndicator" class="bonus-indicator"></span>
+                    </div>
+                </div>
+
+                <div class="reading-area" id="readingArea">
+                    <h2 id="passageTitle">Loading...</h2>
+                    <p id="passageText">Please wait while the passage loads.</p>
+                </div>
+
+                <div class="question-area" id="questionArea">
+                    <div class="timer-block">
+                        <svg class="timer-ring" viewBox="0 0 36 36">
+                            <circle class="bg" cx="18" cy="18" r="16"></circle>
+                            <circle id="timerArc" class="progress" cx="18" cy="18" r="16"></circle>
+                            <text id="timerText" x="18" y="21" text-anchor="middle">--</text>
+                        </svg>
+                    </div>
+
+                    <div id="questionText" class="question-text"></div>
+                    <div id="instruction" class="instruction"></div>
+                    <div id="optionsList" class="options"></div>
+                    <div id="explainBox" class="explanation"></div>
+
+                    <div class="actions">
+                        <button id="nextBtn" class="action-btn" disabled><i class="fas fa-forward"></i> Next Passage</button>
+                        <button id="randomBtn" class="action-btn secondary"><i class="fas fa-random"></i> Random Passage</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="helpModal" class="modal">
+            <div class="modal-card">
+                <h3 id="helpTitle">How to Play</h3>
+                <ul id="helpList"></ul>
+                <button id="helpClose" class="modal-close">Close</button>
+            </div>
+        </div>
+
+        <script>
+            /* UI text */
+            const UI = {
+                en: {
+                    timerOn: "⏱ Timer: On",
+                    timerOff: "⏱ Timer: Off",
+                    scoreLabel: "Score",
+                    nextLabel: "Next Passage",
+                    nextPassLabel: "Next Passage",
+                    instruction: "Select your answer by clicking or pressing 1–4 (near Esc button)",
+                    helpTitle: "How to Play",
+                    helpList: [
+                        "📖 This mini-game helps you practice skimming and scanning techniques.",
+                        "Read passages quickly to find main ideas and key details.",
+                        "Select answers by clicking or pressing 1–4.",
+                        "Press Enter for Next.",
+                        "Correct = green + gold border; Incorrect = red.",
+                        "Timer mode: limited seconds per question.",
+                        "Answer fast (under 20 seconds) for bonus points.",
+                        "Click Random Passage to change paragraph.",
+                    ],
+                    bonus: "+5 Bonus!",
+                },
+                vi: {
+                    timerOn: "⏱ Có thời gian: Bật",
+                    timerOff: "⏱ Có thời gian: Tắt",
+                    scoreLabel: "Điểm",
+                    nextLabel: " Tiếp",
+                    nextPassLabel: "Đoạn tiếp theo",
+                    instruction: "Chọn đáp án bằng cách nhấp hoặc nhấn phím 1–4 (gần nút Esc)",
+                    helpTitle: "Hướng dẫn chơi",
+                    helpList: [
+                        "📖 Trò chơi này giúp luyện kỹ thuật skimming và scanning.",
+                        "Đọc nhanh để tìm ý chính và chi tiết quan trọng.",
+                        "Chọn đáp án bằng cách nhấp chuột hoặc nhấn nút 1–4.",
+                        "Nhấn Enter để sang câu tiếp theo.",
+                        "Đúng = xanh + viền vàng; Sai = đỏ.",
+                        "Chế độ thời gian: giới hạn thời gian trả lời mỗi câu.",
+                        "Trả lời nhanh (dưới 20s) để có điểm thưởng.",
+                        "Nhấn 'Đoạn ngẫu nhiên' để thay đổi đoạn văn.",
+                    ],
+                    bonus: "+5 Điểm thưởng!",
+                },
+            };
+
+            const state = {
+                passages: [],
+                currentPassageIndex: 0,
+                currentQuestionIndex: 0,
+                lang: "en",
+                score: 0,
+                timerOn: false,
+                timePerQuestion: 60,
+                speedBonusThreshold: 20,
+                basePoints: 10,
+                bonusPoints: 5,
+                timerInterval: null,
+                timeRemaining: 0,
+                answered: false,
+                currentShuffledOptions: [],
+            };
+
+            const $ = (id) => document.getElementById(id);
+            function shuffle(arr) {
+                const a = arr.slice();
+                for (let i = a.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [a[i], a[j]] = [a[j], a[i]];
+                }
+                return a;
+            }
+
+            async function loadData() {
+                try {
+                    const res = await fetch("JSON/game-5-reading-practice-database.json");
+                    if (!res.ok) throw new Error("HTTP " + res.status);
+                    state.passages = await res.json();
+                    renderPassage();
+                } catch (e) {
+                    console.error(e);
+                    $("passageTitle").textContent = "Data load error";
+                    $("passageText").textContent = "⚠️ Could not load passages.";
+                }
+            }
+
+            function setLanguage(lang) {
+                state.lang = lang;
+                $("btnEN").classList.toggle("active", lang === "en");
+                $("btnVI").classList.toggle("active", lang === "vi");
+                $("instruction").textContent = UI[state.lang].instruction;
+                updateScoreDisplay();
+                updateHelpContent();
+                renderPassage();
+            }
+            function updateScoreDisplay() {
+                $("scoreDisplay").childNodes[0].nodeValue = `${UI[state.lang].scoreLabel}: ${state.score} `;
+            }
+            function updateHelpContent() {
+                $("helpTitle").textContent = UI[state.lang].helpTitle;
+                $("helpList").innerHTML = "";
+                UI[state.lang].helpList.forEach((t) => {
+                    const li = document.createElement("li");
+                    li.textContent = t;
+                    $("helpList").appendChild(li);
+                });
+            }
+
+            function renderPassage() {
+                clearTimer();
+                state.answered = false;
+                const p = state.passages[state.currentPassageIndex];
+                if (!p) return;
+                $("passageTitle").textContent = p.title[state.lang];
+                $("passageText").textContent = p.text[state.lang];
+                state.currentQuestionIndex = 0;
+                renderQuestion();
+            }
+            function renderQuestion() {
+                clearTimer();
+                state.answered = false;
+                $("explainBox").style.display = "none";
+                const p = state.passages[state.currentPassageIndex];
+                const q = p.questions[state.currentQuestionIndex];
+                $("questionText").textContent = q.q[state.lang];
+                $("instruction").textContent = UI[state.lang].instruction;
+                const shuf = shuffle(q.options.map((_, i) => i));
+                state.currentShuffledOptions = shuf;
+                $("optionsList").innerHTML = "";
+                shuf.forEach((orig, pos) => {
+                    const b = document.createElement("button");
+                    b.className = "option-btn";
+                    b.dataset.pos = pos;
+                    b.dataset.orig = orig;
+                    b.textContent = q.options[orig][state.lang];
+                    b.onclick = () => selectOption(pos);
+                    $("optionsList").appendChild(b);
+                });
+                $("nextBtn").disabled = true;
+                $("nextBtn").textContent = state.currentQuestionIndex === p.questions.length - 1 ? UI[state.lang].nextPassLabel : UI[state.lang].nextLabel;
+                if (state.timerOn) startTimer();
+                else {
+                    $("timerText").textContent = "";
+                    updateArc(1);
+                }
+            }
+            function startTimer() {
+                clearTimer();
+                state.timeRemaining = state.timePerQuestion;
+                updateTimerUI();
+                state.timerInterval = setInterval(() => {
+                    state.timeRemaining--;
+                    if (state.timeRemaining < 0) state.timeRemaining = 0;
+                    updateTimerUI();
+                    if (state.timeRemaining <= 0) {
+                        clearTimer();
+                        handleTimeUp();
+                    }
+                }, 1000);
+            }
+            function clearTimer() {
+                if (state.timerInterval) {
+                    clearInterval(state.timerInterval);
+                    state.timerInterval = null;
+                }
+            }
+
+            function updateTimerUI() {
+                $("timerText").textContent = `${state.timeRemaining}s`;
+                const ratio = state.timeRemaining / state.timePerQuestion;
+                updateArc(ratio);
+                const arc = $("timerArc");
+                arc.classList.remove("pulse-red");
+                if (ratio > 0.5) arc.setAttribute("stroke", "#28a745");
+                else if (ratio > 0.2) arc.setAttribute("stroke", "#ffd700");
+                else {
+                    arc.setAttribute("stroke", "#b71c1c");
+                    arc.classList.add("pulse-red");
+                }
+            }
+            function updateArc(ratio) {
+                const r = 16;
+                const circ = 2 * Math.PI * r;
+                const raw = circ * (1 - Math.max(0, Math.min(1, ratio)));
+                const offset = -raw;
+                const arc = $("timerArc");
+                arc.setAttribute("stroke-dasharray", circ);
+                arc.setAttribute("stroke-dashoffset", offset);
+            }
+
+            function handleTimeUp() {
+                if (state.answered) return;
+                state.answered = true;
+                const p = state.passages[state.currentPassageIndex];
+                const q = p.questions[state.currentQuestionIndex];
+                document.querySelectorAll(".option-btn").forEach((btn) => {
+                    btn.disabled = true;
+                    if (+btn.dataset.orig === q.answerIndex) btn.classList.add("correct");
+                });
+                $("explainBox").style.display = "block";
+                $("explainBox").textContent = q.explanation[state.lang];
+                $("nextBtn").disabled = false;
+            }
+
+            function selectOption(displayPos) {
+                if (state.answered) return;
+                const p = state.passages[state.currentPassageIndex];
+                const q = p.questions[state.currentQuestionIndex];
+                const orig = state.currentShuffledOptions[displayPos];
+                clearTimer();
+                state.answered = true;
+                document.querySelectorAll(".option-btn").forEach((btn) => {
+                    btn.disabled = true;
+                    if (+btn.dataset.orig === q.answerIndex) btn.classList.add("correct");
+                });
+                if (orig === q.answerIndex) {
+                    let elapsed = state.timerOn ? state.timePerQuestion - state.timeRemaining : 0;
+                    let gain = state.basePoints;
+                    if (state.timerOn && elapsed <= state.speedBonusThreshold) {
+                        gain += state.bonusPoints;
+                        showBonus();
+                    }
+                    state.score += gain;
+                } else {
+                    document.querySelector(`.option-btn[data-pos="${displayPos}"]`).classList.add("incorrect");
+                }
+                $("explainBox").style.display = "block";
+                $("explainBox").textContent = q.explanation[state.lang];
+                updateScoreDisplay();
+                $("nextBtn").disabled = false;
+            }
+            function showBonus() {
+                const el = $("bonusIndicator");
+                el.textContent = UI[state.lang].bonus;
+                el.classList.add("show");
+                setTimeout(() => el.classList.remove("show"), 1000);
+            }
+
+            function nextHandler() {
+                if ($("nextBtn").disabled) return;
+                const p = state.passages[state.currentPassageIndex];
+                if (state.currentQuestionIndex < p.questions.length - 1) {
+                    state.currentQuestionIndex++;
+                    renderQuestion();
+                } else if (state.currentPassageIndex < state.passages.length - 1) {
+                    state.currentPassageIndex++;
+                    renderPassage();
+                } else {
+                    showFinishScreen();
+                }
+            }
+            function randomPassage() {
+                if (!state.passages.length) return;
+                state.currentPassageIndex = Math.floor(Math.random() * state.passages.length);
+                state.currentQuestionIndex = 0;
+                renderPassage();
+            }
+            function showFinishScreen() {
+                clearTimer();
+                $("readingArea").innerHTML = `<h2 style="color:var(--gold)">🎉 ${
+                    state.lang === "en" ? "You finished all passages!" : "Bạn đã hoàn thành tất cả các đoạn!"
+                }</h2><p style="text-align:center;color:#fff;font-weight:700;margin-top:12px;">${UI[state.lang].scoreLabel}: ${state.score}</p>`;
+                $("questionArea").innerHTML = "";
+                $("progressFill").style.width = "100%";
+            }
+
+            window.addEventListener("keydown", (e) => {
+                if (/^[1-9]$/.test(e.key)) {
+                    const idx = +e.key - 1;
+                    const btn = document.querySelector(`.option-btn[data-pos="${idx}"]`);
+                    if (btn && !btn.disabled) btn.click();
+                } else if (e.key === "Enter") {
+                    if (!$("nextBtn").disabled) nextHandler();
+                }
+            });
+            function openHelp() {
+                updateHelpContent();
+                $("helpModal").style.display = "flex";
+            }
+            function closeHelp() {
+                $("helpModal").style.display = "none";
+            }
+
+            function init() {
+                $("btnEN").onclick = () => setLanguage("en");
+                $("btnVI").onclick = () => setLanguage("vi");
+                $("timerToggle").onclick = () => {
+                    state.timerOn = !state.timerOn;
+                    renderQuestion();
+                };
+                $("helpBtn").onclick = openHelp;
+                $("helpClose").onclick = closeHelp;
+                $("nextBtn").onclick = nextHandler;
+                $("randomBtn").onclick = randomPassage;
+                setLanguage(state.lang);
+            }
+            init();
+            loadData();
+        </script>
+    </body>
+</html>

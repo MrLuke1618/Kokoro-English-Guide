@@ -1,0 +1,820 @@
+{
+  "categories": {
+    "Easy": [
+      {
+        "id": 1,
+        "sentence": "The cat sat on the mat.",
+        "scrambled": ["cat", "sat", "The", "on", "the", "mat", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "simple_past",
+        "hint": "Start with the animal, 'The cat'.",
+        "explanation": "This sentence uses a simple subject-verb-object structure with a past tense verb."
+      },
+      {
+        "id": 2,
+        "sentence": "She has a red dress.",
+        "scrambled": ["red", "She", "a", "dress", "has", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "adjectives",
+        "hint": "Start with 'She' and describe her dress.",
+        "explanation": "The adjective 'red' comes before the noun 'dress' to describe it."
+      },
+      {
+        "id": 3,
+        "sentence": "I like to read books.",
+        "scrambled": ["read", "I", "books", "to", "like", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "infinitive_verb",
+        "hint": "Start with the pronoun 'I'.",
+        "explanation": "The infinitive 'to read' follows the verb 'like' to express a preference."
+      },
+      {
+        "id": 4,
+        "sentence": "The big dog chased the small ball.",
+        "scrambled": ["ball", "small", "dog", "The", "chased", "the", "big", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "multiple_adjectives",
+        "hint": "Start with the subject, 'The big dog'.",
+        "explanation": "This sentence uses two simple adjectives to modify two different nouns."
+      },
+      {
+        "id": 5,
+        "sentence": "We go to school by bus.",
+        "scrambled": ["school", "We", "go", "to", "bus", "by", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "prepositions_of_transport",
+        "hint": "Start with the subject 'We'.",
+        "explanation": "The preposition 'by' is used to talk about how we travel."
+      },
+      {
+        "id": 6,
+        "sentence": "Is he a doctor?",
+        "scrambled": ["doctor", "Is", "he", "a", "?"],
+        "difficulty": "Beginner",
+        "grammar_focus": "yes_no_questions",
+        "hint": "Start with the verb 'Is' to form a question.",
+        "explanation": "In English, we can form a simple yes/no question by inverting the subject and the verb 'to be'."
+      },
+      {
+        "id": 7,
+        "sentence": "The flowers are beautiful.",
+        "scrambled": ["beautiful", "are", "The", "flowers", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "plural_nouns",
+        "hint": "Start with 'The flowers'.",
+        "explanation": "The verb 'are' is used because the subject 'flowers' is plural."
+      },
+      {
+        "id": 8,
+        "sentence": "She is not at home.",
+        "scrambled": ["not", "She", "is", "at", "home", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "negation",
+        "hint": "Start with 'She' and form a negative statement.",
+        "explanation": "To make a negative statement with the verb 'to be', you simply add 'not' after it."
+      },
+      {
+        "id": 9,
+        "sentence": "What is your name?",
+        "scrambled": ["is", "name", "your", "What", "?"],
+        "difficulty": "Beginner",
+        "grammar_focus": "wh_questions",
+        "hint": "Start with the question word 'What'.",
+        "explanation": "This is a basic question using a 'wh-word' to ask for information."
+      },
+      {
+        "id": 10,
+        "sentence": "They are happy and excited.",
+        "scrambled": ["are", "happy", "and", "They", "excited", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "conjunctions",
+        "hint": "Start with 'They'.",
+        "explanation": "The conjunction 'and' is used to connect two adjectives describing the same subject."
+      },
+      {
+        "id": 11,
+        "sentence": "He went to the store to buy milk.",
+        "scrambled": ["milk", "went", "to", "to", "buy", "the", "store", "He", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "infinitive_of_purpose",
+        "hint": "Start with the person and where they went.",
+        "explanation": "The infinitive 'to buy' is used to explain the reason or purpose for going to the store."
+      },
+      {
+        "id": 12,
+        "sentence": "The boy who is wearing a red shirt is my brother.",
+        "scrambled": ["wearing", "red", "is", "a", "who", "my", "is", "shirt", "boy", "The", "brother", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "relative_clauses",
+        "hint": "The main subject is 'The boy'.",
+        "explanation": "The relative clause 'who is wearing a red shirt' gives us more information about the boy."
+      },
+      {
+        "id": 13,
+        "sentence": "The movie was so boring that I fell asleep.",
+        "scrambled": ["so", "asleep", "boring", "The", "that", "I", "movie", "was", "fell", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "so_that_clauses",
+        "hint": "The movie's quality had a result.",
+        "explanation": "The structure 'so...that' is used to show a cause and effect relationship."
+      },
+      {
+        "id": 14,
+        "sentence": "I have been waiting for an hour.",
+        "scrambled": ["have", "waiting", "for", "an", "hour", "been", "I", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "present_perfect_continuous",
+        "hint": "The action started in the past and is still happening.",
+        "explanation": "The present perfect continuous tense 'have been waiting' is used to describe an action that started in the past and continues into the present."
+      },
+      {
+        "id": 15,
+        "sentence": "It is raining, so we cannot go outside.",
+        "scrambled": ["raining", "cannot", "go", "It", "so", "outside", "we", "is", ","],
+        "difficulty": "Intermediate",
+        "grammar_focus": "cause_and_effect",
+        "hint": "Start with the weather condition.",
+        "explanation": "The word 'so' is a conjunction used to connect a cause (it is raining) to an effect (we cannot go outside)."
+      },
+      {
+        "id": 16,
+        "sentence": "Although he was tired, he kept working.",
+        "scrambled": ["tired", "he", "was", "working", "he", "kept", "Although", ","],
+        "difficulty": "Intermediate",
+        "grammar_focus": "subordinating_conjunctions",
+        "hint": "The word 'Although' introduces a contrast.",
+        "explanation": "The subordinating conjunction 'although' is used to show a contrast between two clauses."
+      },
+      {
+        "id": 17,
+        "sentence": "She plays the piano well.",
+        "scrambled": ["piano", "plays", "the", "She", "well", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "adverbs_of_manner",
+        "hint": "Start with the subject, 'She'.",
+        "explanation": "The adverb 'well' describes how she plays the piano."
+      },
+      {
+        "id": 18,
+        "sentence": "This is the most interesting book I have ever read.",
+        "scrambled": ["book", "the", "is", "ever", "most", "I", "read", "have", "interesting", "This", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "superlatives",
+        "hint": "Start with 'This' and use the superlative form.",
+        "explanation": "'The most interesting' is a superlative adjective used to compare something with everything else in a group."
+      },
+      {
+        "id": 19,
+        "sentence": "I will go, unless it rains.",
+        "scrambled": ["go", "will", "it", "unless", "I", "rains", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "unless_conditionals",
+        "hint": "The word 'unless' means 'if not'.",
+        "explanation": "'Unless' is a conjunction used to introduce a condition that prevents something from happening."
+      },
+      {
+        "id": 20,
+        "sentence": "He had a cup of coffee and read the newspaper.",
+        "scrambled": ["a", "of", "read", "and", "the", "He", "coffee", "had", "cup", "newspaper", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "compound_sentence",
+        "hint": "This sentence describes two actions he did.",
+        "explanation": "The conjunction 'and' is used to join two independent clauses to form a compound sentence."
+      },
+      {
+        "id": 21,
+        "sentence": "He is neither rich nor famous.",
+        "scrambled": ["He", "is", "rich", "neither", "famous", "nor", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "neither_nor",
+        "hint": "Use a correlative conjunction.",
+        "explanation": "The correlative conjunctions 'neither...nor' are used to negate two choices."
+      },
+      {
+        "id": 22,
+        "sentence": "Were it not for your help, I would have failed.",
+        "scrambled": ["your", "help", "I", "would", "failed", "it", "Were", "not", "for", "have", ","],
+        "difficulty": "Advanced",
+        "grammar_focus": "inverted_conditionals",
+        "hint": "This is a very formal way of creating a conditional sentence.",
+        "explanation": "This is an inverted conditional sentence, a formal way to express a conditional clause without 'if'."
+      },
+      {
+        "id": 23,
+        "sentence": "I'd rather you didn't tell him the truth.",
+        "scrambled": ["tell", "didn't", "the", "him", "truth", "I'd", "you", "rather", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "past_tense_with_wish",
+        "hint": "Express a preference about someone else's action.",
+        "explanation": "'I'd rather' is followed by a subject and a verb in the past tense to express a preference about another person's actions."
+      },
+      {
+        "id": 24,
+        "sentence": "The money was stolen.",
+        "scrambled": ["stolen", "was", "The", "money", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "passive_voice",
+        "hint": "The subject is receiving the action.",
+        "explanation": "The passive voice is used when the focus is on the action rather than the doer of the action."
+      },
+      {
+        "id": 25,
+        "sentence": "The boy was punished for having broken the window.",
+        "scrambled": ["for", "boy", "was", "The", "having", "the", "punished", "window", "broken", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "perfect_participle",
+        "hint": "The reason for the punishment happened before the punishment itself.",
+        "explanation": "The perfect participle 'having broken' is used to show an action that was completed before another action in the past."
+      },
+      {
+        "id": 26,
+        "sentence": "He pretended not to have seen me.",
+        "scrambled": ["not", "have", "seen", "to", "He", "me", "pretended", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "negative_perfect_infinitive",
+        "hint": "He pretended something that he had not done.",
+        "explanation": "The negative perfect infinitive 'not to have seen' is used after a verb to refer to an action that happened before the main verb."
+      },
+      {
+        "id": 27,
+        "sentence": "It is said that he is a genius.",
+        "scrambled": ["said", "he", "is", "a", "that", "genius", "is", "It", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "impersonal_passive",
+        "hint": "Start with the impersonal subject 'It'.",
+        "explanation": "The impersonal passive is used to report a general opinion or fact without specifying who said it."
+      },
+      {
+        "id": 28,
+        "sentence": "They've been talking for hours.",
+        "scrambled": ["been", "for", "They've", "talking", "hours", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "present_perfect_continuous",
+        "hint": "The action is still happening.",
+        "explanation": "The present perfect continuous is used to describe an action that started in the past and continues up to the present."
+      },
+      {
+        "id": 29,
+        "sentence": "I'm looking forward to meeting you.",
+        "scrambled": ["looking", "to", "I'm", "forward", "you", "meeting", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "phrasal_verbs_with_gerunds",
+        "hint": "The phrasal verb is 'look forward to'.",
+        "explanation": "The phrasal verb 'look forward to' is always followed by a gerund (verb ending in -ing)."
+      },
+      {
+        "id": 30,
+        "sentence": "Should you need help, don't hesitate to ask.",
+        "scrambled": ["you", "need", "help", "Should", "hesitate", "don't", "ask", "to", ","],
+        "difficulty": "Advanced",
+        "grammar_focus": "inversion_in_conditionals",
+        "hint": "This is a formal conditional form.",
+        "explanation": "In formal English, 'should' can be used at the beginning of a conditional clause instead of 'if'."
+      }
+    ],
+    "Normal": [
+      {
+        "id": 31,
+        "sentence": "We were watching TV when he called.",
+        "scrambled": ["he", "called", "TV", "when", "watching", "were", "We", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "past_continuous_with_simple_past",
+        "hint": "The first action was ongoing when the second happened.",
+        "explanation": "The past continuous 'were watching' describes an action in progress in the past, and the simple past 'called' describes a shorter action that interrupted it."
+      },
+      {
+        "id": 32,
+        "sentence": "The girl whose car broke down is waiting for a tow truck.",
+        "scrambled": ["whose", "car", "girl", "The", "is", "down", "broke", "waiting", "for", "a", "tow", "truck", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "relative_pronoun",
+        "hint": "The girl has a car that is broken.",
+        "explanation": "The relative pronoun 'whose' is used to show possession."
+      },
+      {
+        "id": 33,
+        "sentence": "I am not used to waking up so early.",
+        "scrambled": ["to", "waking", "up", "so", "I", "used", "am", "not", "early", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "be_used_to_with_gerund",
+        "hint": "The phrase 'am not used to' means you are not accustomed to something.",
+        "explanation": "The verb 'to be used to' is followed by a gerund (verb+ing) to express a habit or something that is familiar."
+      },
+      {
+        "id": 34,
+        "sentence": "They got married in spite of their parents' disapproval.",
+        "scrambled": ["disapproval", "in", "of", "got", "married", "spite", "their", "parents'", "They", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "in_spite_of",
+        "hint": "The phrase means 'despite'.",
+        "explanation": "'In spite of' is a preposition used to introduce a contrasting idea."
+      },
+      {
+        "id": 35,
+        "sentence": "By the time we arrived, they had already left.",
+        "scrambled": ["they", "time", "had", "already", "By", "we", "the", "arrived", "left", ","],
+        "difficulty": "Beginner",
+        "grammar_focus": "past_perfect_sequence",
+        "hint": "One action happened before another action in the past.",
+        "explanation": "The past perfect 'had already left' is used because that action was completed before 'we arrived'."
+      },
+      {
+        "id": 36,
+        "sentence": "I'll give you a call as soon as I get home.",
+        "scrambled": ["call", "as", "I", "soon", "as", "get", "home", "I'll", "you", "a", ","],
+        "difficulty": "Beginner",
+        "grammar_focus": "time_clauses_with_future",
+        "hint": "The action will happen immediately after another action.",
+        "explanation": "'As soon as' is a time conjunction that means 'immediately after something else happens'."
+      },
+      {
+        "id": 37,
+        "sentence": "He's the man who I met yesterday.",
+        "scrambled": ["met", "man", "the", "who", "I", "yesterday", "He's", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "relative_pronouns",
+        "hint": "The relative pronoun refers to the man.",
+        "explanation": "The pronoun 'who' refers to the man and introduces a relative clause."
+      },
+      {
+        "id": 38,
+        "sentence": "The children are playing outside, aren't they?",
+        "scrambled": ["they", "outside", "playing", "aren't", "children", "the", "are", ","],
+        "difficulty": "Beginner",
+        "grammar_focus": "tag_questions",
+        "hint": "The question at the end checks if the statement is true.",
+        "explanation": "A tag question is a short question added to the end of a statement to ask for agreement or confirmation."
+      },
+      {
+        "id": 39,
+        "sentence": "The dog, which was very friendly, wagged its tail.",
+        "scrambled": ["very", "friendly", "The", "dog", "which", "was", "wagged", "its", "tail", ","],
+        "difficulty": "Beginner",
+        "grammar_focus": "non-restrictive_relative_clauses",
+        "hint": "The clause in the middle provides extra information.",
+        "explanation": "The clause 'which was very friendly' is non-essential and is set off by commas."
+      },
+      {
+        "id": 40,
+        "sentence": "She has to get up early tomorrow.",
+        "scrambled": ["has", "to", "early", "tomorrow", "She", "get", "up", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "have_to",
+        "hint": "Start with 'She' and the verb phrase that means 'must'.",
+        "explanation": "'Has to' is used to express an obligation or necessity."
+      },
+      {
+        "id": 41,
+        "sentence": "We've been looking for a new apartment since last month.",
+        "scrambled": ["for", "a", "new", "been", "We've", "looking", "since", "apartment", "month", "last", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "present_perfect_continuous",
+        "hint": "The search started in the past and is ongoing.",
+        "explanation": "The present perfect continuous emphasizes the duration of an action that began in the past and continues into the present."
+      },
+      {
+        "id": 42,
+        "sentence": "He could not help but laugh at the joke.",
+        "scrambled": ["laugh", "at", "not", "but", "help", "the", "joke", "He", "could", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "idiomatic_expression",
+        "hint": "The phrase means 'he couldn't avoid laughing'.",
+        "explanation": "'Could not help but' is an idiom used to express an action that is impossible to prevent."
+      },
+      {
+        "id": 43,
+        "sentence": "No sooner had I arrived than it started to rain.",
+        "scrambled": ["arrived", "it", "sooner", "No", "started", "to", "than", "I", "rain", "had", ","],
+        "difficulty": "Intermediate",
+        "grammar_focus": "no_sooner_than_inversion",
+        "hint": "This structure is used to show one action immediately followed another.",
+        "explanation": "'No sooner...than' is an inversion used to describe two events that happen in quick succession."
+      },
+      {
+        "id": 44,
+        "sentence": "The government is considering cutting taxes.",
+        "scrambled": ["cutting", "government", "is", "the", "taxes", "considering", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "verb_patterns",
+        "hint": "The verb 'consider' is followed by a gerund.",
+        "explanation": "Some verbs, like 'consider', are followed by the -ing form of a verb."
+      },
+      {
+        "id": 45,
+        "sentence": "This is the car that I told you about.",
+        "scrambled": ["I", "told", "about", "that", "you", "This", "is", "the", "car", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "relative_pronouns",
+        "hint": "The relative pronoun 'that' refers to the car.",
+        "explanation": "The relative pronoun 'that' is used to introduce a clause that provides more information about the noun 'car'."
+      },
+      {
+        "id": 46,
+        "sentence": "She was so tired that she couldn't keep her eyes open.",
+        "scrambled": ["so", "that", "tired", "couldn't", "eyes", "open", "keep", "was", "She", "her", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "so_that_clauses",
+        "hint": "The cause is tiredness, the effect is inability to keep her eyes open.",
+        "explanation": "The 'so...that' structure is used to link a cause with its result."
+      },
+      {
+        "id": 47,
+        "sentence": "He denied having stolen the money.",
+        "scrambled": ["stolen", "having", "the", "He", "denied", "money", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "gerunds_after_verbs",
+        "hint": "The verb 'deny' is followed by a gerund.",
+        "explanation": "The verb 'deny' is one of several verbs that are followed by the gerund form (verb+ing)."
+      },
+      {
+        "id": 48,
+        "sentence": "If I had known, I would have helped you.",
+        "scrambled": ["known", "I", "had", "would", "you", "helped", "I", "have", ","],
+        "difficulty": "Intermediate",
+        "grammar_focus": "third_conditional",
+        "hint": "This refers to a past situation that did not happen.",
+        "explanation": "The third conditional is used to talk about a hypothetical past situation and its hypothetical result."
+      },
+      {
+        "id": 49,
+        "sentence": "The window was broken by the children.",
+        "scrambled": ["by", "was", "broken", "The", "window", "the", "children", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "passive_voice",
+        "hint": "The focus is on the window, not the children.",
+        "explanation": "The passive voice 'was broken' is used when we want to emphasize the object receiving the action."
+      },
+      {
+        "id": 50,
+        "sentence": "I'm going to take a long vacation this summer.",
+        "scrambled": ["a", "going", "I'm", "take", "to", "long", "this", "vacation", "summer", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "going_to_future",
+        "hint": "This is a plan for the future.",
+        "explanation": "'Going to' is used to talk about future plans and intentions."
+      },
+      {
+        "id": 51,
+        "sentence": "Only after he left did she realize her mistake.",
+        "scrambled": ["Only", "realize", "after", "he", "left", "she", "did", "her", "mistake", ","],
+        "difficulty": "Advanced",
+        "grammar_focus": "inversion_after_negative_adverbs",
+        "hint": "This is a formal and emphatic structure.",
+        "explanation": "When an adverbial expression like 'only after' starts a sentence, the subject and auxiliary verb are inverted."
+      },
+      {
+        "id": 52,
+        "sentence": "Seldom do we see such a beautiful sunset.",
+        "scrambled": ["do", "such", "sunset", "a", "beautiful", "see", "Seldom", "we", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "inversion_after_negative_adverbs",
+        "hint": "The adverb 'seldom' means 'rarely'.",
+        "explanation": "This is an inverted sentence used for emphasis with negative adverbs."
+      },
+      {
+        "id": 53,
+        "sentence": "Had I known, I would not have come.",
+        "scrambled": ["known", "I", "come", "not", "I", "would", "have", "Had", ","],
+        "difficulty": "Advanced",
+        "grammar_focus": "inverted_conditionals",
+        "hint": "This is a formal third conditional without 'if'.",
+        "explanation": "This is a formal conditional form where 'had' is placed at the beginning of the sentence."
+      },
+      {
+        "id": 54,
+        "sentence": "Little did he know that his life was about to change.",
+        "scrambled": ["his", "did", "know", "about", "to", "was", "change", "he", "life", "that", "Little", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "inversion_with_little",
+        "hint": "The meaning is 'He didn't know at all'.",
+        "explanation": "The adverb 'little' at the start of a sentence causes an inversion of the subject and auxiliary verb for emphasis."
+      },
+      {
+        "id": 55,
+        "sentence": "The more you study, the better your grades will be.",
+        "scrambled": ["the", "better", "will", "The", "your", "study", "the", "be", "grades", "more", "you", ","],
+        "difficulty": "Advanced",
+        "grammar_focus": "the_more_the_more",
+        "hint": "This phrase shows a proportional relationship.",
+        "explanation": "This parallel structure 'the more... the more...' is used to show that one thing is dependent on another."
+      },
+      {
+        "id": 56,
+        "sentence": "I wish I had a car.",
+        "scrambled": ["car", "had", "a", "wish", "I", "I", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "wish_past_tense",
+        "hint": "The past tense here refers to the present.",
+        "explanation": "The verb 'wish' is followed by a verb in the simple past to express a wish about a present situation."
+      },
+      {
+        "id": 57,
+        "sentence": "He had his car stolen.",
+        "scrambled": ["had", "his", "stolen", "He", "car", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "causative_have",
+        "hint": "He didn't steal the car himself.",
+        "explanation": "This causative form 'had something done' indicates that someone else did the action for the subject, or that the subject was the victim of an action."
+      },
+      {
+        "id": 58,
+        "sentence": "He talked as if he were an expert.",
+        "scrambled": ["he", "an", "if", "were", "talked", "expert", "as", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "as_if_with_subjunctive",
+        "hint": "He talks like an expert, but he isn't.",
+        "explanation": "'As if' is used to describe an unreal or improbable situation, and the subjunctive mood ('were') is used in this context."
+      },
+      {
+        "id": 59,
+        "sentence": "He made me feel happy.",
+        "scrambled": ["happy", "me", "feel", "He", "made", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "causative_make",
+        "hint": "He caused me to feel happy.",
+        "explanation": "The causative verb 'make' is followed by the object and then the base form of the verb."
+      },
+      {
+        "id": 60,
+        "sentence": "What with the rain and the wind, we stayed indoors.",
+        "scrambled": ["the", "we", "with", "the", "What", "and", "stayed", "rain", "wind", "indoors", ","],
+        "difficulty": "Advanced",
+        "grammar_focus": "what_with",
+        "hint": "The phrase means 'because of' or 'due to'.",
+        "explanation": "'What with' is a semi-formal idiom used to give a reason, usually a list of reasons."
+      }
+    ],
+    "Hard": [
+      {
+        "id": 61,
+        "sentence": "Hardly had the meeting started when a disagreement arose.",
+        "scrambled": ["arose", "started", "disagreement", "the", "Hardly", "a", "when", "meeting", "had", ","],
+        "difficulty": "Beginner",
+        "grammar_focus": "negative_adverb_inversion",
+        "hint": "The adverb 'hardly' is at the beginning of the sentence.",
+        "explanation": "When 'hardly' is used at the start of a sentence, the subject and auxiliary verb are inverted."
+      },
+      {
+        "id": 62,
+        "sentence": "He acted as though he had never seen a ghost.",
+        "scrambled": ["seen", "had", "he", "never", "though", "he", "a", "ghost", "as", "acted", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "as_though_with_subjunctive",
+        "hint": "He acted in a way that suggested something about the past.",
+        "explanation": "'As though' is a conjunction similar to 'as if' and is used with the subjunctive mood to describe an unreal situation in the past."
+      },
+      {
+        "id": 63,
+        "sentence": "The committee is to be commended for their efforts.",
+        "scrambled": ["be", "commended", "is", "for", "The", "to", "committee", "their", "efforts", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "be_to_verb",
+        "hint": "The phrase means the committee should be praised.",
+        "explanation": "'Be to' is a formal structure used to express an obligation or arrangement."
+      },
+      {
+        "id": 64,
+        "sentence": "Far from being an easy task, it turned out to be quite difficult.",
+        "scrambled": ["easy", "being", "it", "turned", "quite", "to", "be", "difficult", "a", "from", "Far", "task", ","],
+        "difficulty": "Beginner",
+        "grammar_focus": "far_from",
+        "hint": "The phrase means 'it was not at all'.",
+        "explanation": "'Far from' is a prepositional phrase used to emphasize that something is the opposite of what is expected."
+      },
+      {
+        "id": 65,
+        "sentence": "What with the traffic and the rain, we arrived late.",
+        "scrambled": ["and", "with", "the", "What", "traffic", "rain", "the", "we", "arrived", "late", ","],
+        "difficulty": "Beginner",
+        "grammar_focus": "what_with_prepositional_phrase",
+        "hint": "This phrase means 'because of'.",
+        "explanation": "'What with' is a semi-formal phrase used to give a list of reasons for something."
+      },
+      {
+        "id": 66,
+        "sentence": "I would rather have stayed home than gone out.",
+        "scrambled": ["rather", "than", "have", "stayed", "out", "would", "I", "home", "gone", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "would_rather",
+        "hint": "This phrase expresses a preference for a past action.",
+        "explanation": "'Would rather have done' is used to express a preference for a different past action."
+      },
+      {
+        "id": 67,
+        "sentence": "The patient was administered the correct dose of medication.",
+        "scrambled": ["correct", "was", "The", "dose", "of", "the", "patient", "administered", "medication", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "formal_passive_voice",
+        "hint": "The patient is receiving the action.",
+        "explanation": "This is a formal passive voice structure, common in medical or legal contexts."
+      },
+      {
+        "id": 68,
+        "sentence": "Not only did he lose his job, but he also lost his house.",
+        "scrambled": ["also", "his", "only", "he", "lose", "Not", "job", "did", "he", "but", "lost", "house", ","],
+        "difficulty": "Beginner",
+        "grammar_focus": "not_only_but_also",
+        "hint": "The sentence emphasizes two negative events.",
+        "explanation": "'Not only...but also' is used to emphasize that two related things are true."
+      },
+      {
+        "id": 69,
+        "sentence": "The child was made to apologize.",
+        "scrambled": ["was", "made", "apologize", "to", "The", "child", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "passive_causative",
+        "hint": "Someone else forced the child to do it.",
+        "explanation": "The passive causative 'was made to' indicates that the subject was forced to do something."
+      },
+      {
+        "id": 70,
+        "sentence": "What is needed is a clear plan.",
+        "scrambled": ["is", "a", "needed", "is", "clear", "plan", "What", "."],
+        "difficulty": "Beginner",
+        "grammar_focus": "pseudo-cleft_sentence",
+        "hint": "The sentence highlights the most important thing.",
+        "explanation": "A pseudo-cleft sentence starting with 'What' is used to give prominence to a particular piece of information."
+      },
+      {
+        "id": 71,
+        "sentence": "He had no sooner arrived than he was asked to leave.",
+        "scrambled": ["had", "he", "no", "he", "sooner", "than", "leave", "asked", "to", "was", "arrived", ","],
+        "difficulty": "Intermediate",
+        "grammar_focus": "no_sooner_than_inversion",
+        "hint": "The action of arriving and being asked to leave happened almost at the same time.",
+        "explanation": "This is an inverted structure used for emphasis to show that one action happened immediately after another."
+      },
+      {
+        "id": 72,
+        "sentence": "It is incumbent upon us to act responsibly.",
+        "scrambled": ["incumbent", "upon", "us", "to", "is", "act", "responsibly", "It", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "formal_idioms",
+        "hint": "The phrase 'incumbent upon' means 'it is our duty'.",
+        "explanation": "'Incumbent upon' is a formal phrase that means 'necessary as a duty or responsibility'."
+      },
+      {
+        "id": 73,
+        "sentence": "The fact that he failed to appear was not his fault.",
+        "scrambled": ["his", "not", "to", "that", "was", "appear", "fact", "he", "The", "failed", "fault", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "noun_clause_as_subject",
+        "hint": "The subject is an entire clause.",
+        "explanation": "The noun clause 'The fact that he failed to appear' functions as the subject of the sentence."
+      },
+      {
+        "id": 74,
+        "sentence": "Be that as it may, we still have to follow the rules.",
+        "scrambled": ["still", "we", "may", "have", "to", "as", "it", "Be", "the", "rules", "that", "follow", ","],
+        "difficulty": "Intermediate",
+        "grammar_focus": "be_that_as_it_may",
+        "hint": "This phrase means 'regardless of what has just been said'.",
+        "explanation": "This is a concessive phrase used to introduce a statement that contrasts with the previous one, without rejecting it completely."
+      },
+      {
+        "id": 75,
+        "sentence": "The more time he spent on the project, the less motivated he became.",
+        "scrambled": ["less", "The", "became", "on", "he", "project", "the", "he", "more", "spent", "motivated", "time", ","],
+        "difficulty": "Intermediate",
+        "grammar_focus": "the_more_the_less",
+        "hint": "The relationship is a proportional inverse.",
+        "explanation": "The parallel structure 'the more...the less...' shows that as one thing increases, another decreases."
+      },
+      {
+        "id": 76,
+        "sentence": "We were made to believe that the company was doing well.",
+        "scrambled": ["to", "was", "the", "that", "doing", "believe", "the", "company", "were", "made", "well", "We", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "passive_causative",
+        "hint": "Someone else made us believe it.",
+        "explanation": "The passive causative 'were made to believe' means that the subject was influenced to think something."
+      },
+      {
+        "id": 77,
+        "sentence": "Had he but known the truth, he would have acted differently.",
+        "scrambled": ["would", "truth", "he", "had", "but", "have", "acted", "differently", "known", "he", ","],
+        "difficulty": "Intermediate",
+        "grammar_focus": "inverted_conditional_with_but",
+        "hint": "The word 'but' here means 'only'.",
+        "explanation": "This is a highly formal and inverted third conditional, with 'but' emphasizing the regret."
+      },
+      {
+        "id": 78,
+        "sentence": "It is with deep regret that I must inform you of his resignation.",
+        "scrambled": ["with", "regret", "that", "I", "must", "his", "resignation", "deep", "inform", "you", "is", "It", ","],
+        "difficulty": "Intermediate",
+        "grammar_focus": "formal_sentence_structure",
+        "hint": "This is a very formal way to deliver bad news.",
+        "explanation": "This is a formal and complex sentence structure used to express an emotion or a situation."
+      },
+      {
+        "id": 79,
+        "sentence": "So anxious was she to leave that she forgot her keys.",
+        "scrambled": ["So", "to", "was", "she", "anxious", "forgot", "her", "keys", "leave", "that", ","],
+        "difficulty": "Intermediate",
+        "grammar_focus": "so_adjective_inversion",
+        "hint": "The sentence emphasizes how anxious she was.",
+        "explanation": "When 'so' followed by an adjective is placed at the start of a sentence, the subject and verb are inverted for emphasis."
+      },
+      {
+        "id": 80,
+        "sentence": "Little did I know that I was about to embark on a great adventure.",
+        "scrambled": ["I", "embark", "know", "did", "about", "to", "on", "was", "a", "great", "adventure", "that", "Little", "."],
+        "difficulty": "Intermediate",
+        "grammar_focus": "inversion_with_little",
+        "hint": "The phrase means 'I didn't know at all'.",
+        "explanation": "The adverb 'little' at the beginning of a sentence causes an inversion for emphasis."
+      },
+      {
+        "id": 81,
+        "sentence": "The police were reported to have been informed of the incident.",
+        "scrambled": ["have", "to", "been", "reported", "informed", "the", "The", "incident", "of", "police", "were", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "complex_passive_infinitive",
+        "hint": "This is a passive construction about a past event.",
+        "explanation": "This is a complex passive structure used to report an action without specifying who performed it."
+      },
+      {
+        "id": 82,
+        "sentence": "On no account should this door be opened.",
+        "scrambled": ["be", "no", "On", "should", "opened", "account", "this", "door", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "negative_prepositional_phrase_inversion",
+        "hint": "This means 'under no circumstances'.",
+        "explanation": "When a negative prepositional phrase like 'on no account' begins a sentence, the subject and auxiliary verb are inverted."
+      },
+      {
+        "id": 83,
+        "sentence": "Not until the last person had left did he finally relax.",
+        "scrambled": ["the", "the", "he", "relax", "had", "left", "until", "last", "did", "finally", "person", "Not", ","],
+        "difficulty": "Advanced",
+        "grammar_focus": "not_until_inversion",
+        "hint": "The action of relaxing happened only at the very end.",
+        "explanation": "The structure 'not until' causes an inversion of the subject and auxiliary verb in the main clause."
+      },
+      {
+        "id": 84,
+        "sentence": "Such was the storm that we could not leave the house.",
+        "scrambled": ["Such", "the", "leave", "that", "the", "we", "could", "storm", "was", "not", "house", ","],
+        "difficulty": "Advanced",
+        "grammar_focus": "such_as_inversion",
+        "hint": "The sentence emphasizes the intensity of the storm.",
+        "explanation": "The phrase 'such was' is an inversion used for emphasis, followed by a 'that' clause."
+      },
+      {
+        "id": 85,
+        "sentence": "All the more reason why you should try your best.",
+        "scrambled": ["why", "should", "the", "your", "All", "try", "best", "reason", "you", "more", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "all_the_more",
+        "hint": "The phrase means 'it is an even stronger reason'.",
+        "explanation": "'All the more' is an idiomatic phrase used to emphasize a reason."
+      },
+      {
+        "id": 86,
+        "sentence": "The report, which was highly anticipated, was finally released.",
+        "scrambled": ["was", "highly", "which", "The", "anticipated", "report", "was", "finally", "released", ","],
+        "difficulty": "Advanced",
+        "grammar_focus": "non-restrictive_relative_clauses",
+        "hint": "The clause provides extra information about the report.",
+        "explanation": "The non-restrictive relative clause 'which was highly anticipated' is set off by commas and provides additional, non-essential information."
+      },
+      {
+        "id": 87,
+        "sentence": "She would rather have gone to the party than stayed home.",
+        "scrambled": ["rather", "She", "gone", "the", "to", "have", "stayed", "home", "than", "would", "party", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "would_rather_have_done",
+        "hint": "This phrase expresses regret about a past choice.",
+        "explanation": "'Would rather have done' is used to talk about a preference for a different action in the past."
+      },
+      {
+        "id": 88,
+        "sentence": "There is nothing for us to do but wait.",
+        "scrambled": ["for", "but", "us", "There", "nothing", "to", "is", "do", "wait", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "idiomatic_structure",
+        "hint": "The phrase means 'the only thing we can do is wait'.",
+        "explanation": "This idiomatic structure expresses that a certain action is the only option left."
+      },
+      {
+        "id": 89,
+        "sentence": "Had it not been for his quick thinking, the accident would have been much worse.",
+        "scrambled": ["much", "had", "not", "for", "been", "his", "thinking", "it", "worse", "quick", "the", "would", "accident", "been", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "inverted_conditional_with_for",
+        "hint": "The phrase 'Had it not been for' means 'if it hadn't been for'.",
+        "explanation": "This is a highly formal conditional inversion used to express a hypothetical situation in the past."
+      },
+      {
+        "id": 90,
+        "sentence": "Not for a minute did I think he was lying.",
+        "scrambled": ["for", "a", "lying", "did", "I", "he", "think", "was", "Not", "minute", "."],
+        "difficulty": "Advanced",
+        "grammar_focus": "inversion_with_not_for_a_minute",
+        "hint": "This is a strong denial of a past thought.",
+        "explanation": "The phrase 'not for a minute' at the beginning of a sentence requires inversion for emphasis."
+      }
+    ]
+  }
+}

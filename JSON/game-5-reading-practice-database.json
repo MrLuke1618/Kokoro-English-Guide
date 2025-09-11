@@ -1,0 +1,722 @@
+[
+  {
+    "id": "p1",
+    "title": { "en": "The Morning Commute", "vi": "Chuyến Đi Làm Buổi Sáng" },
+    "text": {
+      "en": "Every weekday, millions of people take buses and trains to get to work. Some read books, others listen to music, and many scroll on their phones. The commute can take anywhere from ten minutes to two hours. For some, it is a time to relax; for others, it is a stressful part of the day.",
+      "vi": "Mỗi ngày trong tuần, hàng triệu người đi xe buýt và tàu để đến nơi làm việc. Có người đọc sách, có người nghe nhạc, và nhiều người lướt điện thoại. Chuyến đi có thể kéo dài từ mười phút đến hai giờ. Với một số người, đây là lúc để thư giãn; với người khác, đó là phần căng thẳng trong ngày."
+    },
+    "difficulty": 1,
+    "skill": "skimming",
+    "questions": [
+      {
+        "q": { "en": "What do many people do during their commute?", "vi": "Nhiều người làm gì trong lúc đi làm?" },
+        "options": [
+          { "en": "They cook breakfast", "vi": "Họ nấu bữa sáng" },
+          { "en": "They scroll on their phones", "vi": "Họ lướt điện thoại" },
+          { "en": "They sleep all the way", "vi": "Họ ngủ suốt chặng đường" }
+        ],
+        "answerIndex": 1,
+        "explanation": { "en": "The passage mentions many people scroll on their phones.", "vi": "Đoạn văn nói rằng nhiều người lướt điện thoại." }
+      },
+      {
+        "q": { "en": "How long can a commute take?", "vi": "Chuyến đi làm có thể kéo dài bao lâu?" },
+        "options": [
+          { "en": "5 minutes", "vi": "5 phút" },
+          { "en": "10 minutes to 2 hours", "vi": "10 phút đến 2 giờ" },
+          { "en": "Half a day", "vi": "Nửa ngày" }
+        ],
+        "answerIndex": 1,
+        "explanation": { "en": "The text states: 'anywhere from ten minutes to two hours.'", "vi": "Đoạn văn nói: 'từ mười phút đến hai giờ.'" }
+      }
+    ]
+  },
+  {
+    "id": "p2",
+    "title": { "en": "Healthy Eating Habits", "vi": "Thói Quen Ăn Uống Lành Mạnh" },
+    "text": {
+      "en": "Eating fruits and vegetables every day helps the body stay strong. Doctors recommend drinking enough water and limiting sugary drinks. Fast food is tasty but should be eaten only sometimes. A balanced diet keeps both the body and mind healthy.",
+      "vi": "Ăn trái cây và rau mỗi ngày giúp cơ thể khỏe mạnh. Các bác sĩ khuyên nên uống đủ nước và hạn chế đồ uống có đường. Đồ ăn nhanh thì ngon nhưng chỉ nên ăn thỉnh thoảng. Chế độ ăn cân bằng giữ cho cả cơ thể và tâm trí khỏe mạnh."
+    },
+    "difficulty": 1,
+    "skill": "skimming",
+    "questions": [
+      {
+        "q": { "en": "What do doctors recommend?", "vi": "Bác sĩ khuyên điều gì?" },
+        "options": [
+          { "en": "Eat only fast food", "vi": "Chỉ ăn đồ ăn nhanh" },
+          { "en": "Drink enough water", "vi": "Uống đủ nước" },
+          { "en": "Skip breakfast", "vi": "Bỏ bữa sáng" }
+        ],
+        "answerIndex": 1,
+        "explanation": { "en": "The passage says doctors recommend drinking enough water.", "vi": "Đoạn văn nói bác sĩ khuyên uống đủ nước." }
+      },
+      {
+        "q": { "en": "What is the main idea of the passage?", "vi": "Ý chính của đoạn văn là gì?" },
+        "options": [
+          { "en": "Healthy eating keeps you strong", "vi": "Ăn uống lành mạnh giúp bạn khỏe mạnh" },
+          { "en": "Sugary drinks are best", "vi": "Đồ uống có đường là tốt nhất" },
+          { "en": "Fast food is always good", "vi": "Đồ ăn nhanh luôn tốt" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The main message is to eat balanced and healthy food.", "vi": "Ý chính là ăn uống cân bằng và lành mạnh." }
+      }
+    ]
+  },
+  {
+    "id": "p3",
+    "title": { "en": "School Projects", "vi": "Dự Án Ở Trường" },
+    "text": {
+      "en": "Many students work in groups for school projects. Working together teaches teamwork and communication. Sometimes, it can be difficult if people don’t agree. But usually, the result is better when everyone shares ideas.",
+      "vi": "Nhiều học sinh làm việc theo nhóm cho các dự án ở trường. Làm việc cùng nhau dạy về tinh thần đồng đội và giao tiếp. Đôi khi, có thể khó khăn nếu mọi người không đồng ý. Nhưng thường thì kết quả sẽ tốt hơn khi mọi người chia sẻ ý tưởng."
+    },
+    "difficulty": 1,
+    "skill": "scanning",
+    "questions": [
+      {
+        "q": { "en": "What do group projects teach?", "vi": "Dự án nhóm dạy điều gì?" },
+        "options": [
+          { "en": "Teamwork and communication", "vi": "Tinh thần đồng đội và giao tiếp" },
+          { "en": "How to work alone", "vi": "Cách làm việc một mình" },
+          { "en": "How to write faster", "vi": "Cách viết nhanh hơn" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The passage states: 'Working together teaches teamwork and communication.'", "vi": "Đoạn văn nói: 'Làm việc cùng nhau dạy về tinh thần đồng đội và giao tiếp.'" }
+      },
+      {
+        "q": { "en": "Why can projects be difficult?", "vi": "Tại sao dự án có thể khó khăn?" },
+        "options": [
+          { "en": "People don’t agree", "vi": "Mọi người không đồng ý" },
+          { "en": "They are too short", "vi": "Chúng quá ngắn" },
+          { "en": "No one has ideas", "vi": "Không ai có ý tưởng" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The passage says it can be difficult if people don’t agree.", "vi": "Đoạn văn nói có thể khó khăn nếu mọi người không đồng ý." }
+      }
+    ]
+  },
+  {
+    "id": "p4",
+    "title": { "en": "The City Park", "vi": "Công Viên Thành Phố" },
+    "text": {
+      "en": "City parks are important places for relaxation. Families come for picnics, children play on the swings, and older people walk or rest. Parks also provide fresh air and green spaces in busy cities. On weekends, they are often full of life.",
+      "vi": "Công viên thành phố là nơi quan trọng để thư giãn. Các gia đình đến dã ngoại, trẻ em chơi xích đu, và người lớn tuổi đi dạo hoặc nghỉ ngơi. Công viên cũng mang lại không khí trong lành và không gian xanh trong các thành phố bận rộn. Vào cuối tuần, chúng thường rất nhộn nhịp."
+    },
+    "difficulty": 1,
+    "skill": "skimming",
+    "questions": [
+      {
+        "q": { "en": "What do children usually do in the park?", "vi": "Trẻ em thường làm gì trong công viên?" },
+        "options": [
+          { "en": "Play on swings", "vi": "Chơi xích đu" },
+          { "en": "Cook food", "vi": "Nấu ăn" },
+          { "en": "Go shopping", "vi": "Đi mua sắm" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The text says children play on the swings.", "vi": "Đoạn văn nói trẻ em chơi xích đu." }
+      },
+      {
+        "q": { "en": "Why are parks important in cities?", "vi": "Tại sao công viên quan trọng trong thành phố?" },
+        "options": [
+          { "en": "They provide green space", "vi": "Chúng mang lại không gian xanh" },
+          { "en": "They have big stores", "vi": "Chúng có cửa hàng lớn" },
+          { "en": "They are always empty", "vi": "Chúng luôn vắng vẻ" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The passage says parks provide fresh air and green spaces.", "vi": "Đoạn văn nói công viên mang lại không khí trong lành và không gian xanh." }
+      }
+    ]
+  },
+  {
+    "id": "p5",
+    "title": { "en": "Online Shopping", "vi": "Mua Sắm Trực Tuyến" },
+    "text": {
+      "en": "In recent years, online shopping has become very popular. People can buy clothes, electronics, and even groceries with a few clicks. It is convenient because items are delivered to the doorstep. However, some people worry about product quality or shipping delays.",
+      "vi": "Trong những năm gần đây, mua sắm trực tuyến đã trở nên rất phổ biến. Mọi người có thể mua quần áo, đồ điện tử và thậm chí là thực phẩm chỉ với vài cú nhấp chuột. Nó tiện lợi vì hàng hóa được giao tận nhà. Tuy nhiên, một số người lo lắng về chất lượng sản phẩm hoặc việc giao hàng chậm trễ."
+    },
+    "difficulty": 2,
+    "skill": "skimming",
+    "questions": [
+      {
+        "q": { "en": "Why is online shopping convenient?", "vi": "Tại sao mua sắm trực tuyến tiện lợi?" },
+        "options": [
+          { "en": "It is cheaper", "vi": "Nó rẻ hơn" },
+          { "en": "It delivers to the doorstep", "vi": "Hàng được giao tận nhà" },
+          { "en": "It never has delays", "vi": "Nó không bao giờ bị chậm" }
+        ],
+        "answerIndex": 1,
+        "explanation": { "en": "The passage states items are delivered to the doorstep.", "vi": "Đoạn văn nói hàng hóa được giao tận nhà." }
+      },
+      {
+        "q": { "en": "What is one concern about online shopping?", "vi": "Một mối lo về mua sắm trực tuyến là gì?" },
+        "options": [
+          { "en": "Too many stores", "vi": "Có quá nhiều cửa hàng" },
+          { "en": "Product quality", "vi": "Chất lượng sản phẩm" },
+          { "en": "No internet access", "vi": "Không có internet" }
+        ],
+        "answerIndex": 1,
+        "explanation": { "en": "The text says people worry about product quality or delays.", "vi": "Đoạn văn nói người ta lo về chất lượng hoặc chậm trễ." }
+      }
+    ]
+  },
+  {
+    "id": "p6",
+    "title": { "en": "Public Libraries", "vi": "Thư Viện Công Cộng" },
+    "text": {
+      "en": "Libraries are free places where people can read books and study. Many libraries also provide computers and internet access. They organize events such as reading clubs and workshops. Libraries are important for education and community life.",
+      "vi": "Thư viện là nơi miễn phí để mọi người đọc sách và học tập. Nhiều thư viện cũng cung cấp máy tính và truy cập internet. Họ tổ chức các sự kiện như câu lạc bộ đọc sách và hội thảo. Thư viện rất quan trọng cho giáo dục và đời sống cộng đồng."
+    },
+    "difficulty": 2,
+    "skill": "scanning",
+    "questions": [
+      {
+        "q": { "en": "What do many libraries provide besides books?", "vi": "Nhiều thư viện cung cấp gì ngoài sách?" },
+        "options": [
+          { "en": "Computers and internet", "vi": "Máy tính và internet" },
+          { "en": "Free food", "vi": "Thức ăn miễn phí" },
+          { "en": "Sports equipment", "vi": "Dụng cụ thể thao" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The text says libraries provide computers and internet.", "vi": "Đoạn văn nói thư viện cung cấp máy tính và internet." }
+      },
+      {
+        "q": { "en": "Why are libraries important?", "vi": "Tại sao thư viện quan trọng?" },
+        "options": [
+          { "en": "They support education and community", "vi": "Họ hỗ trợ giáo dục và cộng đồng" },
+          { "en": "They sell books", "vi": "Họ bán sách" },
+          { "en": "They replace schools", "vi": "Họ thay thế trường học" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The passage says libraries are important for education and community life.", "vi": "Đoạn văn nói thư viện quan trọng cho giáo dục và cộng đồng." }
+      }
+    ]
+  },
+  {
+    "id": "p7",
+    "title": { "en": "Saving Electricity", "vi": "Tiết Kiệm Điện" },
+    "text": {
+      "en": "Turning off lights when leaving a room is a simple way to save electricity. Unplugging devices when not in use also reduces energy waste. Families can lower their bills and help protect the environment. Small actions make a big difference when everyone participates.",
+      "vi": "Tắt đèn khi rời khỏi phòng là cách đơn giản để tiết kiệm điện. Rút phích cắm thiết bị khi không sử dụng cũng giúp giảm lãng phí năng lượng. Các gia đình có thể giảm hóa đơn và giúp bảo vệ môi trường. Những hành động nhỏ tạo ra sự khác biệt lớn khi mọi người cùng tham gia."
+    },
+    "difficulty": 2,
+    "skill": "scanning",
+    "questions": [
+      {
+        "q": { "en": "What is one way to save electricity?", "vi": "Một cách để tiết kiệm điện là gì?" },
+        "options": [
+          { "en": "Turn off lights", "vi": "Tắt đèn" },
+          { "en": "Leave TV on", "vi": "Để TV bật" },
+          { "en": "Use more devices", "vi": "Dùng nhiều thiết bị hơn" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The text says turning off lights helps save electricity.", "vi": "Đoạn văn nói tắt đèn giúp tiết kiệm điện." }
+      },
+      {
+        "q": { "en": "What is the benefit of saving electricity?", "vi": "Lợi ích của tiết kiệm điện là gì?" },
+        "options": [
+          { "en": "Lower bills and protect environment", "vi": "Giảm hóa đơn và bảo vệ môi trường" },
+          { "en": "More light at night", "vi": "Có nhiều ánh sáng ban đêm hơn" },
+          { "en": "Stronger devices", "vi": "Thiết bị mạnh hơn" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The passage explains families lower bills and help environment.", "vi": "Đoạn văn giải thích gia đình giảm hóa đơn và bảo vệ môi trường." }
+      }
+    ]
+  },
+  {
+    "id": "p8",
+    "title": { "en": "Weekend Markets", "vi": "Chợ Cuối Tuần" },
+    "text": {
+      "en": "Many cities have weekend markets where people buy local food and handmade goods. Visitors enjoy tasting street food and exploring stalls. These markets often feature live music or cultural performances. They bring communities together and support small businesses.",
+      "vi": "Nhiều thành phố có chợ cuối tuần nơi mọi người mua thực phẩm địa phương và hàng thủ công. Du khách thích thưởng thức đồ ăn đường phố và khám phá các gian hàng. Những khu chợ này thường có nhạc sống hoặc biểu diễn văn hóa. Chúng gắn kết cộng đồng và hỗ trợ doanh nghiệp nhỏ."
+    },
+    "difficulty": 2,
+    "skill": "skimming",
+    "questions": [
+      {
+        "q": { "en": "What can visitors enjoy at weekend markets?", "vi": "Du khách có thể tận hưởng gì tại chợ cuối tuần?" },
+        "options": [
+          { "en": "Street food", "vi": "Đồ ăn đường phố" },
+          { "en": "Watching movies", "vi": "Xem phim" },
+          { "en": "Playing video games", "vi": "Chơi trò chơi điện tử" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The text says visitors enjoy tasting street food.", "vi": "Đoạn văn nói du khách thích thưởng thức đồ ăn đường phố." }
+      },
+      {
+        "q": { "en": "How do markets help communities?", "vi": "Chợ giúp cộng đồng như thế nào?" },
+        "options": [
+          { "en": "They support small businesses", "vi": "Chúng hỗ trợ doanh nghiệp nhỏ" },
+          { "en": "They replace supermarkets", "vi": "Chúng thay thế siêu thị" },
+          { "en": "They reduce traffic", "vi": "Chúng giảm giao thông" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The passage says they support small businesses.", "vi": "Đoạn văn nói chợ hỗ trợ doanh nghiệp nhỏ." }
+      }
+    ]
+  },
+  {
+    "id": "p9",
+    "title": { "en": "Smartphones at School", "vi": "Điện Thoại Thông Minh Ở Trường" },
+    "text": {
+      "en": "Smartphones are now common among students. Some teachers use them as tools for research and learning apps. Others worry they distract students from class. The challenge is finding balance between learning and entertainment.",
+      "vi": "Điện thoại thông minh hiện rất phổ biến trong học sinh. Một số giáo viên sử dụng chúng như công cụ nghiên cứu và ứng dụng học tập. Người khác lo lắng chúng làm học sinh mất tập trung. Thách thức là tìm sự cân bằng giữa học tập và giải trí."
+    },
+    "difficulty": 2,
+    "skill": "inference",
+    "questions": [
+      {
+        "q": { "en": "Why do some teachers worry about smartphones?", "vi": "Tại sao một số giáo viên lo lắng về điện thoại?" },
+        "options": [
+          { "en": "They distract students", "vi": "Chúng làm học sinh mất tập trung" },
+          { "en": "They are too expensive", "vi": "Chúng quá đắt" },
+          { "en": "They break easily", "vi": "Chúng dễ hỏng" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The passage says they distract students.", "vi": "Đoạn văn nói chúng làm học sinh mất tập trung." }
+      },
+      {
+        "q": { "en": "What is the main challenge with smartphones at school?", "vi": "Thách thức chính của điện thoại ở trường là gì?" },
+        "options": [
+          { "en": "Finding balance", "vi": "Tìm sự cân bằng" },
+          { "en": "Buying enough phones", "vi": "Mua đủ điện thoại" },
+          { "en": "Teaching phone repair", "vi": "Dạy sửa điện thoại" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The text says the challenge is balance between learning and entertainment.", "vi": "Đoạn văn nói thách thức là cân bằng giữa học tập và giải trí." }
+      }
+    ]
+  },
+  {
+    "id": "p10",
+    "title": { "en": "Recycling at Home", "vi": "Tái Chế Ở Nhà" },
+    "text": {
+      "en": "Recycling helps reduce waste and protect the environment. Many households separate paper, plastic, and glass into different bins. Some cities provide special collection days for electronics or large items. Teaching children to recycle builds good habits for the future.",
+      "vi": "Tái chế giúp giảm rác thải và bảo vệ môi trường. Nhiều hộ gia đình phân loại giấy, nhựa và thủy tinh vào thùng khác nhau. Một số thành phố có ngày thu gom đặc biệt cho đồ điện tử hoặc vật dụng lớn. Dạy trẻ em tái chế xây dựng thói quen tốt cho tương lai."
+    },
+    "difficulty": 2,
+    "skill": "scanning",
+    "questions": [
+      {
+        "q": { "en": "What materials are commonly separated for recycling?", "vi": "Những vật liệu nào thường được phân loại để tái chế?" },
+        "options": [
+          { "en": "Paper, plastic, and glass", "vi": "Giấy, nhựa và thủy tinh" },
+          { "en": "Wood and fabric", "vi": "Gỗ và vải" },
+          { "en": "Gold and silver", "vi": "Vàng và bạc" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The text says households separate paper, plastic, and glass.", "vi": "Đoạn văn nói các hộ gia đình phân loại giấy, nhựa và thủy tinh." }
+      },
+      {
+        "q": { "en": "What do some cities do for recycling?", "vi": "Một số thành phố làm gì cho việc tái chế?" },
+        "options": [
+          { "en": "Provide special collection days", "vi": "Có ngày thu gom đặc biệt" },
+          { "en": "Ban recycling", "vi": "Cấm tái chế" },
+          { "en": "Mix all trash", "vi": "Trộn tất cả rác" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The passage states cities have special collection days.", "vi": "Đoạn văn nói các thành phố có ngày thu gom đặc biệt." }
+      }
+    ]
+  },
+  {
+    "id": "p11",
+    "title": { "en": "Exercise and Health", "vi": "Tập Thể Dục Và Sức Khỏe" },
+    "text": {
+      "en": "Regular exercise improves both physical and mental health. Activities like jogging, swimming, or yoga can reduce stress. Doctors suggest at least 30 minutes of exercise most days. Staying active also lowers the risk of many diseases.",
+      "vi": "Tập thể dục thường xuyên cải thiện cả sức khỏe thể chất và tinh thần. Các hoạt động như chạy bộ, bơi lội hoặc yoga có thể giảm căng thẳng. Các bác sĩ khuyên ít nhất 30 phút tập thể dục hầu hết các ngày. Giữ cơ thể năng động cũng giảm nguy cơ nhiều bệnh."
+    },
+    "difficulty": 2,
+    "skill": "skimming",
+    "questions": [
+      {
+        "q": { "en": "How long do doctors suggest people exercise?", "vi": "Bác sĩ khuyên tập thể dục bao lâu?" },
+        "options": [
+          { "en": "5 minutes a day", "vi": "5 phút mỗi ngày" },
+          { "en": "30 minutes most days", "vi": "30 phút hầu hết các ngày" },
+          { "en": "3 hours every day", "vi": "3 giờ mỗi ngày" }
+        ],
+        "answerIndex": 1,
+        "explanation": { "en": "The passage says doctors suggest at least 30 minutes most days.", "vi": "Đoạn văn nói bác sĩ khuyên ít nhất 30 phút hầu hết các ngày." }
+      },
+      {
+        "q": { "en": "What is one benefit of exercise?", "vi": "Một lợi ích của tập thể dục là gì?" },
+        "options": [
+          { "en": "Reduces stress", "vi": "Giảm căng thẳng" },
+          { "en": "Increases disease risk", "vi": "Tăng nguy cơ bệnh" },
+          { "en": "Makes people taller", "vi": "Làm mọi người cao hơn" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The text says exercise can reduce stress.", "vi": "Đoạn văn nói tập thể dục có thể giảm căng thẳng." }
+      }
+    ]
+  },
+  {
+    "id": "p12",
+    "title": { "en": "Learning Languages", "vi": "Học Ngôn Ngữ" },
+    "text": {
+      "en": "Learning a new language opens doors to different cultures. It can improve job opportunities and travel experiences. Many people study online or attend language schools. Practice and consistency are the keys to success.",
+      "vi": "Học một ngôn ngữ mới mở ra cánh cửa đến các nền văn hóa khác nhau. Nó có thể cải thiện cơ hội việc làm và trải nghiệm du lịch. Nhiều người học trực tuyến hoặc tham gia trường ngôn ngữ. Luyện tập và kiên trì là chìa khóa thành công."
+    },
+    "difficulty": 2,
+    "skill": "skimming",
+    "questions": [
+      {
+        "q": { "en": "What does learning a language help with?", "vi": "Học ngôn ngữ giúp gì?" },
+        "options": [
+          { "en": "Job opportunities", "vi": "Cơ hội việc làm" },
+          { "en": "Cooking skills", "vi": "Kỹ năng nấu ăn" },
+          { "en": "Driving faster", "vi": "Lái xe nhanh hơn" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The text says it improves job opportunities and travel.", "vi": "Đoạn văn nói nó cải thiện cơ hội việc làm và du lịch." }
+      },
+      {
+        "q": { "en": "What is the key to success in learning languages?", "vi": "Chìa khóa thành công trong việc học ngôn ngữ là gì?" },
+        "options": [
+          { "en": "Practice and consistency", "vi": "Luyện tập và kiên trì" },
+          { "en": "Buying books", "vi": "Mua sách" },
+          { "en": "Living abroad only", "vi": "Chỉ sống ở nước ngoài" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The passage says practice and consistency are the keys.", "vi": "Đoạn văn nói luyện tập và kiên trì là chìa khóa." }
+      }
+    ]
+  },
+  {
+    "id": "p13",
+    "title": { "en": "Remote Work Challenges", "vi": "Thách Thức Làm Việc Từ Xa" },
+    "text": {
+      "en": "Remote work has become common since the pandemic. While many employees enjoy flexibility, some feel isolated from their colleagues. Communication through video calls is helpful but cannot replace in-person contact. Managers must learn to build trust without seeing their teams daily. Some workers struggle to separate work from personal life when the office is at home. Companies continue to experiment with hybrid models to find balance.",
+      "vi": "Làm việc từ xa đã trở nên phổ biến kể từ đại dịch. Trong khi nhiều nhân viên thích sự linh hoạt, một số lại cảm thấy cô lập với đồng nghiệp. Giao tiếp qua cuộc gọi video hữu ích nhưng không thể thay thế việc gặp mặt trực tiếp. Các nhà quản lý phải học cách xây dựng niềm tin mà không cần gặp nhóm hàng ngày. Một số nhân viên gặp khó khăn trong việc tách biệt công việc và đời sống cá nhân khi văn phòng ở ngay tại nhà. Các công ty tiếp tục thử nghiệm mô hình lai để tìm sự cân bằng."
+    },
+    "difficulty": 3,
+    "skill": "inference",
+    "questions": [
+      {
+        "q": { "en": "What is one downside of remote work?", "vi": "Một nhược điểm của làm việc từ xa là gì?" },
+        "options": [
+          { "en": "Feeling isolated", "vi": "Cảm thấy cô lập" },
+          { "en": "Too much travel", "vi": "Đi lại quá nhiều" },
+          { "en": "No internet", "vi": "Không có internet" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The passage states some employees feel isolated from colleagues.", "vi": "Đoạn văn nói một số nhân viên cảm thấy cô lập với đồng nghiệp." }
+      },
+      {
+        "q": { "en": "Why do companies test hybrid models?", "vi": "Tại sao các công ty thử nghiệm mô hình lai?" },
+        "options": [
+          { "en": "To reduce office rent", "vi": "Để giảm chi phí thuê văn phòng" },
+          { "en": "To find balance between home and office work", "vi": "Để tìm sự cân bằng giữa làm việc tại nhà và tại văn phòng" },
+          { "en": "To avoid hiring", "vi": "Để tránh tuyển dụng" }
+        ],
+        "answerIndex": 1,
+        "explanation": { "en": "The text says companies experiment to find balance.", "vi": "Đoạn văn nói các công ty thử nghiệm để tìm sự cân bằng." }
+      },
+      {
+        "q": { "en": "What challenge do managers face?", "vi": "Nhà quản lý gặp thách thức gì?" },
+        "options": [
+          { "en": "Building trust without daily contact", "vi": "Xây dựng niềm tin mà không gặp hàng ngày" },
+          { "en": "Finding new offices", "vi": "Tìm văn phòng mới" },
+          { "en": "Organizing more parties", "vi": "Tổ chức nhiều bữa tiệc hơn" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "Managers must learn to build trust without daily contact.", "vi": "Nhà quản lý phải học cách xây dựng niềm tin mà không cần gặp hàng ngày." }
+      }
+    ]
+  },
+  {
+    "id": "p14",
+    "title": { "en": "Climate Change and Youth", "vi": "Biến Đổi Khí Hậu Và Giới Trẻ" },
+    "text": {
+      "en": "Young people worldwide are speaking up about climate change. Many organize protests and campaigns to demand stronger action from governments. They argue that their future is at stake if global warming continues unchecked. Some youth groups promote lifestyle changes like using less plastic or cycling to school. While critics say individual actions are too small, supporters believe every change matters. The debate shows how climate change is both a political and personal issue.",
+      "vi": "Thanh niên trên toàn thế giới đang lên tiếng về biến đổi khí hậu. Nhiều người tổ chức biểu tình và chiến dịch yêu cầu chính phủ hành động mạnh mẽ hơn. Họ cho rằng tương lai của họ bị đe dọa nếu sự nóng lên toàn cầu tiếp tục không được kiểm soát. Một số nhóm thanh niên thúc đẩy thay đổi lối sống như giảm sử dụng nhựa hoặc đi xe đạp đến trường. Trong khi những người chỉ trích nói hành động cá nhân quá nhỏ, người ủng hộ tin rằng mọi thay đổi đều quan trọng. Cuộc tranh luận cho thấy biến đổi khí hậu vừa là vấn đề chính trị vừa là vấn đề cá nhân."
+    },
+    "difficulty": 3,
+    "skill": "critical thinking",
+    "questions": [
+      {
+        "q": { "en": "Why are young people protesting?", "vi": "Tại sao thanh niên biểu tình?" },
+        "options": [
+          { "en": "They want stronger government action", "vi": "Họ muốn chính phủ hành động mạnh mẽ hơn" },
+          { "en": "They want more holidays", "vi": "Họ muốn có nhiều ngày nghỉ hơn" },
+          { "en": "They want to ban bicycles", "vi": "Họ muốn cấm xe đạp" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The passage states youth demand stronger action from governments.", "vi": "Đoạn văn nói thanh niên yêu cầu chính phủ hành động mạnh mẽ hơn." }
+      },
+      {
+        "q": { "en": "What lifestyle changes are suggested?", "vi": "Những thay đổi lối sống nào được đề xuất?" },
+        "options": [
+          { "en": "Using less plastic and cycling", "vi": "Giảm sử dụng nhựa và đi xe đạp" },
+          { "en": "Buying more cars", "vi": "Mua nhiều xe hơi hơn" },
+          { "en": "Using more electricity", "vi": "Dùng nhiều điện hơn" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The text says some youth groups promote these lifestyle changes.", "vi": "Đoạn văn nói một số nhóm thanh niên thúc đẩy thay đổi này." }
+      },
+      {
+        "q": { "en": "What does the debate show about climate change?", "vi": "Cuộc tranh luận cho thấy điều gì về biến đổi khí hậu?" },
+        "options": [
+          { "en": "It is both political and personal", "vi": "Nó vừa là vấn đề chính trị vừa là vấn đề cá nhân" },
+          { "en": "It is only about weather", "vi": "Nó chỉ liên quan đến thời tiết" },
+          { "en": "It does not affect young people", "vi": "Nó không ảnh hưởng đến giới trẻ" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The last sentence states climate change is both political and personal.", "vi": "Câu cuối nói biến đổi khí hậu vừa là vấn đề chính trị vừa là vấn đề cá nhân." }
+      }
+    ]
+  },
+  {
+    "id": "p15",
+    "title": { "en": "Social Media and Mental Health", "vi": "Mạng Xã Hội Và Sức Khỏe Tâm Lý" },
+    "text": {
+      "en": "Social media connects people across the world instantly. However, studies show heavy use can increase feelings of loneliness or anxiety. Many users compare themselves to others, which may lower self-esteem. At the same time, social media provides support groups and communities. Experts suggest limiting screen time and focusing on meaningful interactions. The challenge is finding a balance between benefits and risks of online platforms.",
+      "vi": "Mạng xã hội kết nối mọi người trên toàn thế giới ngay lập tức. Tuy nhiên, các nghiên cứu cho thấy việc sử dụng nhiều có thể làm tăng cảm giác cô đơn hoặc lo lắng. Nhiều người dùng so sánh bản thân với người khác, điều này có thể làm giảm lòng tự trọng. Đồng thời, mạng xã hội cung cấp các nhóm hỗ trợ và cộng đồng. Các chuyên gia khuyên nên giới hạn thời gian sử dụng và tập trung vào tương tác có ý nghĩa. Thách thức là tìm sự cân bằng giữa lợi ích và rủi ro của các nền tảng trực tuyến."
+    },
+    "difficulty": 3,
+    "skill": "critical thinking",
+    "questions": [
+      {
+        "q": { "en": "What negative effect can social media have?", "vi": "Ảnh hưởng tiêu cực của mạng xã hội là gì?" },
+        "options": [
+          { "en": "Increase loneliness", "vi": "Tăng cảm giác cô đơn" },
+          { "en": "Improve sleep", "vi": "Cải thiện giấc ngủ" },
+          { "en": "Boost exercise", "vi": "Tăng cường tập thể dục" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The text says heavy use can increase loneliness or anxiety.", "vi": "Đoạn văn nói việc dùng nhiều có thể làm tăng cô đơn hoặc lo lắng." }
+      },
+      {
+        "q": { "en": "What do experts recommend?", "vi": "Các chuyên gia khuyên gì?" },
+        "options": [
+          { "en": "Limit screen time", "vi": "Giới hạn thời gian màn hình" },
+          { "en": "Spend more hours online", "vi": "Dành nhiều giờ hơn trực tuyến" },
+          { "en": "Follow more people", "vi": "Theo dõi nhiều người hơn" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "Experts suggest limiting screen time.", "vi": "Các chuyên gia khuyên giới hạn thời gian màn hình." }
+      },
+      {
+        "q": { "en": "What is the main challenge with social media?", "vi": "Thách thức chính của mạng xã hội là gì?" },
+        "options": [
+          { "en": "Balancing benefits and risks", "vi": "Cân bằng lợi ích và rủi ro" },
+          { "en": "Creating more platforms", "vi": "Tạo thêm nền tảng mới" },
+          { "en": "Removing all users", "vi": "Loại bỏ tất cả người dùng" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The last sentence says the challenge is finding balance.", "vi": "Câu cuối nói thách thức là tìm sự cân bằng." }
+      }
+    ]
+  },
+  {
+    "id": "p16",
+    "title": { "en": "Urban Transportation", "vi": "Giao Thông Đô Thị" },
+    "text": {
+      "en": "Cities around the world face traffic congestion daily. Public transportation like buses and trains helps reduce the number of cars on the road. However, some systems are old and overcrowded, making them less attractive to commuters. Many cities are now investing in bike lanes and electric scooters. These options are environmentally friendly but require safety regulations. The future of urban transport may combine multiple methods to create efficient, green travel.",
+      "vi": "Các thành phố trên thế giới phải đối mặt với tắc nghẽn giao thông hàng ngày. Giao thông công cộng như xe buýt và tàu giúp giảm số lượng ô tô trên đường. Tuy nhiên, một số hệ thống đã cũ và quá tải, khiến chúng kém hấp dẫn đối với người đi lại. Nhiều thành phố hiện đang đầu tư vào làn đường xe đạp và xe điện scooter. Những lựa chọn này thân thiện với môi trường nhưng cần có quy định an toàn. Tương lai của giao thông đô thị có thể kết hợp nhiều phương thức để tạo ra việc đi lại hiệu quả và xanh."
+    },
+    "difficulty": 3,
+    "skill": "inference",
+    "questions": [
+      {
+        "q": { "en": "What problem do cities face every day?", "vi": "Các thành phố gặp vấn đề gì hàng ngày?" },
+        "options": [
+          { "en": "Traffic congestion", "vi": "Tắc nghẽn giao thông" },
+          { "en": "Too many bicycles", "vi": "Quá nhiều xe đạp" },
+          { "en": "No bus stops", "vi": "Không có trạm xe buýt" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The text states that cities face traffic congestion daily.", "vi": "Đoạn văn nói các thành phố phải đối mặt với tắc nghẽn giao thông hàng ngày." }
+      },
+      {
+        "q": { "en": "Why are some commuters not attracted to public transport?", "vi": "Tại sao một số người đi lại không thích giao thông công cộng?" },
+        "options": [
+          { "en": "It is old and overcrowded", "vi": "Nó đã cũ và quá tải" },
+          { "en": "It is too fast", "vi": "Nó quá nhanh" },
+          { "en": "It is free", "vi": "Nó miễn phí" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The passage explains that some systems are old and overcrowded.", "vi": "Đoạn văn giải thích một số hệ thống đã cũ và quá tải." }
+      },
+      {
+        "q": { "en": "What may the future of urban transport include?", "vi": "Tương lai của giao thông đô thị có thể bao gồm gì?" },
+        "options": [
+          { "en": "Multiple green methods combined", "vi": "Kết hợp nhiều phương thức xanh" },
+          { "en": "Only private cars", "vi": "Chỉ ô tô cá nhân" },
+          { "en": "No regulations", "vi": "Không có quy định" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The last sentence says the future may combine multiple methods for green travel.", "vi": "Câu cuối nói tương lai có thể kết hợp nhiều phương thức để đi lại xanh." }
+      }
+    ]
+  },
+  {
+    "id": "p17",
+    "title": { "en": "Renewable Energy Growth", "vi": "Sự Phát Triển Của Năng Lượng Tái Tạo" },
+    "text": {
+      "en": "Renewable energy sources like solar and wind are growing rapidly. Governments provide subsidies to encourage clean energy projects. Critics argue renewable sources are not always reliable, as the sun and wind are not constant. Engineers are developing better storage batteries to solve this problem. Businesses see opportunities in green energy as demand rises. Transitioning away from fossil fuels is complex but seen as essential for the planet’s future.",
+      "vi": "Các nguồn năng lượng tái tạo như năng lượng mặt trời và gió đang phát triển nhanh chóng. Chính phủ cung cấp trợ cấp để khuyến khích các dự án năng lượng sạch. Những người chỉ trích cho rằng nguồn năng lượng tái tạo không phải lúc nào cũng đáng tin cậy, vì mặt trời và gió không liên tục. Các kỹ sư đang phát triển pin lưu trữ tốt hơn để giải quyết vấn đề này. Doanh nghiệp thấy cơ hội trong năng lượng xanh khi nhu cầu tăng. Việc chuyển đổi khỏi nhiên liệu hóa thạch rất phức tạp nhưng được xem là cần thiết cho tương lai của hành tinh."
+    },
+    "difficulty": 3,
+    "skill": "critical thinking",
+    "questions": [
+      {
+        "q": { "en": "Why do governments provide subsidies?", "vi": "Tại sao chính phủ cung cấp trợ cấp?" },
+        "options": [
+          { "en": "To encourage clean energy projects", "vi": "Để khuyến khích các dự án năng lượng sạch" },
+          { "en": "To reduce fuel prices", "vi": "Để giảm giá nhiên liệu" },
+          { "en": "To stop engineers from working", "vi": "Để ngăn kỹ sư làm việc" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The passage says subsidies are given to encourage clean energy.", "vi": "Đoạn văn nói trợ cấp được đưa ra để khuyến khích năng lượng sạch." }
+      },
+      {
+        "q": { "en": "What problem do critics mention?", "vi": "Những người chỉ trích đề cập đến vấn đề gì?" },
+        "options": [
+          { "en": "Renewables are not constant", "vi": "Năng lượng tái tạo không liên tục" },
+          { "en": "Too many subsidies", "vi": "Quá nhiều trợ cấp" },
+          { "en": "No business interest", "vi": "Không có doanh nghiệp quan tâm" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The text says renewables are not always reliable since sun and wind are not constant.", "vi": "Đoạn văn nói năng lượng tái tạo không phải lúc nào cũng đáng tin cậy." }
+      },
+      {
+        "q": { "en": "What solution are engineers working on?", "vi": "Các kỹ sư đang làm việc để giải quyết vấn đề gì?" },
+        "options": [
+          { "en": "Better storage batteries", "vi": "Pin lưu trữ tốt hơn" },
+          { "en": "Cheaper fuels", "vi": "Nhiên liệu rẻ hơn" },
+          { "en": "More solar panels", "vi": "Nhiều tấm pin mặt trời hơn" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The passage says engineers are developing better batteries.", "vi": "Đoạn văn nói các kỹ sư đang phát triển pin tốt hơn." }
+      }
+    ]
+  },
+  {
+    "id": "p18",
+    "title": { "en": "The Gig Economy", "vi": "Nền Kinh Tế Tự Do" },
+    "text": {
+      "en": "The gig economy allows people to work temporary jobs, often through apps. Drivers, delivery workers, and freelancers can choose when to work. This flexibility is attractive but comes with instability. Workers often lack benefits like health insurance or paid leave. Companies save money by hiring gig workers instead of full-time staff. Society debates whether stronger labor protections are needed in this new work model.",
+      "vi": "Nền kinh tế tự do cho phép mọi người làm công việc tạm thời, thường qua ứng dụng. Tài xế, nhân viên giao hàng và freelancer có thể chọn thời gian làm việc. Sự linh hoạt này hấp dẫn nhưng đi kèm sự bất ổn. Người lao động thường thiếu các phúc lợi như bảo hiểm y tế hoặc nghỉ phép có lương. Các công ty tiết kiệm tiền bằng cách thuê lao động tự do thay vì nhân viên chính thức. Xã hội vẫn tranh luận liệu có cần bảo vệ lao động mạnh mẽ hơn trong mô hình mới này."
+    },
+    "difficulty": 3,
+    "skill": "inference",
+    "questions": [
+      {
+        "q": { "en": "Why is gig work attractive?", "vi": "Tại sao công việc tự do hấp dẫn?" },
+        "options": [
+          { "en": "It offers flexibility", "vi": "Nó mang lại sự linh hoạt" },
+          { "en": "It pays benefits", "vi": "Nó có nhiều phúc lợi" },
+          { "en": "It guarantees stability", "vi": "Nó đảm bảo sự ổn định" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The text says gig work offers flexibility.", "vi": "Đoạn văn nói công việc tự do mang lại sự linh hoạt." }
+      },
+      {
+        "q": { "en": "What do gig workers often lack?", "vi": "Người lao động tự do thường thiếu gì?" },
+        "options": [
+          { "en": "Health insurance and paid leave", "vi": "Bảo hiểm y tế và nghỉ phép có lương" },
+          { "en": "Flexibility", "vi": "Sự linh hoạt" },
+          { "en": "Job postings", "vi": "Cơ hội việc làm" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The passage says they often lack benefits like health insurance or paid leave.", "vi": "Đoạn văn nói họ thường thiếu phúc lợi như bảo hiểm y tế hoặc nghỉ có lương." }
+      },
+      {
+        "q": { "en": "Why do companies hire gig workers?", "vi": "Tại sao các công ty thuê lao động tự do?" },
+        "options": [
+          { "en": "To save money", "vi": "Để tiết kiệm tiền" },
+          { "en": "To increase benefits", "vi": "Để tăng phúc lợi" },
+          { "en": "To reduce flexibility", "vi": "Để giảm sự linh hoạt" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The text says companies save money by hiring gig workers.", "vi": "Đoạn văn nói công ty tiết kiệm tiền bằng cách thuê lao động tự do." }
+      }
+    ]
+  },
+  {
+    "id": "p19",
+    "title": { "en": "Online Learning", "vi": "Học Trực Tuyến" },
+    "text": {
+      "en": "Online learning platforms allow students to access courses from anywhere. Some enjoy the flexibility, while others miss classroom interaction. Teachers must adapt lessons to keep students engaged on screens. Not all students have reliable internet, which creates inequality. Supporters believe online learning expands opportunities for millions. Critics argue it cannot fully replace face-to-face education but can complement it.",
+      "vi": "Các nền tảng học trực tuyến cho phép học sinh truy cập khóa học từ bất cứ đâu. Một số thích sự linh hoạt, trong khi những người khác nhớ tương tác trong lớp học. Giáo viên phải điều chỉnh bài học để giữ học sinh hứng thú trên màn hình. Không phải học sinh nào cũng có internet ổn định, điều này gây bất bình đẳng. Người ủng hộ tin học trực tuyến mở rộng cơ hội cho hàng triệu người. Những người chỉ trích cho rằng nó không thể thay thế hoàn toàn việc học trực tiếp nhưng có thể bổ sung."
+    },
+    "difficulty": 3,
+    "skill": "critical thinking",
+    "questions": [
+      {
+        "q": { "en": "What is one advantage of online learning?", "vi": "Một lợi ích của học trực tuyến là gì?" },
+        "options": [
+          { "en": "Flexibility", "vi": "Sự linh hoạt" },
+          { "en": "More classroom interaction", "vi": "Nhiều tương tác trong lớp học" },
+          { "en": "No need for internet", "vi": "Không cần internet" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The passage says some enjoy the flexibility.", "vi": "Đoạn văn nói một số người thích sự linh hoạt." }
+      },
+      {
+        "q": { "en": "What challenge do teachers face?", "vi": "Giáo viên đối mặt với thách thức gì?" },
+        "options": [
+          { "en": "Keeping students engaged on screens", "vi": "Giữ học sinh hứng thú trên màn hình" },
+          { "en": "Having too many classrooms", "vi": "Có quá nhiều lớp học" },
+          { "en": "No access to computers", "vi": "Không có máy tính" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The text says teachers must adapt lessons to keep students engaged on screens.", "vi": "Đoạn văn nói giáo viên phải điều chỉnh bài học để giữ học sinh hứng thú trên màn hình." }
+      },
+      {
+        "q": { "en": "What is the critics' main argument?", "vi": "Lập luận chính của những người chỉ trích là gì?" },
+        "options": [
+          { "en": "It cannot fully replace face-to-face education", "vi": "Nó không thể thay thế hoàn toàn giáo dục trực tiếp" },
+          { "en": "It is better than classroom learning", "vi": "Nó tốt hơn học tại lớp" },
+          { "en": "It has no educational value", "vi": "Nó không có giá trị giáo dục" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "Critics argue it cannot fully replace traditional learning.", "vi": "Những người chỉ trích cho rằng nó không thể thay thế hoàn toàn học trực tiếp." }
+      }
+    ]
+  },
+  {
+    "id": "p20",
+    "title": { "en": "Artificial Intelligence in Daily Life", "vi": "Trí Tuệ Nhân Tạo Trong Đời Sống Hằng Ngày" },
+    "text": {
+      "en": "Artificial Intelligence (AI) is present in many daily activities. Voice assistants answer questions, while recommendation systems suggest movies and products. In workplaces, AI helps analyze data and predict trends. While AI saves time, some fear it could replace human jobs. Ethical debates question how far AI should be allowed to go. Supporters argue AI should assist, not replace, human decision-making.",
+      "vi": "Trí tuệ nhân tạo (AI) có mặt trong nhiều hoạt động hàng ngày. Trợ lý ảo trả lời câu hỏi, trong khi hệ thống gợi ý đề xuất phim và sản phẩm. Trong công việc, AI giúp phân tích dữ liệu và dự đoán xu hướng. Trong khi AI giúp tiết kiệm thời gian, một số người lo ngại nó có thể thay thế việc làm của con người. Những cuộc tranh luận đạo đức đặt câu hỏi giới hạn của AI nên đến đâu. Người ủng hộ cho rằng AI nên hỗ trợ, không nên thay thế, quyết định của con người."
+    },
+    "difficulty": 3,
+    "skill": "inference",
+    "questions": [
+      {
+        "q": { "en": "Where can we find AI in daily life?", "vi": "AI xuất hiện ở đâu trong đời sống hàng ngày?" },
+        "options": [
+          { "en": "Voice assistants and recommendations", "vi": "Trợ lý ảo và gợi ý" },
+          { "en": "Cooking dinner", "vi": "Nấu ăn tối" },
+          { "en": "Playing sports", "vi": "Chơi thể thao" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The passage mentions assistants and recommendation systems.", "vi": "Đoạn văn đề cập trợ lý ảo và hệ thống gợi ý." }
+      },
+      {
+        "q": { "en": "What concern do some people have?", "vi": "Một số người có mối lo ngại gì?" },
+        "options": [
+          { "en": "AI could replace jobs", "vi": "AI có thể thay thế việc làm" },
+          { "en": "AI makes everything slower", "vi": "AI làm mọi thứ chậm lại" },
+          { "en": "AI reduces entertainment", "vi": "AI giảm giải trí" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "The text says some fear AI could replace jobs.", "vi": "Đoạn văn nói một số người lo AI có thể thay thế việc làm." }
+      },
+      {
+        "q": { "en": "What do supporters argue about AI?", "vi": "Người ủng hộ nói gì về AI?" },
+        "options": [
+          { "en": "It should assist humans", "vi": "Nó nên hỗ trợ con người" },
+          { "en": "It should replace all workers", "vi": "Nó nên thay thế tất cả người lao động" },
+          { "en": "It should be banned", "vi": "Nó nên bị cấm" }
+        ],
+        "answerIndex": 0,
+        "explanation": { "en": "Supporters argue AI should assist, not replace, human decision-making.", "vi": "Người ủng hộ cho rằng AI nên hỗ trợ, không nên thay thế, quyết định của con người." }
+      }
+    ]
+  }
+]

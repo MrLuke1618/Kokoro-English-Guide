@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>My Portfolio - Magical English Guide</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+        <style>
+            body {
+                font-family: "Quicksand", sans-serif;
+                margin: 0;
+                padding: 0;
+                background: #0d0d0d url("images/bg-my-portfolio.jpg") center/cover fixed;
+                color: #f0f0f0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+            
+            .love-text {
+                color: #ffd700;
+                font-weight: bold;
+                animation: glowPulse 3s infinite;
+            }
+            @keyframes glowPulse {
+                0%,
+                100% {
+                    text-shadow: 0 0 6px #ffd700;
+                }
+                50% {
+                    text-shadow: 0 0 12px #ffd700;
+                }
+            }
+            @keyframes flagWave {
+                0% {
+                    transform: rotate(0deg) translateY(0px);
+                }
+                25% {
+                    transform: rotate(1deg) translateY(-1px);
+                }
+                50% {
+                    transform: rotate(0deg) translateY(0px);
+                }
+                75% {
+                    transform: rotate(-1deg) translateY(1px);
+                }
+                100% {
+                    transform: rotate(0deg) translateY(0px);
+                }
+            }
+
+            /* HEADER */
+            .main-header {
+                text-align: center;
+                padding: 2rem 1rem;
+            }
+            .main-header h1 {
+                font-size: 3rem;
+                color: #fff;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8); /* Added text shadow for outline effect */
+            }
+
+            /* PROJECT CARDS */
+            .card-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+                max-width: 1000px;
+                margin: auto;
+            }
+            .card {
+                border-radius: 12px;
+                overflow: hidden;
+                background: rgba(0, 0, 0, 0.6);
+                cursor: pointer;
+                transition: transform 0.3s ease, border-color 0.3s ease;
+                border: 2px solid transparent;
+                border-radius: 12px;
+            }
+            .card:hover {
+                transform: scale(1.03);
+                border-color: #ffd700;
+                box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+            }
+
+            .card:hover .card-desc {
+                display: block;
+            }
+
+            .card img {
+                width: 100%;
+                height: 250px;
+                object-fit: cover;
+            }
+            .card-title {
+                text-align: center;
+                padding: 1rem;
+                font-weight: bold;
+                color: #ffd700;
+                background: rgba(0, 0, 0, 0.7);
+            }
+            /* Fix project descriptions: hidden until hover */
+            .card-desc {
+                display: none;
+                margin-top: 0.8rem;
+                color: #f0f0f0;
+                text-align: center;
+                font-size: 0.95rem;
+            }
+
+            /* WORK EXPERIENCE */
+            .timeline {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+                max-width: 800px;
+                margin: 2rem auto;
+            }
+            .work-card {
+                background: rgba(0, 0, 0, 0.6);
+                border-radius: 12px;
+                padding: 1.2rem;
+                border: 2px solid transparent;
+                transition: transform 0.3s ease, border-color 0.3s ease;
+                max-width: 600px;
+                text-align: center;
+            }
+            .work-card:hover {
+                transform: translateY(-5px);
+                border-color: #ffd700;
+            }
+            .work-card h3 {
+                color: #ffd700;
+                margin-bottom: 0.5rem;
+            }
+
+            /* SKILLS */
+            .skills-container {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1rem;
+                max-width: 900px;
+                margin: 3rem auto;
+                text-align: center;
+            }
+            .skill-badge {
+                background: rgba(0, 0, 0, 0.6);
+                border: 2px solid #ffd700;
+                border-radius: 8px;
+                padding: 0.6rem;
+                color: #ffd700;
+                font-weight: bold;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .skill-badge:hover {
+                transform: scale(1.08);
+                box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+            }
+
+            /* FOOTER */
+            footer {
+                text-align: center;
+                padding: 1rem;
+                background: rgba(0, 0, 0, 0.6);
+                margin-top: auto;
+                color: #ccc;
+            }
+            footer a {
+                color: #ffd700;
+                text-decoration: none;
+            }
+            footer a:hover {
+                text-decoration: underline;
+            }
+			
+			.home-button {
+				position: absolute;
+				top: 20px;
+				right: 30px;
+				background-color: #ffd700;
+				color: #000;
+				font-weight: bold;
+				font-size: 1.2rem;
+				padding: 12px 24px;
+				border-radius: 8px;
+				text-decoration: none;
+				box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+				transition: background-color 0.3s ease, transform 0.2s ease;
+				z-index: 2000; /* ensures it stays on top */
+			}
+
+			.home-button:hover {
+				background-color: #ffcc00;
+				transform: scale(1.05);
+			}
+        </style>
+    </head>
+    <body>
+        <!-- Hero Section -->
+		<a href="index.html" class="home-button"><i class="fas fa-home"></i>  Home</a>
+
+        <!-- HEADER -->
+        <header class="main-header">
+            <h1>My Portfolio</h1>
+        </header>
+
+        <!-- PROJECTS -->
+        <section>
+            <h2 style="text-align: center; color: #fff;">DCU Projects</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <a href="https://mrluke1618.github.io/Major-Project-WebGL" target="_blank">
+                        <img src="images/project1.jpg" alt="Major Project" />
+                        <div class="card-title">WebGL Short Film</div>
+                    </a>
+                    <div class="card-desc">Unity dev + project manager, combining film assets into an interactive app.</div>
+                </div>
+                <div class="card">
+                    <a href="https://www.youtube.com/watch?v=M3MkM_OE3Oc" target="_blank">
+                        <img src="images/project2.jpg" alt="The Post" />
+                        <div class="card-title">The Post App – Unity 6</div>
+                    </a>
+                    <div class="card-desc">Acted as Blindman & Unity dev for interactive storytelling app.</div>
+                </div>
+                <div class="card">
+                    <a href="https://www.tiktok.com/@hoangcao2704/video/7480205819913473298" target="_blank">
+                        <img src="images/project3.jpg" alt="Pawsitive Nutrition" />
+                        <div class="card-title">PAWSITIVE NUTRITION</div>
+                    </a>
+                    <div class="card-desc">Led design for a meal prep app for animals in Figma.</div>
+                </div>
+                <div class="card">
+                    <a href="https://www.tiktok.com/@hoangcao2704/video/7468458115822849297" target="_blank">
+                        <img src="images/project4.jpg" alt="Emerging Media Praxis" />
+                        <div class="card-title">Emerging Media Praxis</div>
+                    </a>
+                    <div class="card-desc">Demonstrated Uses & Gratification Theory via media and games.</div>
+                </div>
+                <div class="card">
+                    <a href="https://minhhoangcaodcu.wordpress.com/2024/12/05/stories-of-the-liberties" target="_blank">
+                        <img src="images/project5.jpg" alt="Photography Project" />
+                        <div class="card-title">Stories of The Liberties</div>
+                    </a>
+                    <div class="card-desc">Photographic + written project exploring Dublin’s Liberties.</div>
+                </div>
+                <div class="card">
+                    <a href="https://drive.google.com/drive/folders/1ongFDTY1WamiKPnmdiLkW2Q-zz_6jQuv" target="_blank">
+                        <img src="images/project6.jpg" alt="Visual Design Portfolio" />
+                        <div class="card-title">Visual Design Portfolio</div>
+                    </a>
+                    <div class="card-desc">Explored drawing and Illustrator for visual design basics.</div>
+                </div>
+                <div class="card">
+                    <a href="https://drive.google.com/file/d/1Q2hUgetAZfBgNaouebMADcgBQ1yY1_wD/view?usp=sharing" target="_blank">
+                        <img src="images/project7.jpg" alt="Screenwriting" />
+                        <div class="card-title">Screenwriting - The Stillness Before The Storm</div>
+                    </a>
+                    <div class="card-desc">A romance mystery script exploring hidden family pasts.</div>
+                </div>
+                <div class="card">
+                    <a href="https://www.youtube.com/watch?v=1ORN8TQsVck" target="_blank">
+                        <img src="images/project8.jpg" alt="The Post Short Film" />
+                        <div class="card-title">The Post – Short Films</div>
+                    </a>
+                    <div class="card-desc">Acted as Blindman in two short films exploring media storytelling.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORK EXPERIENCE -->
+        <section style="margin-top: 4rem;">
+            <h2 style="color: #fff; text-align: center; margin-bottom: 1.5rem;">Work Experience</h2>
+            <div class="timeline">
+                <div class="work-card">
+                    <h3>Video Editor / News Editor – TB Group (Jul 2023 – Jan 2024)</h3>
+                    <p>Edited 400+ articles, boosted clarity, and supported team strategies.</p>
+                </div>
+                <div class="work-card">
+                    <h3>News Editor – Cryptoday (Jun 2022 – May 2023)</h3>
+                    <p>Authored 500+ crypto/tech articles, built Canva guides, interviewed leaders.</p>
+                </div>
+                <div class="work-card">
+                    <h3>Video Editor – ECI Holdings (Feb 2022 – Apr 2022)</h3>
+                    <p>Directed 52 crypto tutorial videos, ensuring clarity and engagement.</p>
+                </div>
+                <div class="work-card">
+                    <h3>Video Editor – Lotus Media (Oct 2018 – Jan 2022)</h3>
+                    <p>Grew YouTube channel from 1K → 72K subs, managed multiple video series.</p>
+                </div>
+                <div class="work-card">
+                    <h3>Video Editor – Pinetree Securities (Dec 2020 – Apr 2021)</h3>
+                    <p>Enhanced video quality with effects, subtitles, and color grading.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section>
+            <h2 style="text-align: center; color: #fff;">Skills & Achievements</h2>
+            <div class="skills-container">
+                <span class="skill-badge"><i class="fa-solid fa-video"></i> Premiere Pro</span>
+                <span class="skill-badge"><i class="fa-solid fa-pen-nib"></i> Illustrator</span>
+                <span class="skill-badge"><i class="fa-solid fa-image"></i> Photoshop</span>
+                <span class="skill-badge"><i class="fa-solid fa-scissors"></i> CapCut</span>
+                <span class="skill-badge"><i class="fa-solid fa-palette"></i> Canva</span>
+                <span class="skill-badge"><i class="fa-brands fa-figma"></i> Figma</span>
+                <span class="skill-badge"><i class="fa-brands fa-unity"></i> Unity 6</span>
+                <span class="skill-badge"><i class="fa-solid fa-code"></i> VS Code</span>
+                <span class="skill-badge"><i class="fa-brands fa-css3-alt"></i> CSS & HTML5</span>
+                <span class="skill-badge"><i class="fa-brands fa-github"></i> GitHub</span>
+                <span class="skill-badge"><i class="fa-solid fa-mobile-screen"></i> App Dev</span>
+                <span class="skill-badge"><i class="fa-solid fa-film"></i> Video Editing</span>
+                <span class="skill-badge"><i class="fa-solid fa-language"></i> Translation</span>
+                <span class="skill-badge"><i class="fa-solid fa-users"></i> Team Leadership</span>
+                <a href="https://drive.google.com/file/d/11RWK0L2g-zs440j-dh8ig5RMIpG0KIWY/view?usp=sharing" target="_blank" class="skill-badge"><i class="fa-solid fa-book"></i> IELTS 7.5</a>
+                <a href="https://drive.google.com/file/d/1vT5oUbCPYPcBTH50dfzlVG-sl9FPvUcV/view?usp=sharing" target="_blank" class="skill-badge"><i class="fa-solid fa-book-open"></i> TOEIC 960</a>
+            </div>
+        </section>
+
+        <script>
+            // Fade-in timeline items
+            const items = document.querySelectorAll(".timeline-item");
+            const revealOnScroll = () => {
+                items.forEach((item) => {
+                    const rect = item.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 100) {
+                        item.classList.add("visible");
+                    }
+                });
+            };
+            window.addEventListener("scroll", revealOnScroll);
+            revealOnScroll();
+        </script>
+
+        <!-- Footer -->
+        <footer class="footer-bg">
+            <div class="footer-content">
+                <div class="social-icons">
+                    <a href="https://www.youtube.com/@luke1618gamer" target="_blank" aria-label="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@hoangcao2704" target="_blank" aria-label="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/hoangminhcao" target="_blank" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+                <div id="quote-container" class="quote-container">
+                    <p id="quote-text"></p>
+                </div>
+                <p class="copyright-text">&copy; 2025 MrLuke1618. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <style>
+            /* New outer container for the full-width background */
+            .footer-bg {
+                width: 100%;
+                padding: 1.2rem 0.5; /* Reduced vertical padding for a smaller height */
+                margin-top: 0rem;
+                background-color: rgba(0, 0, 0, 0.6);
+                border-radius: 0px;
+                color: #e2e8f0;
+                font-weight: 600;
+                z-index: 2;
+            }
+            /* Inner container for the content with padding from the edges */
+            .footer-content {
+                max-width: 2000px; /* Limits the content width on very large screens */
+                margin: 0 auto; /* Centers the content */
+                padding: 10px 50px; /* Creates space from the browser edges */
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                text-align: center;
+                gap: 1.5rem;
+                font-size: 1.5rem;
+            }
+            /* Social media icons section */
+            .social-icons {
+                display: flex;
+                gap: 2rem;
+                align-items: center;
+                justify-content: flex-start;
+                flex: 1;
+            }
+            .social-icons a {
+                color: #fff;
+                font-size: 1.5rem;
+                transition: transform 0.3s ease, color 0.3s ease;
+            }
+            /* Hover effect for social icons */
+            .social-icons a:hover {
+                transform: scale(1.5);
+                color: #ffd700;
+            }
+            /* Quote display section */
+            .quote-container {
+                width: 30%;
+                text-align: center; /* Centered the quotes */
+                font-style: italic;
+                transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+                opacity: 1;
+                transform: translateY(0);
+                min-width: 250px;
+            }
+            /* Fade-out effect for quotes */
+            .quote-container.fade-out {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            /* Quote text styling */
+            .quote-container p {
+                font-size: 1.2rem;
+                line-height: 1.2;
+                word-wrap: break-word;
+            }
+            /* Copyright text styling */
+            .copyright-text {
+                font-size: 1.1rem;
+                flex: 1;
+                text-align: right; /* Aligned copyright text to the right */
+            }
+        </style>
+
+        <script>
+            // Quote data - an array of short, catchy quotes
+            const quotes = [
+                "I’m not lazy, I’m in energy-saving mode.",
+                "Life is short. Smile while you still have teeth.",
+                "Let your defiance change the world.",
+                "The expert was once a beginner.",
+                "You're amazing. Remember that.",
+                "Believe you can, and you're halfway there.",
+                "A little progress each day adds up.",
+                "The road to success is under construction.",
+                "What you do today can improve tomorrow.",
+                "Every moment is a fresh beginning.",
+                "You are capable of amazing things.",
+                "Your only limit is you.",
+                "Stay patient and trust the journey.",
+                "My heart led me right to the couch.",
+                "The sun will rise and we will try.",
+                "Let your smile change the world.",
+                "Change your ending.",
+                "What you do today matters.",
+                "It's not a bug, it's a feature.",
+                "If you can’t convince them, confuse them.",
+                "Life is like a box of chocolates.",
+                "What we think, we become.",
+            ];
+            let lastQuoteIndex = -1;
+            const quoteTextElement = document.getElementById("quote-text");
+            const quoteContainer = document.getElementById("quote-container");
+
+            // Function to get a new random quote index that is not the same as the previous one
+            function getRandomQuoteIndex() {
+                let newIndex;
+                do {
+                    newIndex = Math.floor(Math.random() * quotes.length);
+                } while (newIndex === lastQuoteIndex);
+                lastQuoteIndex = newIndex;
+                return newIndex;
+            }
+
+            // Function to update the quote with a fade-in and fade-out animation
+            function updateQuote() {
+                // Start fade-out animation
+                quoteContainer.classList.add("fade-out");
+
+                // Wait for the fade-out to complete before changing the text
+                setTimeout(() => {
+                    const newIndex = getRandomQuoteIndex();
+                    quoteTextElement.textContent = quotes[newIndex];
+
+                    // Start fade-in animation
+                    quoteContainer.classList.remove("fade-out");
+                }, 500); // This duration matches the CSS transition time
+            }
+
+            // Initial quote display and starting the rotation
+            document.addEventListener("DOMContentLoaded", () => {
+                if (quoteTextElement) {
+                    // Display the first random quote immediately
+                    updateQuote();
+                    // Set up an interval to update the quote every 4 seconds
+                    setInterval(updateQuote, 4000);
+                }
+            });
+        </script>
+    </body>
+</html>

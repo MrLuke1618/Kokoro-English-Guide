@@ -1,0 +1,2716 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Magical English Guide - Sentence Building</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Sacramento&display=swap" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+        <style>
+            body {
+                font-family: "Quicksand", sans-serif;
+                margin: 0;
+                padding: 0;
+                background-color: #0d0d0d;
+                color: #f0f0f0;
+                line-height: 1.6;
+                background-image: url("images/bg-game-6-sentences-building.jpg");
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+                overflow-x: hidden;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .overlay {
+                background: rgba(0, 0, 0, 0);
+                min-height: 100vh;
+                padding: 1rem;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .game-container {
+                max-width: 900px;
+                width: 100%;
+                background: rgba(20, 20, 20, 0.9);
+                padding: 2rem;
+                border-radius: 12px;
+                box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+                margin-bottom: 1rem;
+                position: relative;
+            }
+
+            .home-button {
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+                background: #444;
+                color: #ffd700;
+                border: 2px solid #ffd700;
+                padding: 0.5rem 1rem;
+                border-radius: 6px;
+                cursor: pointer;
+                transition: background-color 0.3s ease;
+                font-weight: bold;
+                text-decoration: none;
+                display: inline-block;
+            }
+
+            .home-button:hover {
+                background: #ffd700;
+                color: #000;
+            }
+
+            h1 {
+                color: #ffd700;
+                margin-top: 0;
+                font-family: "Roboto", bold;
+                text-align: center;
+                margin-right: 0px; /* Space for home button */
+            }
+
+            .sentence-area {
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 8px;
+                padding: 1.5rem;
+                min-height: 100px;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .word-bank {
+                margin-top: 1.5rem;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                justify-content: center;
+                min-height: 60px;
+            }
+
+            .word {
+                background: #444;
+                color: #ffd700;
+                border: 1px solid #ffd700;
+                padding: 0.75rem 1rem;
+                border-radius: 6px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .word:hover {
+                background: #ffd700;
+                color: #000;
+            }
+
+            .word.selected {
+                background: #ffd700;
+                color: #000;
+            }
+
+            .word.blank {
+                background: rgba(255, 215, 0, 0.2);
+                border: 2px dashed #ffd700;
+                cursor: pointer;
+                min-width: 100px;
+            }
+
+            .word.static {
+                background: transparent;
+                border: none;
+                cursor: default;
+            }
+
+            .word.static:hover {
+                background: transparent;
+                color: #ffd700;
+            }
+
+            .word.draggable {
+                cursor: grab;
+            }
+
+            .word.draggable:active {
+                cursor: grabbing;
+            }
+
+            .btn-row {
+                display: flex;
+                justify-content: center;
+                margin-top: 1.5rem;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .btn {
+                background: #444;
+                color: #ffd700;
+                border: 1px solid #ffd700;
+                padding: 0.75rem 1.5rem;
+                border-radius: 6px;
+                cursor: pointer;
+                transition: background-color 0.3s ease;
+                font-weight: bold;
+            }
+
+            .btn:hover {
+                background: #ffd700;
+                color: #000;
+            }
+
+            .navigation-buttons {
+                display: flex;
+                justify-content: center;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+
+            .nav-btn {
+                background: #333;
+                color: #ffd700;
+                border: 1px solid #ffd700;
+                padding: 0.5rem 1rem;
+                border-radius: 6px;
+                cursor: pointer;
+                font-weight: bold;
+            }
+
+            .nav-btn:hover {
+                background: #ffd700;
+                color: #000;
+            }
+
+            .info-text {
+                text-align: center;
+                margin-top: 0.5rem;
+                font-size: 0.9rem;
+                color: #aaa;
+                font-style: italic;
+            }
+
+            .feedback-box {
+                margin-top: 1.5rem;
+                padding: 1rem;
+                border-radius: 8px;
+                text-align: center;
+                font-weight: bold;
+            }
+
+            .feedback-box.correct {
+                background-color: rgba(0, 255, 0, 0.2);
+                color: #00ff00;
+                border: 1px solid #00ff00;
+            }
+
+            .feedback-box.incorrect {
+                background-color: rgba(255, 0, 0, 0.2);
+                color: #ff0000;
+                border: 1px solid #ff0000;
+            }
+
+            .reorder-area {
+                min-height: 120px;
+                border: 2px dashed #ffd700;
+            }
+
+            .controls-container {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 1rem;
+                margin: 1.5rem auto;
+                max-width: 900px;
+                padding: 0 1rem;
+                flex-wrap: wrap;
+            }
+
+            .control-group {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .controls-container select {
+                padding: 0.5rem;
+                border-radius: 6px;
+                background: #333;
+                color: #fff;
+                border: 1px solid #ffd700;
+                min-width: 150px;
+            }
+
+            .controls-container label {
+                margin-right: 0.5rem;
+                color: #ffd700;
+                display: block;
+                margin-bottom: 0.25rem;
+                font-weight: bold;
+            }
+
+            .grammar-focus-header {
+                text-align: center;
+                margin-bottom: 1rem;
+            }
+
+            .grammar-focus-header h3 {
+                color: #ffd700;
+                margin: 0;
+            }
+
+            .grammar-explanation {
+                margin-top: 1rem;
+                padding: 1rem;
+                background: rgba(255, 215, 0, 0.1);
+                border-radius: 8px;
+                border-left: 4px solid #ffd700;
+            }
+
+            .challenge-stats {
+                display: flex;
+                justify-content: space-around;
+                margin-bottom: 1rem;
+            }
+
+            .challenge-stat {
+                text-align: center;
+            }
+
+            .challenge-stat-value {
+                font-size: 1.5rem;
+                font-weight: bold;
+                color: #ffd700;
+            }
+
+            /* Debug Console Styles */
+            .debug-container {
+                max-width: 900px;
+                width: 100%;
+                background: rgba(20, 20, 20, 0.9);
+                border-radius: 12px;
+                box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+                overflow: hidden;
+            }
+
+            .debug-header {
+                background: rgba(0, 0, 0, 0.7);
+                padding: 0.5rem 1rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                cursor: pointer;
+                border-bottom: 1px solid #333;
+            }
+
+            .debug-header h3 {
+                margin: 0;
+                color: #ffd700;
+                font-size: 1rem;
+            }
+
+            .debug-controls {
+                display: flex;
+                gap: 0.5rem;
+            }
+
+            .debug-btn {
+                background: #333;
+                color: #ffd700;
+                border: 1px solid #ffd700;
+                padding: 0.25rem 0.5rem;
+                border-radius: 4px;
+                cursor: pointer;
+                font-size: 0.8rem;
+            }
+
+            .debug-btn:hover {
+                background: #ffd700;
+                color: #000;
+            }
+
+            .debug-content {
+                padding: 1rem;
+                font-family: monospace;
+                font-size: 0.9rem;
+                max-height: 200px;
+                overflow-y: auto;
+                background: rgba(10, 10, 10, 0.9);
+                color: #f0f0f0;
+            }
+
+            .debug-log {
+                margin: 0.5rem 0;
+                padding: 0.5rem;
+                border-left: 3px solid #444;
+            }
+
+            .debug-log.error {
+                border-left-color: #ff4444;
+                color: #ff8888;
+            }
+
+            .debug-log.success {
+                border-left-color: #44ff44;
+                color: #88ff88;
+            }
+
+            .debug-log.warning {
+                border-left-color: #ffcc44;
+                color: #ffdd88;
+            }
+
+            .debug-log.info {
+                border-left-color: #4444ff;
+                color: #8888ff;
+            }
+
+            .debug-status {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .status-indicator {
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                display: inline-block;
+            }
+
+            .status-online {
+                background-color: #4caf50;
+            }
+
+            .status-offline {
+                background-color: #f44336;
+            }
+
+            .status-loading {
+                background-color: #ffc107;
+            }
+
+            .hint {
+                color: #ffd700;
+                font-style: italic;
+                margin-top: 10px;
+                padding: 8px;
+                background: rgba(255, 215, 0, 0.1);
+                border-radius: 4px;
+                border-left: 3px solid #ffd700;
+            }
+
+            .feedback-box .explanation {
+                color: #aaa;
+                font-style: italic;
+                margin-top: 10px;
+                padding: 8px;
+                background: rgba(170, 170, 170, 0.1);
+                border-radius: 4px;
+                border-left: 3px solid #aaa;
+            }
+
+            /* Progress Bar Styles */
+            .progress-container {
+                width: 100%;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 10px;
+                margin: 1rem 0;
+                overflow: hidden;
+            }
+
+            .progress-bar {
+                height: 20px;
+                background: linear-gradient(90deg, #ffd700, #ff9d00);
+                border-radius: 10px;
+                transition: width 0.5s ease;
+                position: relative;
+            }
+
+            .progress-text {
+                position: absolute;
+                right: 10px;
+                top: 0;
+                color: #000;
+                font-weight: bold;
+                text-shadow: 0 0 2px rgba(255, 255, 255, 0.8);
+            }
+
+            /* Stats Panel Styles */
+            .stats-panel {
+                display: flex;
+                justify-content: space-around;
+                margin: 1rem 0;
+                padding: 1rem;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 8px;
+                border: 1px solid #333;
+            }
+
+            .stat-item {
+                text-align: center;
+            }
+
+            .stat-value {
+                font-size: 1.5rem;
+                font-weight: bold;
+                color: #ffd700;
+            }
+
+            .stat-label {
+                font-size: 0.8rem;
+                color: #aaa;
+            }
+
+            /* Educational Features Styles */
+            .educational-features {
+                display: flex;
+                justify-content: center;
+                gap: 1rem;
+                margin: 1rem 0;
+            }
+
+            .edu-btn {
+                background: rgba(255, 215, 0, 0.2);
+                color: #ffd700;
+                border: 1px solid #ffd700;
+                padding: 0.5rem 1rem;
+                border-radius: 6px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .edu-btn:hover {
+                background: rgba(255, 215, 0, 0.4);
+            }
+
+            .grammar-rule-box {
+                margin-top: 1rem;
+                padding: 1rem;
+                background: rgba(255, 215, 0, 0.1);
+                border-radius: 8px;
+                border-left: 4px solid #ffd700;
+            }
+
+            .grammar-rule-title {
+                color: #ffd700;
+                font-weight: bold;
+                margin-bottom: 0.5rem;
+            }
+
+            /* Level Unlock Animation */
+            @keyframes levelUp {
+                0% {
+                    transform: scale(1);
+                }
+                50% {
+                    transform: scale(1.1);
+                }
+                100% {
+                    transform: scale(1);
+                }
+            }
+
+            .level-up {
+                animation: levelUp 0.5s ease-in-out;
+            }
+
+            /* Achievement Badges */
+            .achievement-badge {
+                display: inline-block;
+                background: linear-gradient(135deg, #ffd700, #ff9d00);
+                color: #000;
+                padding: 0.3rem 0.8rem;
+                border-radius: 20px;
+                font-weight: bold;
+                margin: 0.2rem;
+                font-size: 0.8rem;
+            }
+
+            /* Hint counter */
+            .hint-counter {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                margin-top: 0.5rem;
+            }
+
+            .hint-dot {
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                background: rgba(255, 215, 0, 0.3);
+                border: 1px solid #ffd700;
+            }
+
+            .hint-dot.used {
+                background: #ffd700;
+            }
+
+            /* Reset Progress CSS */
+            .reset-tooltip {
+                position: absolute;
+                bottom: -25px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(0, 0, 0, 0.8);
+                color: #ffd700;
+                padding: 5px 10px;
+                border-radius: 4px;
+                font-size: 0.8rem;
+                white-space: nowrap;
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+
+            .btn-row {
+                position: relative;
+            }
+
+            #resetBtn:hover + .reset-tooltip {
+                opacity: 1;
+            }
+
+            /* Help Button Styles */
+            .help-button {
+                position: absolute;
+                top: 1rem;
+                right: 8rem;
+                background: #444;
+                color: #ffd700;
+                border: 2px solid #ffd700;
+                padding: 0.8rem 1rem;
+                border-radius: 6px;
+                cursor: pointer;
+                transition: background-color 0.3s ease;
+                font-weight: bold;
+                text-decoration: none;
+                display: inline-block;
+            }
+
+            .help-button:hover {
+                background: #ffd700;
+                color: #000;
+            }
+
+            /* Help Modal Styles */
+            .help-modal {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                z-index: 1000;
+                overflow: hidden;
+            }
+
+            .help-modal-content {
+                position: relative;
+                background: rgba(30, 30, 30, 0.95);
+                margin: 2rem auto;
+                padding: 2rem;
+                width: 80%;
+                max-width: 800px;
+                max-height: 80vh;
+                border-radius: 12px;
+                border: 2px solid #ffd700;
+                overflow-y: auto;
+                color: #f0f0f0;
+            }
+
+            .help-modal-close {
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+                color: #ffd700;
+                font-size: 1.5rem;
+                font-weight: bold;
+                cursor: pointer;
+                background: none;
+                border: none;
+                padding: 0;
+            }
+
+            .help-modal-close:hover {
+                color: #ff9d00;
+            }
+
+            .help-section {
+                margin-bottom: 2rem;
+            }
+
+            .help-section h2 {
+                color: #ffd700;
+                border-bottom: 1px solid #ffd700;
+                padding-bottom: 0.5rem;
+                margin-top: 0;
+            }
+
+            .help-section h3 {
+                color: #ff9d00;
+                margin-bottom: 0.5rem;
+            }
+
+            .help-feature {
+                background: rgba(255, 215, 0, 0.1);
+                padding: 1rem;
+                border-radius: 8px;
+                margin-bottom: 1rem;
+                border-left: 4px solid #ffd700;
+            }
+
+            .help-feature h4 {
+                color: #ffd700;
+                margin-top: 0;
+                margin-bottom: 0.5rem;
+            }
+
+            .help-key {
+                display: inline-block;
+                background: rgba(255, 215, 0, 0.2);
+                color: #ffd700;
+                padding: 0.2rem 0.5rem;
+                border-radius: 4px;
+                border: 1px solid #ffd700;
+                margin: 0.2rem;
+                font-family: monospace;
+            }
+
+            /* Scrollbar styling for the modal */
+            .help-modal-content::-webkit-scrollbar {
+                width: 8px;
+            }
+
+            .help-modal-content::-webkit-scrollbar-track {
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 4px;
+            }
+
+            .help-modal-content::-webkit-scrollbar-thumb {
+                background: #ffd700;
+                border-radius: 4px;
+            }
+
+            .help-modal-content::-webkit-scrollbar-thumb:hover {
+                background: #ff9d00;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="overlay">
+            <div class="game-container">
+                <a href="index.html" class="home-button"><i class="fas fa-home"></i> Home</a>
+                <button id="helpBtn" class="help-button"><i class="fas fa-question-circle"></i> Help</button>
+
+                <h1>Sentence Building</h1>
+
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress-text" id="progressText">0%</div>
+                    </div>
+                </div>
+
+                <!-- Stats Panel -->
+                <div class="stats-panel">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalScore">0</div>
+                        <div class="stat-label">Total Score</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="currentLevel">1</div>
+                        <div class="stat-label">Level</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="sessionStreak">0</div>
+                        <div class="stat-label">Streak</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="hintsRemaining">3</div>
+                        <div class="stat-label">Hints Left</div>
+                    </div>
+                </div>
+
+                <div class="controls-container">
+                    <div class="control-group">
+                        <label for="mode-select">Game Mode:</label>
+                        <select id="mode-select">
+                            <option value="classic">Classic Mode</option>
+                            <option value="missing-word">Missing Word Mode</option>
+                            <option value="reorder">Reorder Mode</option>
+                            <option value="challenge">Challenge Mode</option>
+                            <option value="grammar">Grammar Focus Mode</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="category-select">Category:</label>
+                        <select id="category-select">
+                            <!-- Options will be dynamically populated -->
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="difficulty-select">Difficulty:</label>
+                        <select id="difficulty-select">
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="challengeStats" class="challenge-stats" style="display: none;">
+                    <div class="challenge-stat">
+                        <div>Time</div>
+                        <div id="time-left" class="challenge-stat-value">60</div>
+                    </div>
+                    <div class="challenge-stat">
+                        <div>Score</div>
+                        <div id="score" class="challenge-stat-value">0</div>
+                    </div>
+                    <div class="challenge-stat">
+                        <div>Streak</div>
+                        <div id="streak" class="challenge-stat-value">0</div>
+                    </div>
+                </div>
+
+                <div class="sentence-area" id="sentenceArea">
+                    <!-- Words will be placed here -->
+                </div>
+
+                <div class="word-bank" id="wordBank">
+                    <!-- Words will appear here -->
+                </div>
+
+                <!-- Educational Features -->
+                <div class="educational-features">
+                    <button id="pronounceBtn" class="edu-btn"><i class="fas fa-volume-up"></i> Pronounce</button>
+                    <button id="grammarRuleBtn" class="edu-btn"><i class="fas fa-book"></i> Grammar Rule</button>
+                </div>
+
+                <!-- Grammar Rule Box (initially hidden) -->
+                <div id="grammarRuleBox" class="grammar-rule-box" style="display: none;">
+                    <div class="grammar-rule-title" id="grammarRuleTitle">Grammar Rule</div>
+                    <div id="grammarRuleContent"></div>
+                </div>
+
+                <div class="btn-row">
+                    <button id="checkBtn" class="btn"><i class="fas fa-check"></i> Check Sentence</button>
+                    <button id="hintBtn" class="btn"><i class="fas fa-lightbulb"></i> Hint</button>
+                    <button id="resetBtn" class="btn"><i class="fas fa-undo"></i> Reset</button>
+
+                    <div class="reset-tooltip">Hold 2 seconds to reset all progress</div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button id="nextBtn" class="nav-btn"><i class="fas fa-forward"></i> Next Question</button>
+                    <button id="randomBtn" class="nav-btn"><i class="fas fa-random"></i> Random Question</button>
+                </div>
+
+                <div class="info-text" id="navigationInfo">
+                    Next Question cycles through questions in the current category only.
+                </div>
+
+                <div id="feedbackBox" class="feedback-box">
+                    <!-- Feedback will appear here -->
+                </div>
+            </div>
+
+            <!-- Debug Console -->
+            <div class="debug-container">
+                <div class="debug-header" id="debugToggle">
+                    <h3>Debug Console</h3>
+                    <div class="debug-controls">
+                        <button class="debug-btn" id="clearDebugBtn"><i class="fas fa-broom"></i> Clear Console</button>
+                        <div class="debug-status">
+                            <span class="status-indicator" id="statusIndicator"></span>
+                            <span id="statusText">Initializing...</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="debug-content" id="debugContent">
+                    <div class="debug-log">Debug console initialized. Waiting for game to load...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Help Modal -->
+        <div id="helpModal" class="help-modal">
+            <div class="help-modal-content">
+                <button class="help-modal-close">&times;</button>
+                <h1>Sentence Building Game Guide</h1>
+
+                <div class="help-section">
+                    <h2>Game Overview</h2>
+                    <p>Welcome to Sentence Building! This game helps you practice English grammar by constructing sentences from scrambled words. The game features multiple modes and difficulty levels to suit your learning needs.</p>
+                </div>
+
+                <div class="help-section">
+                    <h2>Phase 1: Basic Features</h2>
+
+                    <div class="help-feature">
+                        <h4>Category Selection</h4>
+                        <p>Choose from different categories: <strong>Easy</strong>, <strong>Normal</strong>, and <strong>Hard</strong>. Each category contains sentences appropriate for its difficulty level.</p>
+                    </div>
+
+                    <div class="help-feature">
+                        <h4>Difficulty Levels</h4>
+                        <p>Each category has three difficulty levels: <strong>Beginner</strong>, <strong>Intermediate</strong>, and <strong>Advanced</strong>. Start with Beginner and progress as you improve!</p>
+                    </div>
+
+                    <div class="help-feature">
+                        <h4>Sentence Construction</h4>
+                        <p>Click on words in the word bank to move them to the sentence area. Construct the sentence in the correct order to earn points.</p>
+                    </div>
+
+                    <div class="help-feature">
+                        <h4>Checking Answers</h4>
+                        <p>Click the <strong>Check Sentence</strong> button to verify if your sentence is correct. You'll receive immediate feedback.</p>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h2>Phase 2: Game Modes</h2>
+
+                    <div class="help-feature">
+                        <h4>Classic Mode</h4>
+                        <p>The standard mode where you build sentences from scrambled words.</p>
+                    </div>
+
+                    <div class="help-feature">
+                        <h4>Missing Word Mode</h4>
+                        <p>Some words are hidden in the sentence. Fill in the blanks with the correct words from the word bank.</p>
+                    </div>
+
+                    <div class="help-feature">
+                        <h4>Reorder Mode</h4>
+                        <p>Drag and drop words from the word bank to the sentence area to construct the sentence.</p>
+                    </div>
+
+                    <div class="help-feature">
+                        <h4>Challenge Mode</h4>
+                        <p>Test your skills against the clock! You have 60 seconds to complete as many sentences as possible.</p>
+                    </div>
+
+                    <div class="help-feature">
+                        <h4>Grammar Focus Mode</h4>
+                        <p>Focus on specific grammar concepts. Each sentence highlights a particular grammar rule.</p>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h2>Phase 3: Scoring & Progression</h2>
+
+                    <div class="help-feature">
+                        <h4>Scoring System</h4>
+                        <p>Earn points for correct sentences: <strong>10 base points + streak bonus - hint penalties</strong>. Maintain a streak for bonus points!</p>
+                    </div>
+
+                    <div class="help-feature">
+                        <h4>Level Progression</h4>
+                        <p>Level up every 10 points. Your current level is displayed in the stats panel.</p>
+                    </div>
+
+                    <div class="help-feature">
+                        <h4>Progress Tracking</h4>
+                        <p>The progress bar shows your advancement toward the next level. Your progress is automatically saved.</p>
+                    </div>
+
+                    <div class="help-feature">
+                        <h4>Achievements</h4>
+                        <p>Earn badges for milestones like maintaining a 3-sentence streak or completing 5 sentences correctly.</p>
+                    </div>
+
+                    <div class="help-feature">
+                        <h4>Category Unlocking</h4>
+                        <p>Unlock <strong>Normal</strong> category at Level 3 and <strong>Hard</strong> category at Level 5.</p>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h2>Phase 4: Educational Features</h2>
+
+                    <div class="help-feature">
+                        <h4>Hint System</h4>
+                        <p>Get help when you're stuck! You have 3 hints per sentence:</p>
+                        <ol>
+                            <li>First hint: Grammar focus and general hint</li>
+                            <li>Second hint: First word of the sentence</li>
+                            <li>Third hint: Complete solution</li>
+                        </ol>
+                    </div>
+
+                    <div class="help-feature">
+                        <h4>Pronunciation</h4>
+                        <p>Click the <strong>Pronounce</strong> button to hear the sentence spoken aloud (requires browser support).</p>
+                    </div>
+
+                    <div class="help-feature">
+                        <h4>Grammar Rules</h4>
+                        <p>Click the <strong>Grammar Rule</strong> button to see an explanation of the grammar concept featured in the current sentence.</p>
+                    </div>
+
+                    <div class="help-feature">
+                        <h4>Explanations</h4>
+                        <p>After checking your answer, you'll see an explanation of the grammar concept, helping you learn from your mistakes.</p>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h2>Controls Reference</h2>
+
+                    <div class="help-feature">
+                        <h4>Navigation Buttons</h4>
+                        <p>
+                            <span class="help-key">Home</span>: Return to the main menu<br />
+                            <span class="help-key">Help</span>: Show this guide<br />
+                            <span class="help-key">Next Question</span>: Load another sentence in the same category<br />
+                            <span class="help-key">Random Question</span>: Load a random sentence from any category
+                        </p>
+                    </div>
+
+                    <div class="help-feature">
+                        <h4>Action Buttons</h4>
+                        <p>
+                            <span class="help-key">Check Sentence</span>: Verify your answer<br />
+                            <span class="help-key">Reset</span>: Clear the current sentence (long press to reset all progress)<br />
+                            <span class="help-key">Hint</span>: Get help with the current sentence<br />
+                            <span class="help-key">Pronounce</span>: Hear the sentence spoken<br />
+                            <span class="help-key">Grammar Rule</span>: View grammar explanation
+                        </p>
+                    </div>
+
+                    <div class="help-feature">
+                        <h4>Game Modes</h4>
+                        <p>Switch between different game modes using the Mode dropdown menu to vary your practice and focus on different skills.</p>
+                    </div>
+                </div>
+
+                <div class="help-section">
+                    <h2>Tips for Success</h2>
+                    <ul>
+                        <li>Start with Easy/Beginner mode to build confidence</li>
+                        <li>Pay attention to capitalization and punctuation</li>
+                        <li>Use hints strategically - they reduce your score in Challenge Mode</li>
+                        <li>Read the grammar explanations to understand why answers are correct</li>
+                        <li>Try different game modes to practice various skills</li>
+                        <li>Practice regularly to improve your sentence construction speed</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // --- Global Variables ---
+            let currentSentenceData;
+            let gameData; // Store the full JSON data globally
+            let currentSentenceIndex = 0; // Track current sentence index for Next Question functionality
+            let currentCategory = "";
+            let currentDifficulty = "";
+            let currentMode = "classic";
+            let timer;
+            let timeLeft;
+            let score = 0;
+            let streak = 0;
+            let currentSelectedBlank = null;
+            // Hint system
+            let hintUsageCount = 0;
+            let maxHints = 3; // Maximum hints per sentence
+
+            // Add these new variables for Phase 3 & 4
+            let totalScore = 0;
+            let currentLevel = 1;
+            let sessionStreak = 0;
+            let hintsRemaining = 3;
+            let levelsUnlocked = { Easy: true, Normal: false, Hard: false };
+            let achievements = [];
+            let sessionStats = {
+                sentencesAttempted: 0,
+                sentencesCorrect: 0,
+                totalHintsUsed: 0,
+                bestStreak: 0,
+            };
+
+            // Add a long-press detection for the reset button
+            let resetPressTimer;
+            const RESET_LONG_PRESS_DURATION = 3000; // 3 seconds
+
+            // --- Debug Console Functions ---
+            function debugLog(message, type = "info") {
+                const debugContent = document.getElementById("debugContent");
+                const logEntry = document.createElement("div");
+                logEntry.className = `debug-log ${type}`;
+
+                // Add timestamp
+                const now = new Date();
+                const timestamp = now.toTimeString().split(" ")[0];
+
+                logEntry.textContent = `[${timestamp}] ${message}`;
+                debugContent.appendChild(logEntry);
+
+                // Auto-scroll to bottom
+                debugContent.scrollTop = debugContent.scrollHeight;
+
+                // Also log to browser console
+                switch (type) {
+                    case "error":
+                        console.error(message);
+                        break;
+                    case "warning":
+                        console.warn(message);
+                        break;
+                    case "success":
+                        console.log("%c" + message, "color: green;");
+                        break;
+                    default:
+                        console.log(message);
+                }
+            }
+
+            function updateStatus(status, message) {
+                const indicator = document.getElementById("statusIndicator");
+                const statusText = document.getElementById("statusText");
+
+                indicator.className = "status-indicator";
+                statusText.textContent = message;
+
+                switch (status) {
+                    case "online":
+                        indicator.classList.add("status-online");
+                        break;
+                    case "offline":
+                        indicator.classList.add("status-offline");
+                        break;
+                    case "loading":
+                        indicator.classList.add("status-loading");
+                        break;
+                }
+            }
+
+            // Toggle debug console
+            document.getElementById("debugToggle").addEventListener("click", function () {
+                const content = document.getElementById("debugContent");
+                content.style.display = content.style.display === "none" ? "block" : "none";
+            });
+
+            // Clear debug console
+            document.getElementById("clearDebugBtn").addEventListener("click", function (e) {
+                e.stopPropagation(); // Prevent triggering the toggle
+                const debugContent = document.getElementById("debugContent");
+                debugContent.innerHTML = "";
+                debugLog("Debug console cleared");
+            });
+
+            // --- Core Functions ---
+            async function initializeGame() {
+                debugLog("Initializing game...");
+                updateStatus("loading", "Loading game data...");
+
+                try {
+                    debugLog("Attempting to load JSON data...");
+                    // Try different possible paths for the JSON file
+                    const possiblePaths = ["JSON/game-6-sentence-building-database.json", "./JSON/game-6-sentence-building-database.json", "game-6-sentence-building-database.json"];
+
+                    let response;
+                    let usedPath = "";
+
+                    for (const path of possiblePaths) {
+                        try {
+                            debugLog(`Trying path: ${path}`);
+                            response = await fetch(path);
+                            if (response.ok) {
+                                usedPath = path;
+                                debugLog(`Successfully found JSON at: ${path}`, "success");
+                                break;
+                            }
+                        } catch (e) {
+                            debugLog(`Failed to load from ${path}: ${e.message}`, "warning");
+                        }
+                    }
+
+                    if (!response || !response.ok) {
+                        throw new Error("Could not load JSON from any path");
+                    }
+
+                    gameData = await response.json();
+                    debugLog("JSON data parsed successfully", "success");
+                    debugLog(`Loaded ${Object.keys(gameData.categories).length} categories`);
+
+                    // Log categories and sentence counts
+                    for (const category in gameData.categories) {
+                        debugLog(`Category "${category}": ${gameData.categories[category].length} sentences`);
+                    }
+
+                    loadInitialOptions();
+                    loadNewSentence();
+
+                    updateStatus("online", "JSON loaded successfully");
+                } catch (error) {
+                    debugLog(`Error initializing the game: ${error.message}`, "error");
+                    // Create a fallback game data structure if JSON fails to load
+                    gameData = {
+                        categories: {
+                            Easy: [
+                                {
+                                    sentence: "I like to play games.",
+                                    scrambled: ["games", "I", "play", "to", "like", "."],
+                                    difficulty: "Beginner",
+                                    grammar_focus: "simple_present",
+                                    hint: "Start with the subject",
+                                    explanation: "Simple present tense is used for habitual actions.",
+                                },
+                                {
+                                    sentence: "She is reading a book.",
+                                    scrambled: ["reading", "a", "book", "She", "is", "."],
+                                    difficulty: "Beginner",
+                                    grammar_focus: "present_continuous",
+                                    hint: "Start with the subject",
+                                    explanation: "Present continuous describes actions happening now.",
+                                },
+                            ],
+                            Normal: [
+                                {
+                                    sentence: "The students have completed their homework.",
+                                    scrambled: ["homework", "The", "students", "their", "have", "completed", "."],
+                                    difficulty: "Intermediate",
+                                    grammar_focus: "present_perfect",
+                                    hint: "Start with the subject",
+                                    explanation: "Present perfect tense is used for completed actions with present relevance.",
+                                },
+                            ],
+                            Hard: [
+                                {
+                                    sentence: "Despite the rain, the game continued.",
+                                    scrambled: ["the", "rain", "Despite", "continued", "the", "game", ",", "."],
+                                    difficulty: "Advanced",
+                                    grammar_focus: "conjunctions",
+                                    hint: "Start with 'Despite'",
+                                    explanation: "Despite is used to show contrast between two ideas.",
+                                },
+                            ],
+                        },
+                    };
+
+                    debugLog("Using fallback data", "warning");
+                    loadInitialOptions();
+                    loadNewSentence();
+
+                    updateStatus("offline", "Using fallback data");
+
+                    document.getElementById("feedbackBox").textContent = "Using fallback data. Check JSON path.";
+                }
+            }
+
+            function loadInitialOptions() {
+                debugLog("Loading category options...");
+                const categorySelect = document.getElementById("category-select");
+                categorySelect.innerHTML = ""; // Clear existing options
+
+                // Add a default option
+                const defaultOption = document.createElement("option");
+                defaultOption.value = "";
+                defaultOption.textContent = "Select a category";
+                defaultOption.disabled = true;
+                defaultOption.selected = true;
+                categorySelect.appendChild(defaultOption);
+
+                // Add categories from JSON
+                for (const category in gameData.categories) {
+                    const option = document.createElement("option");
+                    option.value = category;
+                    option.textContent = category;
+                    categorySelect.appendChild(option);
+                }
+
+                debugLog(`Added ${categorySelect.options.length - 1} categories to dropdown`, "success");
+
+                // Add event listener for mode changes
+                document.getElementById("mode-select").addEventListener("change", function () {
+                    currentMode = this.value;
+                    debugLog(`Game mode changed to: ${currentMode}`);
+                    resetGameForNewMode();
+                });
+            }
+
+            function resetGameForNewMode() {
+                // Reset current game state
+                const sentenceArea = document.getElementById("sentenceArea");
+                const wordBank = document.getElementById("wordBank");
+                const feedbackBox = document.getElementById("feedbackBox");
+
+                sentenceArea.innerHTML = "";
+                wordBank.innerHTML = "";
+                feedbackBox.textContent = "";
+                feedbackBox.className = "feedback-box";
+
+                // Clear challenge timer if it's running
+                if (timer) {
+                    clearInterval(timer);
+                    timer = null;
+                }
+
+                // Hide challenge stats if they're visible
+                document.getElementById("challengeStats").style.display = "none";
+
+                // Load a new sentence based on the selected mode
+                loadNewSentence();
+            }
+
+            function loadNewSentence() {
+                hintUsageCount = 0;
+                // Based on the current mode, call the appropriate function
+                switch (currentMode) {
+                    case "classic":
+                        // First, load the sentence data as usual
+                        const category = document.getElementById("category-select").value;
+                        const difficulty = document.getElementById("difficulty-select").value;
+
+                        // Check if a category is selected
+                        if (!category) {
+                            const errorMsg = `Please select a category first.`;
+                            debugLog(errorMsg, "warning");
+                            document.getElementById("feedbackBox").textContent = errorMsg;
+                            return;
+                        }
+
+                        // Check if category exists
+                        if (!gameData.categories[category]) {
+                            const errorMsg = `Category "${category}" not found in game data.`;
+                            debugLog(errorMsg, "error");
+                            document.getElementById("feedbackBox").textContent = errorMsg;
+                            return;
+                        }
+
+                        const sentencesForCategory = gameData.categories[category];
+                        const filteredSentences = sentencesForCategory.filter((s) => s.difficulty === difficulty);
+
+                        if (filteredSentences.length === 0) {
+                            const errorMsg = `No ${difficulty} sentences found in the ${category} category.`;
+                            debugLog(errorMsg, "warning");
+                            document.getElementById("feedbackBox").textContent = errorMsg;
+                            return;
+                        }
+
+                        // Store current category and difficulty
+                        currentCategory = category;
+                        currentDifficulty = difficulty;
+
+                        // Get a random sentence from the filtered list
+                        const randomIndex = Math.floor(Math.random() * filteredSentences.length);
+                        currentSentenceData = filteredSentences[randomIndex];
+                        currentSentenceIndex = randomIndex;
+
+                        // === ADD THE VALIDATION CODE HERE ===
+                        // Validate the sentence data and fix if needed
+                        if (!validateSentenceData(currentSentenceData)) {
+                            debugLog("Sentence data validation failed, regenerating scrambled words", "warning");
+
+                            // Regenerate scrambled words from sentence
+                            const sentenceWords = currentSentenceData.sentence.split(" ");
+                            currentSentenceData.scrambled = [...sentenceWords];
+
+                            // Shuffle the array
+                            for (let i = currentSentenceData.scrambled.length - 1; i > 0; i--) {
+                                const j = Math.floor(Math.random() * (i + 1));
+                                [currentSentenceData.scrambled[i], currentSentenceData.scrambled[j]] = [currentSentenceData.scrambled[j], currentSentenceData.scrambled[i]];
+                            }
+                        }
+                        // === END OF VALIDATION CODE ===
+                        loadClassicMode();
+                        break;
+                    case "missing-word":
+                        loadMissingWordMode();
+                        break;
+                    case "reorder":
+                        loadReorderMode();
+                        break;
+                    case "challenge":
+                        loadChallengeMode();
+                        break;
+                    case "grammar":
+                        loadGrammarFocusMode();
+                        break;
+                    default:
+                        loadClassicMode();
+                }
+            }
+
+            // Add this function with your other utility functions
+            function validateSentenceData(sentenceData) {
+                if (!sentenceData.sentence || !sentenceData.scrambled) {
+                    return false;
+                }
+
+                const sentenceWords = sentenceData.sentence.split(" ");
+                const scrambledWords = sentenceData.scrambled;
+
+                // Check if scrambled array has the same words as the sentence
+                const sentenceWordCount = {};
+                const scrambledWordCount = {};
+
+                // Count words in sentence
+                sentenceWords.forEach((word) => {
+                    // Clean word by removing punctuation for counting
+                    const cleanWord = word.replace(/[.,?!;:]$/, "");
+                    sentenceWordCount[cleanWord] = (sentenceWordCount[cleanWord] || 0) + 1;
+                });
+
+                // Count words in scrambled array
+                scrambledWords.forEach((word) => {
+                    // Clean word by removing punctuation for counting
+                    const cleanWord = word.replace(/[.,?!;:]$/, "");
+                    scrambledWordCount[cleanWord] = (scrambledWordCount[cleanWord] || 0) + 1;
+                });
+
+                // Check if counts match
+                for (const word in sentenceWordCount) {
+                    if (sentenceWordCount[word] !== scrambledWordCount[word]) {
+                        debugLog(`Word count mismatch for "${word}": sentence has ${sentenceWordCount[word]}, scrambled has ${scrambledWordCount[word] || 0}`, "error");
+                        return false;
+                    }
+                }
+
+                return true;
+            }
+
+            function loadClassicMode() {
+                debugLog("Loading Classic Mode...");
+                const category = document.getElementById("category-select").value;
+                const difficulty = document.getElementById("difficulty-select").value;
+
+                // Check if a category is selected
+                if (!category) {
+                    const errorMsg = `Please select a category first.`;
+                    debugLog(errorMsg, "warning");
+                    document.getElementById("feedbackBox").textContent = errorMsg;
+                    return;
+                }
+
+                // Check if category exists
+                if (!gameData.categories[category]) {
+                    const errorMsg = `Category "${category}" not found in game data.`;
+                    debugLog(errorMsg, "error");
+                    document.getElementById("feedbackBox").textContent = errorMsg;
+                    return;
+                }
+
+                const sentencesForCategory = gameData.categories[category];
+                const filteredSentences = sentencesForCategory.filter((s) => s.difficulty === difficulty);
+
+                if (filteredSentences.length === 0) {
+                    const errorMsg = `No ${difficulty} sentences found in the ${category} category.`;
+                    debugLog(errorMsg, "warning");
+                    document.getElementById("feedbackBox").textContent = errorMsg;
+                    return;
+                }
+
+                // Store current category and difficulty for Next Question functionality
+                currentCategory = category;
+                currentDifficulty = difficulty;
+
+                // Get a random sentence from the filtered list
+                const randomIndex = Math.floor(Math.random() * filteredSentences.length);
+                currentSentenceData = filteredSentences[randomIndex];
+                currentSentenceIndex = randomIndex;
+
+                debugLog(`Classic Mode - Selected sentence: "${currentSentenceData.sentence}"`, "success");
+
+                // Ensure scrambled array contains all words (including duplicates)
+                // If scrambled array is missing words, recreate it from the sentence
+                const sentenceWords = currentSentenceData.sentence.split(" ");
+                if (currentSentenceData.scrambled.length < sentenceWords.length) {
+                    debugLog("Regenerating scrambled words to include duplicates", "warning");
+                    currentSentenceData.scrambled = [...sentenceWords];
+
+                    // Shuffle the array while preserving duplicates
+                    for (let i = currentSentenceData.scrambled.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [currentSentenceData.scrambled[i], currentSentenceData.scrambled[j]] = [currentSentenceData.scrambled[j], currentSentenceData.scrambled[i]];
+                    }
+                }
+
+                debugLog(`Scrambled words: ${currentSentenceData.scrambled.join(", ")}`);
+
+                // Clear previous game state
+                const sentenceArea = document.getElementById("sentenceArea");
+                const wordBank = document.getElementById("wordBank");
+
+                sentenceArea.innerHTML = "";
+                wordBank.innerHTML = "";
+
+                // Remove any special classes from sentence area
+                sentenceArea.classList.remove("reorder-area");
+
+                // Populate the word bank dynamically
+                currentSentenceData.scrambled.forEach((word) => {
+                    const wordElement = document.createElement("div");
+                    wordElement.classList.add("word");
+                    wordElement.textContent = word;
+                    wordElement.onclick = () => {
+                        moveWord(wordElement);
+                    };
+                    wordBank.appendChild(wordElement);
+                });
+
+                debugLog(`Added ${wordBank.children.length} words to word bank`, "success");
+            }
+
+            // Add this function to validate your JSON data
+            function validateSentenceData(sentenceData) {
+                const sentenceWords = sentenceData.sentence.split(" ");
+                const scrambledWords = sentenceData.scrambled;
+
+                // Check if scrambled array has the same words as the sentence
+                const sentenceWordCount = {};
+                const scrambledWordCount = {};
+
+                // Count words in sentence
+                sentenceWords.forEach((word) => {
+                    sentenceWordCount[word] = (sentenceWordCount[word] || 0) + 1;
+                });
+
+                // Count words in scrambled array
+                scrambledWords.forEach((word) => {
+                    scrambledWordCount[word] = (scrambledWordCount[word] || 0) + 1;
+                });
+
+                // Check if counts match
+                for (const word in sentenceWordCount) {
+                    if (sentenceWordCount[word] !== scrambledWordCount[word]) {
+                        debugLog(`Word count mismatch for "${word}": sentence has ${sentenceWordCount[word]}, scrambled has ${scrambledWordCount[word] || 0}`, "error");
+                        return false;
+                    }
+                }
+
+                return true;
+            }
+
+            function loadMissingWordMode() {
+                debugLog("Loading Missing Word Mode...");
+                const category = document.getElementById("category-select").value;
+                const difficulty = document.getElementById("difficulty-select").value;
+
+                // Check if a category is selected
+                if (!category) {
+                    const errorMsg = `Please select a category first.`;
+                    debugLog(errorMsg, "warning");
+                    document.getElementById("feedbackBox").textContent = errorMsg;
+                    return;
+                }
+
+                // Check if category exists
+                if (!gameData.categories[category]) {
+                    const errorMsg = `Category "${category}" not found in game data.`;
+                    debugLog(errorMsg, "error");
+                    document.getElementById("feedbackBox").textContent = errorMsg;
+                    return;
+                }
+
+                // Get a random sentence
+                const sentencesForCategory = gameData.categories[category];
+                const filteredSentences = sentencesForCategory.filter((s) => s.difficulty === difficulty);
+
+                if (filteredSentences.length === 0) {
+                    const errorMsg = `No ${difficulty} sentences found in the ${category} category.`;
+                    debugLog(errorMsg, "warning");
+                    document.getElementById("feedbackBox").textContent = errorMsg;
+                    return;
+                }
+
+                const randomIndex = Math.floor(Math.random() * filteredSentences.length);
+                currentSentenceData = filteredSentences[randomIndex];
+
+                debugLog(`Missing Word Mode - Selected sentence: "${currentSentenceData.sentence}"`, "success");
+
+                // Create a sentence with some words missing (replaced with blanks)
+                const words = currentSentenceData.sentence.split(" ");
+                const wordsToRemove = Math.max(2, Math.floor(words.length / 3)); // Remove about 1/3 of words
+
+                // Create a copy of words for modification
+                const displayWords = [...words];
+                const missingWords = [];
+
+                // Select random words to remove (not punctuation)
+                let removedCount = 0;
+                const punctuation = [".", ",", "?", "!", ";", ":"];
+
+                while (removedCount < wordsToRemove && removedCount < words.length - 2) {
+                    const randomPos = Math.floor(Math.random() * (words.length - 2)) + 1; // Avoid first and last word
+                    if (displayWords[randomPos] !== "" && !punctuation.includes(displayWords[randomPos])) {
+                        missingWords.push({
+                            word: displayWords[randomPos],
+                            position: randomPos,
+                        });
+                        displayWords[randomPos] = "________"; // Placeholder for missing word
+                        removedCount++;
+                    }
+                }
+
+                // Store the missing words data
+                currentSentenceData.missingWords = missingWords;
+
+                // Clear previous game state
+                const sentenceArea = document.getElementById("sentenceArea");
+                const wordBank = document.getElementById("wordBank");
+
+                sentenceArea.innerHTML = "";
+                wordBank.innerHTML = "";
+
+                // Remove any special classes from sentence area
+                sentenceArea.classList.remove("reorder-area");
+
+                // Display the sentence with blanks
+                displayWords.forEach((word, index) => {
+                    const wordElement = document.createElement("div");
+
+                    if (word === "________") {
+                        wordElement.textContent = word;
+                        wordElement.classList.add("word", "blank");
+                        wordElement.dataset.index = index;
+                        wordElement.addEventListener("click", function () {
+                            // When blank is clicked, show word bank options
+                            showWordOptionsForBlank(this.dataset.index);
+                        });
+                    } else {
+                        wordElement.textContent = word;
+                        wordElement.classList.add("word", "static");
+                    }
+
+                    sentenceArea.appendChild(wordElement);
+                });
+
+                // Prepare word bank with only the missing words (shuffled)
+                const shuffledMissingWords = [...missingWords].sort(() => Math.random() - 0.5);
+                shuffledMissingWords.forEach((missingWord) => {
+                    const wordElement = document.createElement("div");
+                    wordElement.classList.add("word");
+                    wordElement.textContent = missingWord.word;
+                    wordElement.dataset.word = missingWord.word;
+                    wordElement.addEventListener("click", function () {
+                        fillBlankWithWord(this.dataset.word);
+                    });
+                    wordBank.appendChild(wordElement);
+                });
+
+                debugLog(`Created sentence with ${missingWords.length} missing words`, "success");
+            }
+
+            function showWordOptionsForBlank(blankIndex) {
+                currentSelectedBlank = blankIndex;
+                debugLog(`Blank selected at index: ${blankIndex}`);
+
+                // Highlight the selected blank
+                const blanks = document.querySelectorAll(".word.blank");
+                blanks.forEach((blank) => {
+                    blank.style.backgroundColor = blank.dataset.index === blankIndex ? "rgba(255, 215, 0, 0.4)" : "rgba(255, 215, 0, 0.2)";
+                });
+            }
+
+            function fillBlankWithWord(word) {
+                if (currentSelectedBlank === null) {
+                    debugLog("No blank selected", "warning");
+                    return;
+                }
+
+                const blankElement = document.querySelector(`.word.blank[data-index="${currentSelectedBlank}"]`);
+                if (blankElement) {
+                    blankElement.textContent = word;
+                    blankElement.classList.remove("blank");
+                    blankElement.classList.add("static");
+                    blankElement.style.backgroundColor = "";
+                    blankElement.removeAttribute("data-index");
+
+                    // Remove the word from the word bank
+                    const wordElements = document.querySelectorAll("#wordBank .word");
+                    for (let wordEl of wordElements) {
+                        if (wordEl.textContent === word) {
+                            wordEl.remove();
+                            break;
+                        }
+                    }
+
+                    currentSelectedBlank = null;
+                    debugLog(`Filled blank with word: ${word}`);
+                }
+            }
+
+            function loadReorderMode() {
+                debugLog("Loading Reorder Mode...");
+                const category = document.getElementById("category-select").value;
+                const difficulty = document.getElementById("difficulty-select").value;
+
+                // Check if a category is selected
+                if (!category) {
+                    const errorMsg = `Please select a category first.`;
+                    debugLog(errorMsg, "warning");
+                    document.getElementById("feedbackBox").textContent = errorMsg;
+                    return;
+                }
+
+                // Check if category exists
+                if (!gameData.categories[category]) {
+                    const errorMsg = `Category "${category}" not found in game data.`;
+                    debugLog(errorMsg, "error");
+                    document.getElementById("feedbackBox").textContent = errorMsg;
+                    return;
+                }
+
+                // Get a random sentence
+                const sentencesForCategory = gameData.categories[category];
+                const filteredSentences = sentencesForCategory.filter((s) => s.difficulty === difficulty);
+
+                if (filteredSentences.length === 0) {
+                    const errorMsg = `No ${difficulty} sentences found in the ${category} category.`;
+                    debugLog(errorMsg, "warning");
+                    document.getElementById("feedbackBox").textContent = errorMsg;
+                    return;
+                }
+
+                const randomIndex = Math.floor(Math.random() * filteredSentences.length);
+                currentSentenceData = filteredSentences[randomIndex];
+
+                debugLog(`Reorder Mode - Selected sentence: "${currentSentenceData.sentence}"`, "success");
+
+                // Clear previous game state
+                const sentenceArea = document.getElementById("sentenceArea");
+                const wordBank = document.getElementById("wordBank");
+
+                sentenceArea.innerHTML = "";
+                wordBank.innerHTML = "";
+
+                // Make the sentence area a drop zone
+                sentenceArea.classList.add("reorder-area");
+
+                // Add the scrambled words to the word bank
+                currentSentenceData.scrambled.forEach((word) => {
+                    const wordElement = document.createElement("div");
+                    wordElement.classList.add("word", "draggable");
+                    wordElement.textContent = word;
+                    wordElement.draggable = true;
+
+                    // Add drag event handlers
+                    wordElement.addEventListener("dragstart", handleDragStart);
+                    wordElement.addEventListener("dragend", handleDragEnd);
+
+                    wordBank.appendChild(wordElement);
+                });
+
+                // Make sentence area a drop target
+                sentenceArea.addEventListener("dragover", handleDragOver);
+                sentenceArea.addEventListener("drop", handleDrop);
+
+                debugLog(`Reorder mode initialized - drag words to sentence area`, "success");
+            }
+
+            // Drag and drop functions
+            function handleDragStart(e) {
+                this.style.opacity = "0.4";
+                e.dataTransfer.setData("text/plain", this.textContent);
+                e.dataTransfer.setData("source", this.parentElement.id);
+            }
+
+            function handleDragEnd(e) {
+                this.style.opacity = "1";
+            }
+
+            function handleDragOver(e) {
+                e.preventDefault();
+                return false;
+            }
+
+            function handleDrop(e) {
+                e.preventDefault();
+                const word = e.dataTransfer.getData("text/plain");
+                const source = e.dataTransfer.getData("source");
+
+                // Create a new word element in the sentence area
+                const wordElement = document.createElement("div");
+                wordElement.classList.add("word", "draggable");
+                wordElement.textContent = word;
+                wordElement.draggable = true;
+
+                // Add drag event handlers
+                wordElement.addEventListener("dragstart", handleDragStart);
+                wordElement.addEventListener("dragend", handleDragEnd);
+
+                this.appendChild(wordElement);
+
+                // Remove the word from the source
+                if (source === "wordBank") {
+                    const wordElements = document.getElementById("wordBank").getElementsByClassName("word");
+                    for (let i = 0; i < wordElements.length; i++) {
+                        if (wordElements[i].textContent === word) {
+                            wordElements[i].remove();
+                            break;
+                        }
+                    }
+                }
+
+                return false;
+            }
+
+            function loadChallengeMode() {
+                debugLog("Loading Challenge Mode...");
+
+                // Show challenge stats
+                document.getElementById("challengeStats").style.display = "flex";
+
+                // Reset score and streak
+                score = 0;
+                streak = 0;
+                updateScore(0);
+                updateStreak(true);
+
+                // Set up timer (60 seconds)
+                timeLeft = 60;
+                updateTimerDisplay();
+
+                // Start the timer
+                timer = setInterval(function () {
+                    timeLeft--;
+                    updateTimerDisplay();
+
+                    if (timeLeft <= 0) {
+                        clearInterval(timer);
+                        endChallengeMode();
+                    }
+                }, 1000);
+
+                // Load a sentence like classic mode
+                loadClassicMode();
+
+                debugLog(`Challenge mode started - 60 seconds timer`, "success");
+            }
+
+            function updateTimerDisplay() {
+                const timeElement = document.getElementById("time-left");
+                if (timeElement) {
+                    timeElement.textContent = timeLeft;
+                }
+            }
+
+            function updateScore(points) {
+                score += points;
+                const scoreElement = document.getElementById("score");
+                if (scoreElement) {
+                    scoreElement.textContent = score;
+                }
+            }
+
+            function updateStreak(isCorrect) {
+                if (isCorrect) {
+                    streak++;
+                } else {
+                    streak = 0;
+                }
+
+                const streakElement = document.getElementById("streak");
+                if (streakElement) {
+                    streakElement.textContent = streak;
+                }
+            }
+
+            function endChallengeMode() {
+                debugLog(`Challenge mode ended - Final score: ${score}`, "success");
+
+                // Show final score
+                const feedbackBox = document.getElementById("feedbackBox");
+                feedbackBox.innerHTML = `
+            <h3>Time's Up!</h3>
+            <p>Final Score: ${score}</p>
+            <p>Great job!</p>
+        `;
+                feedbackBox.className = "feedback-box";
+
+                // Disable interaction
+                const words = document.querySelectorAll(".word");
+                words.forEach((word) => {
+                    word.style.pointerEvents = "none";
+                });
+
+                // Save high score
+                saveHighScore(score);
+            }
+
+            function saveHighScore(score) {
+                // Get existing high scores
+                let highScores = JSON.parse(localStorage.getItem("sentenceBuildingHighScores")) || [];
+
+                // Add new score
+                highScores.push({
+                    score: score,
+                    date: new Date().toLocaleDateString(),
+                    mode: "challenge",
+                });
+
+                // Sort by score (descending)
+                highScores.sort((a, b) => b.score - a.score);
+
+                // Keep only top 10
+                highScores = highScores.slice(0, 10);
+
+                // Save back to localStorage
+                localStorage.setItem("sentenceBuildingHighScores", JSON.stringify(highScores));
+
+                debugLog(`High score saved: ${score}`, "success");
+            }
+
+            function loadGrammarFocusMode() {
+                debugLog("Loading Grammar Focus Mode...");
+                const category = document.getElementById("category-select").value;
+                const difficulty = document.getElementById("difficulty-select").value;
+
+                // Check if a category is selected
+                if (!category) {
+                    const errorMsg = `Please select a category first.`;
+                    debugLog(errorMsg, "warning");
+                    document.getElementById("feedbackBox").textContent = errorMsg;
+                    return;
+                }
+
+                // Check if category exists
+                if (!gameData.categories[category]) {
+                    const errorMsg = `Category "${category}" not found in game data.`;
+                    debugLog(errorMsg, "error");
+                    document.getElementById("feedbackBox").textContent = errorMsg;
+                    return;
+                }
+
+                // Get sentences for the selected category and difficulty
+                const sentencesForCategory = gameData.categories[category];
+                const filteredSentences = sentencesForCategory.filter((s) => s.difficulty === difficulty);
+
+                if (filteredSentences.length === 0) {
+                    const errorMsg = `No ${difficulty} sentences found in the ${category} category.`;
+                    debugLog(errorMsg, "warning");
+                    document.getElementById("feedbackBox").textContent = errorMsg;
+                    return;
+                }
+
+                // Group sentences by grammar focus
+                const grammarGroups = {};
+                filteredSentences.forEach((sentence) => {
+                    if (!grammarGroups[sentence.grammar_focus]) {
+                        grammarGroups[sentence.grammar_focus] = [];
+                    }
+                    grammarGroups[sentence.grammar_focus].push(sentence);
+                });
+
+                // Select a random grammar focus
+                const grammarFocuses = Object.keys(grammarGroups);
+                if (grammarFocuses.length === 0) {
+                    const errorMsg = `No grammar focus categories found.`;
+                    debugLog(errorMsg, "warning");
+                    document.getElementById("feedbackBox").textContent = errorMsg;
+                    return;
+                }
+
+                const randomFocus = grammarFocuses[Math.floor(Math.random() * grammarFocuses.length)];
+                const focusSentences = grammarGroups[randomFocus];
+
+                // Select a random sentence from this grammar focus
+                const randomIndex = Math.floor(Math.random() * focusSentences.length);
+                currentSentenceData = focusSentences[randomIndex];
+
+                debugLog(`Grammar Focus Mode - Selected focus: ${randomFocus}`, "success");
+                debugLog(`Grammar Focus Mode - Selected sentence: "${currentSentenceData.sentence}"`, "success");
+
+                // Display the grammar focus information
+                const feedbackBox = document.getElementById("feedbackBox");
+                feedbackBox.innerHTML = `
+            <div class="grammar-focus-header">
+                <h3>Grammar Focus: ${formatGrammarFocus(randomFocus)}</h3>
+            </div>
+        `;
+                feedbackBox.className = "feedback-box";
+
+                // Load the sentence in classic mode
+                loadClassicMode();
+
+                // After a delay, show the grammar explanation
+                setTimeout(() => {
+                    showGrammarExplanation(randomFocus);
+                }, 1000);
+            }
+
+            function formatGrammarFocus(focus) {
+                // Convert underscores to spaces and capitalize each word
+                return focus
+                    .split("_")
+                    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+                    .join(" ");
+            }
+
+            function showGrammarExplanation(focus) {
+                // In a real implementation, you might have a database of grammar explanations
+                // For now, we'll use a simple mapping
+                const grammarExplanations = {
+                    simple_present: "The simple present tense is used for habits, general truths, and fixed arrangements.",
+                    present_continuous: "The present continuous tense describes actions happening now or around now.",
+                    past_continuous: "The past continuous tense describes actions that were in progress at a specific time in the past.",
+                    present_perfect: "The present perfect tense connects past actions to the present moment.",
+                    prepositions_of_place: "Prepositions of place describe the position or location of something.",
+                    infinitive_with_to: 'The infinitive with "to" is used after certain verbs to express purpose or intention.',
+                    question_formation: "Question formation involves changing word order or adding question words.",
+                    modal_verbs: "Modal verbs express ability, possibility, permission, or obligation.",
+                    relative_pronouns: "Relative pronouns introduce relative clauses that describe nouns.",
+                    passive_voice: "The passive voice is used when the focus is on the action rather than who performed it.",
+                    conditionals: "Conditionals describe hypothetical situations and their consequences.",
+                    reported_speech: "Reported speech is used to tell someone what another person said.",
+                };
+
+                const explanation = grammarExplanations[focus] || "This grammar concept focuses on how words and phrases are structured to create meaning.";
+
+                const feedbackBox = document.getElementById("feedbackBox");
+                const explanationDiv = document.createElement("div");
+                explanationDiv.className = "grammar-explanation";
+                explanationDiv.innerHTML = `<p><strong>Explanation:</strong> ${explanation}</p>`;
+                feedbackBox.appendChild(explanationDiv);
+            }
+
+            // Enhanced checkSentence function with scoring
+            function checkSentence() {
+                debugLog("Checking sentence...");
+
+                // Reset hint count when checking a sentence
+                hintsRemaining = 3;
+                updateHintsDisplay();
+
+                const sentenceArea = document.getElementById("sentenceArea");
+
+                // Build the sentence based on the current mode
+                let builtSentence = "";
+
+                if (currentMode === "reorder") {
+                    // For reorder mode, just get the text content of all words
+                    builtSentence = Array.from(sentenceArea.children)
+                        .map((div) => div.textContent.trim())
+                        .join(" ");
+                } else if (currentMode === "missing-word") {
+                    // For missing word mode, reconstruct the sentence from the displayed elements
+                    for (const div of sentenceArea.children) {
+                        const word = div.textContent.trim();
+
+                        // Check if this is a punctuation mark that shouldn't have a space before it
+                        if ([".", ",", "?", "!", ";", ":"].includes(word)) {
+                            // Remove any trailing space and add the punctuation directly
+                            builtSentence = builtSentence.replace(/\s+$/, "") + word;
+                        } else {
+                            // Add a space and the word
+                            builtSentence += (builtSentence ? " " : "") + word;
+                        }
+                    }
+                } else {
+                    // For classic and other modes
+                    for (const div of sentenceArea.children) {
+                        const word = div.textContent.trim();
+
+                        // Check if this is a punctuation mark that shouldn't have a space before it
+                        if ([".", ",", "?", "!", ";", ":"].includes(word)) {
+                            // Remove any trailing space and add the punctuation directly
+                            builtSentence = builtSentence.replace(/\s+$/, "") + word;
+                        } else {
+                            // Add a space and the word
+                            builtSentence += (builtSentence ? " " : "") + word;
+                        }
+                    }
+                }
+
+                debugLog(`Built sentence: "${builtSentence}"`);
+                debugLog(`Target sentence: "${currentSentenceData.sentence}"`);
+
+                const feedbackBox = document.getElementById("feedbackBox");
+                const isCorrect = builtSentence === currentSentenceData.sentence;
+
+                // Update session stats
+                sessionStats.sentencesAttempted++;
+
+                if (isCorrect) {
+                    debugLog("Sentence is correct!", "success");
+
+                    // Update streak
+                    sessionStreak++;
+                    sessionStats.sentencesCorrect++;
+                    sessionStats.bestStreak = Math.max(sessionStats.bestStreak, sessionStreak);
+
+                    // Calculate and update score
+                    const pointsEarned = calculateScore(true, 0, 3 - hintsRemaining);
+                    totalScore += pointsEarned;
+
+                    // Check for achievements
+                    if (sessionStreak >= 3) unlockAchievement("Hot Streak");
+                    if (sessionStats.sentencesCorrect >= 5) unlockAchievement("Sentence Master");
+
+                    updateScoreDisplay();
+                    updateStreakDisplay();
+                    checkLevelUp();
+                    updateProgressBar();
+
+                    showFeedback(`Correct! +${pointsEarned} points! 🎉`, "correct", currentSentenceData.explanation);
+
+                    // Auto-load a new sentence after a short delay if correct
+                    setTimeout(() => {
+                        debugLog("Auto-loading new sentence...");
+                        loadNewSentence();
+                    }, 1500);
+                } else {
+                    debugLog("Sentence is incorrect", "warning");
+                    sessionStreak = 0;
+                    updateStreakDisplay();
+                    showFeedback("Incorrect. Try again.", "incorrect");
+                }
+
+                saveProgressToStorage();
+            }
+
+            function resetSentence() {
+                debugLog("Resetting sentence...");
+                const sentenceArea = document.getElementById("sentenceArea");
+                const wordBank = document.getElementById("wordBank");
+
+                // For reorder mode, move all words back to the word bank
+                if (currentMode === "reorder") {
+                    while (sentenceArea.firstChild) {
+                        const word = sentenceArea.firstChild;
+                        wordBank.appendChild(word);
+                    }
+                } else if (currentMode === "missing-word") {
+                    // For missing word mode, reload the mode
+                    loadMissingWordMode();
+                    return;
+                } else {
+                    // For classic mode, move all words back to the word bank
+                    while (sentenceArea.firstChild) {
+                        const word = sentenceArea.firstChild;
+                        wordBank.appendChild(word);
+                    }
+                }
+
+                // Reset hint usage for the current sentence
+                hintUsageCount = 0;
+                hintsRemaining = 3;
+                updateHintsDisplay();
+
+                showFeedback("", "");
+                debugLog("Sentence reset completed");
+            }
+
+            function addResetButtonTooltip() {
+                const resetBtn = document.getElementById("resetBtn");
+                const tooltip = document.createElement("div");
+                tooltip.className = "info-text";
+                tooltip.id = "resetTooltip";
+                tooltip.textContent = "Hold 2 seconds to reset all progress";
+                tooltip.style.marginTop = "5px";
+                tooltip.style.fontSize = "0.8rem";
+                tooltip.style.opacity = "0";
+                tooltip.style.transition = "opacity 0.3s ease";
+
+                resetBtn.parentNode.insertBefore(tooltip, resetBtn.nextSibling);
+
+                // Show tooltip on hover
+                resetBtn.addEventListener("mouseenter", function () {
+                    tooltip.style.opacity = "1";
+                });
+
+                resetBtn.addEventListener("mouseleave", function () {
+                    tooltip.style.opacity = "0";
+                });
+            }
+
+            // Add a new function to reset all progress
+            function resetAllProgress() {
+                if (confirm("Are you sure you want to reset ALL progress? This will delete your score, level, and all achievements!")) {
+                    // Reset all progress variables
+                    totalScore = 0;
+                    currentLevel = 1;
+                    sessionStreak = 0;
+                    hintsRemaining = 3;
+                    levelsUnlocked = { Easy: true, Normal: false, Hard: false };
+                    achievements = [];
+                    sessionStats = {
+                        sentencesAttempted: 0,
+                        sentencesCorrect: 0,
+                        totalHintsUsed: 0,
+                        bestStreak: 0,
+                    };
+
+                    // Update UI
+                    updateScoreDisplay();
+                    updateLevelDisplay();
+                    updateStreakDisplay();
+                    updateHintsDisplay();
+                    updateProgressBar();
+                    updateCategoryAccess();
+
+                    // Clear localStorage
+                    localStorage.removeItem("sentenceBuilderProgress");
+
+                    // Reset current sentence
+                    resetSentence();
+
+                    debugLog("All progress reset", "success");
+                    showFeedback("All progress has been reset", "info");
+                }
+            }
+
+            function setupResetButtonLongPress() {
+                const resetBtn = document.getElementById("resetBtn");
+
+                resetBtn.addEventListener("mousedown", function () {
+                    resetPressTimer = setTimeout(function () {
+                        resetAllProgress();
+                    }, RESET_LONG_PRESS_DURATION);
+                });
+
+                resetBtn.addEventListener("touchstart", function () {
+                    resetPressTimer = setTimeout(function () {
+                        resetAllProgress();
+                    }, RESET_LONG_PRESS_DURATION);
+                });
+
+                // Clear the timer on button release
+                const clearResetTimer = function () {
+                    if (resetPressTimer) {
+                        clearTimeout(resetPressTimer);
+                        resetPressTimer = null;
+                    }
+                };
+
+                resetBtn.addEventListener("mouseup", clearResetTimer);
+                resetBtn.addEventListener("touchend", clearResetTimer);
+                resetBtn.addEventListener("mouseleave", clearResetTimer);
+            }
+
+            function showHint() {
+                if (hintsRemaining <= 0) {
+                    debugLog("No hints remaining", "warning");
+                    document.getElementById("feedbackBox").textContent = "No hints remaining. Try to solve it yourself!";
+                    document.getElementById("feedbackBox").className = "feedback-box";
+                    return;
+                }
+
+                debugLog("Showing hint...");
+                hintsRemaining--;
+                updateHintsDisplay();
+
+                const feedbackBox = document.getElementById("feedbackBox");
+
+                // If no sentence is loaded, show appropriate message
+                if (!currentSentenceData) {
+                    feedbackBox.textContent = "Please load a sentence first.";
+                    feedbackBox.className = "feedback-box";
+                    return;
+                }
+
+                // Different hint levels based on usage count
+                let hintText = "";
+
+                switch (3 - hintsRemaining) {
+                    case 1:
+                        // First hint: Show the grammar focus and general hint
+                        hintText = `Grammar Focus: ${formatGrammarFocus(currentSentenceData.grammar_focus)}\nHint: ${currentSentenceData.hint}`;
+                        break;
+                    case 2:
+                        // Second hint: Show the first word
+                        const firstWord = currentSentenceData.sentence.split(" ")[0];
+                        hintText = `Try starting with: "${firstWord}"`;
+                        break;
+                    case 3:
+                        // Third hint: Show the complete answer
+                        hintText = `The correct sentence is: "${currentSentenceData.sentence}"`;
+                        break;
+                    default:
+                        hintText = "No more hints available for this sentence.";
+                }
+
+                // Display the hint in the feedback box
+                feedbackBox.textContent = hintText;
+                feedbackBox.className = "feedback-box";
+
+                // Update session stats
+                sessionStats.totalHintsUsed++;
+
+                // For challenge mode, reduce score when using hints
+                if (currentMode === "challenge") {
+                    const penalty = 5 * (3 - hintsRemaining); // 5 points penalty per hint
+                    updateScore(-penalty);
+                    debugLog(`Score penalized by ${penalty} points for using hint`);
+                }
+
+                debugLog(`Hint provided: ${hintText}`);
+                saveProgressToStorage();
+            }
+
+            function moveWord(wordElement) {
+                debugLog(`Moving word: "${wordElement.textContent}"`);
+                if (wordElement.parentElement.id === "wordBank") {
+                    document.getElementById("sentenceArea").appendChild(wordElement);
+                    debugLog(`Moved to sentence area`);
+                } else {
+                    document.getElementById("wordBank").appendChild(wordElement);
+                    debugLog(`Moved back to word bank`);
+                }
+            }
+
+            function showFeedback(message, type, explanation) {
+                debugLog(`Showing feedback: ${message} (${type})`);
+                const feedbackBox = document.getElementById("feedbackBox");
+
+                // Store the current hint if it exists
+                const currentHint = feedbackBox.textContent;
+                const isHint = currentHint.includes("Hint:") || currentHint.includes("Try starting with:");
+
+                feedbackBox.textContent = message;
+                feedbackBox.className = "feedback-box " + type;
+
+                // Add explanation if provided
+                if (explanation) {
+                    const explanationEl = document.createElement("div");
+                    explanationEl.className = "explanation";
+                    explanationEl.textContent = explanation;
+                    explanationEl.style.marginTop = "10px";
+                    explanationEl.style.fontStyle = "italic";
+                    feedbackBox.appendChild(explanationEl);
+                    debugLog(`Added explanation: ${explanation}`);
+                }
+
+                // If there was a hint and the answer is incorrect, show the hint again below the feedback
+                if (isHint && type === "incorrect") {
+                    const hintEl = document.createElement("div");
+                    hintEl.className = "hint";
+                    hintEl.textContent = currentHint;
+                    hintEl.style.marginTop = "10px";
+                    hintEl.style.fontStyle = "italic";
+                    hintEl.style.color = "#FFD700";
+                    feedbackBox.appendChild(hintEl);
+                }
+
+                // For grammar focus mode, preserve the grammar focus header
+                if (currentMode === "grammar" && feedbackBox.querySelector(".grammar-focus-header")) {
+                    const grammarHeader = feedbackBox.querySelector(".grammar-focus-header");
+                    const grammarExplanation = feedbackBox.querySelector(".grammar-explanation");
+
+                    feedbackBox.innerHTML = "";
+                    feedbackBox.appendChild(grammarHeader);
+                    if (grammarExplanation) {
+                        feedbackBox.appendChild(grammarExplanation);
+                    }
+
+                    const resultDiv = document.createElement("div");
+                    resultDiv.textContent = message;
+                    feedbackBox.appendChild(resultDiv);
+                } else {
+                    feedbackBox.textContent = message;
+                }
+
+                feedbackBox.className = "feedback-box " + type;
+
+                // Add explanation if provided
+                if (explanation) {
+                    const explanationEl = document.createElement("div");
+                    explanationEl.className = "explanation";
+                    explanationEl.textContent = explanation;
+                    explanationEl.style.marginTop = "10px";
+                    explanationEl.style.fontStyle = "italic";
+                    feedbackBox.appendChild(explanationEl);
+                    debugLog(`Added explanation: ${explanation}`);
+                }
+            }
+
+            function loadNextSentence() {
+                debugLog("Loading next sentence in current category...");
+
+                if (!currentCategory) {
+                    debugLog("No category selected for Next Question", "warning");
+                    return;
+                }
+
+                const sentencesForCategory = gameData.categories[currentCategory];
+                const filteredSentences = sentencesForCategory.filter((s) => s.difficulty === currentDifficulty);
+
+                if (filteredSentences.length === 0) {
+                    debugLog("No sentences found for current category and difficulty", "warning");
+                    return;
+                }
+
+                // Move to next sentence, wrap around if at the end
+                currentSentenceIndex = (currentSentenceIndex + 1) % filteredSentences.length;
+                currentSentenceData = filteredSentences[currentSentenceIndex];
+
+                // Update the UI based on current mode
+                loadNewSentence();
+
+                debugLog(`Loaded next sentence: "${currentSentenceData.sentence}"`, "success");
+            }
+
+            function loadRandomSentence() {
+                debugLog("Loading completely random sentence...");
+
+                // Get all categories
+                const categories = Object.keys(gameData.categories);
+                if (categories.length === 0) {
+                    debugLog("No categories available", "warning");
+                    return;
+                }
+
+                // Select a random category
+                const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+                const sentencesForCategory = gameData.categories[randomCategory];
+
+                if (sentencesForCategory.length === 0) {
+                    debugLog(`No sentences found in category ${randomCategory}`, "warning");
+                    return;
+                }
+
+                // Select a random sentence from the category
+                const randomIndex = Math.floor(Math.random() * sentencesForCategory.length);
+                currentSentenceData = sentencesForCategory[randomIndex];
+                currentCategory = randomCategory;
+                currentDifficulty = currentSentenceData.difficulty;
+                currentSentenceIndex = randomIndex;
+
+                // Update the dropdowns to reflect the random selection
+                document.getElementById("category-select").value = currentCategory;
+                document.getElementById("difficulty-select").value = currentDifficulty;
+
+                // Update the UI based on current mode
+                loadNewSentence();
+
+                debugLog(`Selected random sentence: "${currentSentenceData.sentence}"`, "success");
+                debugLog(`Category: ${currentCategory}, Difficulty: ${currentDifficulty}`);
+            }
+
+            // --- Phase 3: Scoring + Progression Functions ---
+            function initializeScoring() {
+                // Load saved data from localStorage
+                loadProgressFromStorage();
+
+                // Update UI with loaded data
+                updateScoreDisplay();
+                updateLevelDisplay();
+                updateStreakDisplay();
+                updateHintsDisplay();
+                updateProgressBar();
+                updateCategoryAccess();
+            }
+
+            function loadProgressFromStorage() {
+                try {
+                    const savedData = localStorage.getItem("sentenceBuilderProgress");
+                    if (savedData) {
+                        const progress = JSON.parse(savedData);
+                        totalScore = progress.totalScore || 0;
+                        currentLevel = progress.currentLevel || 1;
+                        levelsUnlocked = progress.levelsUnlocked || { Easy: true, Normal: false, Hard: false };
+                        achievements = progress.achievements || [];
+                        sessionStats = progress.sessionStats || sessionStats;
+
+                        debugLog("Progress loaded from storage", "success");
+                    }
+                } catch (e) {
+                    debugLog("Error loading progress from storage: " + e.message, "error");
+                }
+            }
+
+            function saveProgressToStorage() {
+                try {
+                    const progressData = {
+                        totalScore,
+                        currentLevel,
+                        levelsUnlocked,
+                        achievements,
+                        sessionStats,
+                        lastSaved: new Date().toISOString(),
+                    };
+
+                    localStorage.setItem("sentenceBuilderProgress", JSON.stringify(progressData));
+                    debugLog("Progress saved to storage", "success");
+                } catch (e) {
+                    debugLog("Error saving progress to storage: " + e.message, "error");
+                }
+            }
+
+            function updateScoreDisplay() {
+                document.getElementById("totalScore").textContent = totalScore;
+            }
+
+            function updateLevelDisplay() {
+                document.getElementById("currentLevel").textContent = currentLevel;
+            }
+
+            function updateStreakDisplay() {
+                document.getElementById("sessionStreak").textContent = sessionStreak;
+
+                // Update challenge stats if visible
+                const challengeStreak = document.getElementById("streak");
+                if (challengeStreak) {
+                    challengeStreak.textContent = sessionStreak;
+                }
+            }
+
+            function updateHintsDisplay() {
+                document.getElementById("hintsRemaining").textContent = hintsRemaining;
+
+                // Update hint dots
+                const hintDots = document.querySelectorAll(".hint-dot");
+                hintDots.forEach((dot, index) => {
+                    dot.classList.toggle("used", index < 3 - hintsRemaining);
+                });
+            }
+
+            function updateProgressBar() {
+                const progressBar = document.getElementById("progressBar");
+                const progressText = document.getElementById("progressText");
+
+                // Calculate progress based on level (simplified example)
+                const progressPercentage = Math.min(100, Math.floor((totalScore % 10) / 10) * 100);
+
+                progressBar.style.width = `${progressPercentage}%`;
+                progressText.textContent = `${progressPercentage}%`;
+            }
+
+            function updateCategoryAccess() {
+                const categorySelect = document.getElementById("category-select");
+                if (!categorySelect) return;
+
+                Array.from(categorySelect.options).forEach((option) => {
+                    if (option.value && !levelsUnlocked[option.value]) {
+                        option.disabled = true;
+                        option.textContent += " (Locked)";
+                    }
+                });
+            }
+
+            function calculateScore(isCorrect, timeTaken = 0, hintsUsed = 0) {
+                if (!isCorrect) return 0;
+
+                let baseScore = 10;
+                let streakBonus = Math.min(10, sessionStreak); // Max 10 points bonus for streak
+                let timeBonus = timeTaken > 0 ? Math.max(0, 5 - Math.floor(timeTaken / 10)) : 0;
+                let hintPenalty = hintsUsed * 2;
+
+                return Math.max(1, baseScore + streakBonus + timeBonus - hintPenalty);
+            }
+
+            function checkLevelUp() {
+                const oldLevel = currentLevel;
+                // Simple leveling system: level up every 10 points
+                currentLevel = Math.floor(totalScore / 10) + 1;
+
+                if (currentLevel > oldLevel) {
+                    // Level up!
+                    debugLog(`Level up! New level: ${currentLevel}`, "success");
+                    document.getElementById("currentLevel").classList.add("level-up");
+
+                    setTimeout(() => {
+                        document.getElementById("currentLevel").classList.remove("level-up");
+                    }, 1000);
+
+                    // Unlock new categories based on level
+                    if (currentLevel >= 3 && !levelsUnlocked.Normal) {
+                        levelsUnlocked.Normal = true;
+                        debugLog("Normal category unlocked!", "success");
+                    }
+
+                    if (currentLevel >= 5 && !levelsUnlocked.Hard) {
+                        levelsUnlocked.Hard = true;
+                        debugLog("Hard category unlocked!", "success");
+                        unlockAchievement("Master Linguist");
+                    }
+
+                    updateCategoryAccess();
+                    saveProgressToStorage();
+                }
+            }
+
+            function unlockAchievement(name) {
+                if (!achievements.includes(name)) {
+                    achievements.push(name);
+                    debugLog(`Achievement unlocked: ${name}`, "success");
+
+                    // Show achievement notification
+                    const notification = document.createElement("div");
+                    notification.className = "achievement-badge";
+                    notification.textContent = `Achievement: ${name}`;
+                    notification.style.position = "fixed";
+                    notification.style.top = "20px";
+                    notification.style.right = "20px";
+                    notification.style.zIndex = "1000";
+                    notification.style.animation = "levelUp 0.5s ease-in-out";
+
+                    document.body.appendChild(notification);
+
+                    // Remove notification after 3 seconds
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 3000);
+
+                    saveProgressToStorage();
+                }
+            }
+
+            // --- Phase 4: Educational Features ---
+            function pronounceSentence() {
+                if (!currentSentenceData) {
+                    debugLog("No sentence to pronounce", "warning");
+                    return;
+                }
+
+                if ("speechSynthesis" in window) {
+                    const utterance = new SpeechSynthesisUtterance(currentSentenceData.sentence);
+                    utterance.lang = "en-US";
+                    utterance.rate = 0.9;
+
+                    speechSynthesis.speak(utterance);
+                    debugLog("Pronouncing sentence: " + currentSentenceData.sentence, "success");
+                } else {
+                    debugLog("Speech synthesis not supported", "warning");
+                    alert("Your browser does not support text-to-speech functionality.");
+                }
+            }
+
+            function showGrammarRule() {
+                if (!currentSentenceData) {
+                    debugLog("No sentence to show grammar rule for", "warning");
+                    return;
+                }
+
+                const grammarRuleBox = document.getElementById("grammarRuleBox");
+                const grammarRuleTitle = document.getElementById("grammarRuleTitle");
+                const grammarRuleContent = document.getElementById("grammarRuleContent");
+
+                // Simple grammar rule database (in a real app, this would be more comprehensive)
+                const grammarRules = {
+                    simple_present: {
+                        title: "Simple Present Tense",
+                        content: 'The simple present tense is used for habits, repeated actions, fixed arrangements, and general truths. Example: "I eat breakfast every day."',
+                    },
+                    present_continuous: {
+                        title: "Present Continuous Tense",
+                        content: 'The present continuous tense describes actions happening now or around now. It is formed with am/is/are + verb-ing. Example: "She is reading a book."',
+                    },
+                    simple_past: {
+                        title: "Simple Past Tense",
+                        content: 'The simple past tense describes completed actions in the past. Regular verbs add -ed, but many common verbs are irregular. Example: "He walked to school yesterday."',
+                    },
+                    present_perfect: {
+                        title: "Present Perfect Tense",
+                        content: 'The present perfect tense connects past actions to the present. It is formed with have/has + past participle. Example: "I have visited Paris three times."',
+                    },
+                    prepositions: {
+                        title: "Prepositions",
+                        content: 'Prepositions show relationships between nouns/pronouns and other words in a sentence. They indicate location, time, direction, etc. Example: "The book is on the table."',
+                    },
+                    conjunctions: {
+                        title: "Conjunctions",
+                        content:
+                            'Conjunctions connect words, phrases, or clauses. Coordinating conjunctions (and, but, or) join equal elements, while subordinating conjunctions (because, although) join dependent clauses. Example: "I wanted to go, but it was raining."',
+                    },
+                };
+
+                const rule = grammarRules[currentSentenceData.grammar_focus] || {
+                    title: "Grammar Focus: " + formatGrammarFocus(currentSentenceData.grammar_focus),
+                    content: currentSentenceData.explanation || "This sentence demonstrates important grammatical concepts for English language learning.",
+                };
+
+                grammarRuleTitle.textContent = rule.title;
+                grammarRuleContent.textContent = rule.content;
+                grammarRuleBox.style.display = "block";
+
+                debugLog("Showing grammar rule: " + rule.title, "success");
+            }
+
+            // Help Modal Functions
+            function setupHelpButton() {
+                const helpBtn = document.getElementById("helpBtn");
+                const helpModal = document.getElementById("helpModal");
+                const closeBtn = document.querySelector(".help-modal-close");
+
+                // Open modal when help button is clicked
+                helpBtn.addEventListener("click", function () {
+                    helpModal.style.display = "block";
+                    document.body.style.overflow = "hidden"; // Prevent background scrolling
+                });
+
+                // Close modal when X is clicked
+                closeBtn.addEventListener("click", function () {
+                    helpModal.style.display = "none";
+                    document.body.style.overflow = ""; // Re-enable scrolling
+                });
+
+                // Close modal when clicking outside content
+                helpModal.addEventListener("click", function (e) {
+                    if (e.target === helpModal) {
+                        helpModal.style.display = "none";
+                        document.body.style.overflow = "";
+                    }
+                });
+
+                // Close modal with Escape key
+                document.addEventListener("keydown", function (e) {
+                    if (e.key === "Escape" && helpModal.style.display === "block") {
+                        helpModal.style.display = "none";
+                        document.body.style.overflow = "";
+                    }
+                });
+            }
+
+            // --- Event Listeners ---
+            document.addEventListener("DOMContentLoaded", function () {
+                // Initialize the game first
+                initializeGame();
+
+                // Then initialize scoring and progression, help button
+                initializeScoring();
+
+                // Add these lines to set up the reset button functionality
+                setupResetButtonLongPress();
+                addResetButtonTooltip(); // <-- ADD THIS LINE
+
+                setupHelpButton();
+
+                // Add event listeners for new buttons
+                document.getElementById("pronounceBtn").addEventListener("click", pronounceSentence);
+                document.getElementById("grammarRuleBtn").addEventListener("click", showGrammarRule);
+
+                // Add hint counter to UI
+                const hintCounter = document.createElement("div");
+                hintCounter.className = "hint-counter";
+                hintCounter.innerHTML = `
+            <span>Hints:</span>
+            <div class="hint-dot"></div>
+            <div class="hint-dot"></div>
+            <div class="hint-dot"></div>
+        `;
+                document.getElementById("feedbackBox").parentNode.insertBefore(hintCounter, document.getElementById("feedbackBox"));
+
+                updateHintsDisplay();
+            });
+
+            document.getElementById("checkBtn").addEventListener("click", checkSentence);
+            document.getElementById("resetBtn").addEventListener("click", resetSentence);
+            document.getElementById("hintBtn").addEventListener("click", showHint);
+            document.getElementById("nextBtn").addEventListener("click", loadNextSentence);
+            document.getElementById("randomBtn").addEventListener("click", loadRandomSentence);
+
+            // Listen for changes in the dropdowns to load a new sentence
+            document.getElementById("category-select").addEventListener("change", loadNewSentence);
+            document.getElementById("difficulty-select").addEventListener("change", loadNewSentence);
+
+            // Initial game load
+            document.addEventListener("DOMContentLoaded", initializeGame);
+        </script>
+    </body>
+</html>

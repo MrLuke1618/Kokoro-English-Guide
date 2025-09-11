@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>English Tenses - Quiz Mode</title>
+        <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Sacramento&display=swap" rel="stylesheet" />
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+        <script src="https://cdn.tailwindcss.com"></script>
+        <style>
+            :root {
+                --bg-primary: #0d0d0d;
+                --accent: #ffd700;
+                --text-primary: #f0f0f0;
+                --text-secondary: #aaa;
+                --card-bg: rgba(30, 30, 30, 0.8);
+            }
+
+            body {
+                font-family: "Quicksand", sans-serif;
+                background-color: var(--bg-primary);
+                color: var(--text-primary);
+                line-height: 1.6;
+                background-image: url("images/bg-game-1-english-tenses.jpeg");
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 1rem 2rem;
+                background-color: rgba(0, 0, 0, 0.5);
+                backdrop-filter: blur(10px);
+                position: sticky;
+                top: 0;
+                z-index: 100;
+            }
+
+            .logo {
+                font-family: "Sacramento", cursive;
+                font-size: 2.5rem;
+                color: var(--accent);
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+
+            .hero-section {
+                text-align: center;
+                padding: 2rem 1rem;
+            }
+
+            .main-heading {
+                font-size: 2.5rem;
+                font-weight: 700;
+                color: #fff;
+                text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+                margin-bottom: 0.5rem;
+            }
+
+            .sub-heading {
+                font-size: 1.25rem;
+                font-weight: 600;
+                color: #fff;
+                text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+                margin-top: 0.8rem;
+            }
+
+            /* Quiz Mode Styles */
+            .quiz-container {
+                max-width: 800px;
+                margin: 0 auto;
+                padding: 2rem;
+                background-color: var(--card-bg);
+                border-radius: 1.5rem;
+                backdrop-filter: blur(5px);
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+            }
+
+            .progress-container {
+                width: 100%;
+                background-color: rgba(255, 255, 255, 0.1);
+                border-radius: 9999px;
+                margin-bottom: 1.5rem;
+                overflow: hidden;
+            }
+
+            .progress-bar {
+                height: 10px;
+                background-color: var(--accent);
+                border-radius: 9999px;
+                transition: width 0.3s ease;
+            }
+
+            .question-number {
+                font-size: 1.2rem;
+                color: var(--accent);
+                margin-bottom: 0.5rem;
+                text-align: center;
+            }
+
+            .question-text {
+                font-size: 1.5rem;
+                margin-bottom: 1.5rem;
+                text-align: center;
+                line-height: 1.4;
+            }
+
+            .options-container {
+                display: grid;
+                gap: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .option-btn {
+                padding: 1rem;
+                border-radius: 0.75rem;
+                background-color: rgba(255, 255, 255, 0.1);
+                color: var(--text-primary);
+                font-weight: 500;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                border: 2px solid transparent;
+                text-align: left;
+            }
+
+            .option-btn:hover {
+                background-color: rgba(255, 255, 255, 0.2);
+            }
+
+            .option-btn.correct {
+                background-color: rgba(76, 175, 80, 0.3);
+                border-color: #4caf50;
+            }
+
+            .option-btn.incorrect {
+                background-color: rgba(244, 67, 54, 0.3);
+                border-color: #f44336;
+            }
+
+            .explanation {
+                padding: 1rem;
+                border-radius: 0.75rem;
+                background-color: rgba(255, 215, 0, 0.1);
+                border-left: 4px solid var(--accent);
+                margin-bottom: 1.5rem;
+                display: none;
+            }
+
+            .quiz-controls {
+                display: flex;
+                justify-content: center;
+                gap: 1rem;
+                margin-top: 1.5rem;
+            }
+
+            .quiz-btn {
+                padding: 0.75rem 1.5rem;
+                border-radius: 9999px;
+                background-color: var(--accent);
+                color: var(--bg-primary);
+                font-weight: 600;
+                cursor: pointer;
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+                border: none;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .quiz-btn:hover {
+                transform: scale(1.05);
+                box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            }
+
+            .score-container {
+                text-align: center;
+                margin-top: 1.5rem;
+                font-size: 1.2rem;
+                color: var(--accent);
+                display: none;
+            }
+
+            .action-buttons {
+                display: flex;
+                justify-content: center;
+                gap: 1rem;
+                margin-top: 2rem;
+                margin-bottom: 1rem;
+            }
+
+            .action-btn {
+                padding: 0.75rem 1.5rem;
+                border-radius: 9999px;
+                background-color: rgba(1, 1, 1, 1);
+                color: var(--text-primary);
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                border: 2px solid transparent;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .action-btn:hover {
+                background-color: rgba(255, 1, 1, 0.5);
+            }
+
+            .action-btn.primary {
+                background-color: var(--accent);
+                color: var(--bg-primary);
+            }
+
+            .action-btn.primary:hover {
+                background-color: rgba(255, 1, 1, 0.5);
+            }
+
+
+            /* Responsive adjustments */
+            @media (max-width: 768px) {
+                .header {
+                    flex-direction: column;
+                    gap: 1rem;
+                    padding: 1rem;
+                }
+
+                .quiz-container {
+                    padding: 1rem;
+                }
+
+                .question-text {
+                    font-size: 1.2rem;
+                }
+
+                .main-heading {
+                    font-size: 2rem;
+                }
+
+                .quiz-controls,
+                .action-buttons {
+                    flex-direction: column;
+                    align-items: center;
+                }
+
+                .quiz-btn,
+                .action-btn {
+                    width: 100%;
+                    justify-content: center;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Hero Section -->
+        <header class="hero-section">
+            <h1 id="main-heading" class="main-heading">English Tenses Quiz</h1>
+            <p id="sub-heading" class="sub-heading">Test your knowledge of English tenses</p>
+        </header>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            
+            <button id="switch-mode-btn" class="action-btn primary"><i class="fas fa-exchange-alt"></i> <span id="switch-mode-text">Switch Mode</span></button>
+            <button id="lang-button" class="action-btn"><i class="fas fa-language"></i> <span id="lang-text">Switch to Vietnamese</span></button>
+        </div>
+
+        <!-- Quiz Content -->
+        <main class="quiz-container">
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar" style="width: 0%;"></div>
+            </div>
+
+            <div id="question-number" class="question-number">Question 1 of 10</div>
+            <div id="question-text" class="question-text"></div>
+
+            <div id="options-container" class="options-container">
+                <!-- Options will be generated here by JavaScript -->
+            </div>
+
+            <div id="explanation" class="explanation"></div>
+
+            <div class="quiz-controls">
+                <button id="next-btn" class="quiz-btn"><i class="fas fa-arrow-right"></i> <span id="next-text">Next Question</span></button>
+                <button id="random-btn" class="quiz-btn"><i class="fas fa-random"></i> <span id="random-text">Random Question</span></button>
+            </div>
+
+            <div id="score-container" class="score-container">
+                <!-- Score will be displayed here -->
+            </div>
+        </main>
+
+        <script>
+            // Language content
+            const languageContent = {
+                en: {
+                    mainHeading: "English Tenses Quiz",
+                    subHeading: "Test your knowledge of English tenses",
+                    question: "Question",
+                    of: "of",
+                    nextQuestion: "Next Question",
+                    randomQuestion: "Random Question",
+                    score: "Score",
+                    correct: "Correct!",
+                    incorrect: "Incorrect!",
+                    explanation: "Explanation:",
+                    switchMode: "Switch Mode",
+                    switchLanguage: "Switch to Vietnamese",
+                    loading: "Loading quiz data...",
+                    noQuestions: "No questions available. Please try again later.",
+                    quizComplete: "Quiz completed! Your final score:",
+                },
+                vn: {
+                    mainHeading: "Câu Đố Về Thì Tiếng Anh",
+                    subHeading: "Kiểm tra kiến thức của bạn về các thì tiếng Anh",
+                    question: "Câu hỏi",
+                    of: "trên",
+                    nextQuestion: "Câu Tiếp Theo",
+                    randomQuestion: "Câu Ngẫu Nhiên",
+                    score: "Điểm",
+                    correct: "Chính xác!",
+                    incorrect: "Không chính xác!",
+                    explanation: "Giải thích:",
+                    switchMode: "Chuyển Chế Độ",
+                    switchLanguage: "Chuyển sang Tiếng Anh",
+                    loading: "Đang tải dữ liệu câu hỏi...",
+                    noQuestions: "Không có câu hỏi nào. Vui lòng thử lại sau.",
+                    quizComplete: "Hoàn thành bài kiểm tra! Điểm cuối cùng của bạn:",
+                },
+            };
+
+            // Global variables
+            let currentLang = "en";
+            let quizQuestions = { en: [], vn: [] };
+            let currentQuestionIndex = 0;
+            let score = 0;
+            let quizLoaded = false;
+
+            // DOM Elements
+            const langButton = document.getElementById("lang-button");
+            const switchModeButton = document.getElementById("switch-mode-btn");
+            const nextButton = document.getElementById("next-btn");
+            const randomButton = document.getElementById("random-btn");
+            const questionText = document.getElementById("question-text");
+            const questionNumber = document.getElementById("question-number");
+            const optionsContainer = document.getElementById("options-container");
+            const explanationDiv = document.getElementById("explanation");
+            const progressBar = document.getElementById("progress-bar");
+            const scoreContainer = document.getElementById("score-container");
+            const mainHeading = document.getElementById("main-heading");
+            const subHeading = document.getElementById("sub-heading");
+
+            // Function to load quiz data from JSON file
+            async function loadQuizData() {
+                try {
+                    // In a real implementation, this would fetch from your JSON file
+                    const response = await fetch("JSON/game-1-english-tenses-quiz-data.json");
+                    quizQuestions = await response.json();
+
+                    quizLoaded = true;
+                    loadQuestion();
+                } catch (error) {
+                    console.error("Error loading quiz data:", error);
+                    questionText.textContent = languageContent[currentLang].noQuestions;
+                }
+            }
+
+            // Function to update UI language
+            function updateUILanguage() {
+                document.getElementById("switch-mode-text").textContent = languageContent[currentLang].switchMode;
+                document.getElementById("lang-text").textContent = languageContent[currentLang].switchLanguage;
+                document.getElementById("next-text").textContent = languageContent[currentLang].nextQuestion;
+                document.getElementById("random-text").textContent = languageContent[currentLang].randomQuestion;
+
+                mainHeading.textContent = languageContent[currentLang].mainHeading;
+                subHeading.textContent = languageContent[currentLang].subHeading;
+
+                if (quizLoaded) {
+                    loadQuestion();
+                } else {
+                    questionText.textContent = languageContent[currentLang].loading;
+                }
+            }
+
+            // Function to load a quiz question
+            function loadQuestion() {
+                if (quizQuestions[currentLang].length === 0) return;
+
+                const question = quizQuestions[currentLang][currentQuestionIndex];
+                questionText.textContent = question.question;
+                questionNumber.textContent = `${languageContent[currentLang].question} ${currentQuestionIndex + 1} ${languageContent[currentLang].of} ${quizQuestions[currentLang].length}`;
+
+                // Update progress bar
+                progressBar.style.width = `${((currentQuestionIndex + 1) / quizQuestions[currentLang].length) * 100}%`;
+
+                // Clear previous options
+                optionsContainer.innerHTML = "";
+
+                // Add new options
+                question.options.forEach((option, index) => {
+                    const button = document.createElement("button");
+                    button.className = "option-btn";
+                    button.textContent = option;
+                    button.onclick = () => checkAnswer(index, question.correctAnswer);
+                    optionsContainer.appendChild(button);
+                });
+
+                // Hide explanation
+                explanationDiv.style.display = "none";
+
+                // Update score display
+                scoreContainer.textContent = `${languageContent[currentLang].score}: ${score}/${quizQuestions[currentLang].length}`;
+                scoreContainer.style.display = "block";
+            }
+
+            // Function to check answer
+            function checkAnswer(selectedIndex, correctIndex) {
+                const options = document.querySelectorAll(".option-btn");
+
+                if (selectedIndex === correctIndex) {
+                    options[selectedIndex].classList.add("correct");
+                    score++;
+                    scoreContainer.textContent = `${languageContent[currentLang].score}: ${score}/${quizQuestions[currentLang].length}`;
+                } else {
+                    options[selectedIndex].classList.add("incorrect");
+                    options[correctIndex].classList.add("correct");
+
+                    // Show explanation
+                    explanationDiv.innerHTML = `<strong>${languageContent[currentLang].explanation}</strong> ${quizQuestions[currentLang][currentQuestionIndex].explanation}`;
+                    explanationDiv.style.display = "block";
+                }
+
+                // Disable all options after selecting
+                options.forEach((option) => {
+                    option.onclick = null;
+                });
+            }
+
+            // Function to load next question
+            function nextQuestion() {
+                if (currentQuestionIndex < quizQuestions[currentLang].length - 1) {
+                    currentQuestionIndex++;
+                    loadQuestion();
+                } else {
+                    // Quiz completed
+                    questionText.textContent = `${languageContent[currentLang].quizComplete} ${score}/${quizQuestions[currentLang].length}`;
+                    optionsContainer.innerHTML = "";
+                    explanationDiv.style.display = "none";
+                    nextButton.style.display = "none";
+                    randomButton.style.display = "none";
+                    questionNumber.style.display = "none";
+                    progressBar.style.width = "100%";
+                }
+            }
+
+            // Function to load random question
+            function randomQuestion() {
+                const randomIndex = Math.floor(Math.random() * quizQuestions[currentLang].length);
+                currentQuestionIndex = randomIndex;
+                loadQuestion();
+            }
+
+            // Event listeners
+            langButton.addEventListener("click", () => {
+                currentLang = currentLang === "en" ? "vn" : "en";
+                updateUILanguage();
+            });
+
+            switchModeButton.addEventListener("click", () => {
+                window.location.href = "game-1-english-tenses.html";
+            });
+
+            nextButton.addEventListener("click", nextQuestion);
+            randomButton.addEventListener("click", randomQuestion);
+
+            // Initialize the page
+            updateUILanguage();
+            loadQuizData();
+        </script>
+    </body>
+</html>

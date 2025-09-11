@@ -1,0 +1,625 @@
+[
+  {
+    "question_en": "What is the medical term for a medication that treats a viral infection?",
+    "question_vn": "Thuật ngữ y học cho một loại thuốc điều trị nhiễm vi-rút là gì?",
+    "answer_en": "Antiviral",
+    "answer_vn_formal": "Thuốc kháng vi-rút",
+    "answer_vn_simple": "Thuốc trị bệnh do vi-rút gây ra"
+  },
+  {
+    "question_en": "Which of these is a sign of inflammation?",
+    "question_vn": "Dấu hiệu nào sau đây là của chứng viêm?",
+    "answer_en": "Redness and swelling",
+    "answer_vn_formal": "Sưng và đỏ",
+    "answer_vn_simple": "Chỗ bị thương sưng lên"
+  },
+  {
+    "question_en": "What does 'analgesic' mean?",
+    "question_vn": "Thuật ngữ 'analgesic' có nghĩa là gì?",
+    "answer_en": "A drug that relieves pain",
+    "answer_vn_formal": "Thuốc giảm đau",
+    "answer_vn_simple": "Thuốc dùng để làm giảm cơn đau"
+  },
+  {
+    "question_en": "Which of these is a chronic, potentially life-threatening condition caused by HIV?",
+    "question_vn": "Hội chứng nào sau đây là một tình trạng mãn tính, có khả năng đe dọa đến tính mạng do HIV gây ra?",
+    "answer_en": "AIDS",
+    "answer_vn_formal": "AIDS",
+    "answer_vn_simple": "Bệnh làm hệ miễn dịch suy sụp"
+  },
+  {
+    "question_en": "What is a condition in which the body does not have enough healthy red blood cells?",
+    "question_vn": "Tình trạng cơ thể không có đủ hồng cầu khỏe mạnh được gọi là gì?",
+    "answer_en": "Anemia",
+    "answer_vn_formal": "Thiếu máu",
+    "answer_vn_simple": "Thiếu máu"
+  },
+  {
+    "question_en": "What is the surgical removal of the appendix called?",
+    "question_vn": "Phẫu thuật cắt bỏ ruột thừa được gọi là gì?",
+    "answer_en": "Appendectomy",
+    "answer_vn_formal": "Phẫu thuật cắt ruột thừa",
+    "answer_vn_simple": "Mổ ruột thừa"
+  },
+  {
+    "question_en": "What is the inflammation of the appendix called?",
+    "question_vn": "Viêm ruột thừa được gọi là gì?",
+    "answer_en": "Appendicitis",
+    "answer_vn_formal": "Viêm ruột thừa",
+    "answer_vn_simple": "Viêm ruột thừa"
+  },
+  {
+    "question_en": "What is the term for an irregular or abnormal heartbeat?",
+    "question_vn": "Thuật ngữ cho nhịp tim không đều hoặc bất thường là gì?",
+    "answer_en": "Arrhythmia",
+    "answer_vn_formal": "Loạn nhịp tim",
+    "answer_vn_simple": "Nhịp tim không đều"
+  },
+  {
+    "question_en": "What is a disease that causes painful inflammation and stiffness of the joints?",
+    "question_vn": "Một căn bệnh gây viêm và cứng khớp đau đớn là gì?",
+    "answer_en": "Arthritis",
+    "answer_vn_formal": "Viêm khớp",
+    "answer_vn_simple": "Bệnh sưng đau khớp"
+  },
+  {
+    "question_en": "What is a chronic respiratory disease characterized by difficulty breathing and wheezing?",
+    "question_vn": "Một bệnh hô hấp mãn tính đặc trưng bởi khó thở và thở khò khè là gì?",
+    "answer_en": "Asthma",
+    "answer_vn_formal": "Hen suyễn",
+    "answer_vn_simple": "Bệnh hen"
+  },
+  {
+    "question_en": "What is a medical procedure that involves removing a small sample of tissue for examination?",
+    "question_vn": "Thủ thuật y tế liên quan đến việc lấy một mẫu mô nhỏ để xét nghiệm được gọi là gì?",
+    "answer_en": "Biopsy",
+    "answer_vn_formal": "Sinh thiết",
+    "answer_vn_simple": "Lấy mẫu xét nghiệm"
+  },
+  {
+    "question_en": "What is the inflammation of the lining of the bronchial tubes, which carry air to and from your lungs?",
+    "question_vn": "Viêm niêm mạc ống phế quản, nơi vận chuyển không khí đến và đi từ phổi của bạn được gọi là gì?",
+    "answer_en": "Bronchitis",
+    "answer_vn_formal": "Viêm phế quản",
+    "answer_vn_simple": "Bệnh viêm phổi"
+  },
+  {
+    "question_en": "What is a disease caused by an uncontrolled division of abnormal cells in a part of the body?",
+    "question_vn": "Căn bệnh do sự phân chia không kiểm soát của các tế bào bất thường trong một bộ phận của cơ thể là gì?",
+    "answer_en": "Cancer",
+    "answer_vn_formal": "Ung thư",
+    "answer_vn_simple": "Bệnh ung thư"
+  },
+  {
+    "question_en": "What is a common but potentially serious bacterial skin infection?",
+    "question_vn": "Nhiễm trùng da do vi khuẩn phổ biến nhưng có khả năng nghiêm trọng là gì?",
+    "answer_en": "Cellulitis",
+    "answer_vn_formal": "Viêm mô tế bào",
+    "answer_vn_simple": "Nhiễm trùng dưới da"
+  },
+  {
+    "question_en": "What is the term for a type of cancer treatment that uses drugs to kill cancer cells?",
+    "question_vn": "Thuật ngữ cho một loại điều trị ung thư sử dụng thuốc để tiêu diệt tế bào ung thư là gì?",
+    "answer_en": "Chemotherapy",
+    "answer_vn_formal": "Hóa trị",
+    "answer_vn_simple": "Điều trị ung thư bằng thuốc"
+  },
+  {
+    "question_en": "What is the term for scarring of the liver, often caused by alcohol abuse or hepatitis?",
+    "question_vn": "Thuật ngữ cho xơ gan, thường do lạm dụng rượu hoặc viêm gan gây ra là gì?",
+    "answer_en": "Cirrhosis",
+    "answer_vn_formal": "Xơ gan",
+    "answer_vn_simple": "Gan bị chai cứng"
+  },
+  {
+    "question_en": "What is a temporary loss of brain function due to a head injury?",
+    "question_vn": "Mất chức năng não tạm thời do chấn thương đầu là gì?",
+    "answer_en": "Concussion",
+    "answer_vn_formal": "Chấn động não",
+    "answer_vn_simple": "Chấn động não"
+  },
+  {
+    "question_en": "What is a chronic inflammatory lung disease that causes obstructed airflow from the lungs?",
+    "question_vn": "Bệnh phổi viêm mãn tính gây tắc nghẽn luồng không khí từ phổi là gì?",
+    "answer_en": "COPD",
+    "answer_vn_formal": "Bệnh phổi tắc nghẽn mạn tính",
+    "answer_vn_simple": "Bệnh phổi tắc nghẽn"
+  },
+  {
+    "question_en": "What is an emergency procedure that combines chest compressions with rescue breaths to manually preserve brain function?",
+    "question_vn": "Thủ thuật cấp cứu kết hợp ép ngực với thổi ngạt để duy trì chức năng não là gì?",
+    "answer_en": "CPR",
+    "answer_vn_formal": "Hồi sức tim phổi",
+    "answer_vn_simple": "Hô hấp nhân tạo"
+  },
+  {
+    "question_en": "What is a medical imaging technique that uses computer-processed X-rays to produce cross-sectional images of the body?",
+    "question_vn": "Kỹ thuật chẩn đoán hình ảnh y tế sử dụng tia X do máy tính xử lý để tạo ra hình ảnh cắt ngang của cơ thể là gì?",
+    "answer_en": "CT Scan",
+    "answer_vn_formal": "Chụp cắt lớp vi tính",
+    "answer_vn_simple": "Chụp CT"
+  },
+  {
+    "question_en": "What is the formation of a blood clot in a deep vein, typically in the legs?",
+    "question_vn": "Sự hình thành cục máu đông trong một tĩnh mạch sâu, thường ở chân là gì?",
+    "answer_en": "Deep Vein Thrombosis",
+    "answer_vn_formal": "Huyết khối tĩnh mạch sâu",
+    "answer_vn_simple": "Cục máu đông trong tĩnh mạch sâu"
+  },
+  {
+    "question_en": "What is the condition of having a significant loss of body fluids?",
+    "question_vn": "Tình trạng mất một lượng lớn chất lỏng trong cơ thể là gì?",
+    "answer_en": "Dehydration",
+    "answer_vn_formal": "Mất nước",
+    "answer_vn_simple": "Bị thiếu nước"
+  },
+  {
+    "question_en": "What is a serious disturbance in mental abilities that results in confused thinking and reduced awareness of the environment?",
+    "question_vn": "Rối loạn nghiêm trọng về khả năng tinh thần dẫn đến suy nghĩ lú lẫn và giảm nhận thức về môi trường là gì?",
+    "answer_en": "Delirium",
+    "answer_vn_formal": "Mê sảng",
+    "answer_vn_simple": "Lú lẫn"
+  },
+  {
+    "question_en": "What is a general term for a decline in mental ability severe enough to interfere with daily life?",
+    "question_vn": "Thuật ngữ chung cho sự suy giảm khả năng tinh thần đủ nghiêm trọng để cản trở cuộc sống hàng ngày là gì?",
+    "answer_en": "Dementia",
+    "answer_vn_formal": "Sa sút trí tuệ",
+    "answer_vn_simple": "Bệnh mất trí nhớ"
+  },
+  {
+    "question_en": "What is a general term that describes skin irritation and inflammation?",
+    "question_vn": "Thuật ngữ chung mô tả sự kích ứng và viêm da là gì?",
+    "answer_en": "Dermatitis",
+    "answer_vn_formal": "Viêm da",
+    "answer_vn_simple": "Da bị viêm"
+  },
+  {
+    "question_en": "What is a mood disorder that causes a persistent feeling of sadness and loss of interest?",
+    "question_vn": "Rối loạn tâm trạng gây ra cảm giác buồn bã dai dẳng và mất hứng thú là gì?",
+    "answer_en": "Depression",
+    "answer_vn_formal": "Trầm cảm",
+    "answer_vn_simple": "Buồn bã kéo dài"
+  },
+  {
+    "question_en": "What is a chronic disease that affects how your body turns food into energy, caused by a lack of insulin?",
+    "question_vn": "Căn bệnh mãn tính ảnh hưởng đến cách cơ thể bạn chuyển hóa thức ăn thành năng lượng, do thiếu insulin gây ra là gì?",
+    "answer_en": "Diabetes",
+    "answer_vn_formal": "Bệnh tiểu đường",
+    "answer_vn_simple": "Bệnh tiểu đường"
+  },
+  {
+    "question_en": "What is a condition characterized by frequent and loose watery bowel movements?",
+    "question_vn": "Một tình trạng đặc trưng bởi việc đi ngoài thường xuyên và phân lỏng là gì?",
+    "answer_en": "Diarrhea",
+    "answer_vn_formal": "Tiêu chảy",
+    "answer_vn_simple": "Tình trạng đi ngoài lỏng"
+  },
+  {
+    "question_en": "What is the term for swelling caused by excess fluid trapped in your body's tissues?",
+    "question_vn": "Thuật ngữ cho sưng do dịch thừa bị mắc kẹt trong mô của cơ thể bạn là gì?",
+    "answer_en": "Edema",
+    "answer_vn_formal": "Phù",
+    "answer_vn_simple": "Sưng phù"
+  },
+  {
+    "question_en": "What is a test that measures the electrical activity of the heartbeat?",
+    "question_vn": "Một xét nghiệm đo hoạt động điện của tim là gì?",
+    "answer_en": "Electrocardiogram",
+    "answer_vn_formal": "Điện tâm đồ",
+    "answer_vn_simple": "Đo điện tim"
+  },
+  {
+    "question_en": "What is a bacterial infection of the inner lining of your heart?",
+    "question_vn": "Nhiễm khuẩn niêm mạc bên trong tim của bạn là gì?",
+    "answer_en": "Endocarditis",
+    "answer_vn_formal": "Viêm nội tâm mạc",
+    "answer_vn_simple": "Tim bị nhiễm khuẩn"
+  },
+  {
+    "question_en": "What is a disorder in which tissue similar to the lining of the uterus grows outside the uterus?",
+    "question_vn": "Rối loạn trong đó mô tương tự niêm mạc tử cung phát triển bên ngoài tử cung là gì?",
+    "answer_en": "Endometriosis",
+    "answer_vn_formal": "Lạc nội mạc tử cung",
+    "answer_vn_simple": "Tổn thương bên ngoài tử cung"
+  },
+  {
+    "question_en": "What is a non-surgical procedure used to examine a person's digestive tract?",
+    "question_vn": "Thủ thuật không phẫu thuật được sử dụng để kiểm tra đường tiêu hóa của một người là gì?",
+    "answer_en": "Endoscopy",
+    "answer_vn_formal": "Nội soi",
+    "answer_vn_simple": "Soi ruột"
+  },
+  {
+    "question_en": "What is the term for inflammation of the brain?",
+    "question_vn": "Thuật ngữ cho viêm não là gì?",
+    "answer_en": "Encephalitis",
+    "answer_vn_formal": "Viêm não",
+    "answer_vn_simple": "Bệnh viêm não"
+  },
+  {
+    "question_en": "What is the medical term for a break in a bone?",
+    "question_vn": "Thuật ngữ y học cho một vết gãy trong xương là gì?",
+    "answer_en": "Fracture",
+    "answer_vn_formal": "Gãy xương",
+    "answer_vn_simple": "Gãy xương"
+  },
+  {
+    "question_en": "What is the term for inflammation of the lining of the stomach?",
+    "question_vn": "Thuật ngữ cho viêm niêm mạc dạ dày là gì?",
+    "answer_en": "Gastritis",
+    "answer_vn_formal": "Viêm dạ dày",
+    "answer_vn_simple": "Bệnh viêm dạ dày"
+  },
+  {
+    "question_en": "What is a group of diseases that injure the part of the kidney that filters blood?",
+    "question_vn": "Một nhóm bệnh làm tổn thương phần thận lọc máu là gì?",
+    "answer_en": "Glomerulonephritis",
+    "answer_vn_formal": "Viêm cầu thận",
+    "answer_vn_simple": "Bệnh thận bị viêm"
+  },
+  {
+    "question_en": "What is a condition in which the blood flow to part of the heart is blocked?",
+    "question_vn": "Tình trạng lưu lượng máu đến một phần tim bị tắc nghẽn là gì?",
+    "answer_en": "Heart Attack",
+    "answer_vn_formal": "Nhồi máu cơ tim",
+    "answer_vn_simple": "Đau tim"
+  },
+  {
+    "question_en": "What is a chronic condition in which the heart cannot pump enough blood to meet the body's needs?",
+    "question_vn": "Tình trạng mãn tính trong đó tim không thể bơm đủ máu để đáp ứng nhu cầu của cơ thể là gì?",
+    "answer_en": "Heart Failure",
+    "answer_vn_formal": "Suy tim",
+    "answer_vn_simple": "Tim bị yếu"
+  },
+  {
+    "question_en": "What is the medical term for the presence of blood in the urine?",
+    "question_vn": "Thuật ngữ y học cho sự có mặt của máu trong nước tiểu là gì?",
+    "answer_en": "Hematuria",
+    "answer_vn_formal": "Tiểu máu",
+    "answer_vn_simple": "Đi tiểu ra máu"
+  },
+  {
+    "question_en": "What is the medical term for a significant loss of blood?",
+    "question_vn": "Thuật ngữ y học cho việc mất một lượng máu đáng kể là gì?",
+    "answer_en": "Hemorrhage",
+    "answer_vn_formal": "Xuất huyết",
+    "answer_vn_simple": "Chảy máu"
+  },
+  {
+    "question_en": "What is a disease characterized by inflammation of the liver?",
+    "question_vn": "Căn bệnh đặc trưng bởi viêm gan là gì?",
+    "answer_en": "Hepatitis",
+    "answer_vn_formal": "Viêm gan",
+    "answer_vn_simple": "Bệnh viêm gan"
+  },
+  {
+    "question_en": "What is a collection of blood in the space between the chest wall and the lung?",
+    "question_vn": "Sự tích tụ máu trong khoang giữa thành ngực và phổi là gì?",
+    "answer_en": "Hemothorax",
+    "answer_vn_formal": "Tràn máu màng phổi",
+    "answer_vn_simple": "Máu tràn vào phổi"
+  },
+  {
+    "question_en": "What is the virus that causes AIDS?",
+    "question_vn": "Loại vi-rút gây ra AIDS là gì?",
+    "answer_en": "HIV",
+    "answer_vn_formal": "HIV",
+    "answer_vn_simple": "HIV"
+  },
+  {
+    "question_en": "What is the medical term for high blood sugar?",
+    "question_vn": "Thuật ngữ y học cho lượng đường trong máu cao là gì?",
+    "answer_en": "Hyperglycemia",
+    "answer_vn_formal": "Tăng đường huyết",
+    "answer_vn_simple": "Đường huyết cao"
+  },
+  {
+    "question_en": "What is another name for high blood pressure?",
+    "question_vn": "Một tên gọi khác của huyết áp cao là gì?",
+    "answer_en": "Hypertension",
+    "answer_vn_formal": "Tăng huyết áp",
+    "answer_vn_simple": "Huyết áp cao"
+  },
+  {
+    "question_en": "What is the medical term for low blood sugar?",
+    "question_vn": "Thuật ngữ y học cho lượng đường trong máu thấp là gì?",
+    "answer_en": "Hypoglycemia",
+    "answer_vn_formal": "Hạ đường huyết",
+    "answer_vn_simple": "Đường huyết thấp"
+  },
+  {
+    "question_en": "What is a condition in which the body or a region of the body is deprived of adequate oxygen supply?",
+    "question_vn": "Tình trạng cơ thể hoặc một vùng của cơ thể bị thiếu hụt oxy đầy đủ là gì?",
+    "answer_en": "Hypoxia",
+    "answer_vn_formal": "Thiếu oxy",
+    "answer_vn_simple": "Thiếu oxy"
+  },
+  {
+    "question_en": "What is the abbreviation for a specialized hospital ward that provides intensive care medicine?",
+    "question_vn": "Viết tắt của một phòng bệnh chuyên biệt của bệnh viện cung cấp chăm sóc y tế chuyên sâu là gì?",
+    "answer_en": "ICU",
+    "answer_vn_formal": "Đơn vị hồi sức tích cực",
+    "answer_vn_simple": "Phòng cấp cứu"
+  },
+  {
+    "question_en": "What is the invasion of an organism's body tissues by disease-causing agents, their multiplication, and the reaction of host tissues to these agents?",
+    "question_vn": "Sự xâm nhập của các tác nhân gây bệnh vào mô cơ thể của một sinh vật, sự nhân lên của chúng và phản ứng của mô chủ đối với các tác nhân này là gì?",
+    "answer_en": "Infection",
+    "answer_vn_formal": "Nhiễm trùng",
+    "answer_vn_simple": "Bị nhiễm trùng"
+  },
+  {
+    "question_en": "What is the body's response to injury or infection, characterized by redness, swelling, heat, and pain?",
+    "question_vn": "Phản ứng của cơ thể đối với chấn thương hoặc nhiễm trùng, đặc trưng bởi sưng, nóng, đỏ và đau là gì?",
+    "answer_en": "Inflammation",
+    "answer_vn_formal": "Viêm",
+    "answer_vn_simple": "Sưng viêm"
+  },
+  {
+    "question_en": "What is a sleep disorder in which a person has trouble falling and/or staying asleep?",
+    "question_vn": "Rối loạn giấc ngủ trong đó một người gặp khó khăn khi đi vào giấc ngủ và/hoặc duy trì giấc ngủ là gì?",
+    "answer_en": "Insomnia",
+    "answer_vn_formal": "Mất ngủ",
+    "answer_vn_simple": "Bệnh mất ngủ"
+  },
+  {
+    "question_en": "What is the medical term for a condition that causes yellowing of the skin or eyes?",
+    "question_vn": "Thuật ngữ y học cho tình trạng gây vàng da hoặc mắt là gì?",
+    "answer_en": "Jaundice",
+    "answer_vn_formal": "Vàng da",
+    "answer_vn_simple": "Bị vàng da"
+  },
+  {
+    "question_en": "What is the term for a medical condition in which the kidneys fail to adequately filter waste products from the blood?",
+    "question_vn": "Thuật ngữ cho một tình trạng y tế trong đó thận không thể lọc bỏ các chất thải từ máu một cách đầy đủ là gì?",
+    "answer_en": "Kidney Failure",
+    "answer_vn_formal": "Suy thận",
+    "answer_vn_simple": "Thận bị yếu"
+  },
+  {
+    "question_en": "What is the term for the process of giving birth?",
+    "question_vn": "Thuật ngữ cho quá trình sinh con là gì?",
+    "answer_en": "Labor",
+    "answer_vn_formal": "Chuyển dạ",
+    "answer_vn_simple": "Đau đẻ"
+  },
+  {
+    "question_en": "What is the period in a woman's life when menstrual periods permanently stop?",
+    "question_vn": "Giai đoạn trong cuộc đời của một người phụ nữ khi kinh nguyệt ngừng vĩnh viễn là gì?",
+    "answer_en": "Menopause",
+    "answer_vn_formal": "Mãn kinh",
+    "answer_vn_simple": "Hết kinh"
+  },
+  {
+    "question_en": "What is the inflammation of the meninges, the membranes that surround the brain and spinal cord?",
+    "question_vn": "Viêm màng não, màng bao quanh não và tủy sống là gì?",
+    "answer_en": "Meningitis",
+    "answer_vn_formal": "Viêm màng não",
+    "answer_vn_simple": "Bệnh viêm não"
+  },
+  {
+    "question_en": "What is the term for the spread of cancer cells from the place where they first formed to another part of the body?",
+    "question_vn": "Thuật ngữ cho sự lây lan của tế bào ung thư từ nơi chúng hình thành lần đầu đến một bộ phận khác của cơ thể là gì?",
+    "answer_en": "Metastasis",
+    "answer_vn_formal": "Di căn",
+    "answer_vn_simple": "Ung thư lan ra"
+  },
+  {
+    "question_en": "What is a type of headache characterized by severe pain, typically on one side of the head, and often accompanied by nausea and light sensitivity?",
+    "question_vn": "Loại đau đầu đặc trưng bởi cơn đau dữ dội, thường ở một bên đầu, và thường đi kèm với buồn nôn và nhạy cảm với ánh sáng là gì?",
+    "answer_en": "Migraine",
+    "answer_vn_formal": "Đau nửa đầu",
+    "answer_vn_simple": "Bệnh đau đầu"
+  },
+  {
+    "question_en": "What is the medical term for a heart attack?",
+    "question_vn": "Thuật ngữ y học cho cơn đau tim là gì?",
+    "answer_en": "Myocardial Infarction",
+    "answer_vn_formal": "Nhồi máu cơ tim",
+    "answer_vn_simple": "Đau tim"
+  },
+  {
+    "question_en": "What is the inflammation of the heart muscle?",
+    "question_vn": "Viêm cơ tim được gọi là gì?",
+    "answer_en": "Myocarditis",
+    "answer_vn_formal": "Viêm cơ tim",
+    "answer_vn_simple": "Tim bị viêm"
+  },
+  {
+    "question_en": "What is the medical term for a feeling of sickness with an urge to vomit?",
+    "question_vn": "Thuật ngữ y học cho cảm giác ốm với thôi thúc muốn nôn là gì?",
+    "answer_en": "Nausea",
+    "answer_vn_formal": "Buồn nôn",
+    "answer_vn_simple": "Muốn ói"
+  },
+  {
+    "question_en": "What is the medical term for kidney stones?",
+    "question_vn": "Thuật ngữ y học cho sỏi thận là gì?",
+    "answer_en": "Nephrolithiasis",
+    "answer_vn_formal": "Sỏi thận",
+    "answer_vn_simple": "Bệnh sỏi thận"
+  },
+  {
+    "question_en": "What is a medical condition in which the bones become brittle and fragile from loss of tissue?",
+    "question_vn": "Một tình trạng y tế trong đó xương trở nên giòn và dễ gãy do mất mô là gì?",
+    "answer_en": "Osteoporosis",
+    "answer_vn_formal": "Loãng xương",
+    "answer_vn_simple": "Xương bị loãng"
+  },
+  {
+    "question_en": "What is a type of medical care for people with serious illnesses, focused on providing relief from the symptoms and stress of the illness?",
+    "question_vn": "Loại hình chăm sóc y tế cho những người mắc bệnh nặng, tập trung vào việc giảm bớt các triệu chứng và căng thẳng của bệnh là gì?",
+    "answer_en": "Palliative Care",
+    "answer_vn_formal": "Chăm sóc giảm nhẹ",
+    "answer_vn_simple": "Chăm sóc giảm đau"
+  },
+  {
+    "question_en": "What is the medical term for the inflammation of the pancreas?",
+    "question_vn": "Thuật ngữ y học cho viêm tụy là gì?",
+    "answer_en": "Pancreatitis",
+    "answer_vn_formal": "Viêm tụy",
+    "answer_vn_simple": "Tụy bị viêm"
+  },
+  {
+    "question_en": "What is the inflammation of the pericardium, the saclike tissue that surrounds the heart?",
+    "question_vn": "Viêm màng ngoài tim, túi mô bao quanh tim là gì?",
+    "answer_en": "Pericarditis",
+    "answer_vn_formal": "Viêm màng ngoài tim",
+    "answer_vn_simple": "Màng tim bị viêm"
+  },
+  {
+    "question_en": "What is the inflammation of the peritoneum, the tissue that lines the inner wall of the abdomen and covers most of the abdominal organs?",
+    "question_vn": "Viêm phúc mạc, mô lót thành trong của bụng và bao phủ hầu hết các cơ quan trong bụng là gì?",
+    "answer_en": "Peritonitis",
+    "answer_vn_formal": "Viêm phúc mạc",
+    "answer_vn_simple": "Màng bụng bị viêm"
+  },
+  {
+    "question_en": "What is the inflammation of the pleura, the membranes that surround the lungs?",
+    "question_vn": "Viêm màng phổi, màng bao quanh phổi là gì?",
+    "answer_en": "Pleurisy",
+    "answer_vn_formal": "Viêm màng phổi",
+    "answer_vn_simple": "Màng phổi bị viêm"
+  },
+  {
+    "question_en": "What is a lung infection that inflames the air sacs in one or both lungs?",
+    "question_vn": "Nhiễm trùng phổi làm viêm các túi khí trong một hoặc cả hai phổi là gì?",
+    "answer_en": "Pneumonia",
+    "answer_vn_formal": "Viêm phổi",
+    "answer_vn_simple": "Bệnh viêm phổi"
+  },
+  {
+    "question_en": "What is the collapse of a lung caused by air leaking into the space between the lung and chest wall?",
+    "question_vn": "Xẹp phổi do không khí rò rỉ vào khoảng trống giữa phổi và thành ngực là gì?",
+    "answer_en": "Pneumothorax",
+    "answer_vn_formal": "Tràn khí màng phổi",
+    "answer_vn_simple": "Phổi bị tràn khí"
+  },
+  {
+    "question_en": "What is the period during which a fetus develops inside a woman's womb?",
+    "question_vn": "Giai đoạn mà một thai nhi phát triển bên trong tử cung của phụ nữ là gì?",
+    "answer_en": "Pregnancy",
+    "answer_vn_formal": "Mang thai",
+    "answer_vn_simple": "Có thai"
+  },
+  {
+    "question_en": "What is the presence of excess protein in urine, a sign of kidney damage?",
+    "question_vn": "Sự hiện diện của protein dư thừa trong nước tiểu, một dấu hiệu của tổn thương thận là gì?",
+    "answer_en": "Proteinuria",
+    "answer_vn_formal": "Protein niệu",
+    "answer_vn_simple": "Tiểu ra protein"
+  },
+  {
+    "question_en": "What is the sudden blockage of a major blood vessel in the lung, usually by a blood clot?",
+    "question_vn": "Sự tắc nghẽn đột ngột của một mạch máu chính trong phổi, thường do cục máu đông là gì?",
+    "answer_en": "Pulmonary Embolism",
+    "answer_vn_formal": "Thuyên tắc phổi",
+    "answer_vn_simple": "Tắc mạch máu phổi"
+  },
+  {
+    "question_en": "What is a cancer treatment that uses high doses of radiation to kill cancer cells and shrink tumors?",
+    "question_vn": "Một phương pháp điều trị ung thư sử dụng liều lượng cao bức xạ để tiêu diệt tế bào ung thư và làm teo khối u là gì?",
+    "answer_en": "Radiation Therapy",
+    "answer_vn_formal": "Xạ trị",
+    "answer_vn_simple": "Chiếu xạ"
+  },
+  {
+    "question_en": "What is a viral disease that causes acute inflammation of the brain in humans and other warm-blooded animals?",
+    "question_vn": "Một bệnh vi-rút gây viêm não cấp tính ở người và các động vật máu nóng khác là gì?",
+    "answer_en": "Rabies",
+    "answer_vn_formal": "Bệnh dại",
+    "answer_vn_simple": "Bệnh dại"
+  },
+  {
+    "question_en": "What is a sudden, uncontrolled electrical disturbance in the brain?",
+    "question_vn": "Rối loạn điện đột ngột, không kiểm soát được trong não là gì?",
+    "answer_en": "Seizure",
+    "answer_vn_formal": "Co giật",
+    "answer_vn_simple": "Lên cơn co giật"
+  },
+  {
+    "question_en": "What is a life-threatening condition that arises when the body's response to an infection injures its own tissues and organs?",
+    "question_vn": "Tình trạng đe dọa tính mạng phát sinh khi phản ứng của cơ thể đối với một nhiễm trùng làm tổn thương các mô và cơ quan của chính nó là gì?",
+    "answer_en": "Sepsis",
+    "answer_vn_formal": "Nhiễm khuẩn huyết",
+    "answer_vn_simple": "Nhiễm trùng máu"
+  },
+  {
+    "question_en": "What is a life-threatening condition that occurs when the body is not getting enough blood flow?",
+    "question_vn": "Tình trạng đe dọa tính mạng xảy ra khi cơ thể không nhận đủ lượng máu là gì?",
+    "answer_en": "Shock",
+    "answer_vn_formal": "Sốc",
+    "answer_vn_simple": "Bị sốc"
+  },
+  {
+    "question_en": "What is a condition that occurs when the blood supply to part of your brain is interrupted or reduced?",
+    "question_vn": "Tình trạng xảy ra khi nguồn cung cấp máu cho một phần não của bạn bị gián đoạn hoặc giảm là gì?",
+    "answer_en": "Stroke",
+    "answer_vn_formal": "Đột quỵ",
+    "answer_vn_simple": "Tai biến mạch máu não"
+  },
+  {
+    "question_en": "What is a stitch or row of stitches holding together the edges of a wound or surgical incision?",
+    "question_vn": "Một mũi khâu hoặc một hàng các mũi khâu giữ các mép của một vết thương hoặc vết mổ phẫu thuật lại với nhau là gì?",
+    "answer_en": "Suture",
+    "answer_vn_formal": "Chỉ khâu",
+    "answer_vn_simple": "Khâu vết thương"
+  },
+  {
+    "question_en": "What is a potentially serious infectious bacterial disease that mainly affects the lungs?",
+    "question_vn": "Một bệnh nhiễm khuẩn có khả năng nghiêm trọng, chủ yếu ảnh hưởng đến phổi là gì?",
+    "answer_en": "Tuberculosis",
+    "answer_vn_formal": "Bệnh lao",
+    "answer_vn_simple": "Bệnh lao"
+  },
+  {
+    "question_en": "What is an abnormal mass of tissue that may be either benign or cancerous?",
+    "question_vn": "Một khối mô bất thường có thể lành tính hoặc ác tính là gì?",
+    "answer_en": "Tumor",
+    "answer_vn_formal": "Khối u",
+    "answer_vn_simple": "U bướu"
+  },
+  {
+    "question_en": "What is a sore that develops on the lining of the stomach, small intestine, or esophagus?",
+    "question_vn": "Một vết loét phát triển trên niêm mạc dạ dày, ruột non hoặc thực quản là gì?",
+    "answer_en": "Ulcer",
+    "answer_vn_formal": "Loét",
+    "answer_vn_simple": "Vết loét"
+  },
+  {
+    "question_en": "What is a medical imaging technique that uses high-frequency sound waves to produce images of structures within the body?",
+    "question_vn": "Một kỹ thuật chẩn đoán hình ảnh y tế sử dụng sóng âm tần số cao để tạo ra hình ảnh các cấu trúc bên trong cơ thể là gì?",
+    "answer_en": "Ultrasound",
+    "answer_vn_formal": "Siêu âm",
+    "answer_vn_simple": "Siêu âm"
+  },
+  {
+    "question_en": "What is an infection in any part of your urinary system?",
+    "question_vn": "Một bệnh nhiễm trùng ở bất kỳ bộ phận nào của hệ thống tiết niệu của bạn là gì?",
+    "answer_en": "Urinary Tract Infection",
+    "answer_vn_formal": "Nhiễm trùng đường tiết niệu",
+    "answer_vn_simple": "Nhiễm trùng tiểu"
+  },
+  {
+    "question_en": "What is the process of administering a vaccine to a person to protect them from a disease?",
+    "question_vn": "Quá trình tiêm vắc xin cho một người để bảo vệ họ khỏi một căn bệnh là gì?",
+    "answer_en": "Vaccination",
+    "answer_vn_formal": "Tiêm chủng",
+    "answer_vn_simple": "Chích ngừa"
+  },
+  {
+    "question_en": "What is the term for twisted, enlarged veins, most commonly in the legs?",
+    "question_vn": "Thuật ngữ cho các tĩnh mạch bị xoắn, giãn to, phổ biến nhất ở chân là gì?",
+    "answer_en": "Varicose Veins",
+    "answer_vn_formal": "Giãn tĩnh mạch",
+    "answer_vn_simple": "Nổi gân xanh ở chân"
+  },
+  {
+    "question_en": "What is the forcible emptying of stomach contents through the mouth?",
+    "question_vn": "Hành động tống xuất các chất chứa trong dạ dày qua miệng là gì?",
+    "answer_en": "Vomiting",
+    "answer_vn_formal": "Nôn/Ói",
+    "answer_vn_simple": "Ói"
+  }
+]

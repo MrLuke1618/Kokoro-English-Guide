@@ -1,0 +1,268 @@
+{
+  "tools": [
+    {
+      "title": "DOL IELTS",
+      "description": "One of the most popular IELTS learning platforms in Vietnam with structured courses, practice tests, and free study materials.",
+      "url": "https://www.dol.vn",
+      "category": "Vietnam Tools 🇻🇳",
+      "featured": true
+    },
+    {
+      "title": "Elight Learning English",
+      "description": "Vietnamese-based English learning system offering free lessons, tips, and structured learning paths.",
+      "url": "https://elight.edu.vn",
+      "category": "Vietnam Tools 🇻🇳",
+      "featured": true
+    },
+    {
+      "title": "TiengAnh123",
+      "description": "Famous English learning website in Vietnam with daily lessons, exercises, and video-based learning.",
+      "url": "https://www.tienganh123.com",
+      "category": "Vietnam Tools 🇻🇳",
+      "featured": true
+    },
+    {
+      "title": "Langmaster",
+      "description": "A popular Vietnamese YouTube channel and learning site providing structured grammar and pronunciation lessons.",
+      "url": "https://langmaster.edu.vn",
+      "category": "Vietnam Tools 🇻🇳",
+      "featured": true
+    },
+    {
+      "title": "VOCA.VN",
+      "description": "Vietnamese vocabulary-focused platform with spaced repetition learning for English words.",
+      "url": "https://www.voca.vn",
+      "category": "Vietnam Tools 🇻🇳",
+      "featured": true
+    },
+    {
+      "title": "Topica Native",
+      "description": "Vietnamese-developed speaking practice app with online tutors available 24/7.",
+      "url": "https://topicanative.edu.vn",
+      "category": "Vietnam Tools 🇻🇳",
+      "featured": true
+    },
+    {
+      "title": "IELTS Fighter",
+      "description": "A trusted IELTS learning resource in Vietnam with tips, practice exercises, and mock tests.",
+      "url": "https://ielts-fighter.com",
+      "category": "Vietnam Tools 🇻🇳",
+      "featured": true
+    },
+    {
+      "title": "Monkey Junior",
+      "description": "Vietnamese app designed for young learners to start learning English from basics through games and stories.",
+      "url": "https://monkey.edu.vn",
+      "category": "Vietnam Tools 🇻🇳",
+      "featured": true
+    },
+    {
+      "title": "VOA Learning English (Vietnam edition)",
+      "description": "Vietnam-targeted VOA English learning resources with simplified English news and audio lessons.",
+      "url": "https://learningenglish.voanews.com",
+      "category": "Vietnam Tools 🇻🇳",
+      "featured": true
+    },
+    {
+      "title": "HocMai.vn English",
+      "description": "Part of HocMai education platform, offering English resources for Vietnamese students.",
+      "url": "https://hocmai.vn",
+      "category": "Vietnam Tools 🇻🇳",
+      "featured": true
+    },
+
+    {
+      "title": "Cambridge Dictionary",
+      "description": "Trusted online dictionary with grammar lessons and word lists.",
+      "url": "https://dictionary.cambridge.org",
+      "category": "Grammar & Vocabulary 📚",
+      "featured": false
+    },
+    {
+      "title": "Oxford Learner’s Dictionary",
+      "description": "Classic learner-friendly dictionary with pronunciation and word usage.",
+      "url": "https://www.oxfordlearnersdictionaries.com",
+      "category": "Grammar & Vocabulary 📚",
+      "featured": false
+    },
+    {
+      "title": "BBC Learning English",
+      "description": "World-famous free platform with grammar, vocabulary, listening, and video lessons.",
+      "url": "https://www.bbc.co.uk/learningenglish",
+      "category": "Grammar & Vocabulary 📚",
+      "featured": false
+    },
+    {
+      "title": "Duolingo",
+      "description": "Free gamified app for learning English step by step with fun lessons.",
+      "url": "https://www.duolingo.com",
+      "category": "Grammar & Vocabulary 📚",
+      "featured": false
+    },
+    {
+      "title": "Quizlet",
+      "description": "Flashcard platform to memorize vocabulary and grammar through practice games.",
+      "url": "https://quizlet.com",
+      "category": "Grammar & Vocabulary 📚",
+      "featured": false
+    },
+    {
+      "title": "Memrise",
+      "description": "Vocabulary-learning app with spaced repetition and interactive quizzes.",
+      "url": "https://www.memrise.com",
+      "category": "Grammar & Vocabulary 📚",
+      "featured": false
+    },
+    {
+      "title": "LingQ",
+      "description": "Immersive language learning tool with vocabulary highlights inside texts.",
+      "url": "https://www.lingq.com",
+      "category": "Grammar & Vocabulary 📚",
+      "featured": false
+    },
+
+    {
+      "title": "TED-Ed",
+      "description": "Inspiring educational talks with subtitles and transcripts to improve listening.",
+      "url": "https://ed.ted.com",
+      "category": "Listening & Pronunciation 🎧",
+      "featured": false
+    },
+    {
+      "title": "BBC 6 Minute English",
+      "description": "Short audio podcasts covering various topics with transcripts.",
+      "url": "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english",
+      "category": "Listening & Pronunciation 🎧",
+      "featured": false
+    },
+    {
+      "title": "Elllo",
+      "description": "Free listening practice website with audio, videos, and quizzes.",
+      "url": "https://elllo.org",
+      "category": "Listening & Pronunciation 🎧",
+      "featured": false
+    },
+    {
+      "title": "Forvo",
+      "description": "World’s largest pronunciation dictionary with native speaker audio.",
+      "url": "https://forvo.com",
+      "category": "Listening & Pronunciation 🎧",
+      "featured": false
+    },
+    {
+      "title": "Voice of America (VOA) Learning English",
+      "description": "Simplified English news with slow-speed audio for learners.",
+      "url": "https://learningenglish.voanews.com",
+      "category": "Listening & Pronunciation 🎧",
+      "featured": false
+    },
+
+    {
+      "title": "Project Gutenberg",
+      "description": "Free eBooks in English literature for reading practice.",
+      "url": "https://www.gutenberg.org",
+      "category": "Reading & Writing 📝",
+      "featured": false
+    },
+    {
+      "title": "Grammarly (Free)",
+      "description": "AI-powered grammar checker and writing assistant for English learners.",
+      "url": "https://www.grammarly.com",
+      "category": "Reading & Writing 📝",
+      "featured": false
+    },
+    {
+      "title": "Hemingway App",
+      "description": "Free writing clarity tool that highlights complex sentences.",
+      "url": "https://hemingwayapp.com",
+      "category": "Reading & Writing 📝",
+      "featured": false
+    },
+    {
+      "title": "LingQ Articles",
+      "description": "Read articles and news stories with built-in vocabulary translation.",
+      "url": "https://www.lingq.com",
+      "category": "Reading & Writing 📝",
+      "featured": false
+    },
+    {
+      "title": "ReadTheory",
+      "description": "Free adaptive reading comprehension practice with quizzes.",
+      "url": "https://readtheory.org",
+      "category": "Reading & Writing 📝",
+      "featured": false
+    },
+
+    {
+      "title": "Tandem",
+      "description": "Free app to connect with language partners worldwide for speaking practice.",
+      "url": "https://www.tandem.net",
+      "category": "Speaking & Exchange 🤝",
+      "featured": false
+    },
+    {
+      "title": "HelloTalk",
+      "description": "Social language learning app to practice speaking with real people.",
+      "url": "https://www.hellotalk.com",
+      "category": "Speaking & Exchange 🤝",
+      "featured": false
+    },
+    {
+      "title": "ConversationExchange",
+      "description": "Free website to find English speaking partners for text, voice, or face-to-face chat.",
+      "url": "https://www.conversationexchange.com",
+      "category": "Speaking & Exchange 🤝",
+      "featured": false
+    },
+    {
+      "title": "Speaky",
+      "description": "Global free language exchange community with built-in chat tools.",
+      "url": "https://www.gospeaky.com",
+      "category": "Speaking & Exchange 🤝",
+      "featured": false
+    },
+    {
+      "title": "Cambly (Free Trial)",
+      "description": "Trial sessions with English tutors for conversational practice.",
+      "url": "https://www.cambly.com",
+      "category": "Speaking & Exchange 🤝",
+      "featured": false
+    },
+
+    {
+      "title": "IELTS Liz",
+      "description": "Free IELTS tips, model answers, and sample lessons.",
+      "url": "https://www.ieltsliz.com",
+      "category": "Exam Prep 🎓",
+      "featured": false
+    },
+    {
+      "title": "IELTS Simon",
+      "description": "Practical IELTS advice and daily lessons from ex-IELTS examiner.",
+      "url": "https://www.ieltssimon.com",
+      "category": "Exam Prep 🎓",
+      "featured": false
+    },
+    {
+      "title": "Exam English",
+      "description": "Free practice tests for IELTS, TOEFL, TOEIC, and Cambridge exams.",
+      "url": "https://www.examenglish.com",
+      "category": "Exam Prep 🎓",
+      "featured": false
+    },
+    {
+      "title": "British Council IELTS",
+      "description": "Free IELTS preparation resources from the British Council.",
+      "url": "https://takeielts.britishcouncil.org",
+      "category": "Exam Prep 🎓",
+      "featured": false
+    },
+    {
+      "title": "Magoosh IELTS Blog",
+      "description": "Free IELTS preparation blog with tips and practice exercises.",
+      "url": "https://magoosh.com/ielts",
+      "category": "Exam Prep 🎓",
+      "featured": false
+    }
+  ]
+}

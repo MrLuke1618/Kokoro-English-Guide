@@ -1,0 +1,726 @@
+{
+    "en": [
+        {
+            "question": "She _____ to the gym every day.",
+            "options": ["go", "goes", "is going", "went"],
+            "correctAnswer": 1,
+            "explanation": "We use the Present Simple ('goes') for habits and routines."
+        },
+        {
+            "question": "I _____ TV when the phone rang.",
+            "options": ["watched", "was watching", "am watching", "watch"],
+            "correctAnswer": 1,
+            "explanation": "We use the Past Continuous ('was watching') for an action in progress when another action interrupted it."
+        },
+        {
+            "question": "By next year, I _____ here for five years.",
+            "options": ["will work", "will have worked", "have worked", "am working"],
+            "correctAnswer": 1,
+            "explanation": "We use the Future Perfect ('will have worked') for an action that will be completed before a specific time in the future."
+        },
+        {
+            "question": "They _____ dinner when we arrived.",
+            "options": ["had already finished", "have already finished", "already finished", "are already finishing"],
+            "correctAnswer": 0,
+            "explanation": "We use the Past Perfect ('had finished') for an action completed before another past action."
+        },
+        {
+            "question": "Water _____ at 100 degrees Celsius.",
+            "options": ["boils", "is boiling", "boiled", "has boiled"],
+            "correctAnswer": 0,
+            "explanation": "We use the Present Simple ('boils') for general truths and facts."
+        },
+        {
+            "question": "I _____ to Paris three times.",
+            "options": ["have been", "went", "was going", "go"],
+            "correctAnswer": 0,
+            "explanation": "We use the Present Perfect ('have been') for experiences at an unspecified time in the past."
+        },
+        {
+            "question": "He _____ for two hours before he finally understood the concept.",
+            "options": ["had been studying", "studied", "was studying", "has studied"],
+            "correctAnswer": 0,
+            "explanation": "We use the Past Perfect Continuous ('had been studying') to emphasize the duration of an action that happened before another action in the past."
+        },
+        {
+            "question": "This time next week, I _____ on a beach in Hawaii.",
+            "options": ["will be lying", "will lie", "am lying", "lie"],
+            "correctAnswer": 0,
+            "explanation": "We use the Future Continuous ('will be lying') for an action that will be in progress at a specific time in the future."
+        },
+        {
+            "question": "She _____ her homework yet.",
+            "options": ["hasn't finished", "didn't finish", "doesn't finish", "hadn't finished"],
+            "correctAnswer": 0,
+            "explanation": "We use the Present Perfect ('hasn't finished') with 'yet' to talk about an action that hasn't happened but is expected to happen."
+        },
+        {
+            "question": "They _____ for the company since 2010.",
+            "options": ["have been working", "are working", "work", "worked"],
+            "correctAnswer": 0,
+            "explanation": "We use the Present Perfect Continuous ('have been working') with 'since' to talk about an action that started in the past and continues to the present."
+        },
+        {
+            "question": "The sun _____ in the east.",
+            "options": ["rises", "is rising", "rose", "has risen"],
+            "correctAnswer": 0,
+            "explanation": "Present Simple is used for general truths and natural phenomena."
+        },
+        {
+            "question": "What _____ you _____ at 8 PM yesterday?",
+            "options": ["did, do", "were, doing", "are, doing", "do, do"],
+            "correctAnswer": 1,
+            "explanation": "Past Continuous is used for an action in progress at a specific time in the past."
+        },
+        {
+            "question": "Before she moved, she _____ in New York for ten years.",
+            "options": ["lived", "had lived", "was living", "has lived"],
+            "correctAnswer": 1,
+            "explanation": "Past Perfect is used for an action completed before another past action."
+        },
+        {
+            "question": "I'm sure he _____ the race tomorrow.",
+            "options": ["will win", "is winning", "wins", "won"],
+            "correctAnswer": 0,
+            "explanation": "Future Simple ('will') is used to express predictions or beliefs about the future."
+        },
+        {
+            "question": "She _____ all her assignments by Friday.",
+            "options": ["will finish", "will have finished", "is finishing", "finishes"],
+            "correctAnswer": 1,
+            "explanation": "Future Perfect is used for an action that will be completed before a specific time in the future."
+        },
+        {
+            "question": "We _____ to the concert tonight.",
+            "options": ["will go", "are going", "go", "went"],
+            "correctAnswer": 1,
+            "explanation": "Present Continuous can be used to talk about definite future arrangements."
+        },
+        {
+            "question": "He _____ three books so far this month.",
+            "options": ["read", "has read", "is reading", "reads"],
+            "correctAnswer": 1,
+            "explanation": "Present Perfect is used for an action that happened in an unfinished time period."
+        },
+        {
+            "question": "They _____ for hours before they found the right way.",
+            "options": ["had been walking", "walked", "were walking", "have walked"],
+            "correctAnswer": 0,
+            "explanation": "Past Perfect Continuous emphasizes the duration of a past action that occurred before another past action."
+        },
+        {
+            "question": "Next month, I _____ on my new project.",
+            "options": ["will have started", "will be starting", "start", "am starting"],
+            "correctAnswer": 1,
+            "explanation": "Future Continuous is used for an action that will be in progress at a specific time in the future."
+        },
+        {
+            "question": "She _____ the same dress twice.",
+            "options": ["never wears", "is never wearing", "never wore", "has never worn"],
+            "correctAnswer": 0,
+            "explanation": "Present Simple ('never wears') is used to express a habit or a general fact."
+        },
+        {
+            "question": "When the teacher came in, the students _____ a lot of noise.",
+            "options": ["made", "were making", "had made", "have made"],
+            "correctAnswer": 1,
+            "explanation": "Past Continuous ('were making') is used for a continuous action interrupted by a shorter action."
+        },
+        {
+            "question": "He _____ his keys, so he can't get into the house.",
+            "options": ["lost", "has lost", "was losing", "had lost"],
+            "correctAnswer": 1,
+            "explanation": "Present Perfect ('has lost') is used for a past action with a present result."
+        },
+        {
+            "question": "How long _____ you _____ for your new job?",
+            "options": ["did, look", "are, looking", "have, been looking", "were, looking"],
+            "correctAnswer": 2,
+            "explanation": "Present Perfect Continuous ('have been looking') is used for an action that started in the past and is still ongoing."
+        },
+        {
+            "question": "At this time tomorrow, they _____ their final exams.",
+            "options": ["will take", "will have taken", "will be taking", "are taking"],
+            "correctAnswer": 2,
+            "explanation": "Future Continuous is used for an action that will be in progress at a specific time in the future."
+        },
+        {
+            "question": "I _____ my old friend while I was shopping.",
+            "options": ["met", "was meeting", "have met", "had met"],
+            "correctAnswer": 0,
+            "explanation": "Simple Past ('met') is used for a completed action in the past."
+        },
+        {
+            "question": "The children _____ cartoons for three hours now.",
+            "options": ["are watching", "watch", "have been watching", "were watching"],
+            "correctAnswer": 2,
+            "explanation": "Present Perfect Continuous is used to express the duration of an action that started in the past and is still continuing."
+        },
+        {
+            "question": "He _____ to work when I saw him.",
+            "options": ["was walking", "walked", "has walked", "had walked"],
+            "correctAnswer": 0,
+            "explanation": "Past Continuous ('was walking') is used to describe a background action that was in progress when a shorter action occurred."
+        },
+        {
+            "question": "Before the invention of the telephone, people _____ letters.",
+            "options": ["wrote", "had written", "were writing", "write"],
+            "correctAnswer": 1,
+            "explanation": "Past Perfect ('had written') is used for an action that happened before another action in the past."
+        },
+        {
+            "question": "She _____ dinner by the time he gets home.",
+            "options": ["will cook", "is cooking", "will have cooked", "cooks"],
+            "correctAnswer": 2,
+            "explanation": "Future Perfect is used for an action that will be completed before a specific point in the future."
+        },
+        {
+            "question": "Look! It _____.",
+            "options": ["rains", "is raining", "rained", "has rained"],
+            "correctAnswer": 1,
+            "explanation": "Present Continuous is used for an action happening at the moment of speaking."
+        },
+        {
+            "question": "I _____ the email before he called.",
+            "options": ["read", "have read", "had read", "was reading"],
+            "correctAnswer": 2,
+            "explanation": "Past Perfect ('had read') is used for an action completed before another action in the past."
+        },
+        {
+            "question": "He _____ to the cinema every Friday.",
+            "options": ["is going", "goes", "has gone", "went"],
+            "correctAnswer": 1,
+            "explanation": "Present Simple is used for habitual actions and routines."
+        },
+        {
+            "question": "By 2026, the company _____ a new headquarters.",
+            "options": ["will build", "will have built", "is building", "builds"],
+            "correctAnswer": 1,
+            "explanation": "Future Perfect is used for an action that will be completed by a certain future time."
+        },
+        {
+            "question": "They _____ for hours when we finally met.",
+            "options": ["talked", "were talking", "had been talking", "have been talking"],
+            "correctAnswer": 2,
+            "explanation": "Past Perfect Continuous emphasizes the duration of an action that was in progress before another past event."
+        },
+        {
+            "question": "The children _____ quietly in the garden now.",
+            "options": ["play", "are playing", "have played", "played"],
+            "correctAnswer": 1,
+            "explanation": "Present Continuous is used for actions happening right now."
+        },
+        {
+            "question": "I _____ my car, so I'm taking the bus.",
+            "options": ["sold", "have sold", "was selling", "had sold"],
+            "correctAnswer": 1,
+            "explanation": "Present Perfect is used for a past action with a present consequence."
+        },
+        {
+            "question": "What _____ you _____ when the lights went out?",
+            "options": ["did, do", "were, doing", "are, doing", "do, do"],
+            "correctAnswer": 1,
+            "explanation": "Past Continuous is used for an action interrupted by a shorter action."
+        },
+        {
+            "question": "By this time tomorrow, she _____ her presentation.",
+            "options": ["will be giving", "will have given", "gives", "is giving"],
+            "correctAnswer": 1,
+            "explanation": "Future Perfect is used for an action that will be completed before a specific time in the future."
+        },
+        {
+            "question": "He _____ his lunch when the bell rang.",
+            "options": ["ate", "was eating", "has eaten", "had eaten"],
+            "correctAnswer": 1,
+            "explanation": "Past Continuous is used for an action in progress when another action occurred."
+        },
+        {
+            "question": "She _____ already _____ to bed when he came home.",
+            "options": ["has, gone", "had, gone", "went", "is, going"],
+            "correctAnswer": 1,
+            "explanation": "Past Perfect is used for an action that happened before a specific point in the past."
+        },
+        {
+            "question": "They _____ on this project for a year by the end of this month.",
+            "options": ["will work", "will have worked", "will have been working", "are working"],
+            "correctAnswer": 2,
+            "explanation": "Future Perfect Continuous is used to emphasize the duration of an action up to a certain point in the future."
+        },
+        {
+            "question": "The train _____ at 7 AM.",
+            "options": ["leave", "is leaving", "leaves", "will leave"],
+            "correctAnswer": 2,
+            "explanation": "Present Simple is used for scheduled events and timetables."
+        },
+        {
+            "question": "She _____ a doctor for 10 years when she decided to open her own clinic.",
+            "options": ["had been", "was", "had been being", "has been"],
+            "correctAnswer": 0,
+            "explanation": "Past Perfect Continuous can be used to describe the duration of a state or action that ended before another past event."
+        },
+        {
+            "question": "I _____ my teeth at the moment.",
+            "options": ["brush", "am brushing", "have brushed", "was brushing"],
+            "correctAnswer": 1,
+            "explanation": "Present Continuous is used for actions happening at the time of speaking."
+        },
+        {
+            "question": "By the time we arrived, the movie _____.",
+            "options": ["started", "had started", "was starting", "has started"],
+            "correctAnswer": 1,
+            "explanation": "Past Perfect is used for an action that occurred before another action in the past."
+        },
+        {
+            "question": "He _____ his car, so now he's walking.",
+            "options": ["has sold", "sold", "is selling", "had sold"],
+            "correctAnswer": 0,
+            "explanation": "Present Perfect is used for a past action with a result in the present."
+        },
+        {
+            "question": "Next Friday, I _____ the same flight to New York.",
+            "options": ["will take", "am taking", "take", "will be taking"],
+            "correctAnswer": 1,
+            "explanation": "Present Continuous is used for a definite future arrangement."
+        },
+        {
+            "question": "He _____ the door when I knocked.",
+            "options": ["opened", "was opening", "has opened", "had opened"],
+            "correctAnswer": 1,
+            "explanation": "Past Continuous is used to describe an action in progress that was interrupted."
+        },
+        {
+            "question": "I think it _____ tomorrow.",
+            "options": ["rains", "is raining", "will rain", "will be raining"],
+            "correctAnswer": 2,
+            "explanation": "Future Simple ('will') is used for predictions about the future."
+        },
+        {
+            "question": "They _____ to the party since 9 PM.",
+            "options": ["danced", "were dancing", "have been dancing", "had been dancing"],
+            "correctAnswer": 2,
+            "explanation": "Present Perfect Continuous is used for an action that started in the past and is still ongoing."
+        },
+        {
+            "question": "He _____ the report by the time the manager asks for it.",
+            "options": ["will finish", "will have finished", "is finishing", "finishes"],
+            "correctAnswer": 1,
+            "explanation": "Future Perfect is used for an action that will be completed before a certain time in the future."
+        },
+        {
+            "question": "The baby _____ for hours when the doctor arrived.",
+            "options": ["had been crying", "cried", "was crying", "has been crying"],
+            "correctAnswer": 0,
+            "explanation": "Past Perfect Continuous emphasizes the duration of a past action that occurred before another past action."
+        },
+        {
+            "question": "What _____ you _____ when I called you last night?",
+            "options": ["were, doing", "did, do", "are, doing", "do, do"],
+            "correctAnswer": 0,
+            "explanation": "Past Continuous is used for an action in progress at a specific time in the past."
+        },
+        {
+            "question": "I _____ a new phone tomorrow.",
+            "options": ["will buy", "am buying", "buy", "will have bought"],
+            "correctAnswer": 1,
+            "explanation": "Present Continuous can be used for a definite future arrangement."
+        },
+        {
+            "question": "He _____ three novels since he started his writing career.",
+            "options": ["wrote", "has written", "writes", "is writing"],
+            "correctAnswer": 1,
+            "explanation": "Present Perfect is used for an action that happened in an unfinished time period."
+        },
+        {
+            "question": "By the time we get to the party, the food _____.",
+            "options": ["will be eaten", "will have been eaten", "is eaten", "will eat"],
+            "correctAnswer": 1,
+            "explanation": "Future Perfect Passive voice is used for an action that will be completed before a certain time in the future."
+        },
+        {
+            "question": "It _____ a lot in this city during winter.",
+            "options": ["snows", "is snowing", "snowed", "has snowed"],
+            "correctAnswer": 0,
+            "explanation": "Present Simple is used for general truths and regular events."
+        },
+        {
+            "question": "They _____ for five years when they decided to get married.",
+            "options": ["dated", "were dating", "had been dating", "have been dating"],
+            "correctAnswer": 2,
+            "explanation": "Past Perfect Continuous emphasizes the duration of an action that happened before another action in the past."
+        },
+        {
+            "question": "I _____ a new car last month.",
+            "options": ["buy", "bought", "have bought", "had bought"],
+            "correctAnswer": 1,
+            "explanation": "Past Simple is used for a completed action at a specific time in the past."
+        },
+        {
+            "question": "At 9 PM tonight, she _____ her favorite show.",
+            "options": ["watches", "will watch", "is watching", "will be watching"],
+            "correctAnswer": 3,
+            "explanation": "Future Continuous is used for an action that will be in progress at a specific time in the future."
+        }
+    ],
+    "vn": [
+        {
+            "question": "Cô ấy _____ phòng gym mỗi ngày.",
+            "options": ["go", "goes", "is going", "went"],
+            "correctAnswer": 1,
+            "explanation": "Chúng ta sử dụng thì Hiện tại đơn ('goes') cho thói quen và hành động lặp lại."
+        },
+        {
+            "question": "Tôi _____ TV khi điện thoại reo.",
+            "options": ["watched", "was watching", "am watching", "watch"],
+            "correctAnswer": 1,
+            "explanation": "Chúng ta sử dụng thì Quá khứ tiếp diễn ('was watching') cho một hành động đang diễn ra thì bị một hành động khác cắt ngang."
+        },
+        {
+            "question": "Trước năm tới, tôi _____ ở đây được năm năm.",
+            "options": ["will work", "will have worked", "have worked", "am working"],
+            "correctAnswer": 1,
+            "explanation": "Chúng ta sử dụng thì Tương lai hoàn thành ('will have worked') cho một hành động sẽ hoàn thành trước một thời điểm cụ thể trong tương lai."
+        },
+        {
+            "question": "Họ _____ bữa tối khi chúng tôi đến.",
+            "options": ["had already finished", "have already finished", "already finished", "are already finishing"],
+            "correctAnswer": 0,
+            "explanation": "Chúng ta sử dụng thì Quá khứ hoàn thành ('had finished') cho một hành động hoàn thành trước một hành động khác trong quá khứ."
+        },
+        {
+            "question": "Nước _____ ở 100 độ C.",
+            "options": ["boils", "is boiling", "boiled", "has boiled"],
+            "correctAnswer": 0,
+            "explanation": "Chúng ta sử dụng thì Hiện tại đơn ('boils') cho sự thật hiển nhiên và quy luật tự nhiên."
+        },
+        {
+            "question": "Tôi _____ đến Paris ba lần.",
+            "options": ["have been", "went", "was going", "go"],
+            "correctAnswer": 0,
+            "explanation": "Chúng ta sử dụng thì Hiện tại hoàn thành ('have been') cho những trải nghiệm tại một thời điểm không xác định trong quá khứ."
+        },
+        {
+            "question": "Anh ấy _____ trong hai giờ trước khi cuối cùng hiểu được khái niệm.",
+            "options": ["had been studying", "studied", "was studying", "has studied"],
+            "correctAnswer": 0,
+            "explanation": "Chúng ta sử dụng thì Quá khứ hoàn thành tiếp diễn ('had been studying') để nhấn mạnh thời lượng của một hành động xảy ra trước một hành động khác trong quá khứ."
+        },
+        {
+            "question": "Vào thời điểm này tuần tới, tôi _____ trên bãi biển ở Hawaii.",
+            "options": ["will be lying", "will lie", "am lying", "lie"],
+            "correctAnswer": 0,
+            "explanation": "Chúng ta sử dụng thì Tương lai tiếp diễn ('will be lying') cho một hành động sẽ đang diễn ra tại một thời điểm cụ thể trong tương lai."
+        },
+        {
+            "question": "Cô ấy _____ bài tập về nhà của mình.",
+            "options": ["hasn't finished", "didn't finish", "doesn't finish", "hadn't finished"],
+            "correctAnswer": 0,
+            "explanation": "Chúng ta sử dụng thì Hiện tại hoàn thành ('hasn't finished') với 'yet' để nói về một hành động chưa xảy ra nhưng được mong đợi sẽ xảy ra."
+        },
+        {
+            "question": "Họ _____ cho công ty từ năm 2010.",
+            "options": ["have been working", "are working", "work", "worked"],
+            "correctAnswer": 0,
+            "explanation": "Chúng ta sử dụng thì Hiện tại hoàn thành tiếp diễn ('have been working') với 'since' để nói về một hành động bắt đầu trong quá khứ và tiếp tục đến hiện tại."
+        },
+        {
+            "question": "Mặt trời _____ ở phía đông.",
+            "options": ["rises", "is rising", "rose", "has risen"],
+            "correctAnswer": 0,
+            "explanation": "Thì Hiện tại đơn được sử dụng cho các sự thật hiển nhiên và hiện tượng tự nhiên."
+        },
+        {
+            "question": "Bạn _____ gì vào lúc 8 giờ tối qua?",
+            "options": ["did, do", "were, doing", "are, doing", "do, do"],
+            "correctAnswer": 1,
+            "explanation": "Thì Quá khứ tiếp diễn được sử dụng cho một hành động đang diễn ra tại một thời điểm cụ thể trong quá khứ."
+        },
+        {
+            "question": "Trước khi cô ấy chuyển đi, cô ấy _____ ở New York được mười năm.",
+            "options": ["lived", "had lived", "was living", "has lived"],
+            "correctAnswer": 1,
+            "explanation": "Thì Quá khứ hoàn thành được sử dụng cho một hành động đã hoàn thành trước một hành động khác trong quá khứ."
+        },
+        {
+            "question": "Tôi chắc chắn rằng anh ấy _____ cuộc đua vào ngày mai.",
+            "options": ["will win", "is winning", "wins", "won"],
+            "correctAnswer": 0,
+            "explanation": "Thì Tương lai đơn ('will') được sử dụng để diễn tả dự đoán hoặc niềm tin về tương lai."
+        },
+        {
+            "question": "Cô ấy _____ tất cả các bài tập của mình vào thứ Sáu.",
+            "options": ["will finish", "will have finished", "is finishing", "finishes"],
+            "correctAnswer": 1,
+            "explanation": "Thì Tương lai hoàn thành được sử dụng cho một hành động sẽ hoàn thành trước một thời điểm cụ thể trong tương lai."
+        },
+        {
+            "question": "Chúng tôi _____ đến buổi hòa nhạc tối nay.",
+            "options": ["will go", "are going", "go", "went"],
+            "correctAnswer": 1,
+            "explanation": "Thì Hiện tại tiếp diễn có thể được sử dụng để nói về các kế hoạch chắc chắn trong tương lai."
+        },
+        {
+            "question": "Anh ấy _____ ba cuốn sách cho đến tháng này.",
+            "options": ["read", "has read", "is reading", "reads"],
+            "correctAnswer": 1,
+            "explanation": "Thì Hiện tại hoàn thành được sử dụng cho một hành động xảy ra trong một khoảng thời gian chưa kết thúc."
+        },
+        {
+            "question": "Họ _____ hàng giờ trước khi tìm thấy đúng đường.",
+            "options": ["had been walking", "walked", "were walking", "have walked"],
+            "correctAnswer": 0,
+            "explanation": "Thì Quá khứ hoàn thành tiếp diễn nhấn mạnh thời lượng của một hành động trong quá khứ đã xảy ra trước một hành động khác trong quá khứ."
+        },
+        {
+            "question": "Tháng sau, tôi _____ dự án mới của mình.",
+            "options": ["will have started", "will be starting", "start", "am starting"],
+            "correctAnswer": 1,
+            "explanation": "Thì Tương lai tiếp diễn được sử dụng cho một hành động sẽ đang diễn ra tại một thời điểm cụ thể trong tương lai."
+        },
+        {
+            "question": "Cô ấy _____ mặc cùng một chiếc váy hai lần.",
+            "options": ["never wears", "is never wearing", "never wore", "has never worn"],
+            "correctAnswer": 0,
+            "explanation": "Thì Hiện tại đơn ('never wears') được sử dụng để diễn tả một thói quen hoặc một sự thật chung."
+        },
+        {
+            "question": "Khi giáo viên bước vào, học sinh _____ rất ồn ào.",
+            "options": ["made", "were making", "had made", "have made"],
+            "correctAnswer": 1,
+            "explanation": "Thì Quá khứ tiếp diễn ('were making') được sử dụng cho một hành động liên tục bị gián đoạn bởi một hành động ngắn hơn."
+        },
+        {
+            "question": "Anh ấy _____ chìa khóa của mình, vì vậy anh ấy không thể vào nhà.",
+            "options": ["lost", "has lost", "was losing", "had lost"],
+            "correctAnswer": 1,
+            "explanation": "Thì Hiện tại hoàn thành ('has lost') được sử dụng cho một hành động trong quá khứ có kết quả ở hiện tại."
+        },
+        {
+            "question": "Bạn đã _____ việc làm mới của mình được bao lâu rồi?",
+            "options": ["did, look", "are, looking", "have, been looking", "were, looking"],
+            "correctAnswer": 2,
+            "explanation": "Thì Hiện tại hoàn thành tiếp diễn ('have been looking') được sử dụng cho một hành động bắt đầu trong quá khứ và vẫn đang tiếp tục."
+        },
+        {
+            "question": "Vào thời điểm này ngày mai, họ _____ kỳ thi cuối cùng của họ.",
+            "options": ["will take", "will have taken", "will be taking", "are taking"],
+            "correctAnswer": 2,
+            "explanation": "Thì Tương lai tiếp diễn được sử dụng cho một hành động sẽ đang diễn ra tại một thời điểm cụ thể trong tương lai."
+        },
+        {
+            "question": "Tôi _____ người bạn cũ của mình khi tôi đang mua sắm.",
+            "options": ["met", "was meeting", "have met", "had met"],
+            "correctAnswer": 0,
+            "explanation": "Thì Quá khứ đơn ('met') được sử dụng cho một hành động đã hoàn thành trong quá khứ."
+        },
+        {
+            "question": "Những đứa trẻ đã _____ phim hoạt hình được ba giờ rồi.",
+            "options": ["are watching", "watch", "have been watching", "were watching"],
+            "correctAnswer": 2,
+            "explanation": "Thì Hiện tại hoàn thành tiếp diễn được sử dụng để diễn tả thời gian của một hành động bắt đầu trong quá khứ và vẫn đang tiếp tục."
+        },
+        {
+            "question": "Anh ấy _____ đi làm khi tôi nhìn thấy anh ấy.",
+            "options": ["was walking", "walked", "has walked", "had walked"],
+            "correctAnswer": 0,
+            "explanation": "Thì Quá khứ tiếp diễn ('was walking') được sử dụng để mô tả một hành động nền đang diễn ra khi một hành động ngắn hơn xảy ra."
+        },
+        {
+            "question": "Trước khi điện thoại được phát minh, mọi người _____ thư.",
+            "options": ["wrote", "had written", "were writing", "write"],
+            "correctAnswer": 1,
+            "explanation": "Thì Quá khứ hoàn thành ('had written') được sử dụng cho một hành động đã xảy ra trước một hành động khác trong quá khứ."
+        },
+        {
+            "question": "Cô ấy _____ bữa tối vào lúc anh ấy về nhà.",
+            "options": ["will cook", "is cooking", "will have cooked", "cooks"],
+            "correctAnswer": 2,
+            "explanation": "Thì Tương lai hoàn thành được sử dụng cho một hành động sẽ hoàn thành trước một thời điểm cụ thể trong tương lai."
+        },
+        {
+            "question": "Nhìn kìa! Trời _____.",
+            "options": ["rains", "is raining", "rained", "has rained"],
+            "correctAnswer": 1,
+            "explanation": "Thì Hiện tại tiếp diễn được sử dụng cho một hành động đang xảy ra tại thời điểm nói."
+        },
+        {
+            "question": "Tôi _____ email trước khi anh ấy gọi.",
+            "options": ["read", "have read", "had read", "was reading"],
+            "correctAnswer": 2,
+            "explanation": "Thì Quá khứ hoàn thành ('had read') được sử dụng cho một hành động hoàn thành trước một hành động khác trong quá khứ."
+        },
+        {
+            "question": "Anh ấy _____ đến rạp chiếu phim vào mỗi thứ Sáu.",
+            "options": ["is going", "goes", "has gone", "went"],
+            "correctAnswer": 1,
+            "explanation": "Thì Hiện tại đơn được sử dụng cho các hành động thói quen và lặp lại."
+        },
+        {
+            "question": "Đến năm 2026, công ty _____ một trụ sở mới.",
+            "options": ["will build", "will have built", "is building", "builds"],
+            "correctAnswer": 1,
+            "explanation": "Thì Tương lai hoàn thành được sử dụng cho một hành động sẽ hoàn thành vào một thời điểm nhất định trong tương lai."
+        },
+        {
+            "question": "Họ đã _____ hàng giờ khi chúng tôi cuối cùng gặp nhau.",
+            "options": ["talked", "were talking", "had been talking", "have been talking"],
+            "correctAnswer": 2,
+            "explanation": "Thì Quá khứ hoàn thành tiếp diễn nhấn mạnh thời lượng của một hành động đã diễn ra trước một sự kiện khác trong quá khứ."
+        },
+        {
+            "question": "Những đứa trẻ _____ lặng lẽ trong vườn bây giờ.",
+            "options": ["play", "are playing", "have played", "played"],
+            "correctAnswer": 1,
+            "explanation": "Thì Hiện tại tiếp diễn được sử dụng cho các hành động đang xảy ra ngay bây giờ."
+        },
+        {
+            "question": "Tôi _____ xe của mình, vì vậy tôi đang đi xe buýt.",
+            "options": ["sold", "have sold", "is selling", "had sold"],
+            "correctAnswer": 0,
+            "explanation": "Thì Hiện tại hoàn thành được sử dụng cho một hành động trong quá khứ có kết quả ở hiện tại."
+        },
+        {
+            "question": "Bạn _____ gì khi đèn tắt?",
+            "options": ["did, do", "were, doing", "are, doing", "do, do"],
+            "correctAnswer": 1,
+            "explanation": "Thì Quá khứ tiếp diễn được sử dụng cho một hành động bị gián đoạn bởi một hành động ngắn hơn."
+        },
+        {
+            "question": "Vào thời điểm này ngày mai, cô ấy _____ bài thuyết trình của mình.",
+            "options": ["will be giving", "will have given", "gives", "is giving"],
+            "correctAnswer": 1,
+            "explanation": "Thì Tương lai hoàn thành được sử dụng cho một hành động sẽ hoàn thành trước một thời điểm cụ thể trong tương lai."
+        },
+        {
+            "question": "Anh ấy _____ bữa trưa khi chuông reo.",
+            "options": ["ate", "was eating", "has eaten", "had eaten"],
+            "correctAnswer": 1,
+            "explanation": "Thì Quá khứ tiếp diễn được sử dụng cho một hành động đang diễn ra khi một hành động khác xảy ra."
+        },
+        {
+            "question": "Cô ấy _____ đi ngủ rồi khi anh ấy về nhà.",
+            "options": ["has, gone", "had, gone", "went", "is, going"],
+            "correctAnswer": 1,
+            "explanation": "Thì Quá khứ hoàn thành được sử dụng cho một hành động xảy ra trước một thời điểm cụ thể trong quá khứ."
+        },
+        {
+            "question": "Họ _____ dự án này được một năm vào cuối tháng này.",
+            "options": ["will work", "will have worked", "will have been working", "are working"],
+            "correctAnswer": 2,
+            "explanation": "Thì Tương lai hoàn thành tiếp diễn được sử dụng để nhấn mạnh thời lượng của một hành động cho đến một thời điểm nhất định trong tương lai."
+        },
+        {
+            "question": "Chuyến tàu _____ lúc 7 giờ sáng.",
+            "options": ["leave", "is leaving", "leaves", "will leave"],
+            "correctAnswer": 2,
+            "explanation": "Thì Hiện tại đơn được sử dụng cho các sự kiện đã lên lịch và thời gian biểu."
+        },
+        {
+            "question": "Cô ấy đã _____ là một bác sĩ được 10 năm khi cô ấy quyết định mở phòng khám riêng.",
+            "options": ["had been", "was", "had been being", "has been"],
+            "correctAnswer": 0,
+            "explanation": "Thì Quá khứ hoàn thành tiếp diễn có thể được sử dụng để mô tả thời gian của một trạng thái hoặc hành động đã kết thúc trước một sự kiện khác trong quá khứ."
+        },
+        {
+            "question": "Tôi _____ răng của mình ngay lúc này.",
+            "options": ["brush", "am brushing", "have brushed", "was brushing"],
+            "correctAnswer": 1,
+            "explanation": "Thì Hiện tại tiếp diễn được sử dụng cho các hành động đang xảy ra tại thời điểm nói."
+        },
+        {
+            "question": "Vào thời điểm chúng tôi đến, bộ phim _____.",
+            "options": ["started", "had started", "was starting", "has started"],
+            "correctAnswer": 1,
+            "explanation": "Thì Quá khứ hoàn thành được sử dụng cho một hành động đã xảy ra trước một hành động khác trong quá khứ."
+        },
+        {
+            "question": "Anh ấy _____ xe của mình, nên bây giờ anh ấy đang đi bộ.",
+            "options": ["has sold", "sold", "is selling", "had sold"],
+            "correctAnswer": 0,
+            "explanation": "Thì Hiện tại hoàn thành được sử dụng cho một hành động trong quá khứ có kết quả ở hiện tại."
+        },
+        {
+            "question": "Thứ Sáu tới, tôi _____ cùng chuyến bay đến New York.",
+            "options": ["will take", "am taking", "take", "will be taking"],
+            "correctAnswer": 1,
+            "explanation": "Thì Hiện tại tiếp diễn được sử dụng cho một kế hoạch chắc chắn trong tương lai."
+        },
+        {
+            "question": "Anh ấy _____ cửa khi tôi gõ.",
+            "options": ["opened", "was opening", "has opened", "had opened"],
+            "correctAnswer": 1,
+            "explanation": "Thì Quá khứ tiếp diễn được sử dụng để mô tả một hành động đang diễn ra thì bị gián đoạn."
+        },
+        {
+            "question": "Tôi nghĩ ngày mai trời sẽ _____.",
+            "options": ["rains", "is raining", "will rain", "will be raining"],
+            "correctAnswer": 2,
+            "explanation": "Thì Tương lai đơn ('will') được sử dụng cho các dự đoán về tương lai."
+        },
+        {
+            "question": "Họ đã _____ ở bữa tiệc từ 9 giờ tối.",
+            "options": ["danced", "were dancing", "have been dancing", "had been dancing"],
+            "correctAnswer": 2,
+            "explanation": "Thì Hiện tại hoàn thành tiếp diễn được sử dụng cho một hành động bắt đầu trong quá khứ và vẫn đang tiếp tục."
+        },
+        {
+            "question": "Anh ấy _____ báo cáo vào lúc người quản lý yêu cầu.",
+            "options": ["will finish", "will have finished", "is finishing", "finishes"],
+            "correctAnswer": 1,
+            "explanation": "Thì Tương lai hoàn thành được sử dụng cho một hành động sẽ hoàn thành trước một thời điểm nhất định trong tương lai."
+        },
+        {
+            "question": "Đứa bé đã _____ hàng giờ khi bác sĩ đến.",
+            "options": ["had been crying", "cried", "was crying", "has been crying"],
+            "correctAnswer": 0,
+            "explanation": "Thì Quá khứ hoàn thành tiếp diễn nhấn mạnh thời lượng của một hành động trong quá khứ đã xảy ra trước một hành động khác trong quá khứ."
+        },
+        {
+            "question": "Bạn _____ gì khi tôi gọi bạn tối qua?",
+            "options": ["were, doing", "did, do", "are, doing", "do, do"],
+            "correctAnswer": 0,
+            "explanation": "Thì Quá khứ tiếp diễn được sử dụng cho một hành động đang diễn ra tại một thời điểm cụ thể trong quá khứ."
+        },
+        {
+            "question": "Tôi _____ một chiếc điện thoại mới vào ngày mai.",
+            "options": ["will buy", "am buying", "buy", "will have bought"],
+            "correctAnswer": 1,
+            "explanation": "Thì Hiện tại tiếp diễn có thể được sử dụng cho một kế hoạch chắc chắn trong tương lai."
+        },
+        {
+            "question": "Anh ấy đã _____ ba cuốn tiểu thuyết kể từ khi bắt đầu sự nghiệp viết lách của mình.",
+            "options": ["wrote", "has written", "writes", "is writing"],
+            "correctAnswer": 1,
+            "explanation": "Thì Hiện tại hoàn thành được sử dụng cho một hành động xảy ra trong một khoảng thời gian chưa kết thúc."
+        },
+        {
+            "question": "Vào lúc chúng tôi đến bữa tiệc, thức ăn _____.",
+            "options": ["will be eaten", "will have been eaten", "is eaten", "will eat"],
+            "correctAnswer": 1,
+            "explanation": "Thì Tương lai hoàn thành thể bị động được sử dụng cho một hành động sẽ hoàn thành trước một thời điểm nhất định trong tương lai."
+        },
+        {
+            "question": "Ở thành phố này, trời _____ rất nhiều vào mùa đông.",
+            "options": ["snows", "is snowing", "snowed", "has snowed"],
+            "correctAnswer": 0,
+            "explanation": "Thì Hiện tại đơn được sử dụng cho các sự thật hiển nhiên và các sự kiện lặp lại."
+        },
+        {
+            "question": "Họ đã _____ được năm năm khi họ quyết định kết hôn.",
+            "options": ["dated", "were dating", "had been dating", "have been dating"],
+            "correctAnswer": 2,
+            "explanation": "Thì Quá khứ hoàn thành tiếp diễn nhấn mạnh thời lượng của một hành động đã xảy ra trước một hành động khác trong quá khứ."
+        },
+        {
+            "question": "Tôi _____ một chiếc xe hơi mới vào tháng trước.",
+            "options": ["buy", "bought", "have bought", "had bought"],
+            "correctAnswer": 1,
+            "explanation": "Thì Quá khứ đơn được sử dụng cho một hành động đã hoàn thành tại một thời điểm cụ thể trong quá khứ."
+        },
+        {
+            "question": "Vào 9 giờ tối nay, cô ấy _____ chương trình yêu thích của mình.",
+            "options": ["watches", "will watch", "is watching", "will be watching"],
+            "correctAnswer": 3,
+            "explanation": "Thì Tương lai tiếp diễn được sử dụng cho một hành động sẽ đang diễn ra tại một thời điểm cụ thể trong tương lai."
+        }
+    ]
+}

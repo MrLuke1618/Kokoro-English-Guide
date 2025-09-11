@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Magical English Guide - Writing Practice - Free Writing</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" />
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+        <style>
+            body {
+                font-family: "Quicksand", sans-serif;
+                background: url("images/bg-game-8-writing-game.jpg") no-repeat center center fixed;
+                background-size: cover;
+                margin: 0;
+                padding: 0;
+                color: #f0f0f0;
+            }
+
+            /* Top-right buttons */
+            .top-buttons {
+                position: absolute;
+                top: 20px;
+                right: 30px;
+                display: flex;
+                gap: 12px;
+                z-index: 2000;
+            }
+
+            .top-buttons a {
+                background-color: #ffd700;
+                color: #000;
+                font-weight: bold;
+                font-size: 1.1rem;
+                padding: 10px 22px;
+                border-radius: 8px;
+                text-decoration: none;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+                transition: background-color 0.3s ease, transform 0.2s ease;
+            }
+
+            .top-buttons a:hover {
+                background-color: #ffcc00;
+                transform: scale(1.05);
+            }
+
+            /* Navigation */
+            .mode-nav {
+                display: flex;
+                justify-content: center;
+                gap: 1rem;
+                margin-top: 90px;
+                margin-bottom: 1.5rem;
+            }
+
+            .mode-link {
+                background: rgba(0, 0, 0, 0.7);
+                padding: 0.8rem 2rem;
+                border-radius: 12px;
+                font-weight: 600;
+                color: #fff;
+                text-decoration: none;
+                transition: background 0.3s ease;
+            }
+
+            .mode-link.active {
+                background: #ffd700;
+                color: #000;
+            }
+
+            .mode-link:hover {
+                background: #ffcc00;
+                color: #000;
+            }
+
+            /* Main container */
+            .container {
+                max-width: 900px;
+                margin: 0 auto;
+                padding: 2rem;
+                background: rgba(0, 0, 0, 0.7);
+                border-radius: 12px;
+                text-align: center;
+            }
+
+            .prompt-box {
+                margin-bottom: 1rem;
+                padding: 1rem;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 8px;
+                font-size: 1.2rem;
+                font-weight: 600;
+                color: #ffd700;
+            }
+
+            .hint-box {
+                margin-bottom: 1rem;
+                font-style: italic;
+                color: #aaa;
+            }
+
+            textarea {
+                width: 100%;
+                height: 250px;
+                padding: 1rem;
+                border-radius: 8px;
+                border: none;
+                background: #111;
+                color: #f0f0f0;
+                font-size: 1rem;
+                resize: none;
+                letter-spacing: 0.2rem;
+            }
+
+            .button-row {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1rem;
+                margin-top: 1.5rem;
+            }
+
+            .btn {
+                background: #ffd700;
+                color: #000;
+                padding: 0.8rem;
+                border-radius: 6px;
+                border: none;
+                cursor: pointer;
+                font-weight: 600;
+                transition: background 0.3s ease, transform 0.2s ease;
+            }
+
+            .btn:hover {
+                background: #ffcc00;
+                transform: scale(1.05);
+            }
+
+            #promptCounter {
+                margin-top: 10px;
+                font-size: 0.9rem;
+                color: #ffd700;
+            }
+            .timer {
+                margin-top: 1rem;
+                font-weight: bold;
+                color: #ffcc00;
+            }
+
+            /* Help Modal */
+            .modal-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.7);
+                display: none;
+                align-items: center;
+                justify-content: center;
+                z-index: 3000;
+            }
+
+            .modal {
+                background: #1a1a1a;
+                padding: 2rem;
+                border-radius: 12px;
+                max-width: 700px;
+                width: 90%;
+                max-height: 80vh;
+                overflow-y: auto;
+                position: relative;
+                color: #f0f0f0;
+            }
+
+            .modal h2 {
+                color: #ffd700;
+                margin-bottom: 1rem;
+            }
+
+            .modal-close {
+                position: absolute;
+                top: 10px;
+                right: 15px;
+                font-size: 1.5rem;
+                color: #ffd700;
+                cursor: pointer;
+            }
+
+            /* Confirmation Modal */
+            .confirmation-buttons {
+                display: flex;
+                justify-content: center;
+                gap: 1rem;
+                margin-top: 1.5rem;
+            }
+            .confirmation-buttons button {
+                padding: 0.8rem 2rem;
+                border-radius: 6px;
+                border: none;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+            .confirmation-buttons .confirm-btn {
+                background: #4caf50;
+                color: white;
+            }
+            .confirmation-buttons .confirm-btn:hover {
+                background: #45a049;
+                transform: scale(1.05);
+            }
+            .confirmation-buttons .cancel-btn {
+                background: #f44336;
+                color: white;
+            }
+            .confirmation-buttons .cancel-btn:hover {
+                background: #d32f2f;
+                transform: scale(1.05);
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Top Buttons -->
+        <div class="top-buttons">
+			<a href="#" id="aiAnalysisBtn"><i class="fas fa-brain"></i> AI Analysis</a>
+			<a href="#" id="helpBtn"><i class="fas fa-question-circle"></i> Help</a>
+			<a href="index.html"><i class="fas fa-home"></i> Home</a>
+		</div>
+
+        <!-- Navigation -->
+        <nav class="mode-nav">
+            <a href="game-8-writing-practice-phase-1.html" class="mode-link active">Free Writing</a>
+            <a href="game-8-writing-practice-phase-2.html" class="mode-link">Guided Writing</a>
+            <a href="game-8-writing-practice-phase-3.html" class="mode-link">Exam & Challenge</a>
+        </nav>
+
+        <div class="container">
+            <div id="promptText" class="prompt-box">Loading prompt...</div>
+            <div id="hintText" class="hint-box">Hint will appear here.</div>
+            <textarea id="writingArea" placeholder="Start writing here..."></textarea>
+
+            <div class="button-row">
+				<button id="newPromptBtn" class="btn"><i class="fas fa-plus-circle"></i> New Prompt</button>
+				<button id="randomPromptBtn" class="btn"><i class="fas fa-random"></i> Random Prompt</button>
+				<button id="useDailyPromptBtn" class="btn"><i class="fas fa-calendar-day"></i> Daily Prompt</button>
+				<button id="clearTextBtn" class="btn"><i class="fas fa-eraser"></i> Clear Text</button>
+				<button id="saveWritingBtn" class="btn"><i class="fas fa-save"></i> Save Writing</button>
+				<button id="loadWritingBtn" class="btn"><i class="fas fa-folder-open"></i> Load Writing</button>
+				<button id="analyzeWritingBtn" class="btn"><i class="fas fa-search"></i> Analyze</button>
+				<button id="exportWritingBtn" class="btn"><i class="fas fa-file-export"></i> Export</button>
+			</div>
+
+            <p id="promptCounter">Loading...</p>
+            <p class="timer" id="timerDisplay">Timer: 10:00</p>
+        </div>
+
+        <!-- Help Modal -->
+        <div class="modal-overlay" id="helpModal">
+            <div class="modal">
+                <span class="modal-close">&times;</span>
+                <h2>How to Use Writing Practice (Free Writing)</h2>
+                <p>This Free Writing mode lets you practice writing with random or daily prompts.</p>
+                <ul>
+                    <li><b>New Prompt:</b> Loads the next prompt in sequence.</li>
+                    <li><b>Random Prompt:</b> Picks a random prompt from the collection.</li>
+                    <li><b>Daily Prompt:</b> Loads the prompt of the day for consistent practice.</li>
+                    <li><b>Clear Text:</b> Wipes the writing area so you can restart.</li>
+                    <li><b>Save Writing:</b> Saves your current work locally.</li>
+                    <li><b>Load Writing:</b> Loads your previously saved work.</li>
+                    <li><b>Analyze:</b> Gives feedback like word count and repeated words.</li>
+                    <li><b>Export:</b> Downloads your writing as a .txt file.</li>
+                    <li><b>Prompt Counter:</b> Displays how many prompts are available.</li>
+                    <li><b>Timer:</b> Countdown to simulate timed writing (optional).</li>
+                    <li><b>AI Analysis:</b> Use the button on top-right to get professional-level evaluation.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- AI Analysis Confirmation Modal -->
+        <div class="modal-overlay" id="confirmationModal">
+            <div class="modal">
+                <span class="modal-close">&times;</span>
+                <h2>Submit for AI Analysis</h2>
+                <p>Are you sure you want to submit your current writing for AI analysis?</p>
+                <p>Your response and the current prompt will be sent for evaluation.</p>
+                <div class="confirmation-buttons">
+                    <button class="confirm-btn" id="confirmAnalysis">Yes, Analyze</button>
+                    <button class="cancel-btn" id="cancelAnalysis">No, Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let allPrompts = [];
+            let currentPromptIndex = 0;
+            let timerInterval;
+
+            fetch("JSON/game-8-writing-practice-database.json")
+                .then((res) => res.json())
+                .then((data) => {
+                    allPrompts = data.free_writing_prompts;
+                    updatePromptCounter();
+                    loadNewPrompt();
+                })
+                .catch((err) => console.error("Error loading JSON:", err));
+
+            function updatePromptCounter() {
+                document.getElementById("promptCounter").textContent = `This Free Writing collection has ${allPrompts.length} prompts.`;
+            }
+
+            function loadNewPrompt() {
+                currentPromptIndex = (currentPromptIndex + 1) % allPrompts.length;
+                showPrompt(allPrompts[currentPromptIndex]);
+            }
+
+            function showPrompt(promptObj) {
+                document.getElementById("promptText").textContent = promptObj.prompt;
+                document.getElementById("hintText").textContent = promptObj.hint;
+            }
+
+            document.getElementById("newPromptBtn").onclick = loadNewPrompt;
+
+            document.getElementById("randomPromptBtn").onclick = () => {
+                const randomIndex = Math.floor(Math.random() * allPrompts.length);
+                currentPromptIndex = randomIndex;
+                showPrompt(allPrompts[randomIndex]);
+            };
+
+            document.getElementById("useDailyPromptBtn").onclick = () => {
+                const index = new Date().getDate() % allPrompts.length;
+                currentPromptIndex = index;
+                showPrompt(allPrompts[index]);
+            };
+
+            document.getElementById("clearTextBtn").onclick = () => {
+                document.getElementById("writingArea").value = "";
+            };
+
+            document.getElementById("saveWritingBtn").onclick = () => {
+                localStorage.setItem("freeWritingDraft", document.getElementById("writingArea").value);
+                alert("Draft saved!");
+            };
+
+            document.getElementById("loadWritingBtn").onclick = () => {
+                const draft = localStorage.getItem("freeWritingDraft");
+                if (draft) document.getElementById("writingArea").value = draft;
+                else alert("No saved draft found.");
+            };
+
+            document.getElementById("analyzeWritingBtn").onclick = () => {
+                const text = document.getElementById("writingArea").value;
+                const words = text.trim().split(/\s+/).filter(Boolean);
+                const wordCount = words.length;
+                alert(`Word Count: ${wordCount}`);
+            };
+
+            document.getElementById("exportWritingBtn").onclick = () => {
+                const text = document.getElementById("writingArea").value;
+                const blob = new Blob([text], { type: "text/plain" });
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(blob);
+                link.download = "writing.txt";
+                link.click();
+            };
+
+            function startTimer(duration = 600) {
+                let remaining = duration;
+                const display = document.getElementById("timerDisplay");
+                clearInterval(timerInterval);
+                timerInterval = setInterval(() => {
+                    const minutes = String(Math.floor(remaining / 60)).padStart(2, "0");
+                    const seconds = String(remaining % 60).padStart(2, "0");
+                    display.textContent = `Timer: ${minutes}:${seconds}`;
+                    if (--remaining < 0) clearInterval(timerInterval);
+                }, 1000);
+            }
+            startTimer();
+
+            // Help modal
+            const helpBtn = document.getElementById("helpBtn");
+            const helpModal = document.getElementById("helpModal");
+            const closeBtn = document.querySelector(".modal-close");
+
+            // AI Analysis functionality
+            const aiAnalysisBtn = document.getElementById("aiAnalysisBtn");
+            const confirmationModal = document.getElementById("confirmationModal");
+            const closeConfirmationBtn = confirmationModal.querySelector(".modal-close");
+            const confirmAnalysisBtn = document.getElementById("confirmAnalysis");
+            const cancelAnalysisBtn = document.getElementById("cancelAnalysis");
+
+            aiAnalysisBtn.onclick = (e) => {
+                e.preventDefault();
+                confirmationModal.style.display = "flex";
+            };
+
+            closeConfirmationBtn.onclick = () => (confirmationModal.style.display = "none");
+            cancelAnalysisBtn.onclick = () => (confirmationModal.style.display = "none");
+
+            confirmAnalysisBtn.onclick = () => {
+                // Save writing and prompt data to localStorage
+                const writingData = {
+                    phase: "phase1",
+                    text: document.getElementById("writingArea").value,
+                    prompt: document.getElementById("promptText").textContent,
+                    hint: document.getElementById("hintText").textContent,
+                };
+
+                localStorage.setItem("aiAnalysisData", JSON.stringify(writingData));
+
+                // Redirect to AI Analysis page
+                window.location.href = "game-8-ai-analysis.html";
+            };
+
+            // Event listeners for modals
+            helpBtn.onclick = () => (helpModal.style.display = "flex");
+            closeBtn.onclick = () => (helpModal.style.display = "none");
+
+            // Single event listeners for window
+            window.onclick = (e) => {
+                if (e.target === helpModal) helpModal.style.display = "none";
+                if (e.target === confirmationModal) confirmationModal.style.display = "none";
+            };
+
+            window.onkeydown = (e) => {
+                if (e.key === "Escape") {
+                    helpModal.style.display = "none";
+                    confirmationModal.style.display = "none";
+                }
+            };
+        </script>
+    </body>
+</html>

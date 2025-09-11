@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Magical English Guide - Writing Practice - Guided Writing</title>
+        <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+        <style>
+            body {
+                font-family: "Quicksand", sans-serif;
+                background: url("images/bg-game-8-writing-game.jpg") no-repeat center center fixed;
+                background-size: cover;
+                color: #f0f0f0;
+                margin: 0;
+                padding: 0;
+            }
+
+            /* Top-right buttons (AI, Help, Home) */
+            .top-buttons {
+                position: absolute;
+                top: 20px;
+                right: 30px;
+                display: flex;
+                gap: 12px;
+                z-index: 2000;
+            }
+
+            .top-buttons a {
+                background-color: #ffd700;
+                color: #000;
+                font-weight: bold;
+                font-size: 1.1rem;
+                padding: 10px 22px;
+                border-radius: 8px;
+                text-decoration: none;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+                transition: background-color 0.3s ease, transform 0.2s ease;
+            }
+
+            .top-buttons a:hover {
+                background-color: #ffcc00;
+                transform: scale(1.05);
+            }
+
+            /* Navigation bar */
+            .mode-nav {
+                display: flex;
+                justify-content: center;
+                gap: 1rem;
+                margin-top: 90px; /* push below buttons */
+                margin-bottom: 1.5rem;
+            }
+
+            .mode-link {
+                background: rgba(0, 0, 0, 0.7);
+                padding: 0.8rem 2rem;
+                border-radius: 12px;
+                font-weight: 600;
+                color: #fff;
+                text-decoration: none;
+                transition: background 0.3s ease;
+            }
+
+            .mode-link.active {
+                background: #ffd700;
+                color: #000;
+            }
+
+            .mode-link:hover {
+                background: #ffcc00;
+                color: #000;
+            }
+
+            /* Main container */
+            .container {
+                max-width: 900px;
+                margin: 0 auto;
+                padding: 2rem;
+                background: rgba(0, 0, 0, 0.7);
+                border-radius: 12px;
+            }
+
+            h1 {
+                text-align: center;
+                font-size: 2rem;
+                color: #ffd700;
+                margin-bottom: 1.5rem;
+            }
+
+            .prompt-box {
+                margin-bottom: 1rem;
+                padding: 1rem;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 8px;
+                font-size: 1.2rem;
+                font-weight: 600;
+                color: #ffd700;
+            }
+
+            .meta-info {
+                text-align: center;
+                margin-bottom: 1rem;
+                color: #ccc;
+            }
+
+            /* Structure and Hints side by side */
+            .guidance-container {
+                display: flex;
+                gap: 1rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .guidance-panel {
+                flex: 1;
+                background: rgba(255, 255, 255, 0.05);
+                padding: 1rem;
+                border-radius: 8px;
+                height: 200px; /* Fixed height */
+                overflow-y: auto; /* Scrollbar when needed */
+            }
+
+            .guidance-panel h3 {
+                color: #ffd700;
+                margin-top: 0;
+                margin-bottom: 0.8rem;
+                padding-bottom: 0.5rem;
+                border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+            }
+
+            .guidance-panel ul {
+                margin: 0;
+                padding-left: 1.2rem;
+                color: #fff;
+            }
+
+            .guidance-panel li {
+                margin-bottom: 0.5rem;
+            }
+
+            textarea {
+                width: 100%;
+                height: 200px;
+                padding: 1rem;
+                border-radius: 8px;
+                border: none;
+                resize: vertical;
+                font-size: 1rem;
+                background: #111;
+                color: #fff;
+                letter-spacing: 0.03em;
+            }
+
+            .button-row {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 0.8rem;
+                margin-top: 1rem;
+                justify-items: center;
+            }
+
+            .btn {
+                background: #ffd700;
+                border: none;
+                padding: 0.7rem 1.2rem;
+                border-radius: 6px;
+                font-weight: bold;
+                cursor: pointer;
+                transition: background 0.3s ease;
+                width: 100%;
+            }
+
+            .btn:hover {
+                background: #ffcc00;
+            }
+
+            .timer {
+                margin-top: 1rem;
+                font-weight: bold;
+                color: #ffcc00;
+                text-align: center;
+            }
+
+            /* Help modal */
+            .modal-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.7);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.3s ease, visibility 0.3s ease;
+                z-index: 3000;
+            }
+
+            .modal-overlay.open {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .modal-content {
+                background: #1a1a1a;
+                padding: 2rem;
+                border-radius: 12px;
+                max-width: 700px;
+                max-height: 80vh;
+                overflow-y: auto;
+                color: #fff;
+            }
+
+            .modal-content h2 {
+                color: #ffd700;
+            }
+
+            .modal-close {
+                position: absolute;
+                top: 15px;
+                right: 20px;
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                color: #ffd700;
+                cursor: pointer;
+            }
+
+            /* Responsive design */
+            @media (max-width: 768px) {
+                .guidance-container {
+                    flex-direction: column;
+                }
+
+                .button-row {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+
+            /* Add this to your CSS section */
+            #confirmationModal .modal {
+                background: #1a1a1a;
+                padding: 2rem;
+                border-radius: 12px;
+                max-width: 700px;
+                width: 90%;
+                max-height: 80vh;
+                overflow-y: auto;
+                position: relative;
+                color: #f0f0f0;
+            }
+
+            #confirmationModal .modal h2 {
+                color: #ffd700;
+                margin-bottom: 1rem;
+            }
+
+            #confirmationModal .modal-close {
+                position: absolute;
+                top: 10px;
+                right: 15px;
+                font-size: 1.5rem;
+                color: #ffd700;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Top buttons -->
+        <div class="top-buttons">
+			<a href="#" id="aiAnalysisBtn"><i class="fas fa-brain"></i> AI Analysis</a>
+			<a href="#" id="helpBtn"><i class="fas fa-question-circle"></i> Help</a>
+			<a href="index.html"><i class="fas fa-home"></i> Home</a>
+		</div>
+
+        <!-- Mode Navigation Bar -->
+        <nav class="mode-nav">
+            <a href="game-8-writing-practice-phase-1.html" class="mode-link">Free Writing</a>
+            <a href="game-8-writing-practice-phase-2.html" class="mode-link active">Guided Writing</a>
+            <a href="game-8-writing-practice-phase-3.html" class="mode-link">Exam & Challenge</a>
+        </nav>
+
+        <div class="container">
+            <div class="prompt-box" id="promptText">Loading prompt...</div>
+            <div class="meta-info" id="promptMeta"></div>
+
+            <!-- Structure and Hints side by side -->
+            <div class="guidance-container">
+                <div class="guidance-panel">
+                    <h3>Structure:</h3>
+                    <ul id="structureList"></ul>
+                </div>
+
+                <div class="guidance-panel">
+                    <h3>Hints:</h3>
+                    <ul id="hintsList"></ul>
+                </div>
+            </div>
+
+            <textarea id="writingArea" placeholder="Start writing here..."></textarea>
+
+            <div class="button-row">
+				<button id="newPromptBtn" class="btn"><i class="fas fa-plus-circle"></i> New Prompt</button>
+				<button id="randomPromptBtn" class="btn"><i class="fas fa-random"></i> Random Prompt</button>
+				<button id="dailyPromptBtn" class="btn"><i class="fas fa-calendar-day"></i> Daily Prompt</button>
+				<button id="clearBtn" class="btn"><i class="fas fa-eraser"></i> Clear</button>
+				<button id="saveBtn" class="btn"><i class="fas fa-save"></i> Save</button>
+				<button id="loadBtn" class="btn"><i class="fas fa-folder-open"></i> Load</button>
+				<button id="analyzeBtn" class="btn"><i class="fas fa-search"></i> Analyze</button>
+				<button id="exportBtn" class="btn"><i class="fas fa-file-export"></i> Export</button>
+			</div>
+
+            <p class="timer" id="timerDisplay">Timer: 20:00</p>
+        </div>
+
+        <!-- Help Modal -->
+        <div class="modal-overlay" id="helpModal">
+            <div class="modal-content">
+                <button class="modal-close" id="closeHelp">&times;</button>
+                <h2>How to Use Guided Writing</h2>
+                <p>This mode helps you structure your writing step by step. Each prompt comes with:</p>
+                <ul>
+                    <li><strong>Prompt:</strong> The main writing task.</li>
+                    <li><strong>Structure:</strong> Suggested outline for your response.</li>
+                    <li><strong>Hints:</strong> Helpful reminders while writing.</li>
+                </ul>
+                <p>You can save your work, reload it later, export as text, or analyze for feedback.</p>
+                <p><strong>AI Analysis:</strong> Use the top-right button to get professional-level feedback based on IELTS-style evaluation.</p>
+            </div>
+        </div>
+
+        <!-- AI Analysis Confirmation Modal -->
+        <div class="modal-overlay" id="confirmationModal">
+            <div class="modal">
+                <span class="modal-close">&times;</span>
+                <h2>Submit for AI Analysis</h2>
+                <p>Are you sure you want to submit your current writing for AI analysis?</p>
+                <p>Your response and the current prompt will be sent for evaluation.</p>
+                <div class="confirmation-buttons">
+                    <button class="confirm-btn" id="confirmAnalysis">Yes, Analyze</button>
+                    <button class="cancel-btn" id="cancelAnalysis">No, Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            const promptText = document.getElementById("promptText");
+            const promptMeta = document.getElementById("promptMeta");
+            const structureList = document.getElementById("structureList");
+            const hintsList = document.getElementById("hintsList");
+            const writingArea = document.getElementById("writingArea");
+            const timerDisplay = document.getElementById("timerDisplay");
+
+            let prompts = [];
+            let currentIndex = 0;
+            let timerInterval;
+            let currentPromptObj = null; // Add this to store current prompt
+
+            async function loadPrompts() {
+                try {
+                    const res = await fetch("JSON/game-8-writing-practice-database.json");
+                    const data = await res.json();
+                    prompts = data.guided_writing_prompts;
+                    showPrompt(0);
+                    startTimer(prompts[0]?.time_limit || 20);
+                } catch (err) {
+                    promptText.textContent = "✗ Error loading prompts.";
+                    console.error(err);
+                }
+            }
+
+            function showPrompt(index) {
+                if (!prompts.length) return;
+                const p = prompts[index];
+                currentIndex = index;
+                currentPromptObj = p; // Store the current prompt object
+                promptText.textContent = p.prompt;
+                promptMeta.textContent = `Showing ${index + 1} of ${prompts.length} prompts.`;
+
+                structureList.innerHTML = "";
+                // Generate structure based on prompt type
+                let structureItems = [];
+                if (p.type === "formal_letter") {
+                    structureItems = [
+                        "Salutation (Dear Sir/Madam, etc.)",
+                        "Introduction: State the purpose of your letter",
+                        "Body: Explain the situation in detail",
+                        "Conclusion: State what you expect as a resolution",
+                        "Closing (Yours faithfully/sincerely)",
+                    ];
+                } else if (p.type === "informal_letter") {
+                    structureItems = ["Friendly greeting", "Introduction: Set the context", "Body: Share details and main content", "Closing: Friendly sign-off"];
+                } else {
+                    structureItems = ["Introduction: Present the topic and your position", "Body paragraphs: Develop your arguments with examples", "Conclusion: Summarize your points and restate your position"];
+                }
+
+                structureItems.forEach((s) => {
+                    const li = document.createElement("li");
+                    li.textContent = s;
+                    structureList.appendChild(li);
+                });
+
+                hintsList.innerHTML = "";
+                // Generate hints based on criteria
+                const hints = [
+                    "Remember to address all parts of the prompt",
+                    "Use appropriate vocabulary for the context",
+                    "Maintain consistent tense and point of view",
+                    "Check your work for grammar and spelling errors",
+                    "Ensure your writing flows logically from one idea to the next",
+                ];
+
+                hints.forEach((h) => {
+                    const li = document.createElement("li");
+                    li.textContent = h;
+                    hintsList.appendChild(li);
+                });
+
+                // Update timer for this prompt
+                startTimer(p.time_limit || 20);
+            }
+
+            function startTimer(minutes) {
+                clearInterval(timerInterval);
+                let timeLeft = minutes * 60;
+
+                timerInterval = setInterval(() => {
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        timerDisplay.textContent = "Time's up!";
+                        timerDisplay.style.color = "#ff4444";
+                        return;
+                    }
+
+                    const minutesLeft = Math.floor(timeLeft / 60);
+                    const secondsLeft = timeLeft % 60;
+                    timerDisplay.textContent = `Timer: ${minutesLeft}:${secondsLeft < 10 ? "0" : ""}${secondsLeft}`;
+                    timeLeft--;
+
+                    // Change color when less than 5 minutes remain
+                    if (minutesLeft < 5) {
+                        timerDisplay.style.color = "#ff9800";
+                    }
+                }, 1000);
+            }
+
+            document.getElementById("newPromptBtn").addEventListener("click", () => {
+                let next = (currentIndex + 1) % prompts.length;
+                showPrompt(next);
+            });
+
+            document.getElementById("randomPromptBtn").addEventListener("click", () => {
+                let rand = Math.floor(Math.random() * prompts.length);
+                showPrompt(rand);
+            });
+
+            document.getElementById("dailyPromptBtn").addEventListener("click", () => {
+                const today = new Date().getDate();
+                let idx = today % prompts.length;
+                showPrompt(idx);
+            });
+
+            document.getElementById("clearBtn").addEventListener("click", () => {
+                writingArea.value = "";
+            });
+
+            document.getElementById("saveBtn").addEventListener("click", () => {
+                localStorage.setItem("guidedWriting", writingArea.value);
+                alert("Writing saved!");
+            });
+
+            document.getElementById("loadBtn").addEventListener("click", () => {
+                writingArea.value = localStorage.getItem("guidedWriting") || "";
+            });
+
+            document.getElementById("analyzeBtn").addEventListener("click", () => {
+                const text = writingArea.value.trim();
+                if (!text) {
+                    alert("Please write something first!");
+                    return;
+                }
+
+                const wordCount = text.split(/\s+/).filter((word) => word.length > 0).length;
+                const targetMin = prompts[currentIndex]?.word_target[0] || 150;
+                const targetMax = prompts[currentIndex]?.word_target[1] || 180;
+
+                let feedback = `Word Count: ${wordCount}\n`;
+                feedback += `Target: ${targetMin}-${targetMax} words\n\n`;
+
+                if (wordCount < targetMin) {
+                    feedback += "Your response is below the target word count. Try to add more details or examples.";
+                } else if (wordCount > targetMax) {
+                    feedback += "Your response exceeds the target word count. Consider being more concise.";
+                } else {
+                    feedback += "Your response is within the target word range. Good job!";
+                }
+
+                alert(feedback);
+            });
+
+            document.getElementById("exportBtn").addEventListener("click", () => {
+                const blob = new Blob([writingArea.value], { type: "text/plain" });
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(blob);
+                link.download = "guided-writing.txt";
+                link.click();
+            });
+
+            // Help modal logic
+            const helpModal = document.getElementById("helpModal");
+            const helpBtn = document.getElementById("helpBtn");
+            const closeHelp = document.getElementById("closeHelp");
+
+            // AI Analysis functionality
+            const aiAnalysisBtn = document.getElementById("aiAnalysisBtn");
+            const confirmationModal = document.getElementById("confirmationModal");
+            const closeConfirmationBtn = confirmationModal.querySelector(".modal-close");
+            const confirmAnalysisBtn = document.getElementById("confirmAnalysis");
+            const cancelAnalysisBtn = document.getElementById("cancelAnalysis");
+
+            aiAnalysisBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                confirmationModal.style.display = "flex";
+            });
+
+            closeConfirmationBtn.addEventListener("click", () => {
+                confirmationModal.style.display = "none";
+            });
+
+            cancelAnalysisBtn.addEventListener("click", () => {
+                confirmationModal.style.display = "none";
+            });
+
+            confirmAnalysisBtn.addEventListener("click", () => {
+                // Save writing and prompt data to localStorage
+                const writingData = {
+                    phase: "phase2",
+                    text: writingArea.value,
+                    prompt: promptText.textContent,
+                    criteria: currentPromptObj?.criteria || [],
+                    wordTarget: currentPromptObj?.word_target || [150, 180],
+                };
+
+                localStorage.setItem("aiAnalysisData", JSON.stringify(writingData));
+
+                // Redirect to AI Analysis page
+                window.location.href = "game-8-ai-analysis.html";
+            });
+
+            // Event listeners for modals
+            helpBtn.addEventListener("click", () => {
+                helpModal.classList.add("open");
+            });
+
+            closeHelp.addEventListener("click", () => {
+                helpModal.classList.remove("open");
+            });
+
+            // Single event listeners for window
+            window.addEventListener("click", (e) => {
+                if (e.target === helpModal) {
+                    helpModal.classList.remove("open");
+                }
+                if (e.target === confirmationModal) {
+                    confirmationModal.style.display = "none";
+                }
+            });
+
+            window.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    helpModal.classList.remove("open");
+                    confirmationModal.style.display = "none";
+                }
+            });
+
+            loadPrompts();
+        </script>
+    </body>
+</html>

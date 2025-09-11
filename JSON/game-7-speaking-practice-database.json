@@ -1,0 +1,308 @@
+[
+  {
+    "id": "DL1",
+    "category": "Daily Life",
+    "question": "What do you usually have for breakfast?",
+    "aiAnswer": "I usually have toast with eggs and a cup of tea in the morning. Sometimes I add fruit as well to keep it balanced and filling."
+  },
+  {
+    "id": "DL2",
+    "category": "Daily Life",
+    "question": "How do you spend your weekends?",
+    "aiAnswer": "On weekends, I like to relax and meet friends for coffee. I often take a long walk in the park and sometimes visit a museum."
+  },
+  {
+    "id": "DL3",
+    "category": "Daily Life",
+    "question": "Describe your favorite hobby.",
+    "aiAnswer": "My favorite hobby is reading novels in English. It helps me improve my vocabulary, and I enjoy learning new expressions through stories."
+  },
+  {
+    "id": "DL4",
+    "category": "Daily Life",
+    "question": "What do you usually do after work or school?",
+    "aiAnswer": "After work, I usually cook dinner, do light exercise, and spend time with family. I try to unwind by listening to music."
+  },
+  {
+    "id": "DL5",
+    "category": "Daily Life",
+    "question": "Tell me about a typical day for you.",
+    "aiAnswer": "A typical day starts with breakfast, then I go to work. After work, I exercise, prepare dinner, and study English for thirty minutes."
+  },
+  {
+    "id": "DL6",
+    "category": "Daily Life",
+    "question": "What do you do when it rains heavily?",
+    "aiAnswer": "When it rains heavily, I stay indoors, read a book, or watch a movie while enjoying a hot drink."
+  },
+  {
+    "id": "DL7",
+    "category": "Daily Life",
+    "question": "How do you keep in touch with friends?",
+    "aiAnswer": "I keep in touch through social media, phone calls, and meeting for coffee when possible. We share photos and plan activities together."
+  },
+  {
+    "id": "DL8",
+    "category": "Daily Life",
+    "question": "What's your morning routine?",
+    "aiAnswer": "My morning routine includes stretching, having breakfast, checking the weather, and preparing everything I need for the day ahead."
+  },
+  {
+    "id": "TR1",
+    "category": "Travel",
+    "question": "Have you ever traveled abroad?",
+    "aiAnswer": "Yes, I traveled to Japan last year. I enjoyed visiting temples, trying local food, and exploring different neighborhoods in Tokyo."
+  },
+  {
+    "id": "TR2",
+    "category": "Travel",
+    "question": "What is your dream travel destination?",
+    "aiAnswer": "I would love to visit Paris to see the Eiffel Tower, walk along the Seine, and sample the local pastries and cafes."
+  },
+  {
+    "id": "TR3",
+    "category": "Travel",
+    "question": "Do you prefer traveling alone or with friends?",
+    "aiAnswer": "I prefer traveling with friends because we can share experiences, split costs, and support each other when exploring new places."
+  },
+  {
+    "id": "TR4",
+    "category": "Travel",
+    "question": "What do you usually pack for a short trip?",
+    "aiAnswer": "For a short trip I pack a few changes of clothes, toiletries, my phone and charger, travel documents, and a light jacket."
+  },
+  {
+    "id": "TR5",
+    "category": "Travel",
+    "question": "What's the best trip you have ever taken?",
+    "aiAnswer": "The best trip was to Da Nang, where I enjoyed beaches, fresh seafood, and friendly local markets with great coffee."
+  },
+  {
+    "id": "TR6",
+    "category": "Travel",
+    "question": "What do you do when you get lost in a new city?",
+    "aiAnswer": "I ask local people politely for directions, use a maps app, or look for landmarks to find my way back."
+  },
+  {
+    "id": "TR7",
+    "category": "Travel",
+    "question": "How do you plan your vacations?",
+    "aiAnswer": "I research the destination online, book accommodation early, make a rough itinerary, but leave room for spontaneous discoveries."
+  },
+  {
+    "id": "TR8",
+    "category": "Travel",
+    "question": "What's the most interesting culture you've experienced?",
+    "aiAnswer": "Japanese culture fascinated me the most. The politeness, attention to detail, and blend of tradition with modernity was remarkable."
+  },
+  {
+    "id": "WK1",
+    "category": "Work",
+    "question": "What kind of work do you do?",
+    "aiAnswer": "I work as an office assistant helping with emails, scheduling meetings, and supporting colleagues with daily tasks."
+  },
+  {
+    "id": "WK2",
+    "category": "Work",
+    "question": "What is the most challenging part of your job?",
+    "aiAnswer": "The most challenging part is managing tight deadlines and balancing many tasks, but it helps me improve time management."
+  },
+  {
+    "id": "WK3",
+    "category": "Work",
+    "question": "Do you prefer working in a team or alone?",
+    "aiAnswer": "I prefer working in a team because collaboration brings new ideas and allows us to share responsibilities effectively."
+  },
+  {
+    "id": "WK4",
+    "category": "Work",
+    "question": "What skills are important in your career?",
+    "aiAnswer": "Communication, time management, and problem-solving skills are very important in my role and help me support the team."
+  },
+  {
+    "id": "WK5",
+    "category": "Work",
+    "question": "Would you like to change your job in the future?",
+    "aiAnswer": "Yes, I would like to try a role in marketing someday because I enjoy creativity and working on public communication."
+  },
+  {
+    "id": "WK6",
+    "category": "Work",
+    "question": "How do you handle mistakes at work?",
+    "aiAnswer": "When I make a mistake, I admit it, fix it quickly, and reflect on how to avoid repeating it in the future."
+  },
+  {
+    "id": "WK7",
+    "category": "Work",
+    "question": "What motivates you at work?",
+    "aiAnswer": "I'm motivated by learning new skills, helping colleagues succeed, and contributing to projects that make a real difference."
+  },
+  {
+    "id": "WK8",
+    "category": "Work",
+    "question": "How do you handle work stress?",
+    "aiAnswer": "I handle stress by taking short breaks, prioritizing tasks, and talking to teammates when I need help or advice."
+  },
+  {
+    "id": "HL1",
+    "category": "Health",
+    "question": "How do you stay healthy?",
+    "aiAnswer": "I stay healthy by eating balanced meals, exercising three times a week, and getting enough sleep each night."
+  },
+  {
+    "id": "HL2",
+    "category": "Health",
+    "question": "Do you enjoy playing sports?",
+    "aiAnswer": "Yes, I enjoy playing badminton with friends. It keeps me active and is a fun way to socialize and exercise."
+  },
+  {
+    "id": "HL3",
+    "category": "Health",
+    "question": "What is your favorite healthy food?",
+    "aiAnswer": "My favorite healthy food is grilled salmon with vegetables because it tastes great and provides good nutrients."
+  },
+  {
+    "id": "HL4",
+    "category": "Health",
+    "question": "Do you think it is important to exercise regularly?",
+    "aiAnswer": "Yes, regular exercise improves both physical and mental health and helps maintain energy levels through the day."
+  },
+  {
+    "id": "HL5",
+    "category": "Health",
+    "question": "What do you usually do when you feel stressed?",
+    "aiAnswer": "When I feel stressed, I take a walk outside, listen to calming music, and sometimes talk to a friend for support."
+  },
+  {
+    "id": "HL6",
+    "category": "Health",
+    "question": "How much water do you drink daily?",
+    "aiAnswer": "I try to drink about eight glasses of water daily. I keep a water bottle nearby to remind myself to stay hydrated."
+  },
+  {
+    "id": "HL7",
+    "category": "Health",
+    "question": "What's your sleep schedule like?",
+    "aiAnswer": "I usually go to bed around ten thirty and wake up at six thirty. Getting eight hours of sleep helps me feel energized."
+  },
+  {
+    "id": "ST1",
+    "category": "Study",
+    "question": "What subject do you enjoy studying?",
+    "aiAnswer": "I enjoy studying English because it allows me to communicate with more people and improves job opportunities."
+  },
+  {
+    "id": "ST2",
+    "category": "Study",
+    "question": "How do you usually prepare for exams?",
+    "aiAnswer": "I prepare by creating a study schedule, reviewing notes daily, and practicing with mock tests to build confidence."
+  },
+  {
+    "id": "ST3",
+    "category": "Study",
+    "question": "Do you prefer studying alone or with others?",
+    "aiAnswer": "I usually study alone to focus, but group study sessions are helpful for discussion and exchanging ideas."
+  },
+  {
+    "id": "ST4",
+    "category": "Study",
+    "question": "What's the best way to improve your English speaking?",
+    "aiAnswer": "The best way is to practice daily conversations, listen to native speakers, and repeat sentences to improve pronunciation."
+  },
+  {
+    "id": "ST5",
+    "category": "Study",
+    "question": "Do you think online learning is effective?",
+    "aiAnswer": "Yes, online learning is effective if you stay disciplined. It offers flexibility and access to many resources."
+  },
+  {
+    "id": "ST6",
+    "category": "Study",
+    "question": "What do you do if you don't understand a lesson?",
+    "aiAnswer": "If I don't understand, I ask the teacher for clarification, review additional resources, and practice similar examples."
+  },
+  {
+    "id": "ST7",
+    "category": "Study",
+    "question": "How do you remember new vocabulary?",
+    "aiAnswer": "I write new words in sentences, use flashcards, and try to use them in conversation as soon as possible."
+  },
+  {
+    "id": "FD1",
+    "category": "Food",
+    "question": "What's your favorite type of cuisine?",
+    "aiAnswer": "I love Italian cuisine, especially pasta dishes. The combination of simple ingredients and rich flavors always satisfies me."
+  },
+  {
+    "id": "FD2",
+    "category": "Food",
+    "question": "Do you prefer cooking at home or eating out?",
+    "aiAnswer": "I prefer cooking at home because I can control ingredients and it's more economical. Plus, I find cooking relaxing."
+  },
+  {
+    "id": "FD3",
+    "category": "Food",
+    "question": "What's a dish you'd like to learn to cook?",
+    "aiAnswer": "I'd love to learn how to make authentic ramen. The complex flavors and techniques involved really fascinate me."
+  },
+  {
+    "id": "FD4",
+    "category": "Food",
+    "question": "Do you have any dietary restrictions?",
+    "aiAnswer": "I try to limit processed foods and eat more vegetables and lean proteins. I'm not strictly vegetarian but I eat less meat now."
+  },
+  {
+    "id": "FD5",
+    "category": "Food",
+    "question": "What's your favorite comfort food?",
+    "aiAnswer": "My comfort food is homemade soup with bread. It's warm, filling, and reminds me of family dinners."
+  },
+  {
+    "id": "EN1",
+    "category": "Entertainment",
+    "question": "What kind of movies do you enjoy?",
+    "aiAnswer": "I enjoy science fiction movies because they make me think about the future and explore creative storytelling."
+  },
+  {
+    "id": "EN2",
+    "category": "Entertainment",
+    "question": "Do you prefer reading books or watching TV?",
+    "aiAnswer": "I prefer reading books because they let me use my imagination more and I can read at my own pace."
+  },
+  {
+    "id": "EN3",
+    "category": "Entertainment",
+    "question": "What's the last concert you attended?",
+    "aiAnswer": "I attended a jazz concert downtown last month. The live music and intimate atmosphere made it really special."
+  },
+  {
+    "id": "EN4",
+    "category": "Entertainment",
+    "question": "Do you play any musical instruments?",
+    "aiAnswer": "I play guitar as a hobby. I'm still learning, but I can play a few songs and it helps me relax."
+  },
+  {
+    "id": "EN5",
+    "category": "Entertainment",
+    "question": "What's your favorite way to spend a free evening?",
+    "aiAnswer": "I like to watch a good movie with snacks, or sometimes I'll call friends and chat about our week."
+  },
+  {
+    "id": "TC1",
+    "category": "Technology",
+    "question": "How has technology changed your daily life?",
+    "aiAnswer": "Technology makes communication faster and gives me access to information instantly. I can work more efficiently and stay connected."
+  },
+  {
+    "id": "TC2",
+    "category": "Technology",
+    "question": "What's your favorite app on your phone?",
+    "aiAnswer": "My favorite app is probably the maps application because it helps me navigate new places and discover interesting locations nearby."
+  },
+  {
+    "id": "TC3",
+    "category": "Technology",
+    "question": "Do you think social media is beneficial?",
+    "aiAnswer": "Social media can be beneficial for staying connected, but I think it's important to use it mindfully and not spend too much time scrolling."
+  }
+]

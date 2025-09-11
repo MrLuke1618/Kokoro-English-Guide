@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Magical English Guide</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&family=Sacramento&display=swap" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+        <style>
+            body {
+                font-family: "Quicksand", sans-serif;
+                margin: 0;
+                padding: 0;
+                background: #0d0d0d url("images/bg-my-portfolio.jpg") center/cover fixed;
+                color: #f0f0f0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .love-text {
+                font-size: 1.5rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                color: #ffd700;
+                text-shadow: 0 0 6px #ffd700, 0 0 12px #ffd700;
+                animation: glowPulse 3s ease-in-out infinite;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            @keyframes glowPulse {
+                0%,
+                100% {
+                    text-shadow: 0 0 6px #ffd700, 0 0 12px #ffd700;
+                }
+                50% {
+                    text-shadow: 0 0 12px #ffd700, 0 0 24px #ffd700;
+                }
+            }
+
+            @keyframes flagWave {
+                0% {
+                    transform: rotate(0deg) translateY(0px);
+                }
+                25% {
+                    transform: rotate(1deg) translateY(-1px);
+                }
+                50% {
+                    transform: rotate(0deg) translateY(0px);
+                }
+                75% {
+                    transform: rotate(-1deg) translateY(1px);
+                }
+                100% {
+                    transform: rotate(0deg) translateY(0px);
+                }
+            }
+
+            /* Sections */
+            .main-header {
+                text-align: center;
+                padding: 2rem 1rem;
+            }
+
+            .main-header h1 {
+                font-size: 3rem;
+                color: #fff;
+                margin: 0;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            }
+
+            .main-header p {
+                font-size: 1.3rem;
+                color: #fff;
+                margin-top: 0.5rem;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            }
+
+            section.category-section {
+                margin: 2rem auto;
+                padding: 1rem;
+                max-width: 1200px;
+            }
+
+            section.category-section h2 {
+                font-size: 2rem;
+                color: #ffd700;
+                border-left: 5px solid #ffd700;
+                padding-left: 10px;
+                margin-bottom: 1rem;
+            }
+
+            .card-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 1.2rem;
+            }
+
+            .card {
+                background: rgba(0, 0, 0, 0.6);
+                border-radius: 12px;
+                padding: 1rem;
+                text-decoration: none;
+                color: #fff;
+                border: 2px solid transparent;
+                transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+
+            .card:hover {
+                transform: translateY(-5px) scale(1.02);
+                border-color: #ffd700;
+                box-shadow: 0 0 20px #ffd700;
+            }
+
+            .card h3 {
+                margin: 0 0 0.5rem 0;
+                font-size: 1.2rem;
+            }
+
+            .card p {
+                font-size: 0.9rem;
+                color: #ccc;
+            }
+
+            .badge {
+                display: inline-block;
+                margin-top: 0.5rem;
+                padding: 0.2rem 0.5rem;
+                font-size: 0.75rem;
+                background: #ffd700;
+                color: #000;
+                border-radius: 6px;
+                font-weight: bold;
+            }
+
+            /* PROJECT CARDS (from second CSS but keeping first CSS structure) */
+            .card img {
+                width: 100%;
+                height: 250px;
+                object-fit: cover;
+            }
+
+            .card-title {
+                text-align: center;
+                padding: 1rem;
+                font-weight: bold;
+                color: #ffd700;
+                background: rgba(0, 0, 0, 0.7);
+            }
+
+            .card-desc {
+                display: none;
+                margin-top: 0.8rem;
+                color: #f0f0f0;
+                text-align: center;
+                font-size: 0.95rem;
+            }
+
+            .card:hover .card-desc {
+                display: block;
+            }
+
+            /* WORK EXPERIENCE (from second CSS) */
+            .timeline {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+                max-width: 800px;
+                margin: 2rem auto;
+            }
+
+            .work-card {
+                background: rgba(0, 0, 0, 0.6);
+                border-radius: 12px;
+                padding: 1.2rem;
+                border: 2px solid transparent;
+                transition: transform 0.3s ease, border-color 0.3s ease;
+                max-width: 600px;
+                text-align: center;
+            }
+
+            .work-card:hover {
+                transform: translateY(-5px);
+                border-color: #ffd700;
+            }
+
+            .work-card h3 {
+                color: #ffd700;
+                margin-bottom: 0.5rem;
+            }
+
+            /* SKILLS (from second CSS) */
+            .skills-container {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1rem;
+                max-width: 900px;
+                margin: 3rem auto;
+                text-align: center;
+            }
+
+            .skill-badge {
+                background: rgba(0, 0, 0, 0.6);
+                border: 2px solid #ffd700;
+                border-radius: 8px;
+                padding: 0.6rem;
+                color: #ffd700;
+                font-weight: bold;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.5rem;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+
+            .skill-badge:hover {
+                transform: scale(1.08);
+                box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+            }
+
+            /* Footer */
+            .footer-bg {
+                width: 100%;
+                padding: 1.2rem 0.5;
+                margin-top: 0rem;
+                background-color: rgba(0, 0, 0, 0.6);
+                color: #e2e8f0;
+                font-weight: 600;
+                z-index: 2;
+            }
+
+            .footer-content {
+                max-width: 2000px;
+                margin: 0 auto;
+                padding: 10px 50px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                text-align: center;
+                gap: 1.5rem;
+                font-size: 1.5rem;
+            }
+
+            .social-icons {
+                display: flex;
+                gap: 2rem;
+                align-items: center;
+                justify-content: flex-start;
+                flex: 1;
+            }
+
+            .social-icons a {
+                color: #fff;
+                font-size: 1.5rem;
+                transition: transform 0.3s ease, color 0.3s ease;
+            }
+
+            .social-icons a:hover {
+                transform: scale(1.5);
+                color: #ffd700;
+            }
+
+            .quote-container {
+                width: 30%;
+                text-align: center;
+                font-style: italic;
+                transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+                opacity: 1;
+                transform: translateY(0);
+                min-width: 250px;
+            }
+
+            .quote-container.fade-out {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            .quote-container p {
+                font-size: 1.2rem;
+                line-height: 1.2;
+                word-wrap: break-word;
+            }
+
+            .copyright-text {
+                font-size: 1.1rem;
+                flex: 1;
+                text-align: right;
+            }
+
+            /* FOOTER (from second CSS but keeping first CSS structure) */
+            footer {
+                text-align: center;
+                padding: 1rem;
+                background: rgba(0, 0, 0, 0.6);
+                margin-top: auto;
+                color: #ccc;
+            }
+
+            footer a {
+                color: #ffd700;
+                text-decoration: none;
+            }
+
+            footer a:hover {
+                text-decoration: underline;
+            }
+			
+			.home-button {
+				position: absolute;
+				top: 20px;
+				right: 30px;
+				background-color: #ffd700;
+				color: #000;
+				font-weight: bold;
+				font-size: 1.2rem;
+				padding: 12px 24px;
+				border-radius: 8px;
+				text-decoration: none;
+				box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+				transition: background-color 0.3s ease, transform 0.2s ease;
+				z-index: 2000; /* ensures it stays on top */
+			}
+
+			.home-button:hover {
+				background-color: #ffcc00;
+				transform: scale(1.05);
+			}
+        </style>
+    </head>
+    <body>
+        <!-- Hero Section -->
+		<a href="index.html" class="home-button"><i class="fas fa-home"></i>  Home</a>
+
+        <main>
+            <section class="main-header">
+                <h1>English Toolsbox</h1>
+                <p>Best free websites to improve English</p>
+            </section>
+
+            <div id="categoriesContainer"></div>
+        </main>
+
+        <footer class="footer-bg">
+            <div class="footer-content">
+                <div class="social-icons">
+                    <a href="https://www.youtube.com/@luke1618gamer" target="_blank" aria-label="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@hoangcao2704" target="_blank" aria-label="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/hoangminhcao" target="_blank" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+                <div id="quote-container" class="quote-container">
+                    <p id="quote-text"></p>
+                </div>
+                <p class="copyright-text">&copy; 2025 MrLuke1618. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script>
+            // Fetch tools data from JSON
+            fetch("JSON/tools-data.json")
+                .then((res) => res.json())
+                .then((data) => {
+                    const container = document.getElementById("categoriesContainer");
+
+                    // Group by category
+                    const categories = {};
+                    data.tools.forEach((tool) => {
+                        if (!categories[tool.category]) categories[tool.category] = [];
+                        categories[tool.category].push(tool);
+                    });
+
+                    // Render each category
+                    Object.keys(categories).forEach((category) => {
+                        const section = document.createElement("section");
+                        section.className = "category-section";
+                        section.innerHTML = `<h2>${category}</h2><div class="card-grid"></div>`;
+
+                        const grid = section.querySelector(".card-grid");
+                        categories[category].forEach((tool) => {
+                            const card = document.createElement("a");
+                            card.href = tool.url;
+                            card.target = "_blank";
+                            card.className = "card";
+                            card.innerHTML = `
+                <h3>${tool.title}</h3>
+                <p>${tool.description}</p>
+                ${tool.featured ? `<span class="badge">🌟 Featured in Vietnam</span>` : ""}
+              `;
+                            grid.appendChild(card);
+                        });
+
+                        container.appendChild(section);
+                    });
+                });
+
+            // Rotating Quotes
+            const quotes = [
+                "I’m not lazy, I’m in energy-saving mode.",
+                "Life is short. Smile while you still have teeth.",
+                "Let your defiance change the world.",
+                "The expert was once a beginner.",
+                "You're amazing. Remember that.",
+                "Believe you can, and you're halfway there.",
+                "A little progress each day adds up.",
+                "The road to success is under construction.",
+                "What you do today can improve tomorrow.",
+                "Every moment is a fresh beginning.",
+            ];
+            let lastQuoteIndex = -1;
+            const quoteTextElement = document.getElementById("quote-text");
+            const quoteContainer = document.getElementById("quote-container");
+
+            function getRandomQuoteIndex() {
+                let newIndex;
+                do {
+                    newIndex = Math.floor(Math.random() * quotes.length);
+                } while (newIndex === lastQuoteIndex);
+                lastQuoteIndex = newIndex;
+                return newIndex;
+            }
+
+            function updateQuote() {
+                quoteContainer.classList.add("fade-out");
+                setTimeout(() => {
+                    const newIndex = getRandomQuoteIndex();
+                    quoteTextElement.textContent = quotes[newIndex];
+                    quoteContainer.classList.remove("fade-out");
+                }, 500);
+            }
+
+            document.addEventListener("DOMContentLoaded", () => {
+                if (quoteTextElement) {
+                    updateQuote();
+                    setInterval(updateQuote, 4000);
+                }
+            });
+			
+			// Carousel CARDS
+			
+        </script>
+    </body>
+</html>

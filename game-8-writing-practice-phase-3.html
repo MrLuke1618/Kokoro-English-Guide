@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Magical English Guide - Writing Practice - Exam & Challenge</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" />
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+        <style>
+            body {
+                font-family: "Quicksand", sans-serif;
+                background: url("images/bg-game-8-writing-game.jpg") no-repeat center center fixed;
+                background-size: cover;
+                margin: 0;
+                padding: 0;
+                color: #f0f0f0;
+            }
+
+            /* Top-right buttons */
+            .top-buttons {
+                position: absolute;
+                top: 20px;
+                right: 30px;
+                display: flex;
+                gap: 12px;
+                z-index: 2000;
+            }
+            .top-buttons a {
+                background-color: #ffd700;
+                color: #000;
+                font-weight: bold;
+                font-size: 1.1rem;
+                padding: 10px 22px;
+                border-radius: 8px;
+                text-decoration: none;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+                transition: background-color 0.3s ease, transform 0.2s ease;
+            }
+            .top-buttons a:hover {
+                background-color: #ffcc00;
+                transform: scale(1.05);
+            }
+
+            /* Navigation */
+            .mode-nav {
+                display: flex;
+                justify-content: center;
+                gap: 1rem;
+                margin-top: 90px;
+                margin-bottom: 1.5rem;
+            }
+            .mode-link {
+                background: rgba(0, 0, 0, 0.7);
+                padding: 0.8rem 2rem;
+                border-radius: 12px;
+                font-weight: 600;
+                color: #fff;
+                text-decoration: none;
+                transition: background 0.3s ease;
+            }
+            .mode-link.active {
+                background: #ffd700;
+                color: #000;
+            }
+            .mode-link:hover {
+                background: #ffcc00;
+                color: #000;
+            }
+
+            /* Main container */
+            .container {
+                max-width: 900px;
+                margin: 0 auto;
+                padding: 2rem;
+                background: rgba(0, 0, 0, 0.7);
+                border-radius: 12px;
+                text-align: center;
+            }
+            .prompt-box {
+                margin-bottom: 1rem;
+                padding: 1rem;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 8px;
+                font-size: 1.2rem;
+                font-weight: 600;
+                color: #ffd700;
+            }
+            .info-box {
+                margin-bottom: 1rem;
+                font-size: 0.95rem;
+                color: #ccc;
+            }
+
+            /* Word count display */
+            .word-count-display {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 1rem;
+                padding: 0.5rem 1rem;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 8px;
+                font-size: 0.9rem;
+            }
+
+            .word-count-display span {
+                font-weight: bold;
+            }
+
+            .word-count-display .current {
+                color: #ffd700;
+            }
+
+            .word-count-display .target {
+                color: #4caf50;
+            }
+
+            .word-count-display .warning {
+                color: #ff9800;
+            }
+
+            .word-count-display .error {
+                color: #f44336;
+            }
+
+            textarea {
+                width: 100%;
+                height: 250px;
+                padding: 1rem;
+                border-radius: 8px;
+                border: none;
+                background: #111;
+                color: #f0f0f0;
+                font-size: 1rem;
+                resize: none;
+                letter-spacing: 0.2rem;
+            }
+            .button-row {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1rem;
+                margin-top: 1.5rem;
+            }
+            .btn {
+                background: #ffd700;
+                color: #000;
+                padding: 0.8rem;
+                border-radius: 6px;
+                border: none;
+                cursor: pointer;
+                font-weight: 600;
+                transition: background 0.3s ease, transform 0.2s ease;
+            }
+            .btn:hover {
+                background: #ffcc00;
+                transform: scale(1.05);
+            }
+            #promptCounter {
+                margin-top: 10px;
+                font-size: 0.9rem;
+                color: #ffd700;
+            }
+            .timer {
+                margin-top: 1rem;
+                font-weight: bold;
+                color: #ffcc00;
+            }
+
+            /* Help Modal */
+            .modal-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.7);
+                display: none;
+                align-items: center;
+                justify-content: center;
+                z-index: 3000;
+            }
+            .modal {
+                background: #1a1a1a;
+                padding: 2rem;
+                border-radius: 12px;
+                max-width: 700px;
+                width: 90%;
+                max-height: 80vh;
+                overflow-y: auto;
+                position: relative;
+                color: #f0f0f0;
+            }
+            .modal h2 {
+                color: #ffd700;
+                margin-bottom: 1rem;
+            }
+            .modal-close {
+                position: absolute;
+                top: 10px;
+                right: 15px;
+                font-size: 1.5rem;
+                color: #ffd700;
+                cursor: pointer;
+            }
+
+            /* Confirmation Modal */
+            .confirmation-buttons {
+                display: flex;
+                justify-content: center;
+                gap: 1rem;
+                margin-top: 1.5rem;
+            }
+            .confirmation-buttons button {
+                padding: 0.8rem 2rem;
+                border-radius: 6px;
+                border: none;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+            .confirmation-buttons .confirm-btn {
+                background: #4caf50;
+                color: white;
+            }
+            .confirmation-buttons .confirm-btn:hover {
+                background: #45a049;
+                transform: scale(1.05);
+            }
+            .confirmation-buttons .cancel-btn {
+                background: #f44336;
+                color: white;
+            }
+            .confirmation-buttons .cancel-btn:hover {
+                background: #d32f2f;
+                transform: scale(1.05);
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Top Buttons -->
+        <div class="top-buttons">
+			<a href="#" id="aiAnalysisBtn"><i class="fas fa-brain"></i> AI Analysis</a>
+			<a href="#" id="helpBtn"><i class="fas fa-question-circle"></i> Help</a>
+			<a href="index.html"><i class="fas fa-home"></i> Home</a>
+		</div>
+
+        <!-- Navigation -->
+        <nav class="mode-nav">
+            <a href="game-8-writing-practice-phase-1.html" class="mode-link">Free Writing</a>
+            <a href="game-8-writing-practice-phase-2.html" class="mode-link">Guided Writing</a>
+            <a href="game-8-writing-practice-phase-3.html" class="mode-link active">Exam & Challenge</a>
+        </nav>
+
+        <div class="container">
+            <div id="promptText" class="prompt-box">Loading exam prompt...</div>
+            <div id="infoText" class="info-box">Criteria, word targets, and time will appear here.</div>
+
+            <!-- Word count display -->
+            <div class="word-count-display">
+                <div>Current words: <span id="currentWordCount" class="current">0</span></div>
+                <div>Target: <span id="targetWordCount" class="target">0-0</span></div>
+                <div id="wordCountStatus">Start writing...</div>
+            </div>
+
+            <textarea id="writingArea" placeholder="Start writing here..."></textarea>
+
+            <div class="button-row">
+				<button id="newPromptBtn" class="btn"><i class="fas fa-plus-circle"></i> New Prompt</button>
+				<button id="randomPromptBtn" class="btn"><i class="fas fa-random"></i> Random Prompt</button>
+				<button id="useDailyPromptBtn" class="btn"><i class="fas fa-calendar-day"></i> Daily Prompt</button>
+				<button id="clearTextBtn" class="btn"><i class="fas fa-eraser"></i> Clear Text</button>
+				<button id="saveWritingBtn" class="btn"><i class="fas fa-save"></i> Save Writing</button>
+				<button id="loadWritingBtn" class="btn"><i class="fas fa-folder-open"></i> Load Writing</button>
+				<button id="analyzeWritingBtn" class="btn"><i class="fas fa-search"></i> Analyze</button>
+				<button id="exportWritingBtn" class="btn"><i class="fas fa-file-export"></i> Export</button>
+			</div>
+
+            <p id="promptCounter">Loading...</p>
+            <p class="timer" id="timerDisplay">Timer: --:--</p>
+        </div>
+
+        <!-- Help Modal -->
+        <div class="modal-overlay" id="helpModal">
+            <div class="modal">
+                <span class="modal-close">&times;</span>
+                <h2>How to Use Exam & Challenge Mode</h2>
+                <p>This mode prepares you for exam-style writing with strict word counts and time limits.</p>
+                <ul>
+                    <li><b>New Prompt:</b> Loads the next exam-style question.</li>
+                    <li><b>Random Prompt:</b> Picks a random challenge.</li>
+                    <li><b>Daily Prompt:</b> Loads today's exam challenge.</li>
+                    <li><b>Clear Text:</b> Clears the writing area.</li>
+                    <li><b>Save / Load:</b> Save drafts or continue later.</li>
+                    <li><b>Analyze:</b> Quick stats (word count, repeated words).</li>
+                    <li><b>Export:</b> Download your answer as a text file.</li>
+                    <li><b>Timer:</b> Countdown simulates exam timing.</li>
+                    <li><b>Word Count:</b> Real-time tracking with target feedback.</li>
+                    <li><b>AI Analysis:</b> Get professional feedback (use top button).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- AI Analysis Confirmation Modal -->
+        <div class="modal-overlay" id="confirmationModal">
+            <div class="modal">
+                <span class="modal-close">&times;</span>
+                <h2>Submit for AI Analysis</h2>
+                <p>Are you sure you want to submit your current writing for AI analysis?</p>
+                <p>Your response and the current prompt will be sent for evaluation.</p>
+                <div class="confirmation-buttons">
+                    <button class="confirm-btn" id="confirmAnalysis">Yes, Analyze</button>
+                    <button class="cancel-btn" id="cancelAnalysis">No, Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let allPrompts = [];
+            let currentPromptIndex = 0;
+            let timerInterval;
+            let currentWordTarget = [0, 0];
+            let currentPromptObj = null;
+
+            fetch("JSON/game-8-writing-practice-database.json")
+                .then((res) => res.json())
+                .then((data) => {
+                    allPrompts = data.exam_prompts;
+                    updatePromptCounter();
+                    loadNewPrompt();
+                })
+                .catch((err) => console.error("Error loading JSON:", err));
+
+            function updatePromptCounter() {
+                document.getElementById("promptCounter").textContent = `This Exam & Challenge collection has ${allPrompts.length} prompts.`;
+            }
+
+            function loadNewPrompt() {
+                currentPromptIndex = (currentPromptIndex + 1) % allPrompts.length;
+                showPrompt(allPrompts[currentPromptIndex]);
+            }
+
+            function showPrompt(promptObj) {
+                currentPromptObj = promptObj; // Store the current prompt object
+                document.getElementById("promptText").textContent = promptObj.prompt;
+                document.getElementById("infoText").innerHTML = `<b>Word Target:</b> ${promptObj.word_target[0]} - ${promptObj.word_target[1]} words<br>
+         <b>Time Limit:</b> ${promptObj.time_limit} minutes<br>
+         <b>Criteria:</b> ${promptObj.criteria.join(", ")}`;
+
+                // Update word target
+                currentWordTarget = promptObj.word_target;
+                document.getElementById("targetWordCount").textContent = `${currentWordTarget[0]}-${currentWordTarget[1]}`;
+
+                // Update word count display
+                updateWordCount();
+
+                startTimer(promptObj.time_limit * 60);
+            }
+
+            // Count words in text
+            function countWords(text) {
+                return text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
+            }
+
+            // Update word count display
+            function updateWordCount() {
+                const text = document.getElementById("writingArea").value;
+                const wordCount = countWords(text);
+
+                // Update current word count
+                document.getElementById("currentWordCount").textContent = wordCount;
+
+                // Update status message with color coding
+                const statusElement = document.getElementById("wordCountStatus");
+
+                if (wordCount === 0) {
+                    statusElement.textContent = "Start writing...";
+                    statusElement.className = "";
+                } else if (wordCount < currentWordTarget[0]) {
+                    const diff = currentWordTarget[0] - wordCount;
+                    statusElement.textContent = `${diff} more words needed`;
+                    statusElement.className = "warning";
+                } else if (wordCount > currentWordTarget[1]) {
+                    const diff = wordCount - currentWordTarget[1];
+                    statusElement.textContent = `${diff} words over limit`;
+                    statusElement.className = "error";
+                } else {
+                    statusElement.textContent = "Within target range ✓";
+                    statusElement.className = "target";
+                }
+            }
+
+            document.getElementById("newPromptBtn").onclick = loadNewPrompt;
+
+            document.getElementById("randomPromptBtn").onclick = () => {
+                const randomIndex = Math.floor(Math.random() * allPrompts.length);
+                currentPromptIndex = randomIndex;
+                showPrompt(allPrompts[randomIndex]);
+            };
+
+            document.getElementById("useDailyPromptBtn").onclick = () => {
+                const index = new Date().getDate() % allPrompts.length;
+                currentPromptIndex = index;
+                showPrompt(allPrompts[index]);
+            };
+
+            document.getElementById("clearTextBtn").onclick = () => {
+                document.getElementById("writingArea").value = "";
+                updateWordCount();
+            };
+
+            document.getElementById("saveWritingBtn").onclick = () => {
+                localStorage.setItem("examWritingDraft", document.getElementById("writingArea").value);
+                alert("Draft saved!");
+            };
+
+            document.getElementById("loadWritingBtn").onclick = () => {
+                const draft = localStorage.getItem("examWritingDraft");
+                if (draft) {
+                    document.getElementById("writingArea").value = draft;
+                    updateWordCount();
+                } else {
+                    alert("No saved draft found.");
+                }
+            };
+
+            document.getElementById("analyzeWritingBtn").onclick = () => {
+                const text = document.getElementById("writingArea").value;
+                const wordCount = countWords(text);
+
+                let feedback = `Word Count: ${wordCount}\n`;
+                feedback += `Target: ${currentWordTarget[0]}-${currentWordTarget[1]} words\n\n`;
+
+                if (wordCount < currentWordTarget[0]) {
+                    const diff = currentWordTarget[0] - wordCount;
+                    feedback += `Your response is ${diff} words below the target. Try to add more details, examples, or expand on your ideas.`;
+                } else if (wordCount > currentWordTarget[1]) {
+                    const diff = wordCount - currentWordTarget[1];
+                    feedback += `Your response is ${diff} words over the limit. Consider being more concise or removing redundant information.`;
+                } else {
+                    feedback += "Your response is within the target word range. Excellent!";
+                }
+
+                alert(feedback);
+            };
+
+            document.getElementById("exportWritingBtn").onclick = () => {
+                const text = document.getElementById("writingArea").value;
+                const blob = new Blob([text], { type: "text/plain" });
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(blob);
+                link.download = "exam-writing.txt";
+                link.click();
+            };
+
+            function startTimer(duration) {
+                let remaining = duration;
+                const display = document.getElementById("timerDisplay");
+                clearInterval(timerInterval);
+                timerInterval = setInterval(() => {
+                    const minutes = String(Math.floor(remaining / 60)).padStart(2, "0");
+                    const seconds = String(remaining % 60).padStart(2, "0");
+                    display.textContent = `Timer: ${minutes}:${seconds}`;
+                    if (--remaining < 0) clearInterval(timerInterval);
+                }, 1000);
+            }
+
+            // Update word count as user types
+            document.getElementById("writingArea").addEventListener("input", updateWordCount);
+
+            // Help modal
+            const helpBtn = document.getElementById("helpBtn");
+            const helpModal = document.getElementById("helpModal");
+            const closeBtn = document.querySelector(".modal-close");
+
+            // AI Analysis functionality
+            const aiAnalysisBtn = document.getElementById("aiAnalysisBtn");
+            const confirmationModal = document.getElementById("confirmationModal");
+            const closeConfirmationBtn = confirmationModal.querySelector(".modal-close");
+            const confirmAnalysisBtn = document.getElementById("confirmAnalysis");
+            const cancelAnalysisBtn = document.getElementById("cancelAnalysis");
+
+            aiAnalysisBtn.onclick = (e) => {
+                e.preventDefault();
+                confirmationModal.style.display = "flex";
+            };
+
+            closeConfirmationBtn.onclick = () => (confirmationModal.style.display = "none");
+            cancelAnalysisBtn.onclick = () => (confirmationModal.style.display = "none");
+
+            confirmAnalysisBtn.onclick = () => {
+                // Save writing and prompt data to localStorage
+                const writingData = {
+                    phase: "phase3",
+                    text: document.getElementById("writingArea").value,
+                    prompt: currentPromptObj.prompt,
+                    criteria: currentPromptObj.criteria,
+                    wordTarget: currentPromptObj.word_target,
+                    timeLimit: currentPromptObj.time_limit,
+                };
+
+                localStorage.setItem("aiAnalysisData", JSON.stringify(writingData));
+
+                // Redirect to AI Analysis page
+                window.location.href = "game-8-ai-analysis.html";
+            };
+
+            // Add to window event listeners
+            window.onclick = (e) => {
+                if (e.target === helpModal) helpModal.style.display = "none";
+                if (e.target === confirmationModal) confirmationModal.style.display = "none";
+            };
+
+            window.onkeydown = (e) => {
+                if (e.key === "Escape") {
+                    helpModal.style.display = "none";
+                    confirmationModal.style.display = "none";
+                }
+            };
+
+            helpBtn.onclick = () => (helpModal.style.display = "flex");
+            closeBtn.onclick = () => (helpModal.style.display = "none");
+            window.onclick = (e) => {
+                if (e.target === helpModal) helpModal.style.display = "none";
+            };
+            window.onkeydown = (e) => {
+                if (e.key === "Escape") helpModal.style.display = "none";
+            };
+        </script>
+    </body>
+</html>

@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Medical Terminology</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+        <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Sacramento&display=swap" rel="stylesheet" />
+        <style>
+            body,
+            html {
+                margin: 0;
+                padding: 0;
+                height: 100%;
+                font-family: "Quicksand", sans-serif;
+                color: #fff;
+                background: url("images/bg-game-4-medical-terminology.jpg") no-repeat center center fixed;
+                background-size: cover;
+
+                align-items: center;
+                justify-content: center;
+            }
+            .overlay {
+                background: rgba(0, 0, 0, 0);
+                min-height: 100%;
+                padding: 5rem 5rem 0rem 5rem;
+                display: flex;
+                justify-content: center;
+                align-items: flex-start;
+            }
+            .game-container {
+                max-width: 800px;
+                width: 100%;
+                background: rgba(20, 20, 20, 0.8);
+                padding: 5rem;
+                border-radius: 25px;
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+                position: relative;
+            }
+            h1 {
+                color: #ffd700;
+                margin-top: 0;
+            }
+            .home-btn {
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+                background: #ffd700;
+                color: #000;
+                border: none;
+                padding: 0.5rem 1rem;
+                border-radius: 8px;
+                font-weight: 600;
+                cursor: pointer;
+                text-decoration: none;
+            }
+            .btn-row {
+                margin: 1rem 0;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 1rem;
+                justify-content: center;
+            }
+            .btn {
+                padding: 0.75rem 1.5rem;
+                border: 2px solid transparent;
+                border-radius: 8px;
+                cursor: pointer;
+                font-weight: bold;
+                transition: all 0.3s ease;
+            }
+            .btn.study {
+                background: #444;
+                color: #ffd700;
+            }
+            .btn.quiz {
+                background: #ffd700;
+                color: #000;
+            }
+            .btn.lang {
+                background: #333;
+                color: #ffd700;
+            }
+            .btn.help {
+                background: #666;
+                color: #fff;
+            }
+            .btn.sort {
+                background: #4b4b4b;
+                color: #fff;
+            }
+            .btn:hover {
+                box-shadow: 0 0 10px #ffd700, inset 0 0 5px #ffd700;
+            }
+            .card-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+            .card {
+                background: #222;
+                padding: 1rem;
+                border-radius: 8px;
+                cursor: pointer;
+                text-align: center;
+                border: 2px solid transparent;
+                transition: all 0.3s ease;
+            }
+            .card strong {
+                color: #ffd700;
+            }
+            .card:hover {
+                box-shadow: 0 0 15px #ffd700, inset 0 0 5px #ffd700;
+            }
+            .modal {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.7);
+                z-index: 3000;
+                justify-content: center;
+                align-items: center;
+            }
+            .modal-content {
+                background: #111;
+                padding: 2rem;
+                border-radius: 12px;
+                max-width: 600px;
+                width: 90%;
+                position: relative;
+                box-shadow: 0 0 20px #ffd700;
+            }
+            .modal-content.help-modal {
+                background: #1a1a1a;
+                color: #fff;
+                text-align: left;
+            }
+            .modal-content.help-modal h2 {
+                color: #ffd700;
+                border-bottom: 2px solid #ffd700;
+                padding-bottom: 0.5rem;
+            }
+            .modal-content.help-modal strong {
+                color: #ffd700;
+            }
+            .close-btn {
+                float: right;
+                cursor: pointer;
+                font-size: 1.5rem;
+                color: #ffd700;
+            }
+            .quiz-options-container {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .feedback-box {
+                text-align: center;
+                padding: 1rem;
+                margin-top: 1rem;
+                border-radius: 8px;
+                font-weight: bold;
+            }
+            .feedback-box.correct {
+                background-color: #28a745;
+                color: white;
+            }
+            .feedback-box.wrong {
+                background-color: #dc3545;
+                color: white;
+            }
+            .speech-btn {
+                background: transparent;
+                border: none;
+                color: #ffd700;
+                font-size: 1.2rem;
+                cursor: pointer;
+                margin-left: 0.5rem;
+                padding: 0;
+                vertical-align: middle;
+            }
+            .detail-card-content {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .detail-section {
+                background: #2a2a2a;
+                padding: 1rem;
+                border-radius: 8px;
+                border: 1px solid #ffd700;
+            }
+            .detail-section h3 {
+                color: #ffd700;
+                margin: 0 0 0.5rem 0;
+                border-bottom: 1px solid #ffd700;
+                padding-bottom: 0.25rem;
+            }
+            .detail-header {
+                text-align: center;
+                margin-bottom: 1.5rem;
+            }
+            .detail-header h2 {
+                color: #ffd700;
+                margin: 0 0 0.25rem 0;
+            }
+            .phonetic-transcription {
+                font-size: 0.9em;
+                color: #aaa;
+                margin-left: 1rem;
+            }
+
+            #quizProgress {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-top: 1rem;
+                padding: 0.5rem;
+                background: rgba(255, 215, 0, 0.1);
+                border-radius: 6px;
+                border: 1px solid #ffd700;
+            }
+
+            .score-display {
+                color: #ffd700;
+                font-weight: bold;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="overlay">
+            <div class="game-container">
+                <a href="index.html" class="home-btn"><i class="fas fa-home"></i> Home</a>
+                <h1>Medical Terminology</h1>
+                <p>Supported Modes: English, Vietnamese. Click 'Help' for instructions.</p>
+                <p>EN ⇄ VN formal (medical scientific terms) ⇄ VN simple (to explain to patients).</p>
+                <div id="loadStatus">Status: Loading...</div>
+                <div class="btn-row">
+                    <button class="btn study" id="studyBtn"><i class="fas fa-book-open"></i> Study Mode</button>
+                    <button class="btn quiz" id="quizBtn"><i class="fas fa-question-circle"></i> Quiz Mode</button>
+                    <button class="btn lang" id="langBtn"><i class="fas fa-language"></i> EN</button>
+                    <button class="btn help" id="helpBtn"><i class="fas fa-info-circle"></i> Help</button>
+                    <button class="btn sort" id="sortBtn"><i class="fas fa-sort-alpha-down"></i> Sort A-Z</button>
+                </div>
+                <div id="contentArea">
+                    <div id="cardGrid" class="card-grid"></div>
+                    <div id="quizSection" style="display: none;">
+                        <div id="quizQuestion"></div>
+                        <div id="quizChoices" class="quiz-options-container"></div>
+                        <div class="btn-row">
+                            <button class="btn quiz" id="changeQuestionBtn"><i class="fas fa-forward"></i> Next Question</button>
+                            <button class="btn quiz" id="randomQuestionBtn"><i class="fas fa-random"></i> Random Question</button>
+                        </div>
+                        <div id="feedbackBox" class="feedback-box"></div>
+                        <div id="quizProgress"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detail Modal -->
+        <div class="modal" id="detailModal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal('detailModal')">&times;</span>
+                <div id="detailContent"></div>
+            </div>
+        </div>
+
+        <!-- Help Modal -->
+        <div class="modal" id="helpModal">
+            <div class="modal-content help-modal">
+                <span class="close-btn" onclick="closeModal('helpModal')">&times;</span>
+                <h2 id="helpTitle">How to Use</h2>
+                <div id="helpText"></div>
+            </div>
+        </div>
+
+        <script>
+            // === JS logic kept from updated version ===
+            let terms = [];
+            let quizQuestions = [];
+            let lang = "en";
+            let mode = "study";
+            let quizPool = [];
+            let currentIndex = 0;
+            let correctAnswers = 0;
+            let totalQuestionsAnswered = 0;
+            let answeredQuestions = new Set(); // Track which questions have been answered
+
+            // === Fetch Data ===
+            async function fetchTerms() {
+                try {
+                    const response = await fetch("JSON/game-4-medical-terms-database.json");
+                    terms = await response.json();
+                    const quizResponse = await fetch("JSON/game-4-medical-terms-quiz-mode-database.json");
+                    quizQuestions = await quizResponse.json();
+                    document.getElementById("loadStatus").textContent = `Status: ${terms.length} terms and ${quizQuestions.length} quiz questions loaded!`;
+                    renderStudy();
+                } catch (error) {
+                    console.error("Error loading data:", error);
+                    document.getElementById("loadStatus").textContent = "Error: Could not load medical terms or quiz data.";
+                }
+            }
+
+            // === Study Mode ===
+            function renderStudy(termsToRender = terms) {
+                mode = "study";
+                document.getElementById("cardGrid").style.display = "grid"; // show study cards
+                document.getElementById("quizSection").style.display = "none"; // hide quiz
+                const grid = document.getElementById("cardGrid");
+                grid.innerHTML = "";
+
+                let key = lang === "en" ? "term" : "vietnamese";
+
+                termsToRender.forEach((t) => {
+                    const card = document.createElement("div");
+                    card.className = "card";
+                    card.onclick = () => showDetail(t);
+                    card.innerHTML = `<strong>${t[key]}</strong>`;
+                    grid.appendChild(card);
+                });
+            }
+
+            // === Quiz Mode ===
+            function startQuiz() {
+                mode = "quiz";
+
+                // ADD THESE LINES:
+                correctAnswers = 0;
+                totalQuestionsAnswered = 0;
+                answeredQuestions.clear();
+                // END OF ADDITIONS
+                document.getElementById("cardGrid").style.display = "none"; // hide study cards
+                document.getElementById("quizSection").style.display = "block"; // show quiz
+                quizPool = [...quizQuestions].filter((q) => q.question_en && q.answer_en);
+                if (quizPool.length === 0) {
+                    console.error("❌ No valid quiz questions found!", quizQuestions);
+                    document.getElementById("quizQuestion").textContent = "⚠️ No quiz data available.";
+                    return;
+                }
+                currentIndex = 0;
+                showQuestion();
+            }
+
+            function showQuestion() {
+                isAnswered = false;
+                document.getElementById("feedbackBox").textContent = "";
+                document.getElementById("feedbackBox").className = "feedback-box";
+
+                const q = quizPool[currentIndex];
+                const qDiv = document.getElementById("quizQuestion");
+                const chDiv = document.getElementById("quizChoices");
+                const prog = document.getElementById("quizProgress");
+
+                let questionText, correctChoice, allAnswers;
+                if (lang === "vn_formal") {
+                    questionText = q.question_vn || "[Câu hỏi thiếu]";
+                    correctChoice = q.answer_vn_formal || "";
+                    allAnswers = quizQuestions.map((item) => item.answer_vn_formal).filter(Boolean);
+                } else if (lang === "vn_simple") {
+                    questionText = q.question_vn || "[Câu hỏi thiếu]";
+                    correctChoice = q.answer_vn_simple || "";
+                    allAnswers = quizQuestions.map((item) => item.answer_vn_simple).filter(Boolean);
+                } else {
+                    questionText = q.question_en || "[Missing question]";
+                    correctChoice = q.answer_en || "";
+                    allAnswers = quizQuestions.map((item) => item.answer_en).filter(Boolean);
+                }
+
+                qDiv.innerHTML = `<p><strong>Question:</strong> ${questionText}</p>`;
+                chDiv.innerHTML = "";
+
+                // Build answer options
+                let incorrectChoices = allAnswers.filter((a) => a && a !== correctChoice);
+                incorrectChoices = [...new Set(incorrectChoices)].sort(() => Math.random() - 0.5).slice(0, 3);
+
+                const options = [...incorrectChoices, correctChoice].sort(() => Math.random() - 0.5);
+
+                // 🔎 Debug log
+                console.log(`📌 Q${currentIndex + 1}`, { question: questionText, options, correctChoice });
+
+                options.forEach((option) => {
+                    const btn = document.createElement("button");
+                    btn.className = "btn quiz-option";
+                    btn.textContent = option;
+                    btn.onclick = () => checkAnswer(btn, option, correctChoice);
+                    chDiv.appendChild(btn);
+                });
+
+                prog.innerHTML = `
+    <span>Question ${currentIndex + 1} of ${quizPool.length}</span>
+    <span class="score-display">Score: ${correctAnswers}/${totalQuestionsAnswered} | Total DB: ${quizPool.length}</span>
+`;
+            }
+
+            function checkAnswer(button, selectedAnswer, correctAnswer) {
+                if (isAnswered) return;
+                isAnswered = true;
+
+                // ADD THESE LINES:
+                if (!answeredQuestions.has(currentIndex)) {
+                    totalQuestionsAnswered++;
+                    answeredQuestions.add(currentIndex);
+                    if (selectedAnswer === correctAnswer) {
+                        correctAnswers++;
+                    }
+                }
+                // END OF ADDITIONS
+                const feedback = document.getElementById("feedbackBox");
+
+                // ✅ Highlight correct answer in green always
+                document.querySelectorAll(".quiz-option").forEach((b) => {
+                    if (b.textContent === correctAnswer) {
+                        b.style.backgroundColor = "#28a745";
+                        b.style.color = "white";
+                    } else {
+                        b.style.backgroundColor = "#a22";
+                        b.style.color = "white";
+                    }
+                    b.disabled = true;
+                });
+
+                if (selectedAnswer === correctAnswer) {
+                    feedback.textContent = "Correct!";
+                    feedback.className = "feedback-box correct";
+                } else {
+                    feedback.textContent = `Wrong! The correct answer is: ${correctAnswer}`;
+                    feedback.className = "feedback-box wrong";
+                }
+            }
+
+            function changeQuestion() {
+                if (quizPool.length === 0) return;
+                currentIndex = (currentIndex + 1) % quizPool.length;
+                showQuestion();
+            }
+
+            // Add this new function for random question selection
+            function randomQuestion() {
+                if (quizPool.length === 0) return;
+                const randomIndex = Math.floor(Math.random() * quizPool.length);
+                currentIndex = randomIndex;
+                showQuestion();
+            }
+
+            // === Detail Modal ===
+            function showDetail(term) {
+                const detail = document.getElementById("detailContent");
+                const phonetic = term.phonetic_en ? `<span class="phonetic-transcription">${term.phonetic_en}</span>` : "";
+                detail.innerHTML = `
+    <div class="detail-header">
+        <h2>${term.term} ${phonetic} <button class="speech-btn" onclick='speakText("${term.term}", "en-US")'>🔊</button></h2>
+        <h3>Vietnamese Translation</h3>
+        <p>${term.vietnamese} <button class="speech-btn" onclick='speakText("${term.vietnamese}", "vi-VN")'>🔊</button></p>
+    </div>
+    <div class="detail-card-content">
+        <div class="detail-section">
+            <h3>Definitions</h3>
+            <p><strong>EN:</strong> ${term.definition_en} <button class="speech-btn" onclick='speakText("${term.definition_en}", "en-US")'>🔊</button></p>
+            <p><strong>VN Formal:</strong> ${term.definition_vn_formal} <button class="speech-btn" onclick='speakText("${term.definition_vn_formal}", "vi-VN")'>🔊</button></p>
+            <p><strong>VN Simple:</strong> ${term.definition_vn_simple} <button class="speech-btn" onclick='speakText("${term.definition_vn_simple}", "vi-VN")'>🔊</button></p>
+        </div>
+        <div class="detail-section">
+            <h3>Examples</h3>
+            <p><strong>EN:</strong> <em>${term.example_en}</em> <button class="speech-btn" onclick='speakText("${term.example_en}", "en-US")'>🔊</button></p>
+            <p><strong>VN Formal:</strong> <em>${term.example_vn_formal}</em> <button class="speech-btn" onclick='speakText("${term.example_vn_formal}", "vi-VN")'>🔊</button></p>
+            <p><strong>VN Simple:</strong> <em>${term.example_vn_simple}</em> <button class="speech-btn" onclick='speakText("${term.example_vn_simple}", "vi-VN")'>🔊</button></p>
+        </div>
+    </div>
+  `;
+                document.getElementById("detailModal").style.display = "flex";
+            }
+
+            function closeModal(id) {
+                document.getElementById(id).style.display = "none";
+            }
+
+            // === Sorting ===
+            function sortAndRender() {
+                const sortBtn = document.getElementById("sortBtn");
+                const isAsc = sortBtn.dataset.order !== "desc"; // default asc
+
+                let key = lang === "en" ? "term" : "vietnamese";
+                const sorted = [...terms].sort((a, b) => {
+                    const aVal = a[key].toLowerCase();
+                    const bVal = b[key].toLowerCase();
+                    return isAsc ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
+                });
+
+                renderStudy(sorted);
+
+                // toggle state + update icon/text
+                if (isAsc) {
+                    sortBtn.innerHTML = `<i class="fas fa-sort-alpha-up"></i> Sort Z-A`;
+                    sortBtn.dataset.order = "desc";
+                } else {
+                    sortBtn.innerHTML = `<i class="fas fa-sort-alpha-down"></i> Sort A-Z`;
+                    sortBtn.dataset.order = "asc";
+                }
+            }
+
+            // === TTS ===
+            function speakText(text, language) {
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = language;
+                speechSynthesis.speak(utter);
+            }
+
+            // === Help Popup Translation ===
+            function updateHelpText() {
+                const helpEn = `
+    <p><strong>Supported Modes:</strong> English, Vietnamese Formal, Vietnamese Simple.</p>
+    <p><strong>1. Study Mode:</strong></p>
+    <ul><li>Review medical terms and their definitions.</li><li>Click a card to view detailed, bilingual information.</li><li>Use the Sort button to toggle A-Z/Z-A order.</li></ul>
+    <p><strong>2. Quiz Mode:</strong></p>
+    <ul><li>Test your knowledge with multiple-choice questions.</li><li>Click Change Question to move to the next question.</li></ul>
+    <p><strong>3. Language & Audio:</strong></p>
+    <ul><li>Use the language button (EN/VN) to switch between different languages.</li><li>Click 🔊 to hear pronunciation.</li></ul>
+    <p><strong>❗ Important Note:</strong> Pronunciation depends on installed language packs (EN/VI).</p>
+  `;
+                const helpVi = `
+    <p><strong>Các chế độ hỗ trợ:</strong> Tiếng Anh, Tiếng Việt (khoa học), Tiếng Việt (giản dị).</p>
+    <p><strong>1. Chế độ Học:</strong></p>
+    <ul><li>Xem thuật ngữ y khoa và định nghĩa.</li><li>Nhấp vào thẻ để xem chi tiết song ngữ.</li><li>Dùng nút Sắp xếp để đổi A-Z/Z-A.</li></ul>
+    <p><strong>2. Chế độ Trắc nghiệm:</strong></p>
+    <ul><li>Kiểm tra kiến thức với câu hỏi trắc nghiệm.</li><li>Nhấp Đổi câu hỏi để sang câu mới.</li></ul>
+    <p><strong>3. Ngôn ngữ & Âm thanh:</strong></p>
+    <ul><li>Dùng nút ngôn ngữ (EN/VN) để đổi.</li><li>Nhấp 🔊 để nghe phát âm.</li></ul>
+    <p><strong>❗ Lưu ý:</strong> Phát âm phụ thuộc gói ngôn ngữ cài trên thiết bị (EN/VI).</p>
+  `;
+                document.getElementById("helpText").innerHTML = lang === "en" ? helpEn : helpVi;
+            }
+
+            // === Event Listeners ===
+            document.getElementById("studyBtn").onclick = () => {
+                renderStudy();
+                document.getElementById("sortBtn").style.display = "inline-block";
+            };
+            document.getElementById("quizBtn").onclick = () => {
+                startQuiz();
+                document.getElementById("sortBtn").style.display = "none";
+            };
+            document.getElementById("changeQuestionBtn").onclick = changeQuestion;
+            document.getElementById("randomQuestionBtn").onclick = randomQuestion;
+            document.getElementById("langBtn").onclick = () => {
+                if (lang === "en") {
+                    lang = "vn_formal";
+                    document.getElementById("langBtn").innerHTML = `<i class="fas fa-language"></i> VN Formal`;
+                } else if (lang === "vn_formal") {
+                    lang = "vn_simple";
+                    document.getElementById("langBtn").innerHTML = `<i class="fas fa-language"></i> VN Simple`;
+                } else {
+                    lang = "en";
+                    document.getElementById("langBtn").innerHTML = `<i class="fas fa-language"></i> EN`;
+                }
+
+                if (mode === "study") {
+                    renderStudy();
+                } else if (mode === "quiz") {
+                    startQuiz();
+                }
+
+                updateHelpText();
+            };
+
+            document.getElementById("helpBtn").onclick = () => {
+                updateHelpText();
+                document.getElementById("helpModal").style.display = "flex";
+            };
+
+            document.getElementById("sortBtn").onclick = sortAndRender;
+
+            document.addEventListener("DOMContentLoaded", fetchTerms);
+        </script>
+
+        <!-- Footer -->
+        <footer class="footer-bg">
+            <div class="footer-content">
+                <div class="social-icons">
+                    <a href="https://www.youtube.com/@luke1618gamer" target="_blank" aria-label="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@hoangcao2704" target="_blank" aria-label="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/hoangminhcao" target="_blank" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+                <div id="quote-container" class="quote-container">
+                    <p id="quote-text"></p>
+                </div>
+                <p class="copyright-text">&copy; 2025 MrLuke1618. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <style>
+            /* New outer container for the full-width background */
+            .footer-bg {
+                width: 100%;
+                padding: 0.5rem 0; /* Reduced vertical padding for a smaller height */
+                margin-top: 2rem;
+                background-color: rgba(0, 0, 0, 0.8);
+                border-radius: 0px;
+                color: #e2e8f0;
+                font-weight: 600;
+                z-index: 2;
+            }
+            /* Inner container for the content with padding from the edges */
+            .footer-content {
+                max-width: 2000px; /* Limits the content width on very large screens */
+                margin: 0 auto; /* Centers the content */
+                padding: 10px 50px; /* Creates space from the browser edges */
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                text-align: center;
+                gap: 1rem;
+                font-size: 1.5rem;
+            }
+            /* Social media icons section */
+            .social-icons {
+                display: flex;
+                gap: 2rem;
+                align-items: center;
+                justify-content: flex-start;
+                flex: 1;
+            }
+            .social-icons a {
+                color: #fff;
+                font-size: 1.5rem;
+                transition: transform 0.3s ease, color 0.3s ease;
+            }
+            /* Hover effect for social icons */
+            .social-icons a:hover {
+                transform: scale(1.3);
+                color: #ffd700;
+            }
+            /* Quote display section */
+            .quote-container {
+                width: 30%;
+                text-align: center; /* Centered the quotes */
+                font-style: italic;
+                transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+                opacity: 1;
+                transform: translateY(0);
+                min-width: 500px;
+            }
+            /* Fade-out effect for quotes */
+            .quote-container.fade-out {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            /* Quote text styling */
+            .quote-container p {
+                font-size: 1.2rem;
+                line-height: 1.2;
+                word-wrap: break-word;
+            }
+            /* Copyright text styling */
+            .copyright-text {
+                font-size: 1.1rem;
+                flex: 1;
+                text-align: right; /* Aligned copyright text to the right */
+            }
+        </style>
+
+        <script>
+            // Quote data - an array of short, catchy quotes
+            const quotes = [
+                "I’m not lazy, I’m in energy-saving mode.",
+                "Life is short. Smile while you still have teeth.",
+                "Let your defiance change the world.",
+                "The expert was once a beginner.",
+                "You're amazing. Remember that.",
+                "Believe you can, and you're halfway there.",
+                "A little progress each day adds up.",
+                "The road to success is under construction.",
+                "What you do today can improve tomorrow.",
+                "Every moment is a fresh beginning.",
+                "You are capable of amazing things.",
+                "Your only limit is you.",
+                "Stay patient and trust the journey.",
+                "My heart led me right to the couch.",
+                "The sun will rise and we will try.",
+                "Let your smile change the world.",
+                "Change your ending.",
+                "What you do today matters.",
+                "It's not a bug, it's a feature.",
+                "If you can’t convince them, confuse them.",
+                "Life is like a box of chocolates.",
+                "What we think, we become.",
+            ];
+            let lastQuoteIndex = -1;
+            const quoteTextElement = document.getElementById("quote-text");
+            const quoteContainer = document.getElementById("quote-container");
+
+            // Function to get a new random quote index that is not the same as the previous one
+            function getRandomQuoteIndex() {
+                let newIndex;
+                do {
+                    newIndex = Math.floor(Math.random() * quotes.length);
+                } while (newIndex === lastQuoteIndex);
+                lastQuoteIndex = newIndex;
+                return newIndex;
+            }
+
+            // Function to update the quote with a fade-in and fade-out animation
+            function updateQuote() {
+                // Start fade-out animation
+                quoteContainer.classList.add("fade-out");
+
+                // Wait for the fade-out to complete before changing the text
+                setTimeout(() => {
+                    const newIndex = getRandomQuoteIndex();
+                    quoteTextElement.textContent = quotes[newIndex];
+
+                    // Start fade-in animation
+                    quoteContainer.classList.remove("fade-out");
+                }, 500); // This duration matches the CSS transition time
+            }
+
+            // Initial quote display and starting the rotation
+            document.addEventListener("DOMContentLoaded", () => {
+                if (quoteTextElement) {
+                    // Display the first random quote immediately
+                    updateQuote();
+                    // Set up an interval to update the quote every 4 seconds
+                    setInterval(updateQuote, 4000);
+                }
+            });
+        </script>
+    </body>
+</html>
