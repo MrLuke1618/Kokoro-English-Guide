@@ -363,7 +363,8 @@
                 <div id="quote-container" class="quote-container">
                     <p id="quote-text"></p>
                 </div>
-                <p class="copyright-text">&copy; 2025 MrLuke1618. All rights reserved.</p>
+                <p class="copyright-text">&copy; <span class="mrluke-year">2025</span> MrLuke1618. All rights reserved.</p>
+                <script>document.querySelectorAll('.mrluke-year').forEach(function(e){var y=new Date().getFullYear();if(y>2025)e.textContent='2025 - '+y;});</script>
             </div>
         </footer>
 
