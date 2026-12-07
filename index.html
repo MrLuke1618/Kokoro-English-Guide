@@ -587,6 +587,13 @@
           }
         };
 
+        // Listen for hover guide updates from embedded mini-game iframes
+        window.addEventListener("message", function (e) {
+          if (e && e.data && e.data.type === "KOKORO_GUIDE") {
+            setGuide(e.data.text, e.data.key || null);
+          }
+        });
+
         window.addEventListener("keydown", function (e) {
           if (e.key === "Escape" && gameStage.classList.contains("open")) {
             closeStation();
@@ -620,6 +627,13 @@
         }
         resizeCanvas();
         window.addEventListener("resize", resizeCanvas);
+
+        // Listen for hover guide updates from embedded mini-game iframes
+        window.addEventListener("message", function (e) {
+          if (e && e.data && e.data.type === "KOKORO_GUIDE") {
+            setGuide(e.data.text, e.data.key || null);
+          }
+        });
 
         window.addEventListener("keydown", function (e) {
           if (gameStage.classList.contains("open") || keyModal.classList.contains("open")) return;
@@ -663,6 +677,11 @@
         });
 
         btnNearby.onclick = function () { if (nearStation) openStation(nearStation); };
+
+        var bgImg = new Image();
+        var bgLoaded = false;
+        bgImg.onload = function () { bgLoaded = true; };
+        bgImg.src = "images/bg-menu.jpg";
 
         var lastT = performance.now();
         function loop(now) {
@@ -716,6 +735,29 @@
           grad.addColorStop(1, "#13162D");
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, w, h);
+
+          if (bgLoaded) {
+            ctx.save();
+            ctx.globalAlpha = 0.34;
+            var scale = Math.max(w / bgImg.width, h / bgImg.height);
+            var dw = bgImg.width * scale;
+            var dh = bgImg.height * scale;
+            ctx.drawImage(bgImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
+            ctx.restore();
+          }
+
+          // Stepping stone paths from courtyard center to each station
+          ctx.save();
+          ctx.strokeStyle = "rgba(251, 191, 36, 0.18)";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 8]);
+          for (var pathIdx = 0; pathIdx < STATIONS.length; pathIdx++) {
+            ctx.beginPath();
+            ctx.moveTo(w * 0.5, h * 0.52);
+            ctx.lineTo(STATIONS[pathIdx].x * w, STATIONS[pathIdx].y * h + 8);
+            ctx.stroke();
+          }
+          ctx.restore();
 
           ctx.strokeStyle = "rgba(244, 114, 182, 0.1)";
           ctx.lineWidth = 1;
