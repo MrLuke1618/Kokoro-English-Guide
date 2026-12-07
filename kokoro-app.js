@@ -1607,6 +1607,18 @@
           ctx.beginPath(); ctx.moveTo(bx - 8, by + flap); ctx.quadraticCurveTo(bx - 3, by - 4, bx, by); ctx.quadraticCurveTo(bx + 3, by - 4, bx + 8, by + flap); ctx.stroke();
         }
       }
+      if (isPropActive('aurora')) {
+        var aurG = ctx.createLinearGradient(0, 0, w, h * 0.35);
+        aurG.addColorStop(0, 'rgba(52,211,153,0.22)'); aurG.addColorStop(0.5, 'rgba(56,189,248,0.24)'); aurG.addColorStop(1, 'rgba(244,114,182,0.22)');
+        ctx.strokeStyle = aurG; ctx.lineWidth = 18;
+        ctx.beginPath(); ctx.moveTo(0, h * 0.14); ctx.bezierCurveTo(w * 0.3, h * 0.04 + Math.sin(now * 0.001) * 14, w * 0.7, h * 0.24 + Math.cos(now * 0.0012) * 14, w, h * 0.1); ctx.stroke();
+      }
+      if (isPropActive('torii')) {
+        ctx.save(); ctx.globalAlpha = 0.55; ctx.fillStyle = '#DC2626';
+        ctx.fillRect(w * 0.44, h * 0.28, 8, h * 0.26); ctx.fillRect(w * 0.55, h * 0.28, 8, h * 0.26);
+        ctx.fillStyle = '#EF4444'; ctx.fillRect(w * 0.41, h * 0.27, w * 0.18, 7); ctx.fillRect(w * 0.43, h * 0.33, w * 0.14, 5);
+        ctx.restore();
+      }
       if (isPropActive('fireworks')) {
         var fwPhase = (now * 0.0012) % 1;
         var fwx = w * (0.25 + (Math.floor(now * 0.0012) % 3) * 0.25), fwy = h * 0.24;
@@ -1620,8 +1632,9 @@
         ctx.globalAlpha = 1;
       }
 
-      for (var pIdx = 0; pIdx < petals.length; pIdx++) {
-        var pt = petals[pIdx]; pt.x = (pt.x + pt.vx + 1) % 1; pt.y = (pt.y + pt.vy) % 1; pt.phase += dt * 2;
+      var pCount = isPropActive('sakura_storm') ? petals.length : Math.min(18, petals.length);
+      for (var pIdx = 0; pIdx < pCount; pIdx++) {
+        var pt = petals[pIdx]; pt.x = (pt.x + pt.vx * (isPropActive('sakura_storm') ? 2.4 : 1) + 1) % 1; pt.y = (pt.y + pt.vy * (isPropActive('sakura_storm') ? 1.8 : 1)) % 1; pt.phase += dt * 2;
         ctx.globalAlpha = 0.45 + Math.sin(pt.phase) * 0.25; ctx.fillStyle = '#F472B6';
         ctx.beginPath(); ctx.ellipse(pt.x * w, pt.y * h, pt.r * 1.4, pt.r * 0.8, pt.phase, 0, Math.PI * 2); ctx.fill();
       }
@@ -1642,6 +1655,11 @@
         ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 24 + Math.sin(now * 0.005) * 2, 0, Math.PI * 2); ctx.stroke();
       }
       ctx.scale(player.facing, 1);
+      if (isCosmeticActive('wings')) {
+        ctx.fillStyle = 'rgba(244,114,182,0.55)';
+        ctx.beginPath(); ctx.ellipse(-14, -4, 12, 5, -0.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(-12, 3, 9, 4, -0.2, 0, Math.PI * 2); ctx.fill();
+      }
       if (isCosmeticActive('cape')) {
         ctx.fillStyle = '#10B981'; ctx.beginPath(); ctx.moveTo(-4, -8); ctx.lineTo(-16, 12); ctx.lineTo(-2, 10); ctx.closePath(); ctx.fill();
       }
@@ -1768,11 +1786,14 @@
     { id: 'outfit_cyber', name: 'Neon Tokyo Jacket', vi: 'Áo Khoác Neon Tokyo', cost: 220, color: '#A855F7', trim: '#38BDF8', desc: 'Futuristic glowing synth-violet jacket.' },
   ];
   var SHOP_COSMETICS = [
-    { id: 'ribbon', name: 'Sakura Ribbon', vi: 'Nơ Hoa Anh Đào', cost: 50, desc: 'A glowing pink ribbon worn in your hair.' },
-    { id: 'crown', name: 'Golden Scholar Crown', vi: 'Vương Miện Học Giả', cost: 120, desc: 'Shining gold crown for grammar champions.' },
-    { id: 'cape', name: 'Emerald Wind Cape', vi: 'Áo Choàng Lục Bảo', cost: 150, desc: 'Flowing emerald cape that trails behind you.' },
-    { id: 'kitsune', name: 'Kitsune Festival Mask', vi: 'Mặt Nạ Kitsune', cost: 180, desc: 'Traditional Japanese festival fox mask.' },
-    { id: 'aura', name: 'Starlight Mastery Aura', vi: 'Hào Quang Tinh Tú', cost: 250, desc: 'Pulsing golden aura around your character.' },
+    { id: 'ribbon', name: 'Sakura Silk Ribbon', vi: 'Nơ Lụa Anh Đào', cost: 50, color: '#F472B6', desc: 'Double-looped silk bow with flowing ribbon tails and soft glow.' },
+    { id: 'crown', name: 'Imperial Scholar Crown', vi: 'Vương Miện Hoàng Kim', cost: 120, color: '#FBBF24', desc: '3-peak filigree gold crown inlaid with crimson & cyan gems.' },
+    { id: 'cape', name: 'Emerald Wind Mantle', vi: 'Áo Choàng Lục Bảo', cost: 150, color: '#10B981', desc: 'Layered emerald-and-gold mantle billowing in the twilight breeze.' },
+    { id: 'kitsune', name: 'Crimson Kitsune Mask', vi: 'Mặt Nạ Kitsune Đỏ', cost: 180, color: '#FB7185', desc: 'Sculpted festival fox mask with pointed ears and crimson markings.' },
+    { id: 'wings', name: 'Seraphic Sakura Wings', vi: 'Đôi Cánh Anh Đào', cost: 200, color: '#F9A8D4', desc: 'Translucent layered petal wings shimmering behind Kokoro.' },
+    { id: 'fan', name: 'Gilded Sensu Fan', vi: 'Quạt Xếp Hoàng Gia', cost: 130, color: '#FDE047', desc: 'Ornate pleated gold-and-sakura folding fan held gracefully.' },
+    { id: 'halo', name: 'Celestial Torii Halo', vi: 'Vòng Sáng Thần Đạo', cost: 230, color: '#38BDF8', desc: 'Luminous solar ring orbiting behind Kokoro with light motes.' },
+    { id: 'aura', name: 'Starlight Constellation Aura', vi: 'Hào Quang Tinh Tú', cost: 250, color: '#A855F7', desc: 'Dual counter-rotating rune rings with orbiting star sparkles.' },
   ];
   var SHOP_SPIRITS = [
     { id: 'spirit_wisp', name: 'Lantern Wisp', vi: 'Tinh Linh Đèn Lồng', cost: 90, color: '#FBBF24', glow: 'rgba(251,191,36,0.28)', perk: '+10% Bonus XP', desc: 'Warm floating flame spirit that lights your courtyard path.' },
@@ -1781,11 +1802,14 @@
     { id: 'spirit_dragon', name: 'Azure Mini Dragon', vi: 'Thanh Long Tí Hon', cost: 220, color: '#38BDF8', glow: 'rgba(56,189,248,0.32)', perk: '+20% Bonus XP', desc: 'Radiant cyan sky dragon orbiting your character.' },
   ];
   var SHOP_PROPS = [
-    { id: 'flowers', name: 'Blooming Meadow Flowers', vi: 'Hoa Đồng Nội Nở Rộ', cost: 60, desc: 'Add swaying sakura and golden blossoms across the courtyard.' },
-    { id: 'fireflies', name: 'Twilight Fireflies', vi: 'Đom Đóm Hoàng Hôn', cost: 80, desc: 'Glowing fireflies drifting gently across the meadow.' },
-    { id: 'birds', name: 'Soaring Songbirds', vi: 'Chim Én Bay Lượn', cost: 90, desc: 'Graceful birds gliding across the twilight sky.' },
-    { id: 'lanterns', name: 'Floating Sky Lanterns', vi: 'Đèn Trời Bay Cao', cost: 120, desc: 'Warm glowing lanterns floating above the shrines.' },
-    { id: 'fireworks', name: 'Sakura Fireworks', vi: 'Pháo Hoa Lễ Hội', cost: 200, desc: 'Celebration fireworks bursting softly in the night sky.' },
+    { id: 'flowers', name: 'Sakura & Lotus Blossoms', vi: 'Hoa Anh Đào & Sen Nở', cost: 60, color: '#F472B6', desc: '5-petal layered blossoms with golden stamens across the meadow.' },
+    { id: 'fireflies', name: 'Twilight Spirit Fireflies', vi: 'Đom Đóm Linh Hồn', cost: 80, color: '#BEF264', desc: 'Soft radial-glow fireflies drifting with warm trailing halos.' },
+    { id: 'birds', name: 'Soaring Songbirds', vi: 'Chim Én Bay Lượn', cost: 90, color: '#E2E8F0', desc: 'Multi-segment soaring birds gliding across the twilight sky.' },
+    { id: 'lanterns', name: 'Gilded Sky Lanterns', vi: 'Đèn Trời Hoàng Kim', cost: 120, color: '#F59E0B', desc: 'Hexagonal paper lanterns with wooden frames and inner flame glow.' },
+    { id: 'torii', name: 'Luminous Torii Shrine Arch', vi: 'Cổng Torii Linh Thiêng', cost: 160, color: '#EF4444', desc: 'Vermilion layered Torii gate framing the courtyard horizon.' },
+    { id: 'sakura_storm', name: 'Swirling Petal Vortex', vi: 'Bão Cánh Hoa Anh Đào', cost: 170, color: '#F9A8D4', desc: 'Dense swirling sakura petals sweeping across the courtyard.' },
+    { id: 'aurora', name: 'Twilight Aurora Ribbon', vi: 'Dải Cực Quang Hoàng Hôn', cost: 190, color: '#34D399', desc: 'Undulating emerald-and-magenta aurora ribbon across the night sky.' },
+    { id: 'fireworks', name: 'Chrysanthemum Fireworks', vi: 'Pháo Hoa Cúc Vàng', cost: 200, color: '#FBBF24', desc: 'Multi-ring starburst fireworks with cascading golden spark trails.' },
   ];
 
   function getEquippedOutfit() {
@@ -1793,6 +1817,31 @@
   }
   function getEquippedSpirit() {
     return SHOP_SPIRITS.find(function (s) { return s.id === shopState.spirit; }) || null;
+  }
+
+  function renderPropEmblemSvg(item, tab) {
+    var col = item.color || '#F472B6';
+    var shape = '';
+    if (tab === 'outfits') {
+      shape = '<polygon points="24,14 40,14 46,48 18,48" fill="url(#emG)" stroke="' + (item.trim || '#FBBF24') + '" stroke-width="1.8"/><rect x="25" y="14" width="14" height="5" fill="' + (item.trim || '#FBBF24') + '"/>';
+    } else if (tab === 'spirits') {
+      shape = '<circle cx="32" cy="32" r="18" fill="' + (item.glow || 'rgba(244,114,182,0.25)') + '"/><circle cx="32" cy="32" r="10" fill="url(#emG)"/><path d="M24,24 Q32,14 40,24" stroke="#FFF" stroke-width="1.5" fill="none"/>';
+    } else if (item.id === 'crown') {
+      shape = '<polygon points="14,42 18,22 26,30 32,16 38,30 46,22 50,42" fill="url(#emG)" stroke="#FEF08A" stroke-width="1.5"/><circle cx="32" cy="33" r="3" fill="#EF4444"/><circle cx="22" cy="35" r="2.2" fill="#38BDF8"/><circle cx="42" cy="35" r="2.2" fill="#38BDF8"/>';
+    } else if (item.id === 'wings') {
+      shape = '<path d="M32,36 Q12,14 10,28 Q16,38 30,38 Z" fill="url(#emG)" opacity="0.9"/><path d="M32,36 Q52,14 54,28 Q48,38 34,38 Z" fill="url(#emG)" opacity="0.9"/>';
+    } else if (item.id === 'fan') {
+      shape = '<path d="M32,46 L14,22 A24,24 0 0,1 50,22 Z" fill="url(#emG)" stroke="#FEF08A" stroke-width="1.5"/><line x1="32" y1="46" x2="24" y2="20" stroke="#78350F" stroke-width="1.2"/><line x1="32" y1="46" x2="40" y2="20" stroke="#78350F" stroke-width="1.2"/>';
+    } else if (item.id === 'lanterns') {
+      shape = '<polygon points="24,18 40,18 44,32 40,46 24,46 20,32" fill="url(#emG)" stroke="#FEF08A" stroke-width="1.5"/><line x1="32" y1="46" x2="32" y2="54" stroke="#F472B6" stroke-width="2"/>';
+    } else if (item.id === 'torii') {
+      shape = '<rect x="14" y="16" width="36" height="5" rx="2" fill="#EF4444"/><rect x="18" y="24" width="28" height="4" fill="#DC2626"/><rect x="21" y="20" width="4" height="28" fill="#DC2626"/><rect x="39" y="20" width="4" height="28" fill="#DC2626"/>';
+    } else if (item.id === 'flowers') {
+      shape = '<g transform="translate(32,32)"><circle cx="0" cy="-10" r="6" fill="url(#emG)"/><circle cx="9.5" cy="-3" r="6" fill="url(#emG)"/><circle cx="6" cy="8" r="6" fill="url(#emG)"/><circle cx="-6" cy="8" r="6" fill="url(#emG)"/><circle cx="-9.5" cy="-3" r="6" fill="url(#emG)"/><circle cx="0" cy="0" r="4.5" fill="#FDE047"/></g>';
+    } else {
+      shape = '<circle cx="32" cy="32" r="18" fill="none" stroke="url(#emG)" stroke-width="2.5" stroke-dasharray="6 4" class="scene-spin"/><polygon points="32,16 36,28 48,32 36,36 32,48 28,36 16,32 28,28" fill="url(#emG)"/>';
+    }
+    return '<svg width="64" height="64" viewBox="0 0 64 64" style="flex-shrink:0;border-radius:12px;background:#070A14;border:1px solid #1E293B;"><defs><linearGradient id="emG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + col + '"/><stop offset="100%" stop-color="#F8FAFC"/></linearGradient></defs>' + shape + '</svg>';
   }
 
   function renderShopPreviewSvg(ov) {
@@ -1803,21 +1852,27 @@
     var has = function (arr, id) { return arr.indexOf(id) !== -1; };
 
     var bgProps = '';
-    if (has(pr, 'lanterns')) bgProps += '<g class="scene-float"><rect x="75" y="24" width="12" height="16" rx="4" fill="#F59E0B"/><rect x="290" y="20" width="12" height="16" rx="4" fill="#FBBF24"/></g>';
-    if (has(pr, 'birds')) bgProps += '<g class="scene-cloud"><path d="M120,30 Q126,24 132,30 Q138,24 144,30" stroke="#E2E8F0" stroke-width="2" fill="none"/></g>';
-    if (has(pr, 'fireworks')) bgProps += '<circle cx="265" cy="36" r="16" fill="none" stroke="#F472B6" stroke-width="2" stroke-dasharray="3 4" class="scene-spin"/>';
-    if (has(pr, 'flowers')) bgProps += '<circle cx="80" cy="116" r="5" fill="#F472B6"/><circle cx="115" cy="120" r="4" fill="#FBBF24"/><circle cx="270" cy="118" r="5" fill="#F472B6"/>';
-    if (has(pr, 'fireflies')) bgProps += '<g class="scene-float"><circle cx="110" cy="70" r="2.5" fill="#BEF264"/><circle cx="250" cy="60" r="2.5" fill="#BEF264"/></g>';
+    if (has(pr, 'aurora')) bgProps += '<path d="M0,26 Q110,6 220,28 T360,18" fill="none" stroke="url(#aurGrad)" stroke-width="14" opacity="0.55"/>';
+    if (has(pr, 'torii')) bgProps += '<g opacity="0.72"><rect x="242" y="42" width="7" height="66" fill="#B91C1C"/><rect x="305" y="42" width="7" height="66" fill="#B91C1C"/><path d="M228,40 Q277,32 326,40 L322,46 Q277,40 232,46 Z" fill="#EF4444"/><rect x="236" y="54" width="82" height="5" fill="#DC2626"/></g>';
+    if (has(pr, 'lanterns')) bgProps += '<g class="scene-float"><polygon points="62,18 76,18 80,32 76,44 62,44 58,32" fill="url(#lanGrad)" stroke="#FEF08A" stroke-width="1"/><line x1="69" y1="44" x2="69" y2="52" stroke="#F472B6" stroke-width="1.5"/><polygon points="292,14 306,14 310,28 306,40 292,40 288,28" fill="url(#lanGrad)" stroke="#FEF08A" stroke-width="1"/><line x1="299" y1="40" x2="299" y2="48" stroke="#F472B6" stroke-width="1.5"/></g>';
+    if (has(pr, 'birds')) bgProps += '<g class="scene-cloud"><path d="M108,28 Q116,20 124,28 Q132,20 140,28" stroke="#E2E8F0" stroke-width="2" fill="none"/><path d="M132,38 Q138,32 144,38 Q150,32 156,38" stroke="#CBD5E1" stroke-width="1.6" fill="none"/></g>';
+    if (has(pr, 'fireworks')) bgProps += '<g transform="translate(268,36)"><g class="scene-spin"><circle cx="0" cy="0" r="18" fill="none" stroke="#F472B6" stroke-width="2" stroke-dasharray="3 4"/><circle cx="0" cy="0" r="10" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-dasharray="2 3"/></g></g>';
+    if (has(pr, 'flowers')) bgProps += '<g transform="translate(76,115)"><circle cx="0" cy="-4" r="3" fill="#F472B6"/><circle cx="4" cy="0" r="3" fill="#F472B6"/><circle cx="-4" cy="0" r="3" fill="#F472B6"/><circle cx="0" cy="0" r="2" fill="#FDE047"/></g><g transform="translate(274,116)"><circle cx="0" cy="-4" r="3" fill="#38BDF8"/><circle cx="4" cy="0" r="3" fill="#38BDF8"/><circle cx="-4" cy="0" r="3" fill="#38BDF8"/><circle cx="0" cy="0" r="2" fill="#FDE047"/></g>';
+    if (has(pr, 'fireflies')) bgProps += '<g class="scene-float"><circle cx="96" cy="70" r="5" fill="#BEF264" opacity="0.25"/><circle cx="96" cy="70" r="2" fill="#ECFCCB"/><circle cx="255" cy="58" r="5" fill="#BEF264" opacity="0.25"/><circle cx="255" cy="58" r="2" fill="#ECFCCB"/></g>';
+    if (has(pr, 'sakura_storm')) bgProps += '<g class="scene-cloud"><ellipse cx="88" cy="48" rx="4" ry="2" fill="#F9A8D4" transform="rotate(25 88 48)"/><ellipse cx="145" cy="64" rx="4" ry="2" fill="#F472B6" transform="rotate(-20 145 64)"/><ellipse cx="240" cy="46" rx="4" ry="2" fill="#F9A8D4" transform="rotate(35 240 46)"/></g>';
 
     var acc = '';
-    if (has(eq, 'aura')) acc += '<circle cx="0" cy="4" r="30" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-dasharray="5 4" class="scene-spin"/>';
-    if (has(eq, 'cape')) acc += '<polygon points="-5,-6 -24,22 -3,18" fill="#10B981"/>';
-    if (has(eq, 'ribbon')) acc += '<circle cx="-10" cy="-24" r="4.5" fill="#F472B6"/>';
-    if (has(eq, 'crown')) acc += '<polygon points="-8,-26 -6,-35 0,-29 6,-35 8,-26" fill="#FBBF24"/>';
-    if (has(eq, 'kitsune')) acc += '<circle cx="6" cy="-19" r="5.5" fill="#FFFFFF"/><circle cx="8" cy="-19" r="1.5" fill="#EF4444"/>';
+    if (has(eq, 'aura')) acc += '<circle cx="0" cy="4" r="32" fill="none" stroke="#A855F7" stroke-width="1.8" stroke-dasharray="6 4" class="scene-spin"/><circle cx="0" cy="4" r="26" fill="none" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 5"/>';
+    if (has(eq, 'halo')) acc += '<circle cx="0" cy="-19" r="17" fill="none" stroke="#38BDF8" stroke-width="2" opacity="0.75"/>';
+    if (has(eq, 'wings')) acc += '<path d="M-6,-4 Q-28,-22 -24,-2 Q-18,10 -5,8 Z" fill="#F9A8D4" opacity="0.75"/><path d="M6,-4 Q28,-22 24,-2 Q18,10 5,8 Z" fill="#F9A8D4" opacity="0.75"/>';
+    if (has(eq, 'cape')) acc += '<path d="M-7,-8 L-24,22 Q-12,26 -2,18 Z" fill="#10B981"/><path d="M7,-8 L22,20 Q12,24 2,18 Z" fill="#059669"/>';
+    if (has(eq, 'ribbon')) acc += '<polygon points="-10,-26 -17,-30 -15,-22" fill="#F472B6"/><polygon points="-10,-26 -5,-31 -4,-23" fill="#F9A8D4"/><circle cx="-10" cy="-26" r="2.2" fill="#FDE047"/>';
+    if (has(eq, 'crown')) acc += '<polygon points="-9,-27 -7,-37 -2,-31 0,-39 2,-31 7,-37 9,-27" fill="#FBBF24" stroke="#FEF08A" stroke-width="0.8"/><circle cx="0" cy="-31" r="1.5" fill="#EF4444"/>';
+    if (has(eq, 'kitsune')) acc += '<polygon points="2,-24 9,-26 11,-17 3,-15" fill="#FFF"/><circle cx="7" cy="-20" r="1.3" fill="#EF4444"/><line x1="4" y1="-17" x2="9" y2="-16" stroke="#EF4444" stroke-width="1"/>';
+    if (has(eq, 'fan')) acc += '<path d="M14,4 L6,-8 A14,14 0 0,1 24,-4 Z" fill="#FDE047" stroke="#F472B6" stroke-width="1.2"/>';
 
     var spiritSvg = sp
-      ? '<g transform="translate(105,66)"><g class="scene-float"><circle cx="0" cy="0" r="18" fill="' + sp.glow + '"/><circle cx="0" cy="0" r="9.5" fill="' + sp.color + '"/><circle cx="3" cy="-1" r="1.6" fill="#0F172A"/></g></g>'
+      ? '<g transform="translate(96,66)"><g class="scene-float"><circle cx="0" cy="0" r="20" fill="' + sp.glow + '"/><circle cx="0" cy="0" r="10" fill="' + sp.color + '"/><circle cx="3" cy="-1" r="1.6" fill="#0F172A"/></g></g>'
       : '';
 
     var sleeveHtml = '';
@@ -1830,7 +1885,11 @@
     }
 
     var inner =
-      '<defs><linearGradient id="shpG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#090D16"/><stop offset="100%" stop-color="#1E1B4B"/></linearGradient></defs>' +
+      '<defs>' +
+      '  <linearGradient id="shpG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#090D16"/><stop offset="100%" stop-color="#1E1B4B"/></linearGradient>' +
+      '  <linearGradient id="aurGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#34D399"/><stop offset="50%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#F472B6"/></linearGradient>' +
+      '  <linearGradient id="lanGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#EA580C"/></linearGradient>' +
+      '</defs>' +
       '<rect width="360" height="140" fill="url(#shpG)"/>' +
       bgProps +
       '<rect x="0" y="108" width="360" height="32" fill="#070A14"/>' +
@@ -1861,105 +1920,101 @@
 
   function openShopModal() {
     var tab = 'outfits';
-    var page = 0;
-    var hoverOv = {};
+    var idx = 0;
     function renderShop() {
       var isVi = appLang === 'vi';
       var list = tab === 'outfits' ? SHOP_OUTFITS : (tab === 'cosmetics' ? SHOP_COSMETICS : (tab === 'spirits' ? SHOP_SPIRITS : SHOP_PROPS));
-      var totalPages = Math.max(1, Math.ceil(list.length / 4));
-      if (page >= totalPages) page = totalPages - 1;
-      var slice = list.slice(page * 4, page * 4 + 4);
+      idx = ((idx % list.length) + list.length) % list.length;
+      var it = list[idx];
 
-      var cards = slice.map(function (it) {
-        var owned = shopState.owned.indexOf(it.id) !== -1;
-        var active = tab === 'outfits'
-          ? shopState.outfit === it.id
-          : (tab === 'spirits' ? shopState.spirit === it.id : (tab === 'cosmetics' ? isCosmeticActive(it.id) : isPropActive(it.id)));
-        var btnHtml = !owned
-          ? '<button class="hud-btn hud-btn-primary shop-buy" data-id="' + it.id + '" data-cost="' + it.cost + '">Buy · ' + it.cost + ' XP</button>'
-          : '<button class="hud-btn ' + (active ? 'hud-btn-portal' : '') + ' shop-toggle" data-id="' + it.id + '">' + (active ? (isVi ? 'Đang Dùng' : 'Equipped / On') : (isVi ? 'Trang Bị / Bật' : 'Equip / Turn On')) + '</button>';
-        return (
-          '<div class="bento-box-inner shop-row" data-id="' + it.id + '" style="flex-direction:row;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;">' +
-          '  <div><strong style="color:#FFF;font-size:14px;">' + esc(isVi ? it.vi : it.name) + (it.perk ? ' <span class="signal-pill">' + esc(it.perk) + '</span>' : '') + '</strong><p class="bento-text" style="font-size:12px;">' + esc(it.desc) + '</p></div>' +
-          '  ' + btnHtml +
-          '</div>'
-        );
+      var ov = {};
+      if (tab === 'outfits') ov.outfit = it.id;
+      else if (tab === 'spirits') ov.spirit = it.id;
+      else if (tab === 'cosmetics') ov.equipped = shopState.equipped.indexOf(it.id) !== -1 ? shopState.equipped : shopState.equipped.concat([it.id]);
+      else ov.propsOn = shopState.propsOn.indexOf(it.id) !== -1 ? shopState.propsOn : shopState.propsOn.concat([it.id]);
+
+      var owned = shopState.owned.indexOf(it.id) !== -1;
+      var active = tab === 'outfits'
+        ? shopState.outfit === it.id
+        : (tab === 'spirits' ? shopState.spirit === it.id : (tab === 'cosmetics' ? isCosmeticActive(it.id) : isPropActive(it.id)));
+
+      var btnHtml = !owned
+        ? '<button class="hud-btn hud-btn-primary" id="sh-act" style="padding:10px 20px;font-size:14px;">Buy · ' + it.cost + ' XP</button>'
+        : '<button class="hud-btn ' + (active ? 'hud-btn-portal' : 'hud-btn-primary') + '" id="sh-act" style="padding:10px 20px;font-size:14px;">' + (active ? (isVi ? 'Đang Dùng / Bật (Nhấn để Tắt)' : 'Equipped / On (Click to Toggle)') : (isVi ? 'Trang Bị / Bật Ngay' : 'Equip / Turn On')) + '</button>';
+
+      var dots = list.map(function (_, dIdx) {
+        var cur = dIdx === idx;
+        return '<button type="button" class="sh-dot" data-idx="' + dIdx + '" style="width:' + (cur ? '22px' : '9px') + ';height:9px;border-radius:9999px;border:none;cursor:pointer;transition:all 0.16s;background:' + (cur ? '#F472B6' : '#334155') + ';"></button>';
       }).join('');
 
       openModal(
         '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-        '  <div><span class="bento-label">OUTFITS × COURTYARD × SPIRIT SHOP</span><h2 class="bento-title">★ ' + xp + ' XP Available</h2></div>' +
+        '  <div><span class="bento-label">HYPERFRAMES OUTFITS × COURTYARD × SPIRIT CAROUSEL</span><h2 class="bento-title">★ ' + xp + ' XP Available</h2></div>' +
         '  <button class="hud-btn" id="sh-close">' + (isVi ? 'Đóng [ESC]' : 'Close [ESC]') + '</button>' +
         '</div>' +
         '<div class="tab-row">' +
-        '  <button class="tab-btn ' + (tab === 'outfits' ? 'active' : '') + '" id="sh-t0">1. Outfits</button>' +
-        '  <button class="tab-btn ' + (tab === 'cosmetics' ? 'active' : '') + '" id="sh-t1">2. Gear &amp; Props</button>' +
-        '  <button class="tab-btn ' + (tab === 'spirits' ? 'active' : '') + '" id="sh-t2">3. Spirit Entities</button>' +
-        '  <button class="tab-btn ' + (tab === 'props' ? 'active' : '') + '" id="sh-t3">4. Courtyard Scenery</button>' +
+        '  <button class="tab-btn ' + (tab === 'outfits' ? 'active' : '') + '" id="sh-t0">1. Outfits (' + SHOP_OUTFITS.length + ')</button>' +
+        '  <button class="tab-btn ' + (tab === 'cosmetics' ? 'active' : '') + '" id="sh-t1">2. Gear &amp; Props (' + SHOP_COSMETICS.length + ')</button>' +
+        '  <button class="tab-btn ' + (tab === 'spirits' ? 'active' : '') + '" id="sh-t2">3. Spirit Entities (' + SHOP_SPIRITS.length + ')</button>' +
+        '  <button class="tab-btn ' + (tab === 'props' ? 'active' : '') + '" id="sh-t3">4. Courtyard Scenery (' + SHOP_PROPS.length + ')</button>' +
         '</div>' +
         '<div class="bento-2col">' +
-        '  <div class="bento-card" style="padding:10px;" id="sh-preview-box">' + renderShopPreviewSvg(hoverOv) + '<p class="bento-text" style="font-size:12px;text-align:center;">Hover any item on the right to preview it live!</p></div>' +
-        '  <div class="bento-card" style="justify-content:space-between;gap:8px;">' +
-        '    <div style="display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center;">' + cards + '</div>' +
-        '    <div style="display:flex;justify-content:space-between;align-items:center;">' +
-        '      <button class="hud-btn" id="sh-prev" ' + (page <= 0 ? 'disabled' : '') + '>&lt; Prev</button>' +
-        '      <span class="bento-label">Page ' + (page + 1) + ' / ' + totalPages + '</span>' +
-        '      <button class="hud-btn" id="sh-next" ' + (page >= totalPages - 1 ? 'disabled' : '') + '>Next &gt;</button>' +
+        '  <div class="bento-card" style="padding:10px;">' + renderShopPreviewSvg(ov) + '<p class="bento-text" style="font-size:12.5px;text-align:center;">Carousel Live Preview: <strong style="color:#FBBF24;">' + esc(isVi ? it.vi : it.name) + '</strong></p></div>' +
+        '  <div class="bento-card" style="justify-content:space-between;gap:12px;">' +
+        '    <div class="bento-box-inner" style="flex:1;justify-content:center;gap:12px;padding:18px;">' +
+        '      <div style="display:flex;align-items:center;gap:14px;">' +
+        renderPropEmblemSvg(it, tab) +
+        '        <div>' +
+        '          <span class="bento-label">ITEM ' + (idx + 1) + ' OF ' + list.length + (it.perk ? ' · ' + esc(it.perk) : '') + '</span>' +
+        '          <h3 class="bento-title" style="font-size:20px;margin-top:2px;">' + esc(isVi ? it.vi : it.name) + '</h3>' +
+        '        </div>' +
+        '      </div>' +
+        '      <p class="bento-text" style="font-size:14.5px;line-height:1.55;">' + esc(it.desc) + '</p>' +
+        '      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;">' +
+        '        <span class="signal-pill">' + (owned ? (isVi ? 'ĐÃ SỞ HỮU' : 'OWNED') : (it.cost + ' XP')) + '</span>' +
+        '        ' + btnHtml +
+        '      </div>' +
+        '    </div>' +
+        '    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+        '      <button class="hud-btn" id="sh-prev">&lt; Prev</button>' +
+        '      <div style="display:flex;align-items:center;gap:6px;">' + dots + '</div>' +
+        '      <button class="hud-btn" id="sh-next">Next &gt;</button>' +
         '    </div>' +
         '  </div>' +
         '</div>'
       );
 
       document.getElementById('sh-close').onclick = closeModal;
-      document.getElementById('sh-t0').onclick = function () { tab = 'outfits'; page = 0; hoverOv = {}; renderShop(); };
-      document.getElementById('sh-t1').onclick = function () { tab = 'cosmetics'; page = 0; hoverOv = {}; renderShop(); };
-      document.getElementById('sh-t2').onclick = function () { tab = 'spirits'; page = 0; hoverOv = {}; renderShop(); };
-      document.getElementById('sh-t3').onclick = function () { tab = 'props'; page = 0; hoverOv = {}; renderShop(); };
-      document.getElementById('sh-prev').onclick = function () { if (page > 0) { page--; renderShop(); } };
-      document.getElementById('sh-next').onclick = function () { if (page < totalPages - 1) { page++; renderShop(); } };
-
-      infoCard.querySelectorAll('.shop-row').forEach(function (row) {
-        row.onmouseenter = function () {
-          var id = row.getAttribute('data-id');
-          var ov = {};
-          if (tab === 'outfits') ov.outfit = id;
-          else if (tab === 'spirits') ov.spirit = id;
-          else if (tab === 'cosmetics') ov.equipped = shopState.equipped.concat([id]);
-          else ov.propsOn = shopState.propsOn.concat([id]);
-          var box = document.getElementById('sh-preview-box');
-          if (box) box.innerHTML = renderShopPreviewSvg(ov) + '<p class="bento-text" style="font-size:12px;text-align:center;">Previewing: ' + esc(id) + '</p>';
-        };
+      document.getElementById('sh-t0').onclick = function () { tab = 'outfits'; idx = 0; renderShop(); };
+      document.getElementById('sh-t1').onclick = function () { tab = 'cosmetics'; idx = 0; renderShop(); };
+      document.getElementById('sh-t2').onclick = function () { tab = 'spirits'; idx = 0; renderShop(); };
+      document.getElementById('sh-t3').onclick = function () { tab = 'props'; idx = 0; renderShop(); };
+      document.getElementById('sh-prev').onclick = function () { idx--; renderShop(); };
+      document.getElementById('sh-next').onclick = function () { idx++; renderShop(); };
+      infoCard.querySelectorAll('.sh-dot').forEach(function (d) {
+        d.onclick = function () { idx = Number(d.getAttribute('data-idx') || 0); renderShop(); };
       });
-
-      infoCard.querySelectorAll('.shop-buy').forEach(function (b) {
-        b.onclick = function (ev) {
-          ev.stopPropagation();
-          var id = b.getAttribute('data-id'), cost = Number(b.getAttribute('data-cost'));
-          if (xp < cost) { alert(isVi ? 'Bạn chưa đủ XP! Hãy hoàn thành thêm mini-game.' : 'Not enough XP! Complete more mini-games to earn XP.'); return; }
-          xp -= cost; try { localStorage.setItem(XP_KEY, String(xp)); } catch (_) {} renderXp();
-          shopState.owned.push(id);
-          if (tab === 'outfits') shopState.outfit = id;
-          else if (tab === 'spirits') shopState.spirit = id;
-          else if (tab === 'cosmetics') shopState.equipped.push(id);
-          else shopState.propsOn.push(id);
-          saveShop(); renderShop();
-        };
-      });
-
-      infoCard.querySelectorAll('.shop-toggle').forEach(function (b) {
-        b.onclick = function (ev) {
-          ev.stopPropagation();
-          var id = b.getAttribute('data-id');
-          if (tab === 'outfits') shopState.outfit = id;
-          else if (tab === 'spirits') shopState.spirit = shopState.spirit === id ? null : id;
+      document.getElementById('sh-act').onclick = function () {
+        if (!owned) {
+          if (xp < it.cost) { alert(isVi ? 'Bạn chưa đủ XP! Hãy hoàn thành thêm mini-game.' : 'Not enough XP! Complete more mini-games to earn XP.'); return; }
+          xp -= it.cost; try { localStorage.setItem(XP_KEY, String(xp)); } catch (_) {} renderXp();
+          shopState.owned.push(it.id);
+          if (tab === 'outfits') shopState.outfit = it.id;
+          else if (tab === 'spirits') shopState.spirit = it.id;
+          else if (tab === 'cosmetics') shopState.equipped.push(it.id);
+          else shopState.propsOn.push(it.id);
+        } else {
+          if (tab === 'outfits') shopState.outfit = it.id;
+          else if (tab === 'spirits') shopState.spirit = shopState.spirit === it.id ? null : it.id;
           else {
             var arr = tab === 'cosmetics' ? shopState.equipped : shopState.propsOn;
-            var i = arr.indexOf(id);
-            if (i !== -1) arr.splice(i, 1); else arr.push(id);
+            var pos = arr.indexOf(it.id);
+            if (pos !== -1) arr.splice(pos, 1); else arr.push(it.id);
           }
-          saveShop(); renderShop();
-        };
-      });
+        }
+        saveShop();
+        renderShop();
+      };
     }
     renderShop();
   }
