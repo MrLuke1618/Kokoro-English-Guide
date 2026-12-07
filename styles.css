@@ -153,8 +153,21 @@ html, body {
   padding: 10px 14px;
   display: flex;
   flex-direction: column;
+}
+
+.hud-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   background-size: cover;
   background-position: center center;
+  animation: bgKenBurns 22s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes bgKenBurns {
+  0%, 100% { transform: scale(1) translate(0, 0); }
+  50% { transform: scale(1.075) translate(-0.8%, -0.5%); }
 }
 
 .hud-stage::before {

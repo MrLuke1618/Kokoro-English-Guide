@@ -3,7 +3,8 @@
   var xp = Number(localStorage.getItem(XP_KEY) || '0') || 0;
   var appLang = localStorage.getItem('kokoro_app_lang') === 'vi' ? 'vi' : 'en';
   var bgmAudio = null;
-  var bgmPlaying = false;
+  var bgmPlaying = true;
+  var bgmTrackIdx = 0;
   var bgmTracks = [
     'audio/01. Brand New World.mp3',
     'audio/02. Past, Present, Future.mp3',
@@ -38,24 +39,49 @@
     }
   }
 
-  // BGM toggle
+  // BGM Auto-On + Song Switcher
   var btnBgm = document.getElementById('btn-bgm');
-  btnBgm.onclick = function () {
+  var btnBgmNext = document.getElementById('btn-bgm-next');
+  function ensureBgm() {
     if (!bgmAudio) {
-      bgmAudio = new Audio(bgmTracks[0]);
+      bgmAudio = new Audio(bgmTracks[bgmTrackIdx]);
       bgmAudio.loop = true;
-      bgmAudio.volume = 0.25;
+      bgmAudio.volume = 0.24;
     }
-    if (bgmPlaying) {
-      bgmAudio.pause();
-      bgmPlaying = false;
-      btnBgm.textContent = '♪ BGM: Off';
-    } else {
-      bgmAudio.play().catch(function () {});
-      bgmPlaying = true;
-      btnBgm.textContent = '♪ BGM: On';
-    }
+  }
+  function updateBgmUi() {
+    if (btnBgm) btnBgm.textContent = bgmPlaying ? '♪ BGM: On' : '♪ BGM: Off';
+    if (btnBgmNext) btnBgmNext.textContent = '⏭ Song ' + (bgmTrackIdx + 1) + '/' + bgmTracks.length;
+  }
+  function startBgm() {
+    ensureBgm();
+    if (bgmPlaying) bgmAudio.play().catch(function () {});
+    updateBgmUi();
+  }
+  startBgm();
+  function unlockAutoplay() {
+    if (bgmPlaying && bgmAudio && bgmAudio.paused) bgmAudio.play().catch(function () {});
+    window.removeEventListener('pointerdown', unlockAutoplay);
+    window.removeEventListener('keydown', unlockAutoplay);
+  }
+  window.addEventListener('pointerdown', unlockAutoplay);
+  window.addEventListener('keydown', unlockAutoplay);
+
+  btnBgm.onclick = function () {
+    ensureBgm();
+    if (bgmPlaying) { bgmAudio.pause(); bgmPlaying = false; }
+    else { bgmAudio.play().catch(function () {}); bgmPlaying = true; }
+    updateBgmUi();
   };
+  if (btnBgmNext) {
+    btnBgmNext.onclick = function () {
+      bgmTrackIdx = (bgmTrackIdx + 1) % bgmTracks.length;
+      ensureBgm();
+      bgmAudio.src = bgmTracks[bgmTrackIdx];
+      if (bgmPlaying) bgmAudio.play().catch(function () {});
+      updateBgmUi();
+    };
+  }
 
   // Hover Guide Zone
   var defaultGuide = 'Walk around the Sakura Courtyard with WASD, Arrow Keys, or Click-to-Walk, then press [E] at any lantern to play.';
@@ -632,7 +658,7 @@
     { id: 'portal', label: 'Magical Tour Gate', viLabel: 'Cổng Ký Ức', sub: 'Memory Portal', bg: 'images/bg-menu.jpg', x: 0.78, y: 0.82, emoji: '🌸', accent: '#F472B6', guide: 'Teleport to Kokoro\'s Magical Tour through the intertwined memory portal.' },
   ];
 
-  var stageEl = document.getElementById('hud-stage');
+  var stageEl = document.getElementById('hud-bg-layer');
   var courtyardWrap = document.getElementById('courtyard-wrap');
   var moduleRoot = document.getElementById('module-root');
   var btnBack = document.getElementById('btn-courtyard-back');
@@ -643,7 +669,6 @@
       window.location.href = 'https://mrluke1618.github.io/Kokoro-Magical-Tour/#memory=from=english-guide&xp=' + xp;
       return;
     }
-    addXp(25);
     activeStation = st;
     courtyardWrap.style.display = 'none';
     moduleRoot.style.display = 'flex';
@@ -1478,14 +1503,65 @@
 
       ctx.fillStyle = '#070A14'; ctx.fillRect(0, 0, w, h);
       if (bgLoaded) {
-        ctx.save(); ctx.globalAlpha = 0.34;
-        var scale = Math.max(w / bgImg.width, h / bgImg.height);
-        ctx.drawImage(bgImg, (w - bgImg.width * scale) / 2, (h - bgImg.height * scale) / 2, bgImg.width * scale, bgImg.height * scale);
+        ctx.save(); ctx.globalAlpha = 0.38;
+        var kbZoom = 1.035 + Math.sin(now * 0.00035) * 0.035;
+        var scale = Math.max(w / bgImg.width, h / bgImg.height) * kbZoom;
+        var ox = Math.sin(now * 0.0002) * 10;
+        ctx.drawImage(bgImg, (w - bgImg.width * scale) / 2 + ox, (h - bgImg.height * scale) / 2, bgImg.width * scale, bgImg.height * scale);
         ctx.restore();
       }
       ctx.save(); ctx.strokeStyle = 'rgba(251, 191, 36, 0.2)'; ctx.lineWidth = 2; ctx.setLineDash([6, 8]);
       for (var pi = 0; pi < STATIONS.length; pi++) { ctx.beginPath(); ctx.moveTo(w * 0.5, h * 0.52); ctx.lineTo(STATIONS[pi].x * w, STATIONS[pi].y * h + 8); ctx.stroke(); }
       ctx.restore();
+
+      // Unlocked & Toggled Courtyard Props
+      if (isPropActive('flowers')) {
+        for (var fl = 0; fl < 14; fl++) {
+          var fx = ((fl * 79 + 40) % 100) * 0.01 * w;
+          var fy = h * 0.68 + ((fl * 31) % 24) * 0.01 * h + Math.sin(now * 0.002 + fl) * 2;
+          ctx.fillStyle = fl % 2 === 0 ? '#F472B6' : '#FBBF24';
+          ctx.beginPath(); ctx.arc(fx, fy, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FEF08A'; ctx.beginPath(); ctx.arc(fx, fy, 1.5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      if (isPropActive('fireflies')) {
+        for (var ff = 0; ff < 18; ff++) {
+          var ffx = ((Math.sin(now * 0.0005 + ff * 1.7) * 0.4 + 0.5)) * w;
+          var ffy = ((Math.cos(now * 0.0007 + ff * 2.1) * 0.35 + 0.5)) * h;
+          ctx.globalAlpha = 0.45 + Math.sin(now * 0.006 + ff) * 0.45;
+          ctx.fillStyle = '#BEF264'; ctx.beginPath(); ctx.arc(ffx, ffy, 2.8, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      if (isPropActive('lanterns')) {
+        for (var ln = 0; ln < 6; ln++) {
+          var lx = (0.12 + ln * 0.15) * w + Math.sin(now * 0.001 + ln) * 8;
+          var ly = h * 0.14 + Math.cos(now * 0.0014 + ln * 2) * 10;
+          ctx.fillStyle = 'rgba(251,191,36,0.22)'; ctx.beginPath(); ctx.arc(lx, ly, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#F59E0B'; ctx.beginPath(); ctx.roundRect(lx - 6, ly - 9, 12, 16, 4); ctx.fill();
+        }
+      }
+      if (isPropActive('birds')) {
+        for (var bd = 0; bd < 4; bd++) {
+          var bx = ((now * 0.04 + bd * 220) % (w + 60)) - 30;
+          var by = h * (0.12 + bd * 0.06) + Math.sin(now * 0.004 + bd) * 6;
+          var flap = Math.sin(now * 0.015 + bd) * 5;
+          ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(bx - 8, by + flap); ctx.quadraticCurveTo(bx - 3, by - 4, bx, by); ctx.quadraticCurveTo(bx + 3, by - 4, bx + 8, by + flap); ctx.stroke();
+        }
+      }
+      if (isPropActive('fireworks')) {
+        var fwPhase = (now * 0.0012) % 1;
+        var fwx = w * (0.25 + (Math.floor(now * 0.0012) % 3) * 0.25), fwy = h * 0.24;
+        var fwc = ['#F472B6', '#38BDF8', '#FBBF24'][Math.floor(now * 0.0012) % 3];
+        ctx.globalAlpha = Math.max(0, 1 - fwPhase);
+        for (var sp = 0; sp < 10; sp++) {
+          var ang = (sp / 10) * Math.PI * 2;
+          ctx.fillStyle = fwc;
+          ctx.beginPath(); ctx.arc(fwx + Math.cos(ang) * fwPhase * 42, fwy + Math.sin(ang) * fwPhase * 42, 2.5, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
 
       for (var pIdx = 0; pIdx < petals.length; pIdx++) {
         var pt = petals[pIdx]; pt.x = (pt.x + pt.vx + 1) % 1; pt.y = (pt.y + pt.vy) % 1; pt.phase += dt * 2;
@@ -1497,34 +1573,183 @@
       for (var sIdx = 0; sIdx < STATIONS.length; sIdx++) {
         var st = STATIONS[sIdx], sx = st.x * w, sy = st.y * h;
         var active = (nearStation && nearStation.id === st.id) || (hoverStation && hoverStation.id === st.id);
-        var pulse = 1 + Math.sin(now * 0.004 + st.x * 5) * 0.07;
-        ctx.beginPath(); ctx.ellipse(sx, sy + 10, 32 * pulse, 14 * pulse, 0, 0, Math.PI * 2);
-        ctx.fillStyle = active ? st.accent + '33' : st.accent + '18'; ctx.fill();
-        ctx.lineWidth = active ? 2.2 : 1.2; ctx.strokeStyle = active ? st.accent : st.accent + '77'; ctx.stroke();
-        ctx.fillStyle = st.id === 'portal' ? '#1E1035' : '#0D1224'; ctx.strokeStyle = active ? st.accent : '#1E293B';
-        ctx.beginPath(); ctx.roundRect(sx - 56, sy - 38, 112, 36, 9); ctx.fill(); ctx.stroke();
-        ctx.font = 'bold 11.5px Inter, sans-serif'; ctx.fillStyle = '#F8FAFC'; ctx.textAlign = 'center';
-        ctx.fillText(st.emoji + ' ' + st.label, sx, sy - 22);
-        ctx.font = '10px ui-monospace, monospace'; ctx.fillStyle = st.accent;
-        ctx.fillText(nearStation && nearStation.id === st.id ? '[E] ENTER' : st.sub, sx, sy - 9);
+        drawLiveGate(st, sx, sy, now, active);
       }
 
-      var px = player.x * w, py = player.y * h, leg = Math.sin(player.walkPhase) * 6, arm = Math.cos(player.walkPhase) * 5, bob = Math.abs(Math.sin(player.walkPhase)) * 2.5;
-      ctx.save(); ctx.translate(px, py - bob);
-      ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.ellipse(0, 18 + bob, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
+      // 1.75x Larger Courtyard Stick-Figure Hero + Equipped Cosmetics
+      var px = player.x * w, py = player.y * h, leg = Math.sin(player.walkPhase) * 6, arm = Math.cos(player.walkPhase) * 5, bob = Math.abs(Math.sin(player.walkPhase)) * 3;
+      ctx.save(); ctx.translate(px, py - bob); ctx.scale(1.75, 1.75);
+      ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.ellipse(0, 18 + bob / 1.75, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
+      if (isCosmeticActive('aura')) {
+        ctx.strokeStyle = 'rgba(251, 191, 36, ' + (0.45 + Math.sin(now * 0.006) * 0.25) + ')';
+        ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 24 + Math.sin(now * 0.005) * 2, 0, Math.PI * 2); ctx.stroke();
+      }
       ctx.scale(player.facing, 1);
-      ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      if (isCosmeticActive('cape')) {
+        ctx.fillStyle = '#10B981'; ctx.beginPath(); ctx.moveTo(-4, -8); ctx.lineTo(-16, 12); ctx.lineTo(-2, 10); ctx.closePath(); ctx.fill();
+      }
+      ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(-4, 6); ctx.lineTo(-4 + leg, 16); ctx.moveTo(4, 6); ctx.lineTo(4 - leg, 16); ctx.stroke();
-      ctx.fillStyle = '#F472B6'; ctx.beginPath(); ctx.roundRect(-9, -11, 18, 19, 6); ctx.fill();
-      ctx.fillStyle = '#FBBF24'; ctx.fillRect(-7, -11, 14, 4);
-      ctx.strokeStyle = '#FDE68A'; ctx.lineWidth = 3.5;
-      ctx.beginPath(); ctx.moveTo(-9, -7); ctx.lineTo(-13 + arm * 0.6, 3); ctx.moveTo(9, -7); ctx.lineTo(13 - arm * 0.6, 3); ctx.stroke();
-      ctx.fillStyle = '#FDE68A'; ctx.beginPath(); ctx.arc(0, -21, 10, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#1E1B4B'; ctx.beginPath(); ctx.arc(0, -24, 10.5, Math.PI, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#0F172A'; ctx.beginPath(); ctx.arc(3.5, -21, 1.5, 0, Math.PI * 2); ctx.arc(7.5, -21, 1.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#F472B6'; ctx.beginPath(); ctx.roundRect(-8, -11, 16, 19, 6); ctx.fill();
+      ctx.fillStyle = '#FBBF24'; ctx.fillRect(-6, -11, 12, 4);
+      ctx.strokeStyle = '#FDE68A'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(-8, -7); ctx.lineTo(-13 + arm * 0.6, 3); ctx.moveTo(8, -7); ctx.lineTo(13 - arm * 0.6, 3); ctx.stroke();
+      ctx.fillStyle = '#FDE68A'; ctx.beginPath(); ctx.arc(0, -21, 9.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1E1B4B'; ctx.beginPath(); ctx.arc(0, -24, 10, Math.PI, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0F172A'; ctx.beginPath(); ctx.arc(3.2, -21, 1.4, 0, Math.PI * 2); ctx.arc(7, -21, 1.4, 0, Math.PI * 2); ctx.fill();
+      if (isCosmeticActive('ribbon')) {
+        ctx.fillStyle = '#F472B6'; ctx.beginPath(); ctx.arc(-8, -26, 3.5, 0, Math.PI * 2); ctx.fill();
+      }
+      if (isCosmeticActive('crown')) {
+        ctx.fillStyle = '#FBBF24'; ctx.beginPath(); ctx.moveTo(-7, -30); ctx.lineTo(-5, -36); ctx.lineTo(0, -32); ctx.lineTo(5, -36); ctx.lineTo(7, -30); ctx.closePath(); ctx.fill();
+      }
+      if (isCosmeticActive('kitsune')) {
+        ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(5, -24, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#EF4444'; ctx.beginPath(); ctx.arc(6.5, -24, 1.2, 0, Math.PI * 2); ctx.fill();
+      }
       ctx.restore();
     }
     requestAnimationFrame(loop);
   }
+
+  function drawLiveGate(st, sx, sy, now, active) {
+    var pulse = 1 + Math.sin(now * 0.004 + st.x * 5) * 0.08;
+    ctx.beginPath(); ctx.ellipse(sx, sy + 16, 34 * pulse, 13 * pulse, 0, 0, Math.PI * 2);
+    ctx.fillStyle = active ? st.accent + '38' : st.accent + '18'; ctx.fill();
+    ctx.lineWidth = active ? 2.4 : 1.3; ctx.strokeStyle = active ? st.accent : st.accent + '88'; ctx.stroke();
+
+    // Bespoke live animation per gate
+    ctx.save(); ctx.translate(sx, sy - 42);
+    if (st.id === 'tenses') {
+      ctx.rotate(Math.sin(now * 0.002) * 0.35);
+      ctx.strokeStyle = st.accent; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(-9, -12); ctx.lineTo(9, -12); ctx.lineTo(-9, 12); ctx.lineTo(9, 12); ctx.closePath(); ctx.stroke();
+    } else if (st.id === 'stories') {
+      var lBob = Math.sin(now * 0.004) * 4;
+      ctx.fillStyle = 'rgba(244,114,182,0.28)'; ctx.beginPath(); ctx.arc(0, lBob, 15, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = st.accent; ctx.beginPath(); ctx.roundRect(-7, -10 + lBob, 14, 18, 5); ctx.fill();
+    } else if (st.id === 'listening') {
+      for (var b = 0; b < 5; b++) {
+        var bh = 6 + Math.abs(Math.sin(now * 0.008 + b)) * 12;
+        ctx.fillStyle = st.accent; ctx.fillRect(-13 + b * 6, 8 - bh, 4, bh);
+      }
+    } else if (st.id === 'medical') {
+      ctx.strokeStyle = st.accent; ctx.lineWidth = 2.2;
+      var beat = Math.sin(now * 0.007) * 5;
+      ctx.beginPath(); ctx.moveTo(-14, 2); ctx.lineTo(-6, 2); ctx.lineTo(-2, -8 - beat); ctx.lineTo(3, 8 + beat); ctx.lineTo(7, 2); ctx.lineTo(14, 2); ctx.stroke();
+    } else if (st.id === 'reading') {
+      var bBob = Math.sin(now * 0.0035) * 3;
+      ctx.fillStyle = '#FEF3C7'; ctx.fillRect(-13, -7 + bBob, 12, 14); ctx.fillRect(1, -7 + bBob, 12, 14);
+    } else if (st.id === 'sentence') {
+      ctx.strokeStyle = st.accent; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(-16, 4); ctx.quadraticCurveTo(0, -10, 16, 4); ctx.stroke();
+      ctx.fillStyle = '#FBBF24'; ctx.beginPath(); ctx.arc(Math.sin(now * 0.004) * 10, -3, 3, 0, Math.PI * 2); ctx.fill();
+    } else if (st.id === 'speaking') {
+      ctx.fillStyle = 'rgba(244,114,182,0.22)'; ctx.beginPath(); ctx.moveTo(0, -14); ctx.lineTo(-14, 10); ctx.lineTo(14, 10); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(0, -6); ctx.lineTo(0, 10); ctx.stroke();
+    } else if (st.id === 'writing') {
+      ctx.save(); ctx.rotate(Math.sin(now * 0.006) * 0.25);
+      ctx.strokeStyle = '#FBBF24'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-6, 8); ctx.lineTo(8, -10); ctx.stroke(); ctx.restore();
+    } else if (st.id === 'tools') {
+      ctx.rotate(now * 0.0015); ctx.strokeStyle = st.accent; ctx.lineWidth = 2; ctx.strokeRect(-9, -9, 18, 18);
+    } else if (st.id === 'portal') {
+      ctx.rotate(now * 0.002); ctx.strokeStyle = '#F472B6'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(0, 0, 13, 0, Math.PI * 1.5); ctx.stroke();
+      ctx.strokeStyle = '#FBBF24'; ctx.beginPath(); ctx.arc(0, 0, 8, Math.PI, Math.PI * 2.4); ctx.stroke();
+    }
+    ctx.restore();
+
+    ctx.fillStyle = st.id === 'portal' ? '#1E1035' : '#0D1224';
+    ctx.strokeStyle = active ? st.accent : '#1E293B';
+    ctx.lineWidth = active ? 2 : 1;
+    ctx.beginPath(); ctx.roundRect(sx - 58, sy - 24, 116, 34, 9); ctx.fill(); ctx.stroke();
+    ctx.font = 'bold 11.5px Inter, sans-serif'; ctx.fillStyle = '#F8FAFC'; ctx.textAlign = 'center';
+    ctx.fillText(appLang === 'vi' ? st.viLabel : st.label, sx, sy - 9);
+    ctx.font = '10px ui-monospace, monospace'; ctx.fillStyle = st.accent;
+    ctx.fillText(nearStation && nearStation.id === st.id ? '[E] ENTER' : st.sub, sx, sy + 4);
+  }
+
+  // ==================== EXP SHOP (COSMETICS & COURTYARD PROPS) ====================
+  var SHOP_KEY = 'kokoro_shop_state';
+  var shopState = { owned: [], equipped: [], propsOn: [] };
+  try {
+    var savedShop = JSON.parse(localStorage.getItem(SHOP_KEY) || 'null');
+    if (savedShop && Array.isArray(savedShop.owned)) shopState = savedShop;
+  } catch (_) {}
+  function saveShop() { try { localStorage.setItem(SHOP_KEY, JSON.stringify(shopState)); } catch (_) {} }
+  function isCosmeticActive(id) { return shopState.equipped.indexOf(id) !== -1; }
+  function isPropActive(id) { return shopState.propsOn.indexOf(id) !== -1; }
+
+  var SHOP_COSMETICS = [
+    { id: 'ribbon', name: 'Sakura Ribbon', vi: 'Nơ Hoa Anh Đào', cost: 50, desc: 'A glowing pink ribbon worn in your hair.' },
+    { id: 'crown', name: 'Golden Scholar Crown', vi: 'Vương Miện Học Giả', cost: 120, desc: 'Shining gold crown for grammar champions.' },
+    { id: 'cape', name: 'Emerald Wind Cape', vi: 'Áo Choàng Lục Bảo', cost: 150, desc: 'Flowing emerald cape that trails behind you.' },
+    { id: 'kitsune', name: 'Kitsune Festival Mask', vi: 'Mặt Nạ Kitsune', cost: 180, desc: 'Traditional Japanese festival fox mask.' },
+    { id: 'aura', name: 'Starlight Mastery Aura', vi: 'Hào Quang Tinh Tú', cost: 250, desc: 'Pulsing golden aura around your character.' },
+  ];
+  var SHOP_PROPS = [
+    { id: 'flowers', name: 'Blooming Meadow Flowers', vi: 'Hoa Đồng Nội Nở Rộ', cost: 60, desc: 'Add swaying sakura and golden blossoms across the courtyard.' },
+    { id: 'fireflies', name: 'Twilight Fireflies', vi: 'Đom Đóm Hoàng Hôn', cost: 80, desc: 'Glowing fireflies drifting gently across the meadow.' },
+    { id: 'birds', name: 'Soaring Songbirds', vi: 'Chim Én Bay Lượn', cost: 90, desc: 'Graceful birds gliding across the twilight sky.' },
+    { id: 'lanterns', name: 'Floating Sky Lanterns', vi: 'Đèn Trời Bay Cao', cost: 120, desc: 'Warm glowing lanterns floating above the shrines.' },
+    { id: 'fireworks', name: 'Sakura Fireworks', vi: 'Pháo Hoa Lễ Hội', cost: 200, desc: 'Celebration fireworks bursting softly in the night sky.' },
+  ];
+
+  function openShopModal() {
+    var tab = 'cosmetics';
+    function renderShop() {
+      var isVi = appLang === 'vi';
+      var list = tab === 'cosmetics' ? SHOP_COSMETICS : SHOP_PROPS;
+      var cards = list.map(function (it) {
+        var owned = shopState.owned.indexOf(it.id) !== -1;
+        var active = tab === 'cosmetics' ? isCosmeticActive(it.id) : isPropActive(it.id);
+        var btnHtml = !owned
+          ? '<button class="hud-btn hud-btn-primary shop-buy" data-id="' + it.id + '" data-cost="' + it.cost + '">Buy · ' + it.cost + ' XP</button>'
+          : '<button class="hud-btn ' + (active ? 'hud-btn-portal' : '') + ' shop-toggle" data-id="' + it.id + '">' + (active ? (isVi ? 'Đang Bật (Tắt)' : 'On (Turn Off)') : (isVi ? 'Đang Tắt (Bật)' : 'Off (Turn On)')) + '</button>';
+        return (
+          '<div class="bento-box-inner" style="flex-direction:row;align-items:center;justify-content:space-between;gap:12px;">' +
+          '  <div><strong style="color:#FFF;font-size:14.5px;">' + esc(isVi ? it.vi : it.name) + '</strong><p class="bento-text" style="font-size:12.5px;">' + esc(it.desc) + '</p></div>' +
+          '  ' + btnHtml +
+          '</div>'
+        );
+      }).join('');
+      openModal(
+        '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+        '  <div><span class="bento-label">EXP COSMETIC &amp; SCENERY SHOP</span><h2 class="bento-title">★ ' + xp + ' XP Available</h2></div>' +
+        '  <button class="hud-btn" id="sh-close">' + (isVi ? 'Đóng [ESC]' : 'Close [ESC]') + '</button>' +
+        '</div>' +
+        '<div class="tab-row">' +
+        '  <button class="tab-btn ' + (tab === 'cosmetics' ? 'active' : '') + '" id="sh-t1">' + (isVi ? '1. Trang Phục Nhân Vật' : '1. Character Cosmetics') + '</button>' +
+        '  <button class="tab-btn ' + (tab === 'props' ? 'active' : '') + '" id="sh-t2">' + (isVi ? '2. Cảnh Quan Sân Chơi' : '2. Courtyard Props (Toggle On/Off)') + '</button>' +
+        '</div>' +
+        '<div style="display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center;">' + cards + '</div>'
+      );
+      document.getElementById('sh-close').onclick = closeModal;
+      document.getElementById('sh-t1').onclick = function () { tab = 'cosmetics'; renderShop(); };
+      document.getElementById('sh-t2').onclick = function () { tab = 'props'; renderShop(); };
+      infoCard.querySelectorAll('.shop-buy').forEach(function (b) {
+        b.onclick = function () {
+          var id = b.getAttribute('data-id'), cost = Number(b.getAttribute('data-cost'));
+          if (xp < cost) { alert(isVi ? 'Bạn chưa đủ XP! Hãy hoàn thành thêm mini-game.' : 'Not enough XP! Complete more mini-games to earn XP.'); return; }
+          xp -= cost; try { localStorage.setItem(XP_KEY, String(xp)); } catch (_) {} renderXp();
+          shopState.owned.push(id);
+          if (tab === 'cosmetics') shopState.equipped.push(id); else shopState.propsOn.push(id);
+          saveShop(); renderShop();
+        };
+      });
+      infoCard.querySelectorAll('.shop-toggle').forEach(function (b) {
+        b.onclick = function () {
+          var id = b.getAttribute('data-id');
+          var arr = tab === 'cosmetics' ? shopState.equipped : shopState.propsOn;
+          var i = arr.indexOf(id);
+          if (i !== -1) arr.splice(i, 1); else arr.push(id);
+          saveShop(); renderShop();
+        };
+      });
+    }
+    renderShop();
+  }
+  var btnShop = document.getElementById('btn-shop');
+  if (btnShop) btnShop.onclick = openShopModal;
+
   requestAnimationFrame(loop);
 })();

@@ -13,7 +13,6 @@
         <div class="hud-brand">
           <span class="hud-badge"><span class="hud-dot"></span><span>KOKORO DOJO</span></span>
           <h1 class="hud-title">Kokoro English Guide</h1>
-          <span class="hud-watermark" id="hud-watermark">2025-2026 Developed by MrLuke1618.</span>
         </div>
 
         <div class="hud-actions">
@@ -32,11 +31,27 @@
           </span>
           <button
             type="button"
+            id="btn-shop"
+            class="hud-btn hud-btn-portal"
+            data-guide="Spend earned XP on character cosmetics and animated Courtyard props (flowers, birds, lanterns, fireworks)."
+          >
+            🛍️ Shop
+          </button>
+          <button
+            type="button"
             id="btn-bgm"
             class="hud-btn"
             data-guide="Toggle ambient Studio Ghibli-inspired background music across the Courtyard and mini-games."
           >
-            ♪ BGM: Off
+            ♪ BGM: On
+          </button>
+          <button
+            type="button"
+            id="btn-bgm-next"
+            class="hud-btn"
+            data-guide="Switch to the next Studio Ghibli-inspired soundtrack (5 tracks)."
+          >
+            ⏭ Song 1/5
           </button>
           <a
             id="btn-memory-portal"
@@ -74,7 +89,8 @@
         </div>
       </header>
 
-      <main id="hud-stage" class="hud-stage" style="background-image:url('images/bg-menu.jpg');">
+      <main id="hud-stage" class="hud-stage">
+        <div id="hud-bg-layer" class="hud-bg-layer" style="background-image:url('images/bg-menu.jpg');"></div>
         <div id="memory-toast" class="memory-toast"></div>
         <div id="kokoro-subtitle-bar" class="subtitle-bar" style="display:none;" aria-live="polite"></div>
 
@@ -113,6 +129,7 @@
           Walk around the Sakura Courtyard with WASD, Arrow Keys, or Click-to-Walk, then press [E] at any lantern to play.
         </p>
         <span id="hud-guide-key" class="hud-guide-key" style="display:none;"></span>
+        <span class="hud-watermark" id="hud-watermark">2025-2026 Developed by MrLuke1618.</span>
       </footer>
     </div>
 
