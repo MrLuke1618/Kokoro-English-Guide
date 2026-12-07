@@ -441,20 +441,58 @@
     return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: '#' + (i + 1) + ' · ' + label, badgeColor: accent, bottomBar: bottomBar });
   }
 
-  // Game 3: Listening Studio & Two-Speaker Dialogue Stage
+  // Shared State-Reactive Overlay for Context-Aware Stick-Figure Stages (300x220 for 40% Left Panel)
+  function renderMoodOverlay(mood, cx, cy, accent) {
+    if (mood === 'speaking' || mood === 'listening') {
+      return '<g class="scene-wave"><circle cx="' + cx + '" cy="' + cy + '" r="28" fill="none" stroke="' + accent + '" stroke-width="2" opacity="0.7"/><circle cx="' + cx + '" cy="' + cy + '" r="42" fill="none" stroke="' + accent + '" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.45"/></g>';
+    }
+    if (mood === 'loading') {
+      return '<g transform="translate(' + cx + ',' + (cy - 34) + ')"><g class="scene-spin"><circle cx="0" cy="0" r="16" fill="none" stroke="#F472B6" stroke-width="2" stroke-dasharray="4 4"/></g><polygon points="0,-10 3,-3 10,0 3,3 0,10 -3,3 -10,0 -3,-3" fill="#FDE047"/></g>';
+    }
+    if (mood === 'correct') {
+      return '<g class="scene-float"><circle cx="' + cx + '" cy="' + (cy - 10) + '" r="38" fill="#34D399" opacity="0.18"/><polygon points="' + (cx - 28) + ',' + (cy - 34) + ' ' + (cx - 24) + ',' + (cy - 26) + ' ' + (cx - 16) + ',' + (cy - 24) + ' ' + (cx - 24) + ',' + (cy - 20) + '" fill="#FDE047"/><polygon points="' + (cx + 28) + ',' + (cy - 38) + ' ' + (cx + 32) + ',' + (cy - 30) + ' ' + (cx + 40) + ',' + (cy - 28) + ' ' + (cx + 32) + ',' + (cy - 24) + '" fill="#FDE047"/></g>';
+    }
+    if (mood === 'wrong') {
+      return '<circle cx="' + cx + '" cy="' + cy + '" r="34" fill="#FB7185" opacity="0.16" class="scene-wave"/>';
+    }
+    return '';
+  }
+
+  // Game 3: Listening Studio & Context-Aware Two-Speaker Stage
   function renderListeningScene(speaker, speed, opts) {
-    var bars = [18, 32, 24, 42, 28, 36, 20, 38, 26].map(function (h, i) {
-      return '<rect class="scene-wave" x="' + (182 + i * 13) + '" y="' + (82 - h) + '" width="7" height="' + h + '" rx="3.5" fill="#818CF8" style="animation-delay:' + (i * 0.1) + 's"/>';
+    opts = opts || {};
+    var topic = opts.topic || 'Daily Life';
+    var mood = opts.mood || 'idle';
+    var spLower = String(speaker || '').toLowerCase();
+    var isTom = /tom|alex|mark|david|host|man|officer|clerk/.test(spLower);
+    var activeX = isTom ? 225 : 75;
+    var bars = [14, 26, 18, 34, 22, 30, 16, 28, 20].map(function (h, i) {
+      var dur = Math.max(0.35, 0.9 / (speed || 1)).toFixed(2);
+      var mult = mood === 'speaking' ? 1.25 : 0.85;
+      var bh = Math.round(h * mult);
+      return '<rect class="scene-wave" x="' + (104 + i * 10) + '" y="' + (102 - bh) + '" width="6" height="' + bh + '" rx="3" fill="#818CF8" style="animation-duration:' + dur + 's;animation-delay:' + (i * 0.08) + 's"/>';
     }).join('');
+    var topicProp = '';
+    if (topic.indexOf('Business') !== -1) {
+      topicProp = '<rect x="112" y="28" width="76" height="40" rx="4" fill="#0F172A" stroke="#38BDF8" stroke-width="1.4"/><polyline points="122,58 138,48 154,53 176,36" fill="none" stroke="#34D399" stroke-width="2.2"/>';
+    } else if (topic.indexOf('Travel') !== -1) {
+      topicProp = '<rect x="110" y="26" width="80" height="40" rx="6" fill="#082F49" stroke="#38BDF8" stroke-width="1.4"/><g class="scene-cloud"><polygon points="128,48 164,40 172,46 164,52" fill="#E2E8F0"/><polygon points="142,36 156,44 142,46" fill="#38BDF8"/></g>';
+    } else if (topic.indexOf('Academic') !== -1) {
+      topicProp = '<rect x="108" y="26" width="84" height="42" rx="3" fill="#064E3B" stroke="#FBBF24" stroke-width="1.4"/><line x1="120" y1="40" x2="178" y2="40" stroke="#ECFDF5" stroke-width="2"/><line x1="120" y1="52" x2="164" y2="52" stroke="#A7F3D0" stroke-width="1.8"/>';
+    } else {
+      topicProp = '<line x1="150" y1="0" x2="150" y2="26" stroke="#CBD5E1" stroke-width="2"/><polygon points="134,26 166,26 174,40 126,40" fill="#FBBF24" opacity="0.85"/><ellipse cx="150" cy="64" rx="22" ry="16" fill="#FDE047" opacity="0.14"/>';
+    }
     var inner =
       '<defs><linearGradient id="lg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0B1026"/><stop offset="100%" stop-color="#1E1B4B"/></linearGradient></defs>' +
-      '<rect width="480" height="140" fill="url(#lg3)"/>' +
+      '<rect width="300" height="220" fill="url(#lg3)"/>' +
+      topicProp +
       bars +
-      '<rect x="40" y="106" width="400" height="10" rx="4" fill="#1E293B"/>' +
-      '<rect x="0" y="114" width="480" height="26" fill="#070A14"/>' +
-      drawHero(130, 76, '#38BDF8', '<circle cx="16" cy="-6" r="5" fill="none" stroke="#38BDF8" stroke-width="1.5"/>', 'female') +
-      drawHero(350, 76, '#F472B6');
-    return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: 'ON AIR · ' + (speaker || 'SPEAKER').toUpperCase() + ' (' + (speed || 1).toFixed(1) + 'x)', badgeColor: '#F472B6' });
+      renderMoodOverlay(mood, activeX, 148, isTom ? '#F472B6' : '#38BDF8') +
+      '<rect x="24" y="172" width="252" height="10" rx="4" fill="#1E293B"/>' +
+      '<rect x="0" y="182" width="300" height="38" fill="#070A14"/>' +
+      drawHero(75, 144, '#38BDF8', '<circle cx="15" cy="-6" r="4.5" fill="none" stroke="#38BDF8" stroke-width="1.5"/>', 'female') +
+      drawHero(225, 144, '#F472B6');
+    return wrapScene(300, 220, inner, { fill: opts.fill !== false, height: opts.height, badge: 'ON AIR · ' + (speaker || 'SPEAKER').toUpperCase() + ' (' + (speed || 1).toFixed(1) + 'x)', badgeColor: '#F472B6' });
   }
 
   // Game 4: Medical Clinic HyperFrames Live Preview (zero stick-figure, domain-matched)
@@ -540,60 +578,101 @@
     return wrapScene(260, 220, inner, { fill: opts.fill !== false, height: opts.height, badge: caption || th.label, badgeColor: th.c1 });
   }
 
-  // Game 5: Reading Garden Gazebo & Floating Book
+  // Game 5: Reading Garden Gazebo & Context-Aware Book Stage
   function renderReadingScene(skill, opts) {
+    opts = opts || {};
+    var sk = String(skill || 'READING').toLowerCase();
+    var mood = opts.mood || 'idle';
+    var skillProp = '';
+    if (sk.indexOf('infer') !== -1 || sk.indexOf('deduc') !== -1) {
+      skillProp = '<g class="scene-float"><circle cx="215" cy="64" r="16" fill="none" stroke="#38BDF8" stroke-width="3"/><line x1="227" y1="76" x2="242" y2="92" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round"/></g>';
+    } else if (sk.indexOf('vocab') !== -1 || sk.indexOf('word') !== -1) {
+      skillProp = '<g class="scene-float"><rect x="188" y="46" width="52" height="36" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.8"/><line x1="196" y1="58" x2="230" y2="58" stroke="#92400E" stroke-width="2"/><line x1="196" y1="68" x2="222" y2="68" stroke="#92400E" stroke-width="2"/></g>';
+    } else {
+      skillProp = '<g class="scene-float"><rect x="166" y="54" width="38" height="28" rx="3" fill="#FEF3C7"/><rect x="206" y="54" width="38" height="28" rx="3" fill="#FDE68A"/><line x1="173" y1="63" x2="197" y2="63" stroke="#92400E" stroke-width="2"/><line x1="213" y1="63" x2="237" y2="63" stroke="#92400E" stroke-width="2"/></g>';
+    }
     var inner =
       '<defs><linearGradient id="rg5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#052E16"/><stop offset="100%" stop-color="#0F172A"/></linearGradient></defs>' +
-      '<rect width="480" height="140" fill="url(#rg5)"/>' +
-      '<g class="scene-cloud" opacity="0.6"><circle cx="150" cy="30" r="3" fill="#F472B6"/><circle cx="290" cy="24" r="3" fill="#F472B6"/><circle cx="360" cy="40" r="2.5" fill="#FDE047"/></g>' +
-      '<g class="scene-float"><rect x="240" y="42" width="44" height="30" rx="3" fill="#FEF3C7"/><rect x="286" y="42" width="44" height="30" rx="3" fill="#FDE68A"/><line x1="248" y1="52" x2="276" y2="52" stroke="#92400E" stroke-width="2"/><line x1="294" y1="52" x2="322" y2="52" stroke="#92400E" stroke-width="2"/></g>' +
-      '<rect x="0" y="112" width="480" height="28" fill="#070A14"/>' +
-      drawHero(150, 80, '#34D399', '', 'female');
-    return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: 'SKILL: ' + (skill || 'READING').toUpperCase(), badgeColor: '#34D399' });
+      '<rect width="300" height="220" fill="url(#rg5)"/>' +
+      '<path d="M24,182 L24,62 Q150,18 276,62 L276,182" fill="none" stroke="#065F46" stroke-width="6" opacity="0.65"/>' +
+      '<g class="scene-cloud" opacity="0.7"><circle cx="72" cy="48" r="3.5" fill="#F472B6"/><circle cx="145" cy="34" r="3" fill="#FDE047"/><circle cx="242" cy="46" r="3.5" fill="#F472B6"/></g>' +
+      skillProp +
+      renderMoodOverlay(mood, 96, 148, '#34D399') +
+      '<rect x="0" y="182" width="300" height="38" fill="#070A14"/>' +
+      drawHero(96, 150, '#34D399', '', 'female');
+    return wrapScene(300, 220, inner, { fill: opts.fill !== false, height: opts.height, badge: 'SKILL: ' + (skill || 'READING').toUpperCase(), badgeColor: '#34D399' });
   }
 
-  // Game 6: Sentence Lantern Suspension Bridge
+  // Game 6: Sentence Lantern Suspension Bridge (Context-Aware)
   function renderBridgeScene(pct, opts) {
-    var heroX = Math.round(105 + Math.max(0, Math.min(1, pct || 0)) * 270);
+    opts = opts || {};
+    var mood = opts.mood || 'idle';
+    var lvl = opts.level || 'Easy';
+    var p = Math.max(0, Math.min(1, pct || 0));
+    var heroX = Math.round(48 + p * 195);
+    var bgTop = lvl === 'Hard' ? '#2E1065' : (lvl === 'Medium' ? '#1E1B4B' : '#082F49');
     var lanterns = [0, 1, 2, 3, 4, 5].map(function (i) {
-      var lx = 115 + i * 50;
-      var lit = (i / 5) <= (pct || 0);
-      return '<circle cx="' + lx + '" cy="86" r="6" fill="' + (lit ? '#FBBF24' : '#334155') + '" opacity="' + (lit ? '0.95' : '0.45') + '"/>';
+      var lx = 40 + i * 44;
+      var lit = (i / 5) <= p;
+      return '<circle cx="' + lx + '" cy="136" r="6" fill="' + (lit ? '#FBBF24' : '#334155') + '" opacity="' + (lit ? '0.95' : '0.45') + '"/>' +
+        (lit ? '<circle cx="' + lx + '" cy="136" r="12" fill="#FBBF24" opacity="0.18"/>' : '');
     }).join('');
     var inner =
-      '<defs><linearGradient id="bg6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#082F49"/><stop offset="100%" stop-color="#090D16"/></linearGradient></defs>' +
-      '<rect width="480" height="140" fill="url(#bg6)"/>' +
-      '<path d="M0,124 Q120,114 240,124 T480,124 L480,140 L0,140 Z" fill="#0369A1" opacity="0.45"/>' +
-      '<rect x="0" y="98" width="480" height="8" fill="#334155"/>' +
+      '<defs><linearGradient id="bg6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + bgTop + '"/><stop offset="100%" stop-color="#090D16"/></linearGradient></defs>' +
+      '<rect width="300" height="220" fill="url(#bg6)"/>' +
+      '<polygon points="150,48 210,152 90,152" fill="#0F172A" opacity="0.45"/>' +
+      '<path d="M0,194 Q75,180 150,194 T300,194 L300,220 L0,220 Z" fill="#0369A1" opacity="0.48"/>' +
+      '<rect x="0" y="152" width="300" height="8" fill="#334155"/>' +
+      '<rect x="0" y="152" width="' + Math.round(p * 300) + '" height="8" fill="#38BDF8" opacity="0.75"/>' +
       lanterns +
-      drawHero(heroX, 68, '#38BDF8');
-    return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: 'BRIDGE: ' + Math.round((pct || 0) * 100) + '%', badgeColor: '#38BDF8' });
+      renderMoodOverlay(mood, heroX, 122, '#38BDF8') +
+      drawHero(heroX, 122, '#38BDF8', '', 'female');
+    return wrapScene(300, 220, inner, { fill: opts.fill !== false, height: opts.height, badge: lvl.toUpperCase() + ' · BRIDGE ' + Math.round(p * 100) + '%', badgeColor: '#38BDF8' });
   }
 
-  // Game 7: Speaking Spotlight Stage
+  // Game 7: Speaking Spotlight Stage (Context-Aware)
   function renderSpeakingScene(category, opts) {
+    opts = opts || {};
+    var mood = opts.mood || 'idle';
+    var cat = String(category || 'SPEAKING').toLowerCase();
+    var prop = '';
+    if (cat.indexOf('travel') !== -1) prop = '<circle cx="226" cy="56" r="20" fill="#0369A1" stroke="#38BDF8" stroke-width="1.5" opacity="0.75"/><ellipse cx="226" cy="56" rx="20" ry="7" fill="none" stroke="#BAE6FD" stroke-width="1"/>';
+    else if (cat.indexOf('work') !== -1 || cat.indexOf('career') !== -1) prop = '<rect x="200" y="40" width="52" height="36" rx="4" fill="#1E293B" stroke="#F472B6" stroke-width="1.3"/><line x1="210" y1="54" x2="242" y2="54" stroke="#FDE047" stroke-width="2"/><line x1="210" y1="64" x2="234" y2="64" stroke="#38BDF8" stroke-width="2"/>';
+    else prop = '<circle cx="226" cy="56" r="16" fill="#F472B6" opacity="0.22"/><circle cx="226" cy="56" r="8" fill="#FDE047" opacity="0.65"/>';
     var inner =
       '<defs><linearGradient id="spg7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2E1065"/><stop offset="100%" stop-color="#090D16"/></linearGradient></defs>' +
-      '<rect width="480" height="140" fill="url(#spg7)"/>' +
-      '<polygon points="240,0 130,120 350,120" fill="#F472B6" opacity="0.16"/>' +
-      '<rect x="0" y="0" width="38" height="140" fill="#831843" opacity="0.75"/><rect x="442" y="0" width="38" height="140" fill="#831843" opacity="0.75"/>' +
-      '<line x1="275" y1="54" x2="275" y2="112" stroke="#CBD5E1" stroke-width="3"/><circle cx="275" cy="50" r="6" fill="#F472B6"/>' +
-      '<rect x="0" y="112" width="480" height="28" fill="#070A14"/>' +
-      drawHero(225, 80, '#F472B6', '', 'female');
-    return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: 'STAGE: ' + (category || 'SPEAKING').toUpperCase(), badgeColor: '#F472B6' });
+      '<rect width="300" height="220" fill="url(#spg7)"/>' +
+      '<polygon points="150,0 56,182 244,182" fill="#F472B6" opacity="0.16"/>' +
+      '<rect x="0" y="0" width="24" height="182" fill="#831843" opacity="0.78"/><rect x="276" y="0" width="24" height="182" fill="#831843" opacity="0.78"/>' +
+      prop +
+      '<line x1="176" y1="114" x2="176" y2="182" stroke="#CBD5E1" stroke-width="3"/><circle cx="176" cy="110" r="6" fill="#F472B6"/>' +
+      renderMoodOverlay(mood, 134, 146, '#F472B6') +
+      '<rect x="0" y="182" width="300" height="38" fill="#070A14"/>' +
+      drawHero(134, 150, '#F472B6', '', 'female');
+    return wrapScene(300, 220, inner, { fill: opts.fill !== false, height: opts.height, badge: 'STAGE: ' + (category || 'SPEAKING').toUpperCase(), badgeColor: '#F472B6' });
   }
 
-  // Game 8: Writing Atelier Desk & Quill
+  // Game 8: Writing Atelier Desk & Quill (Word-Count & AI Reactive)
   function renderWritingScene(opts) {
+    opts = opts || {};
+    var mood = opts.mood || 'idle';
+    var words = opts.wordCount || 0;
+    var linesLit = Math.min(4, Math.floor(words / 8) + (words > 0 ? 1 : 0));
+    var linesSvg = [0, 1, 2, 3].map(function (i) {
+      var active = i < linesLit;
+      return '<line x1="142" y1="' + (82 + i * 14) + '" x2="' + (236 - i * 8) + '" y2="' + (82 + i * 14) + '" stroke="' + (active ? '#78350F' : '#D6D3D1') + '" stroke-width="2.6" stroke-linecap="round"/>';
+    }).join('');
     var inner =
       '<defs><linearGradient id="wg8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1C1917"/><stop offset="100%" stop-color="#090D16"/></linearGradient></defs>' +
-      '<rect width="480" height="140" fill="url(#wg8)"/>' +
-      '<circle cx="370" cy="40" r="32" fill="#FBBF24" opacity="0.15"/><rect x="364" y="42" width="12" height="34" rx="2" fill="#FEF3C7"/><circle cx="370" cy="36" r="5" fill="#FBBF24"/>' +
-      '<rect x="200" y="46" width="130" height="58" rx="4" fill="#FEF3C7" opacity="0.92"/>' +
-      '<line x1="216" y1="62" x2="312" y2="62" stroke="#78350F" stroke-width="2.5"/><line x1="216" y1="76" x2="296" y2="76" stroke="#78350F" stroke-width="2.5"/><line x1="216" y1="90" x2="275" y2="90" stroke="#78350F" stroke-width="2.5"/>' +
-      '<rect x="0" y="112" width="480" height="28" fill="#070A14"/>' +
-      drawHero(140, 80, '#FBBF24', '', 'female');
-    return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: 'WRITING STUDIO', badgeColor: '#FBBF24' });
+      '<rect width="300" height="220" fill="url(#wg8)"/>' +
+      '<circle cx="252" cy="48" r="28" fill="#FBBF24" opacity="0.16"/><rect x="247" y="50" width="10" height="28" rx="2" fill="#FEF3C7"/><circle cx="252" cy="44" r="5" fill="#FBBF24"/>' +
+      '<rect x="130" y="64" width="122" height="82" rx="5" fill="#FEF3C7" opacity="0.94" stroke="#F59E0B" stroke-width="1.2"/>' +
+      linesSvg +
+      '<g class="scene-float"><line x1="196" y1="98" x2="218" y2="54" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/><polygon points="218,54 226,46 212,50" fill="#FDE047"/></g>' +
+      renderMoodOverlay(mood, 76, 148, '#FBBF24') +
+      '<rect x="0" y="182" width="300" height="38" fill="#070A14"/>' +
+      drawHero(76, 150, '#FBBF24', '', 'female');
+    return wrapScene(300, 220, inner, { fill: opts.fill !== false, height: opts.height, badge: 'WRITING STUDIO · ' + words + ' WORDS', badgeColor: '#FBBF24' });
   }
 
   // Tools Box: Distinct Utility Mini-Preview
@@ -1248,9 +1327,10 @@
       var cur = turns[idx] || turns[0];
       var topicEl = document.getElementById('l-topic');
       var topicVal = topicEl ? topicEl.value : 'Daily Life';
-      var topicIdx = ['Daily Life', 'Business Meeting', 'Travel & Airport', 'Academic Discussion'].indexOf(topicVal);
-      if (topicIdx < 0) topicIdx = 0;
-      var presetIdx = (topicIdx * 7 + idx * 3 + 2) % STORY_PRESETS.length;
+      function updateStage(mood) {
+        var st = document.getElementById('g3-stage');
+        if (st) st.innerHTML = renderListeningScene(cur.speaker, speed, { fill: true, topic: topicVal, mood: mood || 'idle' });
+      }
       moduleRoot.innerHTML =
         '<div class="module-topbar">' +
         '  <div><span class="bento-label">GAME 3 · LISTENING PAVILION</span><h2 class="bento-title">Turn ' + (idx + 1) + ' / ' + turns.length + ' · Speaker: ' + esc(cur.speaker) + '</h2></div>' +
@@ -1261,7 +1341,7 @@
         '</div>' +
         '<div style="display:grid;grid-template-columns:40fr 60fr;gap:12px;flex:1;min-height:0;">' +
         '  <div class="bento-card" style="padding:10px;gap:10px;">' +
-        '    <div style="flex:1;min-height:0;display:flex;align-items:stretch;">' + renderStoryWorldScene(topicVal + ' · ' + cur.speaker, presetIdx, { fill: true, visualState: { consequenceBadge: 'ON AIR · ' + cur.speaker.toUpperCase() + ' (' + speed.toFixed(1) + 'x)' } }) + '</div>' +
+        '    <div id="g3-stage" style="flex:1;min-height:0;display:flex;align-items:stretch;">' + renderListeningScene(cur.speaker, speed, { fill: true, topic: topicVal, mood: 'idle' }) + '</div>' +
         '    <div class="bento-box-inner" style="flex:0 0 auto;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;">' +
         '      <button class="hud-btn hud-btn-primary" id="l-play">🔊 Play Sentence</button>' +
         '      <div style="display:flex;align-items:center;gap:8px;"><span class="bento-text" style="font-size:12px;">Speed: <strong id="l-spd-val">' + speed.toFixed(1) + 'x</strong></span><input id="l-spd" type="range" min="0.6" max="1.4" step="0.1" value="' + speed + '" style="width:90px;" /></div>' +
@@ -1274,15 +1354,16 @@
         '    <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;"><div style="display:flex;gap:6px;"><button class="hud-btn" id="l-hint">Hint</button><button class="hud-btn" id="l-reveal">Reveal</button></div><div style="display:flex;gap:6px;"><button class="hud-btn hud-btn-primary" id="l-check">Check Answer</button><button class="hud-btn" id="l-next">Next Turn &rarr;</button></div></div>' +
         '  </div>' +
         '</div>';
-      document.getElementById('l-spd').oninput = function (e) { speed = parseFloat(e.target.value); document.getElementById('l-spd-val').textContent = speed.toFixed(1) + 'x'; };
-      document.getElementById('l-play').onclick = function () { if (window.KokoroGemini) window.KokoroGemini.speakText(cur.text, 'en-US', speed); };
+      document.getElementById('l-topic').onchange = function (e) { topicVal = e.target.value; updateStage('idle'); };
+      document.getElementById('l-spd').oninput = function (e) { speed = parseFloat(e.target.value); document.getElementById('l-spd-val').textContent = speed.toFixed(1) + 'x'; updateStage('idle'); };
+      document.getElementById('l-play').onclick = function () { updateStage('speaking'); if (window.KokoroGemini) window.KokoroGemini.speakText(cur.text, 'en-US', speed); setTimeout(function () { updateStage('idle'); }, 2200); };
       document.getElementById('l-hint').onclick = function () { var w = cur.text.split(' '); document.getElementById('l-status').textContent = 'Hint: ' + w.slice(0, Math.ceil(w.length / 2)).join(' ') + ' ...'; };
       document.getElementById('l-reveal').onclick = function () { document.getElementById('l-status').textContent = cur.speaker + ': "' + cur.text + '"'; };
       document.getElementById('l-check').onclick = function () {
         var ans = (document.getElementById('l-input').value || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
         var ref = cur.text.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
-        if (ans === ref) { addXp(20); document.getElementById('l-status').textContent = '✅ Exact match! +20 XP'; }
-        else { document.getElementById('l-status').textContent = 'Almost! Expected: "' + cur.text + '"'; }
+        if (ans === ref) { addXp(20); document.getElementById('l-status').textContent = '✅ Exact match! +20 XP'; updateStage('correct'); }
+        else { document.getElementById('l-status').textContent = 'Almost! Expected: "' + cur.text + '"'; updateStage('wrong'); }
       };
       document.getElementById('l-next').onclick = function () { idx = (idx + 1) % turns.length; draw(); };
       document.getElementById('l-gen').onclick = async function () {
@@ -1290,11 +1371,12 @@
         var stEl = document.getElementById('l-status');
         if (!window.KokoroGemini || !window.KokoroGemini.getApiKey()) { stEl.textContent = 'Add your Gemini API key in the top HUD ("🔑 Gemini Key") to generate custom dialogues!'; return; }
         stEl.textContent = 'Generating fresh "' + topic + '" dialogue with latest Gemini...';
+        updateStage('loading');
         try {
           var res = await window.KokoroGemini.generateText('Return ONLY a JSON array of 4 objects [{"speaker":"Name","text":"Clear sentence."}] about "' + topic + '". Seed #' + Math.floor(Math.random() * 999), { temperature: 0.9, generationConfig: { responseMimeType: 'application/json' } });
           var parsed = JSON.parse(res.text);
           if (Array.isArray(parsed) && parsed.length > 0) { turns = parsed; idx = 0; draw(); }
-        } catch (err) { stEl.textContent = 'AI Error: ' + (err && err.message ? err.message : String(err)); }
+        } catch (err) { stEl.textContent = 'AI Error: ' + (err && err.message ? err.message : String(err)); updateStage('wrong'); }
       };
     }
     draw();
@@ -1412,13 +1494,17 @@
       var lang = appLang;
       var p = passages[pIdx % passages.length];
       var q = p.questions[qIdx % p.questions.length];
+      function updateRStage(mood) {
+        var st = document.getElementById('g5-stage');
+        if (st) st.innerHTML = renderReadingScene(p.skill, { fill: true, mood: mood || 'idle' });
+      }
       moduleRoot.innerHTML =
         '<div class="module-topbar">' +
         '  <div><span class="bento-label">GAME 5 · READING GARDEN · ' + esc((p.skill || 'READING').toUpperCase()) + '</span><h2 class="bento-title">Passage ' + (pIdx + 1) + ' / ' + passages.length + ': ' + esc(p.title[lang]) + '</h2></div>' +
         '  <div class="hud-actions"><button class="hud-btn" id="r-hear">🔊 Listen</button><button class="hud-btn" id="r-lang">' + (lang === 'en' ? '🇻🇳 Tiếng Việt' : '🇬🇧 English') + '</button><button class="hud-btn hud-btn-portal" id="r-ai">✨ AI Extra Question</button><button class="hud-btn hud-btn-primary" id="r-next-p">Next Passage &rarr;</button></div>' +
         '</div>' +
         '<div style="display:grid;grid-template-columns:40fr 60fr;gap:12px;flex:1;min-height:0;">' +
-        '  <div class="bento-card" style="padding:10px;">' + renderStoryWorldScene((p.skill || 'READING') + ' · ' + p.title[lang], (pIdx * 5 + 3) % STORY_PRESETS.length, { fill: true, visualState: { consequenceBadge: 'SKILL: ' + String(p.skill || 'READING').toUpperCase() } }) + '</div>' +
+        '  <div id="g5-stage" class="bento-card" style="padding:10px;">' + renderReadingScene(p.skill, { fill: true, mood: 'idle' }) + '</div>' +
         '  <div class="bento-card" style="gap:8px;">' +
         '    <div class="bento-box-inner" style="flex:0 0 auto;padding:10px 12px;"><span class="bento-label">PASSAGE</span><p class="bento-text" style="font-size:13px;line-height:1.45;">' + esc(p.text[lang]) + '</p></div>' +
         '    <div class="bento-box-inner" style="flex:1;min-height:0;padding:10px 12px;gap:6px;"><span class="bento-label">QUESTION ' + (qIdx + 1) + ' / ' + p.questions.length + '</span><h3 class="bento-title" style="font-size:14px;">' + esc(q.q[lang]) + '</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;align-content:center;" id="r-opts"></div><div style="display:flex;justify-content:flex-end;"><button class="hud-btn" id="r-next-q">Next Question &rarr;</button></div></div>' +
@@ -1434,12 +1520,12 @@
         b.onclick = function () {
           var all = optsEl.querySelectorAll('.option-btn');
           all.forEach(function (x) { x.disabled = true; });
-          if (idx === q.answer) { b.classList.add('correct'); addXp(15); }
-          else { b.classList.add('wrong'); if (all[q.answer]) all[q.answer].classList.add('correct'); }
+          if (idx === q.answer) { b.classList.add('correct'); addXp(15); updateRStage('correct'); }
+          else { b.classList.add('wrong'); if (all[q.answer]) all[q.answer].classList.add('correct'); updateRStage('wrong'); }
         };
         optsEl.appendChild(b);
       });
-      document.getElementById('r-hear').onclick = function () { speakLocalized(p.text.en, p.text.vi); };
+      document.getElementById('r-hear').onclick = function () { updateRStage('listening'); speakLocalized(p.text.en, p.text.vi); setTimeout(function () { updateRStage('idle'); }, 2400); };
       document.getElementById('r-lang').onclick = function () {
         appLang = appLang === 'en' ? 'vi' : 'en';
         try { localStorage.setItem('kokoro_app_lang', appLang); } catch (_) {}
@@ -1448,7 +1534,7 @@
       };
       document.getElementById('r-next-p').onclick = function () { pIdx = (pIdx + 1) % passages.length; qIdx = 0; draw(); };
       document.getElementById('r-next-q').onclick = function () { qIdx = (qIdx + 1) % p.questions.length; draw(); };
-      document.getElementById('r-ai').onclick = function () { askKokoroAi('Based on: "' + p.text.en + '", ask 1 fresh inference question and state the short answer.', document.getElementById('r-ai-out')); };
+      document.getElementById('r-ai').onclick = function () { updateRStage('loading'); askKokoroAi('Based on: "' + p.text.en + '", ask 1 fresh inference question and state the short answer.', document.getElementById('r-ai-out')); };
     }
     draw();
   }
@@ -1463,12 +1549,14 @@
       var remaining = item.scrambled.slice();
       chosen.forEach(function (w) { var pos = remaining.indexOf(w); if (pos !== -1) remaining.splice(pos, 1); });
       var pct = Math.min(1, chosen.length / Math.max(1, item.scrambled.length));
-      var lvlOffset = level === 'Easy' ? 0 : (level === 'Medium' ? 15 : 30);
-      var sbPreset = (lvlOffset + idx * 3 + 6) % STORY_PRESETS.length;
+      function updateSStage(mood) {
+        var st = document.getElementById('g6-stage');
+        if (st) st.innerHTML = renderBridgeScene(pct, { fill: true, level: level, mood: mood || 'idle' });
+      }
       moduleRoot.innerHTML =
         '<div class="module-topbar"><div><span class="bento-label">GAME 6 · SENTENCE BRIDGE · ' + esc(item.grammar_focus || '') + '</span><h2 class="bento-title">' + level + ' · Sentence ' + (idx + 1) + ' / ' + list.length + '</h2></div><div class="hud-actions"><select id="sb-lvl" class="bento-select"><option ' + (level === 'Easy' ? 'selected' : '') + '>Easy</option><option ' + (level === 'Medium' ? 'selected' : '') + '>Medium</option><option ' + (level === 'Hard' ? 'selected' : '') + '>Hard</option></select><button class="hud-btn hud-btn-portal" id="sb-ai">✨ AI Grammar Tip</button></div></div>' +
         '<div style="display:grid;grid-template-columns:40fr 60fr;gap:12px;flex:1;min-height:0;">' +
-        '  <div class="bento-card" style="padding:10px;">' + renderStoryWorldScene(item.grammar_focus || level, sbPreset, { fill: true, visualState: { heroX: pct, consequenceBadge: 'BRIDGE: ' + Math.round(pct * 100) + '%' } }) + '</div>' +
+        '  <div id="g6-stage" class="bento-card" style="padding:10px;">' + renderBridgeScene(pct, { fill: true, level: level, mood: 'idle' }) + '</div>' +
         '  <div class="bento-card" style="gap:8px;">' +
         '    <span class="bento-label">YOUR SENTENCE (CLICK TILES TO BUILD)</span><div class="bento-box-inner" style="flex-direction:row;flex-wrap:wrap;align-content:flex-start;min-height:46px;" id="sb-answer"></div>' +
         '    <span class="bento-label">WORD BANK</span><div class="bento-box-inner" style="flex-direction:row;flex-wrap:wrap;align-content:flex-start;" id="sb-bank"></div>' +
@@ -1484,10 +1572,10 @@
       document.getElementById('sb-next').onclick = function () { idx++; chosen = []; draw(); };
       document.getElementById('sb-check').onclick = function () {
         var built = chosen.join(' ').replace(/\s+([.,!?])/g, '$1'), fb = document.getElementById('sb-fb');
-        if (built === item.sentence) { addXp(20); fb.textContent = '✅ Perfect! "' + item.sentence + '" — ' + item.explanation; }
-        else { fb.textContent = 'Not quite ("' + built + '"). Expected: "' + item.sentence + '"'; }
+        if (built === item.sentence) { addXp(20); fb.textContent = '✅ Perfect! "' + item.sentence + '" — ' + item.explanation; updateSStage('correct'); }
+        else { fb.textContent = 'Not quite ("' + built + '"). Expected: "' + item.sentence + '"'; updateSStage('wrong'); }
       };
-      document.getElementById('sb-ai').onclick = function () { askKokoroAi('Explain the grammar rule behind "' + item.sentence + '" in 2 crisp sentences.', document.getElementById('sb-fb')); };
+      document.getElementById('sb-ai').onclick = function () { updateSStage('loading'); askKokoroAi('Explain the grammar rule behind "' + item.sentence + '" in 2 crisp sentences.', document.getElementById('sb-fb')); };
     }
     draw();
   }
@@ -1498,10 +1586,14 @@
     var idx = 0;
     function draw() {
       var cur = prompts[idx % prompts.length];
+      function updateSpStage(mood) {
+        var st = document.getElementById('g7-stage');
+        if (st) st.innerHTML = renderSpeakingScene(cur.category, { fill: true, mood: mood || 'idle' });
+      }
       moduleRoot.innerHTML =
         '<div class="module-topbar"><div><span class="bento-label">GAME 7 · SPEAKING STAGE</span><h2 class="bento-title">' + esc(cur.category) + ' · Prompt ' + (idx + 1) + ' / ' + prompts.length + '</h2></div><div class="hud-actions"><button class="hud-btn" id="sp-prev">&lt; Prev</button><button class="hud-btn hud-btn-primary" id="sp-next">Next Prompt &rarr;</button></div></div>' +
         '<div style="display:grid;grid-template-columns:40fr 60fr;gap:12px;flex:1;min-height:0;">' +
-        '  <div class="bento-card" style="padding:10px;">' + renderStoryWorldScene(cur.category, (idx * 3 + 11) % STORY_PRESETS.length, { fill: true, visualState: { consequenceBadge: 'STAGE: ' + String(cur.category || 'SPEAKING').toUpperCase() } }) + '</div>' +
+        '  <div id="g7-stage" class="bento-card" style="padding:10px;">' + renderSpeakingScene(cur.category, { fill: true, mood: 'idle' }) + '</div>' +
         '  <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;min-height:0;">' +
         '    <div class="bento-card"><span class="bento-label">SPEAKING PROMPT</span><div class="bento-box-inner"><p class="bento-title" style="font-size:14px;">' + esc(cur.question) + '</p></div><button class="hud-btn" id="sp-say-q">🔊 Hear Question</button></div>' +
         '    <div class="bento-card"><span class="bento-label">MODEL ANSWER</span><div class="bento-box-inner"><p class="bento-text" id="sp-model" style="font-size:12.5px;">' + esc(cur.aiAnswer) + '</p></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="hud-btn" id="sp-say-a">🔊 Listen</button><button class="hud-btn hud-btn-portal" id="sp-ai-a">✨ Fresh AI Answer</button></div></div>' +
@@ -1511,13 +1603,14 @@
         '</div>';
       document.getElementById('sp-prev').onclick = function () { idx = (idx - 1 + prompts.length) % prompts.length; draw(); };
       document.getElementById('sp-next').onclick = function () { idx = (idx + 1) % prompts.length; draw(); };
-      document.getElementById('sp-say-q').onclick = function () { if (window.KokoroGemini) window.KokoroGemini.speakText(cur.question); };
-      document.getElementById('sp-say-a').onclick = function () { if (window.KokoroGemini) window.KokoroGemini.speakText(document.getElementById('sp-model').textContent); };
-      document.getElementById('sp-ai-a').onclick = function () { askKokoroAi('Give a fresh, natural 2-sentence spoken answer to: "' + cur.question + '"', document.getElementById('sp-model')); };
+      document.getElementById('sp-say-q').onclick = function () { updateSpStage('speaking'); if (window.KokoroGemini) window.KokoroGemini.speakText(cur.question); setTimeout(function () { updateSpStage('idle'); }, 2200); };
+      document.getElementById('sp-say-a').onclick = function () { updateSpStage('speaking'); if (window.KokoroGemini) window.KokoroGemini.speakText(document.getElementById('sp-model').textContent); setTimeout(function () { updateSpStage('idle'); }, 2400); };
+      document.getElementById('sp-ai-a').onclick = function () { updateSpStage('loading'); askKokoroAi('Give a fresh, natural 2-sentence spoken answer to: "' + cur.question + '"', document.getElementById('sp-model')); };
       document.getElementById('sp-eval').onclick = function () {
         var ans = (document.getElementById('sp-user').value || '').trim();
-        if (!ans) { document.getElementById('sp-fb').textContent = 'Enter your spoken response on the left first!'; return; }
+        if (!ans) { document.getElementById('sp-fb').textContent = 'Enter your spoken response first!'; updateSpStage('wrong'); return; }
         addXp(20);
+        updateSpStage('loading');
         askKokoroAi('Question: "' + cur.question + '"\nStudent spoke: "' + ans + '"\nGive encouraging 2-sentence speaking feedback + 1 upgraded phrase.', document.getElementById('sp-fb'));
       };
     }
@@ -1531,10 +1624,16 @@
     var idx = 0;
     function draw() {
       var cur = prompts[idx % prompts.length];
+      function updateWStage(mood) {
+        var st = document.getElementById('g8-stage');
+        var val = (document.getElementById('w-text') && document.getElementById('w-text').value) || '';
+        var wc = val.trim() ? val.trim().split(/\s+/).length : 0;
+        if (st) st.innerHTML = renderWritingScene({ fill: true, wordCount: wc, mood: mood || 'idle' });
+      }
       moduleRoot.innerHTML =
         '<div class="module-topbar"><div><span class="bento-label">GAME 8 · WRITING ATELIER</span><h2 class="bento-title">Prompt ' + (idx + 1) + ' / ' + prompts.length + '</h2></div><div class="hud-actions"><button class="hud-btn" id="w-outline">✨ AI Outline</button><button class="hud-btn" id="w-next">Random Prompt</button><button class="hud-btn hud-btn-primary" id="w-analyze">✨ Analyze Writing</button></div></div>' +
         '<div style="display:grid;grid-template-columns:40fr 60fr;gap:12px;flex:1;min-height:0;">' +
-        '  <div class="bento-card" style="padding:10px;">' + renderStoryWorldScene('Writing · #' + (idx + 1), (idx * 5 + 17) % STORY_PRESETS.length, { fill: true, visualState: { consequenceBadge: 'WRITING ATELIER · #' + (idx + 1) } }) + '</div>' +
+        '  <div id="g8-stage" class="bento-card" style="padding:10px;">' + renderWritingScene({ fill: true, wordCount: 0, mood: 'idle' }) + '</div>' +
         '  <div class="bento-card" style="gap:8px;">' +
         '    <span class="bento-label">WRITING PROMPT</span><p class="bento-title" style="font-size:14.5px;">' + esc(cur.prompt) + '</p>' +
         '    <textarea id="w-text" class="bento-textarea" placeholder="Write your paragraph here... Hint: ' + esc(cur.hint) + '" style="flex:1;min-height:0;"></textarea>' +
@@ -1542,12 +1641,14 @@
         '    <div class="bento-box-inner" style="flex:0 0 auto;min-height:58px;padding:8px 12px;"><span class="bento-label">AI WRITING COACH</span><p class="bento-text" id="w-out" style="font-size:12.5px;">Write your response above and click "✨ Analyze Writing" for grammar, vocabulary, and CEFR/IELTS feedback.</p></div>' +
         '  </div>' +
         '</div>';
+      document.getElementById('w-text').oninput = function () { updateWStage('idle'); };
       document.getElementById('w-next').onclick = function () { idx = (idx + 1) % prompts.length; draw(); };
-      document.getElementById('w-outline').onclick = function () { askKokoroAi('Give a crisp 3-bullet outline (Topic, Detail, Conclusion) for this prompt: "' + cur.prompt + '"', document.getElementById('w-out')); };
+      document.getElementById('w-outline').onclick = function () { updateWStage('loading'); askKokoroAi('Give a crisp 3-bullet outline (Topic, Detail, Conclusion) for this prompt: "' + cur.prompt + '"', document.getElementById('w-out')); };
       document.getElementById('w-analyze').onclick = function () {
         var essay = (document.getElementById('w-text').value || '').trim();
-        if (essay.length < 15) { document.getElementById('w-out').textContent = 'Write at least a couple of sentences first!'; return; }
+        if (essay.length < 15) { document.getElementById('w-out').textContent = 'Write at least a couple of sentences first!'; updateWStage('wrong'); return; }
         addXp(25);
+        updateWStage('loading');
         askKokoroAi('Prompt: "' + cur.prompt + '"\nEssay: "' + essay + '"\nGive 2 strengths, 2 grammar/vocab upgrades, and an estimated CEFR/IELTS level in concise plain text.', document.getElementById('w-out'));
       };
     }
