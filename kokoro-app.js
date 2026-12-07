@@ -1590,8 +1590,9 @@
       }
       ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(-4, 6); ctx.lineTo(-4 + leg, 16); ctx.moveTo(4, 6); ctx.lineTo(4 - leg, 16); ctx.stroke();
-      ctx.fillStyle = '#F472B6'; ctx.beginPath(); ctx.roundRect(-8, -11, 16, 19, 6); ctx.fill();
-      ctx.fillStyle = '#FBBF24'; ctx.fillRect(-6, -11, 12, 4);
+      var outfitObj = getEquippedOutfit();
+      ctx.fillStyle = outfitObj.color; ctx.beginPath(); ctx.roundRect(-8, -11, 16, 19, 6); ctx.fill();
+      ctx.fillStyle = outfitObj.trim; ctx.fillRect(-6, -11, 12, 4);
       ctx.strokeStyle = '#FDE68A'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(-8, -7); ctx.lineTo(-13 + arm * 0.6, 3); ctx.moveTo(8, -7); ctx.lineTo(13 - arm * 0.6, 3); ctx.stroke();
       ctx.fillStyle = '#FDE68A'; ctx.beginPath(); ctx.arc(0, -21, 9.5, 0, Math.PI * 2); ctx.fill();
@@ -1608,6 +1609,18 @@
         ctx.fillStyle = '#EF4444'; ctx.beginPath(); ctx.arc(6.5, -24, 1.2, 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
+
+      // Orbiting Companion Spirit Entity on Courtyard Canvas
+      var spObj = getEquippedSpirit();
+      if (spObj) {
+        var spX = px - player.facing * 42 + Math.cos(now * 0.003) * 6;
+        var spY = py - 24 + Math.sin(now * 0.0045) * 8;
+        ctx.save(); ctx.translate(spX, spY);
+        ctx.fillStyle = spObj.glow; ctx.beginPath(); ctx.arc(0, 0, 15, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = spObj.color; ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0F172A'; ctx.beginPath(); ctx.arc(2.5, -1, 1.4, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
     }
     requestAnimationFrame(loop);
   }
@@ -1668,9 +1681,10 @@
     ctx.fillText(nearStation && nearStation.id === st.id ? '[E] ENTER' : st.sub, sx, sy + 4);
   }
 
-  // ==================== EXP SHOP (COSMETICS & COURTYARD PROPS) ====================
-  var SHOP_KEY = 'kokoro_shop_state';
-  var shopState = { owned: [], equipped: [], propsOn: [] };
+  // ==================== EXP SHOP (OUTFITS x COURTYARD x SPIRITS) & RESET ====================
+  var SHOP_KEY = 'kokoro_shop_state_v2';
+  var DEFAULT_SHOP = { owned: ['outfit_sakura'], outfit: 'outfit_sakura', equipped: [], spirit: null, propsOn: [] };
+  var shopState = JSON.parse(JSON.stringify(DEFAULT_SHOP));
   try {
     var savedShop = JSON.parse(localStorage.getItem(SHOP_KEY) || 'null');
     if (savedShop && Array.isArray(savedShop.owned)) shopState = savedShop;
@@ -1679,12 +1693,24 @@
   function isCosmeticActive(id) { return shopState.equipped.indexOf(id) !== -1; }
   function isPropActive(id) { return shopState.propsOn.indexOf(id) !== -1; }
 
+  var SHOP_OUTFITS = [
+    { id: 'outfit_sakura', name: 'Sakura Dojo Haori', vi: 'Áo Haori Hoa Anh Đào', cost: 0, color: '#F472B6', trim: '#FBBF24', desc: 'Default signature sakura tunic with gold obi sash.' },
+    { id: 'outfit_scholar', name: 'Midnight Scholar Coat', vi: 'Áo Choàng Học Giả', cost: 80, color: '#38BDF8', trim: '#E2E8F0', desc: 'Cerulean academy coat tailored for top grammar strategists.' },
+    { id: 'outfit_royal', name: 'Imperial Gold Kimono', vi: 'Kimono Hoàng Kim', cost: 160, color: '#FBBF24', trim: '#78350F', desc: '24K golden festival kimono with shimmering trim.' },
+    { id: 'outfit_cyber', name: 'Neon Tokyo Jacket', vi: 'Áo Khoác Neon Tokyo', cost: 220, color: '#A855F7', trim: '#38BDF8', desc: 'Futuristic glowing synth-violet jacket.' },
+  ];
   var SHOP_COSMETICS = [
     { id: 'ribbon', name: 'Sakura Ribbon', vi: 'Nơ Hoa Anh Đào', cost: 50, desc: 'A glowing pink ribbon worn in your hair.' },
     { id: 'crown', name: 'Golden Scholar Crown', vi: 'Vương Miện Học Giả', cost: 120, desc: 'Shining gold crown for grammar champions.' },
     { id: 'cape', name: 'Emerald Wind Cape', vi: 'Áo Choàng Lục Bảo', cost: 150, desc: 'Flowing emerald cape that trails behind you.' },
     { id: 'kitsune', name: 'Kitsune Festival Mask', vi: 'Mặt Nạ Kitsune', cost: 180, desc: 'Traditional Japanese festival fox mask.' },
     { id: 'aura', name: 'Starlight Mastery Aura', vi: 'Hào Quang Tinh Tú', cost: 250, desc: 'Pulsing golden aura around your character.' },
+  ];
+  var SHOP_SPIRITS = [
+    { id: 'spirit_wisp', name: 'Lantern Wisp', vi: 'Tinh Linh Đèn Lồng', cost: 90, color: '#FBBF24', glow: 'rgba(251,191,36,0.28)', perk: '+10% Bonus XP', desc: 'Warm floating flame spirit that lights your courtyard path.' },
+    { id: 'spirit_crane', name: 'Origami Sakura Crane', vi: 'Hạc Giấy Anh Đào', cost: 110, color: '#F472B6', glow: 'rgba(244,114,182,0.28)', perk: '+10% Bonus XP', desc: 'Graceful paper crane gliding beside your hero.' },
+    { id: 'spirit_fox', name: 'Nine-Tail Kitsune Spirit', vi: 'Hồ Ly Chín Đuôi', cost: 150, color: '#F8FAFC', glow: 'rgba(248,250,252,0.28)', perk: '+15% Bonus XP', desc: 'Mythic white fox guardian of the shrine.' },
+    { id: 'spirit_dragon', name: 'Azure Mini Dragon', vi: 'Thanh Long Tí Hon', cost: 220, color: '#38BDF8', glow: 'rgba(56,189,248,0.32)', perk: '+20% Bonus XP', desc: 'Radiant cyan sky dragon orbiting your character.' },
   ];
   var SHOP_PROPS = [
     { id: 'flowers', name: 'Blooming Meadow Flowers', vi: 'Hoa Đồng Nội Nở Rộ', cost: 60, desc: 'Add swaying sakura and golden blossoms across the courtyard.' },
@@ -1694,62 +1720,189 @@
     { id: 'fireworks', name: 'Sakura Fireworks', vi: 'Pháo Hoa Lễ Hội', cost: 200, desc: 'Celebration fireworks bursting softly in the night sky.' },
   ];
 
+  function getEquippedOutfit() {
+    return SHOP_OUTFITS.find(function (o) { return o.id === shopState.outfit; }) || SHOP_OUTFITS[0];
+  }
+  function getEquippedSpirit() {
+    return SHOP_SPIRITS.find(function (s) { return s.id === shopState.spirit; }) || null;
+  }
+
+  function renderShopPreviewSvg(ov) {
+    var outfit = SHOP_OUTFITS.find(function (o) { return o.id === (ov.outfit || shopState.outfit); }) || SHOP_OUTFITS[0];
+    var eq = ov.equipped || shopState.equipped;
+    var sp = SHOP_SPIRITS.find(function (s) { return s.id === (ov.spirit !== undefined ? ov.spirit : shopState.spirit); }) || null;
+    var pr = ov.propsOn || shopState.propsOn;
+    var has = function (arr, id) { return arr.indexOf(id) !== -1; };
+
+    var bgProps = '';
+    if (has(pr, 'lanterns')) bgProps += '<g class="scene-float"><rect x="75" y="24" width="12" height="16" rx="4" fill="#F59E0B"/><rect x="290" y="20" width="12" height="16" rx="4" fill="#FBBF24"/></g>';
+    if (has(pr, 'birds')) bgProps += '<g class="scene-cloud"><path d="M120,30 Q126,24 132,30 Q138,24 144,30" stroke="#E2E8F0" stroke-width="2" fill="none"/></g>';
+    if (has(pr, 'fireworks')) bgProps += '<circle cx="265" cy="36" r="16" fill="none" stroke="#F472B6" stroke-width="2" stroke-dasharray="3 4" class="scene-spin"/>';
+    if (has(pr, 'flowers')) bgProps += '<circle cx="80" cy="116" r="5" fill="#F472B6"/><circle cx="115" cy="120" r="4" fill="#FBBF24"/><circle cx="270" cy="118" r="5" fill="#F472B6"/>';
+    if (has(pr, 'fireflies')) bgProps += '<g class="scene-float"><circle cx="110" cy="70" r="2.5" fill="#BEF264"/><circle cx="250" cy="60" r="2.5" fill="#BEF264"/></g>';
+
+    var acc = '';
+    if (has(eq, 'aura')) acc += '<circle cx="0" cy="4" r="30" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-dasharray="5 4" class="scene-spin"/>';
+    if (has(eq, 'cape')) acc += '<polygon points="-5,-6 -24,22 -3,18" fill="#10B981"/>';
+    if (has(eq, 'ribbon')) acc += '<circle cx="-10" cy="-24" r="4.5" fill="#F472B6"/>';
+    if (has(eq, 'crown')) acc += '<polygon points="-8,-26 -6,-35 0,-29 6,-35 8,-26" fill="#FBBF24"/>';
+    if (has(eq, 'kitsune')) acc += '<circle cx="6" cy="-19" r="5.5" fill="#FFFFFF"/><circle cx="8" cy="-19" r="1.5" fill="#EF4444"/>';
+
+    var spiritSvg = sp
+      ? '<g transform="translate(120,66)" class="scene-float"><circle cx="0" cy="0" r="18" fill="' + sp.glow + '"/><circle cx="0" cy="0" r="9" fill="' + sp.color + '"/><circle cx="3" cy="-1" r="1.5" fill="#0F172A"/></g>'
+      : '';
+
+    var inner =
+      '<defs><linearGradient id="shpG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#090D16"/><stop offset="100%" stop-color="#1E1B4B"/></linearGradient></defs>' +
+      '<rect width="360" height="140" fill="url(#shpG)"/>' +
+      bgProps +
+      '<rect x="0" y="108" width="360" height="32" fill="#070A14"/>' +
+      spiritSvg +
+      '<g transform="translate(190,76)" class="scene-actor">' +
+      acc +
+      '<line x1="-5" y1="12" x2="-7" y2="28" stroke="#E2E8F0" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<line x1="5" y1="12" x2="7" y2="28" stroke="#E2E8F0" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<rect x="-10" y="-10" width="20" height="24" rx="7" fill="' + outfit.color + '"/>' +
+      '<rect x="-8" y="-10" width="16" height="5" fill="' + outfit.trim + '"/>' +
+      '<circle cx="0" cy="-19" r="9.5" fill="#FDE68A"/><circle cx="3.5" cy="-19" r="1.5" fill="#0F172A"/>' +
+      '</g>';
+    return wrapScene(360, 140, inner, { fill: true, badge: 'LIVE PREVIEW · ' + outfit.name.toUpperCase(), badgeColor: outfit.color });
+  }
+
   function openShopModal() {
-    var tab = 'cosmetics';
+    var tab = 'outfits';
+    var page = 0;
+    var hoverOv = {};
     function renderShop() {
       var isVi = appLang === 'vi';
-      var list = tab === 'cosmetics' ? SHOP_COSMETICS : SHOP_PROPS;
-      var cards = list.map(function (it) {
+      var list = tab === 'outfits' ? SHOP_OUTFITS : (tab === 'cosmetics' ? SHOP_COSMETICS : (tab === 'spirits' ? SHOP_SPIRITS : SHOP_PROPS));
+      var totalPages = Math.max(1, Math.ceil(list.length / 4));
+      if (page >= totalPages) page = totalPages - 1;
+      var slice = list.slice(page * 4, page * 4 + 4);
+
+      var cards = slice.map(function (it) {
         var owned = shopState.owned.indexOf(it.id) !== -1;
-        var active = tab === 'cosmetics' ? isCosmeticActive(it.id) : isPropActive(it.id);
+        var active = tab === 'outfits'
+          ? shopState.outfit === it.id
+          : (tab === 'spirits' ? shopState.spirit === it.id : (tab === 'cosmetics' ? isCosmeticActive(it.id) : isPropActive(it.id)));
         var btnHtml = !owned
           ? '<button class="hud-btn hud-btn-primary shop-buy" data-id="' + it.id + '" data-cost="' + it.cost + '">Buy · ' + it.cost + ' XP</button>'
-          : '<button class="hud-btn ' + (active ? 'hud-btn-portal' : '') + ' shop-toggle" data-id="' + it.id + '">' + (active ? (isVi ? 'Đang Bật (Tắt)' : 'On (Turn Off)') : (isVi ? 'Đang Tắt (Bật)' : 'Off (Turn On)')) + '</button>';
+          : '<button class="hud-btn ' + (active ? 'hud-btn-portal' : '') + ' shop-toggle" data-id="' + it.id + '">' + (active ? (isVi ? 'Đang Dùng' : 'Equipped / On') : (isVi ? 'Trang Bị / Bật' : 'Equip / Turn On')) + '</button>';
         return (
-          '<div class="bento-box-inner" style="flex-direction:row;align-items:center;justify-content:space-between;gap:12px;">' +
-          '  <div><strong style="color:#FFF;font-size:14.5px;">' + esc(isVi ? it.vi : it.name) + '</strong><p class="bento-text" style="font-size:12.5px;">' + esc(it.desc) + '</p></div>' +
+          '<div class="bento-box-inner shop-row" data-id="' + it.id + '" style="flex-direction:row;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;">' +
+          '  <div><strong style="color:#FFF;font-size:14px;">' + esc(isVi ? it.vi : it.name) + (it.perk ? ' <span class="signal-pill">' + esc(it.perk) + '</span>' : '') + '</strong><p class="bento-text" style="font-size:12px;">' + esc(it.desc) + '</p></div>' +
           '  ' + btnHtml +
           '</div>'
         );
       }).join('');
+
       openModal(
         '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-        '  <div><span class="bento-label">EXP COSMETIC &amp; SCENERY SHOP</span><h2 class="bento-title">★ ' + xp + ' XP Available</h2></div>' +
+        '  <div><span class="bento-label">OUTFITS × COURTYARD × SPIRIT SHOP</span><h2 class="bento-title">★ ' + xp + ' XP Available</h2></div>' +
         '  <button class="hud-btn" id="sh-close">' + (isVi ? 'Đóng [ESC]' : 'Close [ESC]') + '</button>' +
         '</div>' +
         '<div class="tab-row">' +
-        '  <button class="tab-btn ' + (tab === 'cosmetics' ? 'active' : '') + '" id="sh-t1">' + (isVi ? '1. Trang Phục Nhân Vật' : '1. Character Cosmetics') + '</button>' +
-        '  <button class="tab-btn ' + (tab === 'props' ? 'active' : '') + '" id="sh-t2">' + (isVi ? '2. Cảnh Quan Sân Chơi' : '2. Courtyard Props (Toggle On/Off)') + '</button>' +
+        '  <button class="tab-btn ' + (tab === 'outfits' ? 'active' : '') + '" id="sh-t0">1. Outfits</button>' +
+        '  <button class="tab-btn ' + (tab === 'cosmetics' ? 'active' : '') + '" id="sh-t1">2. Gear &amp; Props</button>' +
+        '  <button class="tab-btn ' + (tab === 'spirits' ? 'active' : '') + '" id="sh-t2">3. Spirit Entities</button>' +
+        '  <button class="tab-btn ' + (tab === 'props' ? 'active' : '') + '" id="sh-t3">4. Courtyard Scenery</button>' +
         '</div>' +
-        '<div style="display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center;">' + cards + '</div>'
+        '<div class="bento-2col">' +
+        '  <div class="bento-card" style="padding:10px;" id="sh-preview-box">' + renderShopPreviewSvg(hoverOv) + '<p class="bento-text" style="font-size:12px;text-align:center;">Hover any item on the right to preview it live!</p></div>' +
+        '  <div class="bento-card" style="justify-content:space-between;gap:8px;">' +
+        '    <div style="display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center;">' + cards + '</div>' +
+        '    <div style="display:flex;justify-content:space-between;align-items:center;">' +
+        '      <button class="hud-btn" id="sh-prev" ' + (page <= 0 ? 'disabled' : '') + '>&lt; Prev</button>' +
+        '      <span class="bento-label">Page ' + (page + 1) + ' / ' + totalPages + '</span>' +
+        '      <button class="hud-btn" id="sh-next" ' + (page >= totalPages - 1 ? 'disabled' : '') + '>Next &gt;</button>' +
+        '    </div>' +
+        '  </div>' +
+        '</div>'
       );
+
       document.getElementById('sh-close').onclick = closeModal;
-      document.getElementById('sh-t1').onclick = function () { tab = 'cosmetics'; renderShop(); };
-      document.getElementById('sh-t2').onclick = function () { tab = 'props'; renderShop(); };
+      document.getElementById('sh-t0').onclick = function () { tab = 'outfits'; page = 0; hoverOv = {}; renderShop(); };
+      document.getElementById('sh-t1').onclick = function () { tab = 'cosmetics'; page = 0; hoverOv = {}; renderShop(); };
+      document.getElementById('sh-t2').onclick = function () { tab = 'spirits'; page = 0; hoverOv = {}; renderShop(); };
+      document.getElementById('sh-t3').onclick = function () { tab = 'props'; page = 0; hoverOv = {}; renderShop(); };
+      document.getElementById('sh-prev').onclick = function () { if (page > 0) { page--; renderShop(); } };
+      document.getElementById('sh-next').onclick = function () { if (page < totalPages - 1) { page++; renderShop(); } };
+
+      infoCard.querySelectorAll('.shop-row').forEach(function (row) {
+        row.onmouseenter = function () {
+          var id = row.getAttribute('data-id');
+          var ov = {};
+          if (tab === 'outfits') ov.outfit = id;
+          else if (tab === 'spirits') ov.spirit = id;
+          else if (tab === 'cosmetics') ov.equipped = shopState.equipped.concat([id]);
+          else ov.propsOn = shopState.propsOn.concat([id]);
+          var box = document.getElementById('sh-preview-box');
+          if (box) box.innerHTML = renderShopPreviewSvg(ov) + '<p class="bento-text" style="font-size:12px;text-align:center;">Previewing: ' + esc(id) + '</p>';
+        };
+      });
+
       infoCard.querySelectorAll('.shop-buy').forEach(function (b) {
-        b.onclick = function () {
+        b.onclick = function (ev) {
+          ev.stopPropagation();
           var id = b.getAttribute('data-id'), cost = Number(b.getAttribute('data-cost'));
           if (xp < cost) { alert(isVi ? 'Bạn chưa đủ XP! Hãy hoàn thành thêm mini-game.' : 'Not enough XP! Complete more mini-games to earn XP.'); return; }
           xp -= cost; try { localStorage.setItem(XP_KEY, String(xp)); } catch (_) {} renderXp();
           shopState.owned.push(id);
-          if (tab === 'cosmetics') shopState.equipped.push(id); else shopState.propsOn.push(id);
+          if (tab === 'outfits') shopState.outfit = id;
+          else if (tab === 'spirits') shopState.spirit = id;
+          else if (tab === 'cosmetics') shopState.equipped.push(id);
+          else shopState.propsOn.push(id);
           saveShop(); renderShop();
         };
       });
+
       infoCard.querySelectorAll('.shop-toggle').forEach(function (b) {
-        b.onclick = function () {
+        b.onclick = function (ev) {
+          ev.stopPropagation();
           var id = b.getAttribute('data-id');
-          var arr = tab === 'cosmetics' ? shopState.equipped : shopState.propsOn;
-          var i = arr.indexOf(id);
-          if (i !== -1) arr.splice(i, 1); else arr.push(id);
+          if (tab === 'outfits') shopState.outfit = id;
+          else if (tab === 'spirits') shopState.spirit = shopState.spirit === id ? null : id;
+          else {
+            var arr = tab === 'cosmetics' ? shopState.equipped : shopState.propsOn;
+            var i = arr.indexOf(id);
+            if (i !== -1) arr.splice(i, 1); else arr.push(id);
+          }
           saveShop(); renderShop();
         };
       });
     }
     renderShop();
   }
+
+  function openResetModal() {
+    var isVi = appLang === 'vi';
+    openModal(
+      '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+      '  <div><span class="bento-label" style="color:#FB7185;">RESET PROGRESS</span><h2 class="bento-title">' + (isVi ? 'Đặt Lại Toàn Bộ Tiến Trình?' : 'Reset All XP & Shop Progress?') + '</h2></div>' +
+      '  <button class="hud-btn" id="rs-cancel">' + (isVi ? 'Hủy [ESC]' : 'Cancel [ESC]') + '</button>' +
+      '</div>' +
+      '<div class="bento-box-inner"><p class="bento-text">' + (isVi ? 'Thao tác này sẽ đưa điểm XP về 0 và đặt lại toàn bộ trang phục, tinh linh và vật phẩm sân chơi về mặc định.' : 'This will reset your XP to 0 and restore all outfits, spirit entities, and Courtyard props to their defaults.') + '</p></div>' +
+      '<div style="display:flex;justify-content:flex-end;gap:10px;">' +
+      '  <button class="hud-btn" id="rs-no">' + (isVi ? 'Giữ Lại' : 'Keep Progress') + '</button>' +
+      '  <button class="hud-btn hud-btn-primary" id="rs-yes">' + (isVi ? 'Xác Nhận Đặt Lại' : 'Confirm Reset') + '</button>' +
+      '</div>'
+    );
+    document.getElementById('rs-cancel').onclick = closeModal;
+    document.getElementById('rs-no').onclick = closeModal;
+    document.getElementById('rs-yes').onclick = function () {
+      xp = 0;
+      shopState = JSON.parse(JSON.stringify(DEFAULT_SHOP));
+      try { localStorage.setItem(XP_KEY, '0'); } catch (_) {}
+      saveShop();
+      renderXp();
+      closeModal();
+    };
+  }
+
   var btnShop = document.getElementById('btn-shop');
   if (btnShop) btnShop.onclick = openShopModal;
+  var btnReset = document.getElementById('btn-reset-progress');
+  if (btnReset) btnReset.onclick = openResetModal;
 
   requestAnimationFrame(loop);
 })();
