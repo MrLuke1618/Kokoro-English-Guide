@@ -295,95 +295,142 @@
     });
   }
 
-  // Game 2: 50 Distinct Story World Scenes (matched by story title + deterministic seed)
+  // Game 2: 50 Distinct Story World Scenes (unique sky, architecture, prop & hero per chapter)
+  var STORY_PRESETS = [
+    ['SPACE PROBE', '#030712', '#1E1B4B', '#38BDF8', 'probe', 'helmet'],
+    ['HAUNTED MANOR', '#0F0720', '#2E1065', '#C084FC', 'manor', 'lantern'],
+    ['DRAGON LAIR', '#1C0A09', '#450A0A', '#FB923C', 'volcano', 'sword'],
+    ['SUNLIT DESERT', '#2A1205', '#78350F', '#FBBF24', 'oasis', 'scarf'],
+    ['MISSING DIAMOND', '#090D16', '#1E293B', '#38BDF8', 'museum', 'magnifier'],
+    ['WHISPERING WOODS', '#052E16', '#064E3B', '#34D399', 'forest', 'lantern'],
+    ['EGYPTIAN TOMB', '#1F1206', '#713F12', '#FBBF24', 'pyramid', 'torch'],
+    ['EARTH CORE', '#260904', '#7C2D12', '#F97316', 'drill', 'helmet'],
+    ['SUNKEN CITY', '#042F2E', '#0F172A', '#2DD4BF', 'columns', 'helmet'],
+    ['ROBOT UPRISING', '#111827', '#3F1D2B', '#F43F5E', 'mech', 'visor'],
+    ['CURSED TREASURE', '#13072E', '#064E3B', '#FBBF24', 'chest', 'sword'],
+    ['TIME DILEMMA', '#090D16', '#1E3A8A', '#38BDF8', 'clock', 'staff'],
+    ['ROGUE AI SHIP', '#18050A', '#3B0764', '#EF4444', 'ai_core', 'visor'],
+    ['MARS COLONY', '#270E07', '#7C2D12', '#FB923C', 'biodome', 'helmet'],
+    ['JUNGLE PLANET', '#0B1E2D', '#065F46', '#34D399', 'mushrooms', 'helmet'],
+    ['ALIEN ARTIFACT', '#0C0A1E', '#312E81', '#A78BFA', 'monolith', 'magnifier'],
+    ['EXPRESS TRAIN', '#070B19', '#1E1B4B', '#FBBF24', 'train', 'lantern'],
+    ['UNDERSEA LAB', '#021B2E', '#0F172A', '#38BDF8', 'sub', 'helmet'],
+    ['ICE PLANET', '#082F49', '#0F172A', '#7DD3FC', 'aurora', 'scarf'],
+    ['FIRST CONTACT', '#050814', '#1E1B4B', '#34D399', 'ufo', 'magnifier'],
+    ['ELVEN RELIC', '#062019', '#1E1B4B', '#6EE7B7', 'elven', 'staff'],
+    ['STOLEN MAGIC', '#160B29', '#3B0764', '#F472B6', 'citadel', 'staff'],
+    ['PIRATE VOYAGE', '#042F2E', '#1E293B', '#2DD4BF', 'galleon', 'sword'],
+    ['OPERA PHANTOM', '#260612', '#0F172A', '#FB7185', 'opera', 'lantern'],
+    ['RESCUE MISSION', '#0F172A', '#1E293B', '#FBBF24', 'chopper', 'visor'],
+    ['LOST LIBRARY', '#1A1108', '#312E81', '#FDE047', 'books', 'lantern'],
+    ['DYSTOPIAN CITY', '#090D16', '#1E293B', '#38BDF8', 'drone', 'visor'],
+    ['MAGIC SCHOOL', '#110B29', '#312E81', '#C084FC', 'cauldron', 'staff'],
+    ['RACE VS TIME', '#0B0F26', '#4C1D95', '#FBBF24', 'stopwatch', 'visor'],
+    ['OLD CASTLE', '#0F172A', '#334155', '#94A3B8', 'castle', 'torch'],
+    ['LAST STAND', '#2B0909', '#450A0A', '#FBBF24', 'banner', 'sword'],
+    ['CYBER HEIST', '#090D16', '#3B0764', '#F472B6', 'cyber', 'visor'],
+    ['CRYSTAL CAVE', '#0E0B29', '#1E1B4B', '#38BDF8', 'crystals', 'lantern'],
+    ['ISLAND WRECK', '#06283D', '#0F766E', '#FBBF24', 'island', 'torch'],
+    ['VAMPIRE BALL', '#1E050E', '#3B0764', '#FB7185', 'bats', 'lantern'],
+    ['GHOST CARNIVAL', '#140826', '#2E1065', '#C084FC', 'ferris', 'lantern'],
+    ['TEMPLE PROPHECY', '#1E1306', '#451A03', '#FBBF24', 'eclipse', 'staff'],
+    ['STARSHIP WARP', '#020617', '#1E1B4B', '#38BDF8', 'starship', 'helmet'],
+    ['CITY SEWERS', '#061A17', '#0F172A', '#34D399', 'sewer', 'lantern'],
+    ['DRAGON PROMISE', '#09152B', '#1E293B', '#FB923C', 'friendly_dragon', 'scarf'],
+    ['WIZARD DUEL', '#12082B', '#3B0764', '#F472B6', 'duel', 'staff'],
+    ['GOBLIN MAZE', '#141B0B', '#27272A', '#A3E635', 'maze', 'sword'],
+    ['MYTHIC BEAST', '#052328', '#134E4A', '#6EE7B7', 'waterfall', 'magnifier'],
+    ['FINAL CASE', '#0B0F1A', '#1E293B', '#FBBF24', 'alley', 'magnifier'],
+    ['SURVIVOR', '#1F1309', '#3F2712', '#FB923C', 'ruins', 'scarf'],
+    ['WHISPER WINDS', '#0A192F', '#1E3A8A', '#7DD3FC', 'windmill', 'scarf'],
+    ['PHARAOH CURSE', '#06231C', '#14532D', '#FBBF24', 'scarab', 'torch'],
+    ['CITY OF GEARS', '#1C1308', '#451A03', '#F59E0B', 'gears', 'visor'],
+    ['COSMIC PUZZLE', '#050214', '#2E1065', '#A855F7', 'wormhole', 'helmet'],
+    ['TWO WORLDS', '#1F0C24', '#0B132B', '#F472B6', 'twoworlds', 'staff']
+  ];
+
   function renderStoryWorldScene(title, idx, opts) {
-    var t = (title || '').toLowerCase();
-    var seed = (idx || 0) * 37 + t.length * 13;
-    var biome = 'mystery';
-    if (/space|probe|mars|starship|alien|cosmic|interdimensional/.test(t)) biome = 'space';
-    else if (/dragon|wizard|elven|kingdom|magic|hero|goblin|prophecy|mythical/.test(t)) biome = 'fantasy';
-    else if (/desert|egyptian|pharaoh/.test(t)) biome = 'desert';
-    else if (/pirate|sunken|undersea|shipwreck/.test(t)) biome = 'ocean';
-    else if (/haunted|vampire|ghostly|phantom|castle/.test(t)) biome = 'haunted';
-    else if (/forest|jungle|island|winds|earth's core|cave/.test(t)) biome = 'nature';
-    else if (/cyberpunk|robot|dystopian|gears|time|war/.test(t)) biome = 'cyber';
-    else if (/ice/.test(t)) biome = 'ice';
-    else if (/library|school/.test(t)) biome = 'library';
-
-    var palettes = {
-      space:   ['#030712', '#1E1B4B', '#38BDF8', 'DEEP SPACE'],
-      fantasy: ['#1C0A09', '#451A03', '#FB923C', 'REALM OF MAGIC'],
-      desert:  ['#2A1205', '#78350F', '#FBBF24', 'SUNLIT DUNES'],
-      ocean:   ['#042F2E', '#0F172A', '#2DD4BF', 'OPEN SEAS'],
-      haunted: ['#0F0720', '#2E1065', '#C084FC', 'MIDNIGHT MANOR'],
-      nature:  ['#052E16', '#064E3B', '#34D399', 'WILD FRONTIER'],
-      cyber:   ['#090D16', '#3B0764', '#F472B6', 'NEON SECTOR'],
-      ice:     ['#082F49', '#0F172A', '#7DD3FC', 'FROZEN PEAKS'],
-      library: ['#1E1B4B', '#312E81', '#FDE047', 'ARCANE ARCHIVE'],
-      mystery: ['#0F172A', '#1E293B', '#F472B6', 'CASE FILE']
-    };
-    var pal = palettes[biome] || palettes.mystery;
-    var accent = pal[2];
+    var i = Math.max(0, Math.min(49, idx || 0));
+    var cfg = STORY_PRESETS[i] || STORY_PRESETS[0];
+    var label = cfg[0], c0 = cfg[1], c1 = cfg[2], accent = cfg[3], kind = cfg[4], gear = cfg[5];
     var vs = opts.visualState || {};
-    var px = 310 + (seed % 90);
-    var hx = typeof vs.heroX === 'number' ? Math.round(90 + Math.max(0, Math.min(1, vs.heroX)) * 270) : (100 + (seed % 110));
-    var extra = '';
-    var prop = '';
+    var hx = typeof vs.heroX === 'number' ? Math.round(90 + Math.max(0, Math.min(1, vs.heroX)) * 270) : (120 + (i % 5) * 28);
+
     var fxLayer = '';
-    if (vs.mood === 'danger') {
-      fxLayer += '<rect width="480" height="140" fill="#EF4444" opacity="0.16"/><circle cx="420" cy="24" r="8" fill="#EF4444" class="scene-wave"/>';
-    } else if (vs.mood === 'tense') {
-      fxLayer += '<rect width="480" height="140" fill="#F59E0B" opacity="0.12"/>';
-    } else if (vs.mood === 'triumph') {
-      fxLayer += '<rect width="480" height="140" fill="#FBBF24" opacity="0.12"/><g class="scene-float"><circle cx="160" cy="30" r="3" fill="#FDE047"/><circle cx="240" cy="22" r="4" fill="#FDE047"/><circle cx="320" cy="34" r="3" fill="#FDE047"/></g>';
-    }
-    if (vs.effect === 'sparks') {
-      fxLayer += '<g class="scene-float"><line x1="' + (hx + 22) + '" y1="62" x2="' + (hx + 34) + '" y2="52" stroke="#FBBF24" stroke-width="2.5"/><line x1="' + (hx + 26) + '" y1="74" x2="' + (hx + 40) + '" y2="78" stroke="#FB7185" stroke-width="2.5"/></g>';
-    } else if (vs.effect === 'shield' || vs.effect === 'radar') {
-      fxLayer += '<circle cx="' + hx + '" cy="78" r="28" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 4" class="scene-spin"/>';
-    } else if (vs.effect === 'fire') {
-      fxLayer += '<g class="scene-float"><circle cx="220" cy="88" r="7" fill="#FB923C" opacity="0.8"/><circle cx="245" cy="76" r="5" fill="#FBBF24" opacity="0.85"/></g>';
-    }
+    if (vs.mood === 'danger') fxLayer += '<rect width="480" height="140" fill="#EF4444" opacity="0.16"/><circle cx="420" cy="24" r="8" fill="#EF4444" class="scene-wave"/>';
+    else if (vs.mood === 'tense') fxLayer += '<rect width="480" height="140" fill="#F59E0B" opacity="0.12"/>';
+    else if (vs.mood === 'triumph') fxLayer += '<rect width="480" height="140" fill="#FBBF24" opacity="0.12"/><g class="scene-float"><circle cx="160" cy="30" r="3" fill="#FDE047"/><circle cx="240" cy="22" r="4" fill="#FDE047"/><circle cx="320" cy="34" r="3" fill="#FDE047"/></g>';
+    if (vs.effect === 'sparks') fxLayer += '<g class="scene-float"><line x1="' + (hx + 22) + '" y1="62" x2="' + (hx + 34) + '" y2="52" stroke="#FBBF24" stroke-width="2.5"/></g>';
+    else if (vs.effect === 'shield' || vs.effect === 'radar') fxLayer += '<circle cx="' + hx + '" cy="78" r="28" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 4" class="scene-spin"/>';
+    else if (vs.effect === 'fire') fxLayer += '<g class="scene-float"><circle cx="230" cy="86" r="7" fill="#FB923C" opacity="0.8"/></g>';
 
-    if (biome === 'space') {
-      extra = '<circle cx="' + px + '" cy="46" r="22" fill="#6366F1" opacity="0.5"/><ellipse cx="' + px + '" cy="46" rx="38" ry="8" fill="none" stroke="' + accent + '" stroke-width="2" transform="rotate(-14 ' + px + ' 46)"/>' +
-        '<g class="scene-float"><rect x="200" y="28" width="26" height="16" rx="4" fill="#CBD5E1"/><rect x="176" y="32" width="22" height="8" fill="#38BDF8"/><rect x="228" y="32" width="22" height="8" fill="#38BDF8"/><circle cx="213" cy="36" r="4" fill="#F472B6"/></g>';
-      prop = '<circle cx="0" cy="-14" r="11" fill="none" stroke="#38BDF8" stroke-width="1.8" opacity="0.7"/>';
-    } else if (biome === 'fantasy') {
-      extra = '<rect x="' + (px - 30) + '" y="44" width="60" height="68" fill="#1E1B4B"/><polygon points="' + (px - 34) + ',44 ' + px + ',16 ' + (px + 34) + ',44" fill="#7C2D12"/>' +
-        '<g class="scene-float"><path d="M210,42 Q235,24 260,40 Q245,52 225,50 Z" fill="#FB923C"/><circle cx="255" cy="39" r="2" fill="#FEF08A"/></g>';
-      prop = '<line x1="10" y1="7" x2="18" y2="-16" stroke="#FBBF24" stroke-width="2.5"/><circle cx="18" cy="-17" r="4" fill="#F472B6"/>';
-    } else if (biome === 'desert') {
-      extra = '<circle cx="' + px + '" cy="36" r="20" fill="#FBBF24" opacity="0.65"/>' +
-        '<polygon points="190,112 260,44 330,112" fill="#B45309" opacity="0.85"/><polygon points="280,112 340,60 400,112" fill="#92400E" opacity="0.9"/>';
-      prop = '<path d="M-9,-18 Q0,-26 9,-18" stroke="#FBBF24" stroke-width="3" fill="none"/>';
-    } else if (biome === 'ocean') {
-      extra = '<path d="M0,96 Q60,84 120,96 T240,96 T360,96 T480,96 L480,140 L0,140 Z" fill="#0F766E" opacity="0.75"/>' +
-        '<g class="scene-float"><polygon points="' + (px - 30) + ',88 ' + (px + 30) + ',88 ' + (px + 18) + ',102 ' + (px - 20) + ',102" fill="#78350F"/><line x1="' + px + '" y1="48" x2="' + px + '" y2="88" stroke="#E2E8F0" stroke-width="2.5"/><polygon points="' + px + ',50 ' + (px + 24) + ',70 ' + px + ',76" fill="#F8FAFC" opacity="0.9"/></g>';
-      prop = '<polygon points="-10,-20 10,-20 0,-28" fill="#1E293B" stroke="#FBBF24" stroke-width="1"/>';
-    } else if (biome === 'haunted') {
-      extra = '<circle cx="' + px + '" cy="34" r="18" fill="#E9D5FF" opacity="0.4"/>' +
-        '<rect x="290" y="42" width="74" height="70" fill="#090D16"/><polygon points="284,42 327,14 370,42" fill="#1E1B4B"/><rect x="308" y="60" width="12" height="16" fill="#FBBF24" opacity="0.85"/><rect x="334" y="60" width="12" height="16" fill="#FBBF24" opacity="0.65"/>';
-      prop = '<polygon points="10,7 48,-6 48,18" fill="#FEF08A" opacity="0.22"/>';
-    } else if (biome === 'cyber') {
-      extra = '<rect x="250" y="34" width="32" height="80" fill="#0F172A" stroke="#F472B6" stroke-width="1"/><rect x="296" y="22" width="40" height="92" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/><rect x="350" y="46" width="34" height="68" fill="#0F172A" stroke="#A855F7" stroke-width="1"/>' +
-        '<g class="scene-cloud"><rect x="160" y="30" width="54" height="10" rx="4" fill="#38BDF8" opacity="0.75"/></g>';
-      prop = '<rect x="-6" y="-17" width="14" height="5" rx="2" fill="#38BDF8"/>';
-    } else if (biome === 'ice') {
-      extra = '<path d="M40,36 Q180,10 320,38 T460,26" fill="none" stroke="#34D399" stroke-width="6" opacity="0.35"/><polygon points="210,112 280,40 350,112" fill="#BAE6FD" opacity="0.45"/><polygon points="300,112 370,32 440,112" fill="#E0F2FE" opacity="0.55"/>';
-    } else if (biome === 'library') {
-      extra = '<rect x="260" y="22" width="180" height="90" fill="#1E1B4B" stroke="#FBBF24" stroke-width="1" opacity="0.7"/><line x1="265" y1="48" x2="435" y2="48" stroke="#FBBF24" stroke-width="2" opacity="0.5"/><line x1="265" y1="76" x2="435" y2="76" stroke="#FBBF24" stroke-width="2" opacity="0.5"/>' +
-        '<g class="scene-float"><rect x="200" y="44" width="28" height="20" rx="2" fill="#FEF08A" opacity="0.85"/></g>';
-    } else {
-      extra = '<polygon points="230,112 290,46 350,112" fill="#065F46"/><polygon points="310,112 375,38 440,112" fill="#047857"/>' +
-        '<g class="scene-cloud"><circle cx="210" cy="48" r="2.5" fill="#FDE047"/><circle cx="275" cy="34" r="2" fill="#FDE047"/><circle cx="340" cy="54" r="2.5" fill="#FDE047"/></g>';
-    }
+    var prop = '';
+    if (gear === 'helmet') prop = '<circle cx="0" cy="-14" r="11" fill="none" stroke="#38BDF8" stroke-width="1.8" opacity="0.8"/>';
+    else if (gear === 'staff') prop = '<line x1="10" y1="8" x2="18" y2="-16" stroke="#FBBF24" stroke-width="2.5"/><circle cx="18" cy="-17" r="4" fill="' + accent + '"/>';
+    else if (gear === 'sword') prop = '<line x1="10" y1="6" x2="22" y2="-10" stroke="#E2E8F0" stroke-width="2.6"/><line x1="8" y1="2" x2="14" y2="8" stroke="#FBBF24" stroke-width="2"/>';
+    else if (gear === 'visor') prop = '<rect x="-6" y="-17" width="14" height="5" rx="2" fill="' + accent + '"/>';
+    else if (gear === 'lantern') prop = '<polygon points="10,7 46,-5 46,18" fill="#FEF08A" opacity="0.22"/><circle cx="11" cy="7" r="3.5" fill="#FBBF24"/>';
+    else if (gear === 'magnifier') prop = '<circle cx="15" cy="-4" r="5.5" fill="none" stroke="#38BDF8" stroke-width="2"/><line x1="11" y1="0" x2="8" y2="6" stroke="#CBD5E1" stroke-width="2"/>';
+    else if (gear === 'torch') prop = '<line x1="10" y1="7" x2="14" y2="-8" stroke="#92400E" stroke-width="2.5"/><circle cx="14" cy="-10" r="4.5" fill="#FB923C"/>';
+    else if (gear === 'scarf') prop = '<path d="M-4,-6 Q-14,-2 -18,4" stroke="' + accent + '" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
 
-    var gid = 'sg_' + (idx || 0);
+    var extra = '';
+    if (kind === 'probe') extra = '<circle cx="345" cy="44" r="20" fill="#6366F1" opacity="0.5"/><ellipse cx="345" cy="44" rx="36" ry="8" fill="none" stroke="#38BDF8" stroke-width="2" transform="rotate(-14 345 44)"/><g class="scene-float"><rect x="210" y="28" width="24" height="14" rx="4" fill="#CBD5E1"/><rect x="186" y="32" width="22" height="6" fill="#38BDF8"/><rect x="236" y="32" width="22" height="6" fill="#38BDF8"/></g>';
+    else if (kind === 'manor') extra = '<circle cx="340" cy="30" r="16" fill="#E9D5FF" opacity="0.45"/><rect x="285" y="42" width="76" height="70" fill="#090D16"/><polygon points="278,42 323,14 368,42" fill="#1E1B4B"/><rect x="304" y="60" width="12" height="16" fill="#FBBF24"/><rect x="332" y="60" width="12" height="16" fill="#FBBF24"/>';
+    else if (kind === 'volcano') extra = '<polygon points="220,112 295,46 370,112" fill="#270E07"/><polygon points="282,46 295,62 308,46" fill="#FB923C"/><g class="scene-float"><path d="M250,36 Q285,16 320,34 Q295,48 270,44 Z" fill="#FB923C"/></g>';
+    else if (kind === 'oasis') extra = '<circle cx="350" cy="32" r="18" fill="#FBBF24" opacity="0.75"/><path d="M180,112 Q260,80 340,112" fill="#B45309"/><rect x="330" y="56" width="6" height="56" fill="#78350F"/><ellipse cx="333" cy="54" rx="22" ry="8" fill="#10B981"/>';
+    else if (kind === 'museum') extra = '<polygon points="295,12 250,110 340,110" fill="#38BDF8" opacity="0.14"/><rect x="275" y="74" width="40" height="36" fill="#1E293B"/><rect x="285" y="52" width="20" height="22" fill="none" stroke="#38BDF8" stroke-width="1.5"/>';
+    else if (kind === 'forest') extra = '<polygon points="235,112 265,42 295,112" fill="#065F46"/><polygon points="285,112 325,30 365,112" fill="#047857"/><g class="scene-cloud"><circle cx="220" cy="48" r="3" fill="#FDE047"/><circle cx="310" cy="38" r="3" fill="#FDE047"/></g>';
+    else if (kind === 'pyramid') extra = '<polygon points="200,112 275,38 350,112" fill="#B45309"/><polygon points="300,112 365,54 430,112" fill="#92400E"/><rect x="258" y="88" width="34" height="14" rx="3" fill="#FBBF24"/>';
+    else if (kind === 'drill') extra = '<circle cx="330" cy="76" r="36" fill="#F97316" opacity="0.35"/><polygon points="230,66 285,80 230,94" fill="#CBD5E1"/><rect x="195" y="70" width="36" height="20" rx="4" fill="#475569"/>';
+    else if (kind === 'columns') extra = '<rect x="240" y="50" width="12" height="60" fill="#0F766E"/><rect x="280" y="58" width="12" height="52" fill="#0F766E"/><rect x="320" y="46" width="12" height="64" fill="#0F766E"/><g class="scene-float"><circle cx="290" cy="34" r="5" fill="#99F6E4" opacity="0.7"/></g>';
+    else if (kind === 'mech') extra = '<rect x="285" y="42" width="44" height="46" rx="6" fill="#334155"/><rect x="296" y="24" width="22" height="18" rx="3" fill="#475569"/><rect x="300" y="30" width="14" height="5" fill="#F43F5E"/><line x1="296" y1="88" x2="296" y2="112" stroke="#475569" stroke-width="6"/><line x1="318" y1="88" x2="318" y2="112" stroke="#475569" stroke-width="6"/>';
+    else if (kind === 'chest') extra = '<rect x="275" y="74" width="56" height="36" rx="4" fill="#78350F" stroke="#FBBF24" stroke-width="2"/><rect x="275" y="66" width="56" height="12" rx="4" fill="#FBBF24"/><circle cx="303" cy="84" r="4" fill="#FEF08A"/>';
+    else if (kind === 'clock') extra = '<g transform="translate(305,62)"><g class="scene-spin"><circle cx="0" cy="0" r="30" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="0" y1="0" x2="0" y2="-20" stroke="#FBBF24" stroke-width="2.5"/><line x1="0" y1="0" x2="14" y2="6" stroke="#F472B6" stroke-width="2"/></g></g>';
+    else if (kind === 'ai_core') extra = '<rect x="235" y="24" width="130" height="86" fill="#090D16" stroke="#EF4444" stroke-width="1.5"/><circle cx="300" cy="66" r="20" fill="#EF4444" opacity="0.25"/><circle cx="300" cy="66" r="10" fill="#EF4444" class="scene-wave"/>';
+    else if (kind === 'biodome') extra = '<path d="M230,110 A65,55 0 0,1 360,110 Z" fill="#38BDF8" opacity="0.25" stroke="#FB923C" stroke-width="2"/><rect x="260" y="76" width="18" height="34" fill="#CBD5E1"/><rect x="295" y="66" width="22" height="44" fill="#94A3B8"/>';
+    else if (kind === 'mushrooms') extra = '<rect x="260" y="72" width="10" height="38" fill="#A7F3D0"/><ellipse cx="265" cy="70" rx="22" ry="12" fill="#F472B6"/><rect x="325" y="82" width="8" height="28" fill="#A7F3D0"/><ellipse cx="329" cy="80" rx="16" ry="9" fill="#38BDF8"/>';
+    else if (kind === 'monolith') extra = '<g class="scene-float"><polygon points="295,24 318,24 326,100 287,100" fill="#1E1B4B" stroke="#A78BFA" stroke-width="2"/><circle cx="306" cy="54" r="6" fill="#38BDF8"/></g>';
+    else if (kind === 'train') extra = '<line x1="0" y1="90" x2="480" y2="90" stroke="#FBBF24" stroke-width="2" stroke-dasharray="6 4"/><g class="scene-cloud"><rect x="235" y="54" width="120" height="32" rx="8" fill="#312E81" stroke="#FBBF24" stroke-width="1.5"/><rect x="250" y="62" width="18" height="12" fill="#FEF08A"/><rect x="280" y="62" width="18" height="12" fill="#FEF08A"/><rect x="310" y="62" width="18" height="12" fill="#FEF08A"/></g>';
+    else if (kind === 'sub') extra = '<g class="scene-float"><ellipse cx="295" cy="64" rx="44" ry="18" fill="#FBBF24"/><rect x="285" y="38" width="16" height="14" fill="#F59E0B"/><circle cx="280" cy="64" r="6" fill="#38BDF8"/><circle cx="305" cy="64" r="6" fill="#38BDF8"/></g>';
+    else if (kind === 'aurora') extra = '<path d="M120,34 Q220,10 320,36 T460,24" fill="none" stroke="#34D399" stroke-width="7" opacity="0.45"/><polygon points="230,112 290,42 350,112" fill="#BAE6FD" opacity="0.55"/><polygon points="310,112 370,34 430,112" fill="#E0F2FE" opacity="0.65"/>';
+    else if (kind === 'ufo') extra = '<polygon points="295,48 255,110 335,110" fill="#34D399" opacity="0.2"/><g class="scene-float"><ellipse cx="295" cy="44" rx="34" ry="10" fill="#94A3B8"/><ellipse cx="295" cy="38" rx="16" ry="8" fill="#34D399"/></g>';
+    else if (kind === 'elven') extra = '<path d="M260,110 Q295,24 330,110" fill="none" stroke="#6EE7B7" stroke-width="4"/><g class="scene-float"><polygon points="295,46 305,62 295,78 285,62" fill="#A7F3D0"/></g>';
+    else if (kind === 'citadel') extra = '<rect x="255" y="42" width="24" height="68" fill="#1E1B4B"/><rect x="295" y="28" width="30" height="82" fill="#312E81"/><rect x="340" y="48" width="22" height="62" fill="#1E1B4B"/><circle cx="310" cy="20" r="7" fill="#F472B6" class="scene-wave"/>';
+    else if (kind === 'galleon') extra = '<path d="M0,98 Q60,86 120,98 T240,98 T360,98 T480,98 L480,140 L0,140 Z" fill="#0F766E" opacity="0.8"/><g class="scene-float"><polygon points="255,88 335,88 320,104 268,104" fill="#78350F"/><line x1="295" y1="40" x2="295" y2="88" stroke="#E2E8F0" stroke-width="2.5"/><polygon points="295,42 325,66 295,74" fill="#F8FAFC"/></g>';
+    else if (kind === 'opera') extra = '<rect x="140" y="0" width="24" height="110" fill="#831843"/><rect x="370" y="0" width="24" height="110" fill="#831843"/><g class="scene-float"><circle cx="295" cy="34" r="14" fill="#FDE047" opacity="0.75"/></g>';
+    else if (kind === 'chopper') extra = '<line x1="255" y1="32" x2="345" y2="32" stroke="#E2E8F0" stroke-width="3" class="scene-cloud"/><ellipse cx="300" cy="46" rx="28" ry="12" fill="#334155"/><rect x="322" y="44" width="30" height="5" fill="#475569"/>';
+    else if (kind === 'books') extra = '<rect x="250" y="24" width="120" height="86" fill="#1E1B4B" stroke="#FBBF24" stroke-width="1"/><line x1="255" y1="52" x2="365" y2="52" stroke="#FBBF24" stroke-width="2"/><line x1="255" y1="80" x2="365" y2="80" stroke="#FBBF24" stroke-width="2"/><g class="scene-float"><rect x="205" y="44" width="24" height="18" fill="#FEF08A"/></g>';
+    else if (kind === 'drone') extra = '<rect x="255" y="30" width="32" height="80" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/><rect x="305" y="20" width="36" height="90" fill="#0F172A" stroke="#F472B6" stroke-width="1"/><g class="scene-float"><ellipse cx="220" cy="44" rx="16" ry="6" fill="#38BDF8"/><circle cx="220" cy="44" r="3" fill="#EF4444"/></g>';
+    else if (kind === 'cauldron') extra = '<ellipse cx="295" cy="92" rx="24" ry="16" fill="#1E293B" stroke="#C084FC" stroke-width="2"/><g class="scene-float"><circle cx="288" cy="64" r="5" fill="#C084FC"/><circle cx="302" cy="54" r="4" fill="#34D399"/></g>';
+    else if (kind === 'stopwatch') extra = '<circle cx="300" cy="64" r="28" fill="#0F172A" stroke="#FBBF24" stroke-width="3"/><line x1="300" y1="64" x2="300" y2="42" stroke="#F472B6" stroke-width="2.5"/><line x1="300" y1="64" x2="316" y2="64" stroke="#FBBF24" stroke-width="2"/>';
+    else if (kind === 'castle') extra = '<rect x="265" y="46" width="76" height="64" fill="#1E293B"/><rect x="265" y="34" width="14" height="14" fill="#334155"/><rect x="296" y="34" width="14" height="14" fill="#334155"/><rect x="327" y="34" width="14" height="14" fill="#334155"/>';
+    else if (kind === 'banner') extra = '<line x1="295" y1="24" x2="295" y2="110" stroke="#CBD5E1" stroke-width="3"/><polygon points="295,26 345,40 295,54" fill="#EF4444"/><polygon points="255,60 275,60 265,108" fill="#E2E8F0"/>';
+    else if (kind === 'cyber') extra = '<rect x="245" y="30" width="30" height="80" fill="#0F172A" stroke="#F472B6" stroke-width="1.5"/><rect x="288" y="18" width="38" height="92" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/><rect x="338" y="42" width="30" height="68" fill="#0F172A" stroke="#A855F7" stroke-width="1.5"/>';
+    else if (kind === 'crystals') extra = '<polygon points="260,110 275,54 290,110" fill="#38BDF8" opacity="0.85"/><polygon points="295,110 315,38 335,110" fill="#A855F7" opacity="0.85"/><polygon points="330,110 345,62 360,110" fill="#67E8F9" opacity="0.85"/>';
+    else if (kind === 'island') extra = '<ellipse cx="295" cy="108" rx="68" ry="14" fill="#D97706"/><rect x="315" y="54" width="6" height="50" fill="#78350F"/><ellipse cx="318" cy="52" rx="20" ry="7" fill="#10B981"/><polygon points="255,96 275,96 265,78" fill="#FB923C"/>';
+    else if (kind === 'bats') extra = '<circle cx="330" cy="36" r="22" fill="#FB7185" opacity="0.45"/><path d="M235,44 Q245,34 255,44 Q265,34 275,44" stroke="#090D16" stroke-width="3" fill="none"/><path d="M285,30 Q293,22 301,30 Q309,22 317,30" stroke="#090D16" stroke-width="2.5" fill="none"/>';
+    else if (kind === 'ferris') extra = '<g transform="translate(305,64)"><g class="scene-spin"><circle cx="0" cy="0" r="34" fill="none" stroke="#C084FC" stroke-width="2.5"/><line x1="-34" y1="0" x2="34" y2="0" stroke="#C084FC" stroke-width="1.2"/><line x1="0" y1="-34" x2="0" y2="34" stroke="#C084FC" stroke-width="1.2"/><circle cx="34" cy="0" r="4" fill="#FBBF24"/><circle cx="-34" cy="0" r="4" fill="#FBBF24"/></g></g>';
+    else if (kind === 'eclipse') extra = '<circle cx="295" cy="38" r="18" fill="#FBBF24"/><circle cx="298" cy="38" r="15" fill="#1E1306"/><polygon points="275,110 295,62 315,110" fill="#78350F" stroke="#FBBF24" stroke-width="1.5"/>';
+    else if (kind === 'starship') extra = '<line x1="60" y1="24" x2="120" y2="24" stroke="#38BDF8" stroke-width="1.5"/><line x1="340" y1="42" x2="410" y2="42" stroke="#F472B6" stroke-width="1.5"/><g class="scene-float"><polygon points="245,64 315,52 335,64 315,76" fill="#E2E8F0"/><polygon points="235,64 255,58 255,70" fill="#38BDF8"/></g>';
+    else if (kind === 'sewer') extra = '<path d="M180,110 A95,75 0 0,1 370,110 Z" fill="#0F172A" stroke="#334155" stroke-width="4"/><rect x="0" y="102" width="480" height="14" fill="#10B981" opacity="0.45"/><line x1="255" y1="54" x2="255" y2="104" stroke="#475569" stroke-width="3"/><line x1="275" y1="48" x2="275" y2="104" stroke="#475569" stroke-width="3"/><line x1="295" y1="54" x2="295" y2="104" stroke="#475569" stroke-width="3"/>';
+    else if (kind === 'friendly_dragon') extra = '<polygon points="230,112 300,52 370,112" fill="#1E293B"/><g class="scene-float"><ellipse cx="295" cy="48" rx="18" ry="11" fill="#FB923C"/><polygon points="282,42 260,26 286,36" fill="#FDBA74"/><circle cx="305" cy="46" r="2.2" fill="#FEF08A"/></g>';
+    else if (kind === 'duel') extra = '<circle cx="240" cy="66" r="14" fill="#38BDF8" opacity="0.65" class="scene-wave"/><circle cx="290" cy="66" r="14" fill="#F472B6" opacity="0.65" class="scene-wave"/><line x1="248" y1="66" x2="282" y2="66" stroke="#FEF08A" stroke-width="4"/>';
+    else if (kind === 'maze') extra = '<rect x="215" y="40" width="22" height="70" fill="#3F6212"/><rect x="255" y="54" width="22" height="56" fill="#4D7C0F"/><rect x="295" y="34" width="24" height="76" fill="#3F6212"/><rect x="335" y="60" width="22" height="50" fill="#4D7C0F"/>';
+    else if (kind === 'waterfall') extra = '<rect x="270" y="24" width="48" height="86" fill="#38BDF8" opacity="0.45"/><polygon points="220,110 270,30 270,110" fill="#065F46"/><polygon points="318,30 375,110 318,110" fill="#065F46"/>';
+    else if (kind === 'alley') extra = '<line x1="315" y1="30" x2="315" y2="110" stroke="#94A3B8" stroke-width="3"/><circle cx="315" cy="30" r="8" fill="#FBBF24"/><polygon points="315,36 275,110 355,110" fill="#FBBF24" opacity="0.16"/>';
+    else if (kind === 'ruins') extra = '<polygon points="235,110 265,48 280,110" fill="#44403C"/><rect x="295" y="64" width="42" height="46" fill="#292524"/><circle cx="265" cy="96" r="7" fill="#FB923C" class="scene-wave"/>';
+    else if (kind === 'windmill') extra = '<rect x="292" y="54" width="16" height="56" fill="#334155"/><g transform="translate(300,56)"><g class="scene-spin"><line x1="-26" y1="0" x2="26" y2="0" stroke="#7DD3FC" stroke-width="3"/><line x1="0" y1="-26" x2="0" y2="26" stroke="#7DD3FC" stroke-width="3"/></g></g>';
+    else if (kind === 'scarab') extra = '<circle cx="295" cy="58" r="18" fill="#FBBF24" opacity="0.25"/><ellipse cx="295" cy="58" rx="11" ry="15" fill="#FBBF24"/><line x1="278" y1="58" x2="312" y2="58" stroke="#14532D" stroke-width="2"/>';
+    else if (kind === 'gears') extra = '<g transform="translate(275,58)"><g class="scene-spin"><circle cx="0" cy="0" r="20" fill="none" stroke="#F59E0B" stroke-width="5" stroke-dasharray="6 4"/></g></g><g transform="translate(320,76)"><g class="scene-spin"><circle cx="0" cy="0" r="14" fill="none" stroke="#FBBF24" stroke-width="4" stroke-dasharray="5 3"/></g></g>';
+    else if (kind === 'wormhole') extra = '<g transform="translate(295,62)"><g class="scene-spin"><circle cx="0" cy="0" r="28" fill="none" stroke="#A855F7" stroke-width="2.5" stroke-dasharray="10 6"/><circle cx="0" cy="0" r="16" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6 4"/></g></g>';
+    else if (kind === 'twoworlds') extra = '<rect x="0" y="0" width="240" height="140" fill="#F472B6" opacity="0.16"/><rect x="240" y="0" width="240" height="140" fill="#38BDF8" opacity="0.16"/><ellipse cx="240" cy="64" rx="16" ry="34" fill="none" stroke="#FDE047" stroke-width="3" class="scene-wave"/>';
+
+    var gid = 'sg_' + i;
     var inner =
-      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + pal[0] + '"/><stop offset="100%" stop-color="' + pal[1] + '"/></linearGradient></defs>' +
+      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + c0 + '"/><stop offset="100%" stop-color="' + c1 + '"/></linearGradient></defs>' +
       '<rect width="480" height="140" fill="url(#' + gid + ')"/>' +
-      '<circle cx="' + (115 + (seed % 60)) + '" cy="24" r="1.5" fill="#FFF" opacity="0.65"/><circle cx="' + (185 + (seed % 80)) + '" cy="18" r="1.8" fill="' + accent + '" opacity="0.75"/>' +
+      '<circle cx="' + (110 + (i * 17) % 90) + '" cy="24" r="1.5" fill="#FFF" opacity="0.65"/><circle cx="' + (210 + (i * 23) % 90) + '" cy="18" r="1.8" fill="' + accent + '" opacity="0.75"/>' +
       extra +
       fxLayer +
       '<rect x="0" y="110" width="480" height="30" fill="#070A14" opacity="0.9"/>' +
@@ -391,7 +438,7 @@
     var bottomBar = vs.consequenceBadge
       ? '<div class="scene-timeline-bar"><span style="color:' + accent + ';">' + esc(vs.consequenceBadge) + '</span></div>'
       : '';
-    return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: '#' + ((idx || 0) + 1) + ' · ' + pal[3], badgeColor: accent, bottomBar: bottomBar });
+    return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: '#' + (i + 1) + ' · ' + label, badgeColor: accent, bottomBar: bottomBar });
   }
 
   // Game 3: Listening Studio & Two-Speaker Dialogue Stage
