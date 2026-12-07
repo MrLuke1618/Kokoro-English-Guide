@@ -181,25 +181,94 @@
       var clean = String(text || '').replace(/[\u2013\u2014-]/g, ' ').replace(/\s+/g, ' ').trim();
       if (!clean) return false;
 
+      function buildBalancedPages(allWords) {
+        var pages = [];
+        var maxCharsPerPage = 128;
+        var cur = [];
+        var curChars = 0;
+        for (var p = 0; p < allWords.length; p++) {
+          var w = allWords[p];
+          if (cur.length > 0 && curChars + w.length + 1 > maxCharsPerPage) {
+            pages.push(cur);
+            cur = [];
+            curChars = 0;
+          }
+          cur.push({ text: w, globalIdx: p });
+          curChars += w.length + 1;
+        }
+        if (cur.length > 0) pages.push(cur);
+
+        return pages.map(function (pageWords) {
+          if (pageWords.length < 2) return [pageWords, []];
+          var totalChars = pageWords.reduce(function (s, item) { return s + item.text.length + 1; }, 0);
+          var bestSplit = Math.ceil(pageWords.length / 2);
+          var bestScore = Infinity;
+          var leftChars = 0;
+          for (var k = 1; k < pageWords.length; k++) {
+            leftChars += pageWords[k - 1].text.length + 1;
+            var rightChars = totalChars - leftChars;
+            var diff = Math.abs(leftChars - rightChars);
+            if (/[.!?,;:]$/.test(pageWords[k - 1].text)) diff -= 8;
+            if (diff < bestScore) {
+              bestScore = diff;
+              bestSplit = k;
+            }
+          }
+          return [pageWords.slice(0, bestSplit), pageWords.slice(bestSplit)];
+        });
+      }
+
       var words = clean.split(' ');
       var bar = document.getElementById('kokoro-subtitle-bar');
-      var wordEls = [];
+      var pages = buildBalancedPages(words);
+      var wordEls = new Array(words.length);
+      var pageContainers = [];
+      var activePageIdx = -1;
+
+      function showPage(pIdx) {
+        if (!bar || pIdx === activePageIdx) return;
+        activePageIdx = pIdx;
+        for (var j = 0; j < pageContainers.length; j++) {
+          pageContainers[j].style.display = j === pIdx ? 'flex' : 'none';
+        }
+      }
+
       if (bar) {
         bar.innerHTML = '';
-        words.forEach(function (w, idx) {
-          var sp = document.createElement('span');
-          sp.className = 'sub-word' + (idx === 0 ? ' active' : '');
-          sp.textContent = w;
-          bar.appendChild(sp);
-          wordEls.push(sp);
+        pages.forEach(function (lines, pIdx) {
+          var pageWrap = document.createElement('div');
+          pageWrap.style.cssText = 'display:' + (pIdx === 0 ? 'flex' : 'none') + ';flex-direction:column;align-items:center;gap:4px;width:100%;';
+          lines.forEach(function (lineWords) {
+            if (!lineWords.length) return;
+            var row = document.createElement('div');
+            row.className = 'sub-line';
+            lineWords.forEach(function (item) {
+              var sp = document.createElement('span');
+              sp.className = 'sub-word' + (item.globalIdx === 0 ? ' active' : '');
+              sp.textContent = item.text;
+              row.appendChild(sp);
+              wordEls[item.globalIdx] = sp;
+            });
+            pageWrap.appendChild(row);
+          });
+          bar.appendChild(pageWrap);
+          pageContainers.push(pageWrap);
         });
+        activePageIdx = 0;
         bar.style.display = 'flex';
       }
 
       function highlightWord(idx) {
         for (var i = 0; i < wordEls.length; i++) {
+          if (!wordEls[i]) continue;
           if (i === idx) wordEls[i].classList.add('active');
           else wordEls[i].classList.remove('active');
+        }
+        for (var pIdx = 0; pIdx < pages.length; pIdx++) {
+          var l1 = pages[pIdx][0], l2 = pages[pIdx][1];
+          var first = l1[0] ? l1[0].globalIdx : -1;
+          var last = l2.length ? l2[l2.length - 1].globalIdx : (l1.length ? l1[l1.length - 1].globalIdx : -1);
+          if (idx >= first && idx <= last) { showPage(pIdx); break; }
         }
       }
 
