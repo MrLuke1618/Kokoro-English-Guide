@@ -1,6 +1,7 @@
 (function () {
   var XP_KEY = 'kokoro_shared_xp';
   var xp = Number(localStorage.getItem(XP_KEY) || '0') || 0;
+  var appLang = localStorage.getItem('kokoro_app_lang') === 'vi' ? 'vi' : 'en';
   var bgmAudio = null;
   var bgmPlaying = false;
   var bgmTracks = [
@@ -131,19 +132,38 @@
     });
   }
 
+  function speakLocalized(enText, viText, rate) {
+    if (!window.KokoroGemini) return;
+    if (appLang === 'vi') {
+      window.KokoroGemini.speakText(viText || enText, 'vi-VN', rate);
+    } else {
+      window.KokoroGemini.speakText(enText || viText, 'en-US', rate);
+    }
+  }
+
   function wrapScene(viewW, viewH, inner, opts) {
     opts = opts || {};
     var cls = opts.fill ? 'scene-stage scene-stage-fill' : 'scene-stage';
     var st = opts.fill ? '' : 'height:' + (opts.height || 130) + 'px;';
+    var badgeHtml = opts.badge
+      ? '<div class="scene-badge" style="color:' + (opts.badgeColor || '#FBBF24') + ';">' + esc(opts.badge) + '</div>'
+      : '';
+    var bottomHtml = opts.bottomBar || '';
     return (
       '<div class="' + cls + '" style="' + st + '">' +
+      badgeHtml +
       '<svg viewBox="0 0 ' + viewW + ' ' + viewH + '" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;">' +
       inner +
-      '</svg></div>'
+      '</svg>' +
+      bottomHtml +
+      '</div>'
     );
   }
 
-  function drawHero(x, y, accent, propHtml) {
+  function drawHero(x, y, accent, propHtml, gender) {
+    var hair = gender === 'female'
+      ? '<circle cx="-7" cy="-16" r="4" fill="#1E1B4B"/><path d="M-6,-19 Q0,-24 6,-19" stroke="#1E1B4B" stroke-width="3" fill="none"/><polygon points="-7,12 7,12 4,-2 -4,-2" fill="' + accent + '"/>'
+      : '';
     return (
       '<g transform="translate(' + x + ',' + y + ')">' +
       '  <g class="scene-actor">' +
@@ -151,43 +171,92 @@
       '    <line x1="0" y1="10" x2="-7" y2="28" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>' +
       '    <line x1="0" y1="10" x2="7" y2="28" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>' +
       '    <line x1="0" y1="-6" x2="0" y2="11" stroke="' + accent + '" stroke-width="5" stroke-linecap="round"/>' +
+      hair +
       '    <line x1="0" y1="0" x2="-10" y2="9" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round"/>' +
       '    <line x1="0" y1="0" x2="10" y2="7" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round"/>' +
       '    <circle cx="0" cy="-14" r="7" fill="#FDE68A"/>' +
       '    <circle cx="2.5" cy="-14" r="1.3" fill="#0F172A"/>' +
-      '    <circle cx="0" cy="12" r="18" fill="none" stroke="' + accent + '" stroke-width="1.2" opacity="0.3"/>' +
       (propHtml || '') +
       '  </g>' +
       '</g>'
     );
   }
 
-  // Game 1: Grammar Timeline Scene (Full-bleed 480x140)
+  // Game 1: Context-Matched Action + Timeline Scene (zero clipped SVG text)
   function renderLiveScene(opts) {
     opts = opts || {};
     var accent = opts.accent || '#FBBF24';
     var timePos = typeof opts.timePos === 'number' ? opts.timePos : 0.5;
     var isSpan = Boolean(opts.isSpan);
     var caption = opts.caption || 'TIMELINE';
-    var actorX = Math.round(Math.max(0.14, Math.min(0.86, timePos)) * 360 + 60);
-    var spanRect = isSpan ? '<rect x="' + (actorX - 58) + '" y="86" width="116" height="8" rx="4" fill="' + accent + '" opacity="0.45" />' : '';
+    var action = opts.action || 'default';
+    var gender = opts.gender || 'male';
+    var actorX = Math.round(Math.max(0.24, Math.min(0.76, timePos)) * 320 + 80);
+    var spanRect = isSpan ? '<rect x="' + (actorX - 52) + '" y="94" width="104" height="7" rx="3.5" fill="' + accent + '" opacity="0.45" />' : '';
+
+    var sceneProp = '';
+    var heroProp = '';
+    if (action === 'gym') {
+      sceneProp = '<rect x="145" y="64" width="190" height="44" rx="6" fill="#0F172A" opacity="0.65"/><rect x="165" y="96" width="50" height="8" rx="3" fill="#334155"/><rect x="305" y="54" width="6" height="50" fill="#475569"/><rect x="295" y="60" width="26" height="6" rx="2" fill="#F472B6"/>';
+      heroProp = '<g class="scene-float"><line x1="-18" y1="-24" x2="18" y2="-24" stroke="#CBD5E1" stroke-width="2.5"/><rect x="-22" y="-30" width="6" height="12" rx="1.5" fill="#F472B6"/><rect x="16" y="-30" width="6" height="12" rx="1.5" fill="#F472B6"/></g>';
+    } else if (action === 'speaking') {
+      sceneProp = '<g class="scene-float"><rect x="206" y="26" width="68" height="22" rx="10" fill="#1E293B" stroke="#818CF8" stroke-width="1.5"/><circle cx="226" cy="37" r="2.5" fill="#F472B6"/><circle cx="240" cy="37" r="2.5" fill="#FBBF24"/><circle cx="254" cy="37" r="2.5" fill="#38BDF8"/></g>' + drawHero(actorX + 56, 70, '#38BDF8', '', 'female');
+    } else if (action === 'tokyo') {
+      sceneProp = '<rect x="315" y="42" width="6" height="64" fill="#EF4444"/><rect x="355" y="42" width="6" height="64" fill="#EF4444"/><rect x="304" y="38" width="68" height="7" rx="2" fill="#EF4444"/><rect x="310" y="52" width="56" height="5" fill="#DC2626"/>';
+      heroProp = '<rect x="7" y="-2" width="9" height="7" rx="1.5" fill="#38BDF8"/>';
+    } else if (action === 'reading') {
+      sceneProp = '<rect x="260" y="76" width="54" height="30" rx="3" fill="#1E293B"/><circle cx="298" cy="48" r="14" fill="#FBBF24" opacity="0.2"/><line x1="298" y1="54" x2="298" y2="76" stroke="#FBBF24" stroke-width="2.5"/>';
+      heroProp = '<rect x="6" y="0" width="12" height="9" rx="1" fill="#FEF3C7"/>';
+    } else if (action === 'bookstore') {
+      sceneProp = '<rect x="275" y="42" width="84" height="64" rx="4" fill="#1E1B4B" stroke="#FBBF24" stroke-width="1.2"/><rect x="284" y="54" width="22" height="30" fill="#FBBF24" opacity="0.45"/><rect x="318" y="54" width="28" height="22" fill="#38BDF8" opacity="0.45"/>';
+      heroProp = '<rect x="7" y="-2" width="10" height="4" fill="#F472B6"/><rect x="7" y="-7" width="10" height="4" fill="#38BDF8"/>';
+    } else if (action === 'tv') {
+      sceneProp = '<rect x="275" y="52" width="56" height="38" rx="4" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/><rect x="281" y="58" width="44" height="26" fill="#38BDF8" opacity="0.4"/><g class="scene-float"><rect x="352" y="64" width="16" height="22" rx="3" fill="#F472B6"/></g>';
+    } else if (action === 'train') {
+      sceneProp = '<g class="scene-cloud"><rect x="265" y="58" width="92" height="32" rx="7" fill="#334155" stroke="#FBBF24" stroke-width="1.5"/><rect x="276" y="66" width="16" height="12" fill="#FEF08A"/><rect x="300" y="66" width="16" height="12" fill="#FEF08A"/><rect x="324" y="66" width="16" height="12" fill="#FEF08A"/></g>';
+    } else if (action === 'bus') {
+      sceneProp = '<line x1="300" y1="42" x2="300" y2="104" stroke="#94A3B8" stroke-width="2.5"/><circle cx="300" cy="40" r="8" fill="#38BDF8"/><g class="scene-cloud"><rect x="325" y="62" width="66" height="28" rx="5" fill="#FBBF24" opacity="0.85"/></g>';
+    } else if (action === 'bags') {
+      heroProp = '<rect x="-15" y="8" width="8" height="11" rx="1.5" fill="#F472B6"/><rect x="8" y="8" width="8" height="11" rx="1.5" fill="#38BDF8"/>';
+      sceneProp = drawHero(actorX + 46, 70, '#34D399', '', 'female');
+    } else if (action === 'dinner') {
+      sceneProp = '<rect x="206" y="76" width="68" height="7" rx="2" fill="#78350F"/><line x1="240" y1="83" x2="240" y2="106" stroke="#78350F" stroke-width="4"/><circle cx="240" cy="68" r="5" fill="#FBBF24"/>' + drawHero(276, 70, '#F472B6', '', 'female');
+      actorX = 204;
+    } else if (action === 'office') {
+      sceneProp = '<rect x="285" y="72" width="64" height="32" rx="3" fill="#1E293B"/><polygon points="295,72 308,54 328,54 320,72" fill="#38BDF8"/><circle cx="336" cy="54" r="7" fill="#FBBF24"/>';
+    } else if (action === 'garden') {
+      sceneProp = '<rect x="285" y="44" width="64" height="60" rx="4" fill="#1E1B4B" stroke="#34D399" stroke-width="1.2"/><circle cx="265" cy="90" r="9" fill="#34D399"/><circle cx="255" cy="84" r="4" fill="#F472B6"/>';
+      heroProp = '<rect x="8" y="2" width="10" height="8" rx="2" fill="#38BDF8"/>';
+    }
+
     var inner =
       '<defs><linearGradient id="skyG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#070B19"/><stop offset="100%" stop-color="#151D3B"/></linearGradient></defs>' +
       '<rect width="480" height="140" fill="url(#skyG1)"/>' +
-      '<circle cx="68" cy="24" r="1.6" fill="#F8FAFC" opacity="0.7"/><circle cx="176" cy="18" r="2" fill="#FBBF24" opacity="0.7"/><circle cx="330" cy="28" r="1.6" fill="#F8FAFC" opacity="0.55"/>' +
-      '<circle cx="424" cy="30" r="16" fill="#FBBF24" opacity="0.18"/><circle cx="424" cy="30" r="10" fill="#FBBF24" opacity="0.6"/>' +
-      '<g class="scene-cloud" opacity="0.28"><ellipse cx="130" cy="34" rx="34" ry="8" fill="#94A3B8"/><ellipse cx="310" cy="26" rx="38" ry="9" fill="#94A3B8"/><circle cx="215" cy="38" r="2.2" fill="#F472B6"/></g>' +
-      '<polygon points="0,114 85,62 175,114" fill="#0F172A"/><polygon points="145,114 250,52 365,114" fill="#131B33"/><polygon points="315,114 410,65 480,114" fill="#0F172A"/>' +
-      '<rect x="0" y="108" width="480" height="32" fill="#090D16"/>' +
-      '<line x1="50" y1="90" x2="430" y2="90" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 5"/>' +
+      '<circle cx="110" cy="24" r="1.6" fill="#F8FAFC" opacity="0.7"/><circle cx="215" cy="18" r="2" fill="#FBBF24" opacity="0.7"/><circle cx="345" cy="28" r="1.6" fill="#F8FAFC" opacity="0.55"/>' +
+      '<circle cx="395" cy="28" r="14" fill="#FBBF24" opacity="0.2"/><circle cx="395" cy="28" r="9" fill="#FBBF24" opacity="0.65"/>' +
+      '<g class="scene-cloud" opacity="0.25"><ellipse cx="145" cy="34" rx="32" ry="7" fill="#94A3B8"/><ellipse cx="305" cy="26" rx="34" ry="8" fill="#94A3B8"/></g>' +
+      '<polygon points="0,114 95,62 190,114" fill="#0F172A"/><polygon points="150,114 250,52 365,114" fill="#131B33"/><polygon points="315,114 410,65 480,114" fill="#0F172A"/>' +
+      '<rect x="0" y="106" width="480" height="34" fill="#090D16"/>' +
+      sceneProp +
+      '<line x1="90" y1="98" x2="390" y2="98" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 5"/>' +
       spanRect +
-      '<circle cx="130" cy="90" r="4.5" fill="#64748B"/><circle cx="240" cy="90" r="5.5" fill="#FBBF24"/><circle cx="350" cy="90" r="4.5" fill="#64748B"/>' +
-      '<text x="130" y="128" fill="#94A3B8" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">PAST</text>' +
-      '<text x="240" y="128" fill="#FBBF24" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">NOW</text>' +
-      '<text x="350" y="128" fill="#94A3B8" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">FUTURE</text>' +
-      drawHero(actorX, 66, accent) +
-      '<rect x="14" y="10" width="210" height="20" rx="5" fill="rgba(9,13,22,0.78)"/><text x="22" y="24" fill="' + accent + '" font-size="10.5" font-family="monospace" font-weight="bold">' + esc(caption) + '</text>';
-    return wrapScene(480, 140, inner, opts);
+      '<circle cx="145" cy="98" r="4.5" fill="#64748B"/><circle cx="240" cy="98" r="5.5" fill="#FBBF24"/><circle cx="335" cy="98" r="4.5" fill="#64748B"/>' +
+      drawHero(actorX, 70, accent, heroProp, gender);
+
+    var tlBar =
+      '<div class="scene-timeline-bar">' +
+      '<span style="color:#94A3B8;">' + (appLang === 'vi' ? 'QUÁ KHỨ' : 'PAST') + '</span>' +
+      '<span style="color:#FBBF24;">' + (appLang === 'vi' ? 'HIỆN TẠI' : 'NOW') + '</span>' +
+      '<span style="color:#94A3B8;">' + (appLang === 'vi' ? 'TƯƠNG LAI' : 'FUTURE') + '</span>' +
+      '</div>';
+
+    return wrapScene(480, 140, inner, {
+      fill: opts.fill,
+      height: opts.height,
+      badge: caption,
+      badgeColor: accent,
+      bottomBar: tlBar,
+    });
   }
 
   // Game 2: 50 Distinct Story World Scenes (matched by story title + deterministic seed)
@@ -262,12 +331,11 @@
     var inner =
       '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + pal[0] + '"/><stop offset="100%" stop-color="' + pal[1] + '"/></linearGradient></defs>' +
       '<rect width="480" height="140" fill="url(#' + gid + ')"/>' +
-      '<circle cx="' + (45 + (seed % 60)) + '" cy="24" r="1.5" fill="#FFF" opacity="0.65"/><circle cx="' + (150 + (seed % 80)) + '" cy="18" r="1.8" fill="' + accent + '" opacity="0.75"/>' +
+      '<circle cx="' + (115 + (seed % 60)) + '" cy="24" r="1.5" fill="#FFF" opacity="0.65"/><circle cx="' + (185 + (seed % 80)) + '" cy="18" r="1.8" fill="' + accent + '" opacity="0.75"/>' +
       extra +
       '<rect x="0" y="110" width="480" height="30" fill="#070A14" opacity="0.9"/>' +
-      drawHero(hx, 80, accent, prop) +
-      '<rect x="14" y="10" width="230" height="20" rx="5" fill="rgba(7,10,20,0.8)"/><text x="22" y="24" fill="' + accent + '" font-size="10" font-family="monospace" font-weight="bold">#' + ((idx || 0) + 1) + ' · ' + pal[3] + '</text>';
-    return wrapScene(480, 140, inner, opts);
+      drawHero(hx, 80, accent, prop);
+    return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: '#' + ((idx || 0) + 1) + ' · ' + pal[3], badgeColor: accent });
   }
 
   // Game 3: Listening Studio & Two-Speaker Dialogue Stage
@@ -278,14 +346,12 @@
     var inner =
       '<defs><linearGradient id="lg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0B1026"/><stop offset="100%" stop-color="#1E1B4B"/></linearGradient></defs>' +
       '<rect width="480" height="140" fill="url(#lg3)"/>' +
-      '<rect x="170" y="14" width="140" height="22" rx="6" fill="rgba(244,114,182,0.18)" stroke="#F472B6" stroke-width="1"/>' +
-      '<text x="240" y="29" fill="#F472B6" font-size="10.5" font-family="monospace" font-weight="bold" text-anchor="middle">ON AIR · ' + esc((speaker || 'SPEAKER').toUpperCase()) + ' (' + (speed || 1).toFixed(1) + 'x)</text>' +
       bars +
       '<rect x="40" y="106" width="400" height="10" rx="4" fill="#1E293B"/>' +
       '<rect x="0" y="114" width="480" height="26" fill="#070A14"/>' +
-      drawHero(110, 76, '#38BDF8', '<circle cx="16" cy="-6" r="5" fill="none" stroke="#38BDF8" stroke-width="1.5"/>') +
-      drawHero(370, 76, '#F472B6');
-    return wrapScene(480, 140, inner, opts);
+      drawHero(130, 76, '#38BDF8', '<circle cx="16" cy="-6" r="5" fill="none" stroke="#38BDF8" stroke-width="1.5"/>', 'female') +
+      drawHero(350, 76, '#F472B6');
+    return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: 'ON AIR · ' + (speaker || 'SPEAKER').toUpperCase() + ' (' + (speed || 1).toFixed(1) + 'x)', badgeColor: '#F472B6' });
   }
 
   // Game 4: Medical Clinic & Live ECG Monitor
@@ -293,13 +359,12 @@
     var inner =
       '<defs><linearGradient id="mg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#042F2E"/><stop offset="100%" stop-color="#090D16"/></linearGradient></defs>' +
       '<rect width="480" height="140" fill="url(#mg4)"/>' +
-      '<rect x="210" y="22" width="230" height="72" rx="8" fill="#070A14" stroke="#34D399" stroke-width="1.5"/>' +
-      '<polyline points="222,62 255,62 268,36 280,82 294,50 306,62 355,62 368,34 380,84 394,54 408,62 428,62" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linejoin="round"/>' +
-      '<g class="scene-float"><rect x="48" y="28" width="26" height="8" rx="2" fill="#34D399"/><rect x="57" y="19" width="8" height="26" rx="2" fill="#34D399"/></g>' +
+      '<rect x="210" y="26" width="210" height="68" rx="8" fill="#070A14" stroke="#34D399" stroke-width="1.5"/>' +
+      '<polyline points="222,64 255,64 268,38 280,84 294,52 306,64 345,64 358,36 370,86 384,56 396,64 410,64" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<g class="scene-float"><rect x="78" y="34" width="24" height="8" rx="2" fill="#34D399"/><rect x="86" y="26" width="8" height="24" rx="2" fill="#34D399"/></g>' +
       '<rect x="0" y="112" width="480" height="28" fill="#070A14"/>' +
-      drawHero(135, 80, '#34D399') +
-      '<rect x="14" y="10" width="180" height="18" rx="4" fill="rgba(7,10,20,0.8)"/><text x="20" y="23" fill="#34D399" font-size="9.5" font-family="monospace" font-weight="bold">' + esc(caption || 'CLINIC MONITOR') + '</text>';
-    return wrapScene(480, 140, inner, opts);
+      drawHero(145, 80, '#34D399', '', 'female');
+    return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: caption || 'CLINIC MONITOR', badgeColor: '#34D399' });
   }
 
   // Game 5: Reading Garden Gazebo & Floating Book
@@ -307,19 +372,18 @@
     var inner =
       '<defs><linearGradient id="rg5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#052E16"/><stop offset="100%" stop-color="#0F172A"/></linearGradient></defs>' +
       '<rect width="480" height="140" fill="url(#rg5)"/>' +
-      '<g class="scene-cloud" opacity="0.6"><circle cx="140" cy="30" r="3" fill="#F472B6"/><circle cx="290" cy="24" r="3" fill="#F472B6"/><circle cx="380" cy="40" r="2.5" fill="#FDE047"/></g>' +
+      '<g class="scene-cloud" opacity="0.6"><circle cx="150" cy="30" r="3" fill="#F472B6"/><circle cx="290" cy="24" r="3" fill="#F472B6"/><circle cx="360" cy="40" r="2.5" fill="#FDE047"/></g>' +
       '<g class="scene-float"><rect x="240" y="42" width="44" height="30" rx="3" fill="#FEF3C7"/><rect x="286" y="42" width="44" height="30" rx="3" fill="#FDE68A"/><line x1="248" y1="52" x2="276" y2="52" stroke="#92400E" stroke-width="2"/><line x1="294" y1="52" x2="322" y2="52" stroke="#92400E" stroke-width="2"/></g>' +
       '<rect x="0" y="112" width="480" height="28" fill="#070A14"/>' +
-      drawHero(135, 80, '#34D399') +
-      '<rect x="14" y="10" width="210" height="18" rx="4" fill="rgba(7,10,20,0.8)"/><text x="20" y="23" fill="#34D399" font-size="9.5" font-family="monospace" font-weight="bold">SKILL: ' + esc((skill || 'READING').toUpperCase()) + '</text>';
-    return wrapScene(480, 140, inner, opts);
+      drawHero(150, 80, '#34D399', '', 'female');
+    return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: 'SKILL: ' + (skill || 'READING').toUpperCase(), badgeColor: '#34D399' });
   }
 
   // Game 6: Sentence Lantern Suspension Bridge
   function renderBridgeScene(pct, opts) {
-    var heroX = Math.round(70 + Math.max(0, Math.min(1, pct || 0)) * 340);
+    var heroX = Math.round(105 + Math.max(0, Math.min(1, pct || 0)) * 270);
     var lanterns = [0, 1, 2, 3, 4, 5].map(function (i) {
-      var lx = 90 + i * 60;
+      var lx = 115 + i * 50;
       var lit = (i / 5) <= (pct || 0);
       return '<circle cx="' + lx + '" cy="86" r="6" fill="' + (lit ? '#FBBF24' : '#334155') + '" opacity="' + (lit ? '0.95' : '0.45') + '"/>';
     }).join('');
@@ -329,9 +393,8 @@
       '<path d="M0,124 Q120,114 240,124 T480,124 L480,140 L0,140 Z" fill="#0369A1" opacity="0.45"/>' +
       '<rect x="0" y="98" width="480" height="8" fill="#334155"/>' +
       lanterns +
-      drawHero(heroX, 68, '#38BDF8') +
-      '<rect x="14" y="10" width="190" height="18" rx="4" fill="rgba(7,10,20,0.8)"/><text x="20" y="23" fill="#38BDF8" font-size="9.5" font-family="monospace" font-weight="bold">BRIDGE: ' + Math.round((pct || 0) * 100) + '% COMPLETE</text>';
-    return wrapScene(480, 140, inner, opts);
+      drawHero(heroX, 68, '#38BDF8');
+    return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: 'BRIDGE: ' + Math.round((pct || 0) * 100) + '%', badgeColor: '#38BDF8' });
   }
 
   // Game 7: Speaking Spotlight Stage
@@ -343,9 +406,8 @@
       '<rect x="0" y="0" width="38" height="140" fill="#831843" opacity="0.75"/><rect x="442" y="0" width="38" height="140" fill="#831843" opacity="0.75"/>' +
       '<line x1="275" y1="54" x2="275" y2="112" stroke="#CBD5E1" stroke-width="3"/><circle cx="275" cy="50" r="6" fill="#F472B6"/>' +
       '<rect x="0" y="112" width="480" height="28" fill="#070A14"/>' +
-      drawHero(225, 80, '#F472B6') +
-      '<rect x="48" y="10" width="210" height="18" rx="4" fill="rgba(7,10,20,0.8)"/><text x="54" y="23" fill="#F472B6" font-size="9.5" font-family="monospace" font-weight="bold">STAGE: ' + esc((category || 'SPEAKING').toUpperCase()) + '</text>';
-    return wrapScene(480, 140, inner, opts);
+      drawHero(225, 80, '#F472B6', '', 'female');
+    return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: 'STAGE: ' + (category || 'SPEAKING').toUpperCase(), badgeColor: '#F472B6' });
   }
 
   // Game 8: Writing Atelier Desk & Quill
@@ -353,13 +415,12 @@
     var inner =
       '<defs><linearGradient id="wg8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1C1917"/><stop offset="100%" stop-color="#090D16"/></linearGradient></defs>' +
       '<rect width="480" height="140" fill="url(#wg8)"/>' +
-      '<circle cx="380" cy="40" r="32" fill="#FBBF24" opacity="0.15"/><rect x="374" y="42" width="12" height="34" rx="2" fill="#FEF3C7"/><circle cx="380" cy="36" r="5" fill="#FBBF24"/>' +
+      '<circle cx="370" cy="40" r="32" fill="#FBBF24" opacity="0.15"/><rect x="364" y="42" width="12" height="34" rx="2" fill="#FEF3C7"/><circle cx="370" cy="36" r="5" fill="#FBBF24"/>' +
       '<rect x="200" y="46" width="130" height="58" rx="4" fill="#FEF3C7" opacity="0.92"/>' +
       '<line x1="216" y1="62" x2="312" y2="62" stroke="#78350F" stroke-width="2.5"/><line x1="216" y1="76" x2="296" y2="76" stroke="#78350F" stroke-width="2.5"/><line x1="216" y1="90" x2="275" y2="90" stroke="#78350F" stroke-width="2.5"/>' +
       '<rect x="0" y="112" width="480" height="28" fill="#070A14"/>' +
-      drawHero(125, 80, '#FBBF24') +
-      '<rect x="14" y="10" width="200" height="18" rx="4" fill="rgba(7,10,20,0.8)"/><text x="20" y="23" fill="#FBBF24" font-size="9.5" font-family="monospace" font-weight="bold">WRITING RUBRIC STUDIO</text>';
-    return wrapScene(480, 140, inner, opts);
+      drawHero(140, 80, '#FBBF24', '', 'female');
+    return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: 'WRITING STUDIO', badgeColor: '#FBBF24' });
   }
 
   // Tools Box: Distinct Utility Mini-Preview
@@ -371,20 +432,20 @@
     }).join('');
     var inner =
       '<rect width="480" height="140" fill="#070B19"/>' +
-      '<circle cx="' + (90 + ((idx * 55) % 280)) + '" cy="36" r="46" fill="' + c + '" opacity="0.12"/>' +
+      '<circle cx="' + (120 + ((idx * 55) % 240)) + '" cy="36" r="46" fill="' + c + '" opacity="0.12"/>' +
       bars +
       '<rect x="0" y="112" width="480" height="28" fill="#090D16"/>' +
-      drawHero(92, 80, c) +
-      '<rect x="14" y="10" width="180" height="18" rx="4" fill="rgba(7,10,20,0.8)"/><text x="20" y="23" fill="' + c + '" font-size="9.5" font-family="monospace" font-weight="bold">' + esc((category || 'STUDY TOOL').toUpperCase()) + '</text>';
-    return wrapScene(480, 140, inner, opts);
+      drawHero(118, 80, c);
+    return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: (category || 'STUDY TOOL').toUpperCase(), badgeColor: c });
   }
 
   // Rich, thoroughly researched 12 English Tenses curriculum
   var TENSES = [
     {
-      name: 'Present Simple', vi: 'Hiện tại đơn', icon: '☀️', timePos: 0.5, isSpan: true,
+      name: 'Present Simple', vi: 'Hiện tại đơn', icon: '☀️', timePos: 0.5, isSpan: true, action: 'gym', gender: 'female',
       signals: ['always', 'usually', 'every day', 'often'],
       usages: ['Habits & daily routines (things you do repeatedly).', 'General truths & scientific facts.', 'Fixed timetables or schedules (trains, flights).'],
+      usagesVi: ['Thói quen & lịch sinh hoạt lặp lại hằng ngày.', 'Sự thật hiển nhiên & quy luật khoa học.', 'Lịch trình cố định (tàu xe, chuyến bay).'],
       form: 'S + V(s/es)', neg: 'S + do/does not + V1', quest: 'Do/Does + S + V1?',
       mistake: 'She go to work at 8 AM.', fix: 'She goes to work at 8 AM. (Add -es/-s for he/she/it)',
       examples: [
@@ -394,9 +455,10 @@
       ]
     },
     {
-      name: 'Present Continuous', vi: 'Hiện tại tiếp diễn', icon: '🏃', timePos: 0.5, isSpan: false,
+      name: 'Present Continuous', vi: 'Hiện tại tiếp diễn', icon: '🏃', timePos: 0.5, isSpan: false, action: 'speaking', gender: 'male',
       signals: ['now', 'right now', 'at the moment', 'Look!'],
       usages: ['Actions happening right at the moment of speaking.', 'Temporary situations around now (this week/month).', 'Confirmed near-future personal plans.'],
+      usagesVi: ['Hành động đang diễn ra ngay tại thời điểm nói.', 'Tình huống tạm thời trong khoảng thời gian hiện tại.', 'Kế hoạch cá nhân đã chốt trong tương lai gần.'],
       form: 'S + am/is/are + V-ing', neg: 'S + am/is/are not + V-ing', quest: 'Am/Is/Are + S + V-ing?',
       mistake: 'I am knowing the answer.', fix: 'I know the answer. (Stative verbs like know/like rarely use -ing)',
       examples: [
@@ -406,9 +468,10 @@
       ]
     },
     {
-      name: 'Present Perfect', vi: 'Hiện tại hoàn thành', icon: '✅', timePos: 0.42, isSpan: true,
+      name: 'Present Perfect', vi: 'Hiện tại hoàn thành', icon: '✅', timePos: 0.42, isSpan: true, action: 'tokyo', gender: 'male',
       signals: ['already', 'yet', 'just', 'since', 'for', 'ever'],
       usages: ['Life experiences without a specific past time.', 'Past actions with a visible result in the present.', 'Actions that started in the past and still continue.'],
+      usagesVi: ['Trải nghiệm sống không nêu mốc thời gian cụ thể.', 'Hành động quá khứ để lại kết quả rõ rệt ở hiện tại.', 'Hành động bắt đầu trong quá khứ và còn tiếp diễn.'],
       form: 'S + have/has + V3/ed', neg: 'S + have/has not + V3/ed', quest: 'Have/Has + S + V3/ed?',
       mistake: 'I have seen that movie yesterday.', fix: 'I saw that movie yesterday. (Use Past Simple with finished time words)',
       examples: [
@@ -418,9 +481,10 @@
       ]
     },
     {
-      name: 'Present Perfect Cont.', vi: 'HTHT tiếp diễn', icon: '🔄', timePos: 0.44, isSpan: true,
+      name: 'Present Perfect Cont.', vi: 'HTHT tiếp diễn', icon: '🔄', timePos: 0.44, isSpan: true, action: 'reading', gender: 'female',
       signals: ['for 2 hours', 'since morning', 'all day', 'lately'],
       usages: ['Emphasizes the continuous duration of an action up to now.', 'Explains a present physical result (tired, wet, out of breath).', 'Repeated recent habits.'],
+      usagesVi: ['Nhấn mạnh khoảng thời gian liên tục kéo dài tới hiện tại.', 'Giải thích hệ quả hiện tại (mệt, ướt, hụt hơi).', 'Thói quen lặp đi lặp lại gần đây.'],
       form: 'S + have/has been + V-ing', neg: 'S + have/has not been + V-ing', quest: 'Have/Has + S + been + V-ing?',
       mistake: 'I am studying English for three years.', fix: 'I have been studying English for three years.',
       examples: [
@@ -430,9 +494,10 @@
       ]
     },
     {
-      name: 'Past Simple', vi: 'Quá khứ đơn', icon: '🕒', timePos: 0.2, isSpan: false,
+      name: 'Past Simple', vi: 'Quá khứ đơn', icon: '🕒', timePos: 0.2, isSpan: false, action: 'bookstore', gender: 'male',
       signals: ['yesterday', 'last week', 'ago', 'in 2020'],
       usages: ['Finished actions at a known time in the past.', 'A sequence of completed events in a story.', 'Past habits that no longer happen.'],
+      usagesVi: ['Hành động đã kết thúc hẳn tại mốc thời gian quá khứ.', 'Chuỗi sự kiện nối tiếp nhau trong một câu chuyện.', 'Thói quen trong quá khứ nay không còn nữa.'],
       form: 'S + V2/ed', neg: 'S + did not + V1', quest: 'Did + S + V1?',
       mistake: 'Did you went to the concert?', fix: 'Did you go to the concert? (Use base verb V1 after did/didn\'t)',
       examples: [
@@ -442,9 +507,10 @@
       ]
     },
     {
-      name: 'Past Continuous', vi: 'Quá khứ tiếp diễn', icon: '🌊', timePos: 0.22, isSpan: true,
+      name: 'Past Continuous', vi: 'Quá khứ tiếp diễn', icon: '🌊', timePos: 0.22, isSpan: true, action: 'tv', gender: 'male',
       signals: ['when', 'while', 'at 8 PM yesterday'],
       usages: ['An action in progress when another past event interrupted it.', 'Two simultaneous actions happening in the past.', 'Setting the background atmosphere of a story.'],
+      usagesVi: ['Hành động đang diễn ra thì có sự việc khác xen vào.', 'Hai hành động diễn ra song song trong quá khứ.', 'Miêu tả bối cảnh nền cho một câu chuyện.'],
       form: 'S + was/were + V-ing', neg: 'S + was/were not + V-ing', quest: 'Was/Were + S + V-ing?',
       mistake: 'While I walked home, it rained.', fix: 'While I was walking home, it started to rain.',
       examples: [
@@ -454,9 +520,10 @@
       ]
     },
     {
-      name: 'Past Perfect', vi: 'Quá khứ hoàn thành', icon: '⏳', timePos: 0.14, isSpan: false,
+      name: 'Past Perfect', vi: 'Quá khứ hoàn thành', icon: '⏳', timePos: 0.14, isSpan: false, action: 'train', gender: 'male',
       signals: ['before', 'after', 'by the time', 'already'],
       usages: ['An earlier past action that finished before another past event.', 'Reported speech about earlier events.', 'Third conditional regrets about the past.'],
+      usagesVi: ['Hành động xảy ra và hoàn tất trước một mốc quá khứ khác.', 'Câu tường thuật lại sự việc xảy ra trước đó.', 'Câu điều kiện loại 3 diễn tả sự tiếc nuối.'],
       form: 'S + had + V3/ed', neg: 'S + had not + V3/ed', quest: 'Had + S + V3/ed?',
       mistake: 'When we arrived, the movie already started.', fix: 'When we arrived, the movie had already started.',
       examples: [
@@ -466,9 +533,10 @@
       ]
     },
     {
-      name: 'Past Perfect Cont.', vi: 'QKHT tiếp diễn', icon: '♻️', timePos: 0.16, isSpan: true,
+      name: 'Past Perfect Cont.', vi: 'QKHT tiếp diễn', icon: '♻️', timePos: 0.16, isSpan: true, action: 'bus', gender: 'male',
       signals: ['for ... before', 'until', 'all day before'],
       usages: ['Shows how long an action had been continuing before a past moment.', 'Explains the cause of a past state or exhaustion.'],
+      usagesVi: ['Cho thấy hành động đã kéo dài bao lâu trước một mốc quá khứ.', 'Giải thích nguyên nhân của một trạng thái trong quá khứ.'],
       form: 'S + had been + V-ing', neg: 'S + had not been + V-ing', quest: 'Had + S + been + V-ing?',
       mistake: 'He was tired because he worked all day.', fix: 'He was tired because he had been working all day.',
       examples: [
@@ -478,9 +546,10 @@
       ]
     },
     {
-      name: 'Future Simple', vi: 'Tương lai đơn', icon: '➡️', timePos: 0.8, isSpan: false,
+      name: 'Future Simple', vi: 'Tương lai đơn', icon: '➡️', timePos: 0.8, isSpan: false, action: 'bags', gender: 'male',
       signals: ['tomorrow', 'next week', 'probably', 'I think'],
       usages: ['Spontaneous decisions made at the moment of speaking.', 'Promises, offers, and polite requests.', 'Predictions based on personal opinion.'],
+      usagesVi: ['Quyết định tức thời ngay tại thời điểm nói.', 'Lời hứa, lời đề nghị giúp đỡ và yêu cầu lịch sự.', 'Dự đoán dựa trên cảm nhận cá nhân.'],
       form: 'S + will + V1', neg: 'S + will not (won\'t) + V1', quest: 'Will + S + V1?',
       mistake: 'I will to call you tomorrow.', fix: 'I will call you tomorrow. (Never put "to" after will)',
       examples: [
@@ -490,9 +559,10 @@
       ]
     },
     {
-      name: 'Future Continuous', vi: 'Tương lai tiếp diễn', icon: '🛣️', timePos: 0.8, isSpan: true,
+      name: 'Future Continuous', vi: 'Tương lai tiếp diễn', icon: '🛣️', timePos: 0.8, isSpan: true, action: 'dinner', gender: 'male',
       signals: ['at this time tomorrow', 'at 8 PM tonight', 'soon'],
       usages: ['An action that will be in progress at a specific future moment.', 'Polite questions about someone\'s future plans.'],
+      usagesVi: ['Hành động sẽ đang diễn ra tại một thời điểm cụ thể ở tương lai.', 'Câu hỏi lịch sự về kế hoạch của ai đó.'],
       form: 'S + will be + V-ing', neg: 'S + will not be + V-ing', quest: 'Will + S + be + V-ing?',
       mistake: 'Tomorrow at 9 AM I will fly to Osaka.', fix: 'Tomorrow at 9 AM I will be flying to Osaka.',
       examples: [
@@ -502,9 +572,10 @@
       ]
     },
     {
-      name: 'Future Perfect', vi: 'Tương lai hoàn thành', icon: '🚀', timePos: 0.86, isSpan: false,
+      name: 'Future Perfect', vi: 'Tương lai hoàn thành', icon: '🚀', timePos: 0.86, isSpan: false, action: 'office', gender: 'male',
       signals: ['by next year', 'by 5 PM', 'before Friday'],
       usages: ['An action that will be completely finished before a specific future deadline.'],
+      usagesVi: ['Hành động sẽ hoàn thành trọn vẹn trước một thời hạn ở tương lai.'],
       form: 'S + will have + V3/ed', neg: 'S + will not have + V3/ed', quest: 'Will + S + have + V3/ed?',
       mistake: 'By Friday I will finish the report.', fix: 'By Friday I will have finished the report.',
       examples: [
@@ -514,9 +585,10 @@
       ]
     },
     {
-      name: 'Future Perfect Cont.', vi: 'TLHT tiếp diễn', icon: '⌛', timePos: 0.84, isSpan: true,
+      name: 'Future Perfect Cont.', vi: 'TLHT tiếp diễn', icon: '⌛', timePos: 0.84, isSpan: true, action: 'garden', gender: 'female',
       signals: ['by next month ... for', 'by 2030 ... for'],
       usages: ['Highlights the total ongoing duration of an activity up to a future point in time.'],
+      usagesVi: ['Nhấn mạnh tổng thời lượng liên tục của một hoạt động tính tới mốc tương lai.'],
       form: 'S + will have been + V-ing', neg: 'S + will not have been + V-ing', quest: 'Will + S + have been + V-ing?',
       mistake: 'By June she will live here for a year.', fix: 'By June she will have been living here for a year.',
       examples: [
@@ -528,16 +600,16 @@
   ];
 
   var STATIONS = [
-    { id: 'tenses', label: 'Tenses Shrine', sub: 'Game 1', bg: 'images/bg-game-1-english-tenses.jpeg', x: 0.16, y: 0.24, emoji: '⏳', accent: '#FBBF24', guide: 'Master all 12 English tenses with live timeline scenes, signal words, common mistakes, and AI drills.' },
-    { id: 'stories', label: 'Story Lanterns', sub: 'Game 2', bg: 'images/bg-game-2-interactive-stories.jpg', x: 0.38, y: 0.22, emoji: '📖', accent: '#F472B6', guide: 'Play 50 branching interactive stories with animated scenes, voice narration, and AI twists.' },
-    { id: 'listening', label: 'Listening Pavilion', sub: 'Game 3 · AI', bg: 'images/bg-game-3-listening-practice.jpg', x: 0.62, y: 0.22, emoji: '🎧', accent: '#818CF8', guide: 'Practice natural dialogues with adjustable speed and generate fresh AI conversations.' },
-    { id: 'medical', label: 'Medical Clinic', sub: 'Game 4', bg: 'images/bg-game-4-medical-terminology.jpg', x: 0.84, y: 0.24, emoji: '🩺', accent: '#34D399', guide: 'Study 100 medical terms with pronunciation, formal/simple Vietnamese, and AI patient roleplay.' },
-    { id: 'reading', label: 'Reading Garden', sub: 'Game 5', bg: 'images/bg-game-5-reading-practice.jpg', x: 0.16, y: 0.56, emoji: '🌿', accent: '#34D399', guide: 'Read bilingual passages with audio playback, skill tags, and live AI inference questions.' },
-    { id: 'sentence', label: 'Sentence Bridge', sub: 'Game 6', bg: 'images/bg-game-6-sentences-building.jpg', x: 0.38, y: 0.78, emoji: '🌉', accent: '#38BDF8', guide: 'Build sentences tile-by-tile to light up the bridge with grammar explanations and AI tips.' },
-    { id: 'speaking', label: 'Speaking Stage', sub: 'Game 7 · AI', bg: 'images/bg-game-7-speaking-practice.jpg', x: 0.62, y: 0.78, emoji: '🎤', accent: '#F472B6', guide: 'Practice speaking prompts with voice dictation, model audio, and live Gemini feedback.' },
-    { id: 'writing', label: 'Writing Atelier', sub: 'Game 8 · AI', bg: 'images/bg-game-8-writing-game.jpg', x: 0.84, y: 0.56, emoji: '✍️', accent: '#FBBF24', guide: 'Write structured essays with a live rubric checklist and instant Gemini scoring.' },
-    { id: 'tools', label: 'Tools Box', sub: 'Utilities', bg: 'images/bg-menu.jpg', x: 0.22, y: 0.82, emoji: '🧰', accent: '#818CF8', guide: 'Browse curated Vietnamese & global English study platforms in a 3x2 carousel.' },
-    { id: 'portal', label: 'Magical Tour Gate', sub: 'Memory Portal', bg: 'images/bg-menu.jpg', x: 0.78, y: 0.82, emoji: '🌸', accent: '#F472B6', guide: 'Teleport to Kokoro\'s Magical Tour through the intertwined memory portal.' },
+    { id: 'tenses', label: 'Tenses Shrine', viLabel: 'Đền 12 Thì', sub: 'Game 1', bg: 'images/bg-game-1-english-tenses.jpeg', x: 0.16, y: 0.24, emoji: '⏳', accent: '#FBBF24', guide: 'Master all 12 English tenses with live timeline scenes, signal words, common mistakes, and AI drills.' },
+    { id: 'stories', label: 'Story Lanterns', viLabel: 'Đèn Lồng Truyện', sub: 'Game 2', bg: 'images/bg-game-2-interactive-stories.jpg', x: 0.38, y: 0.22, emoji: '📖', accent: '#F472B6', guide: 'Play 50 branching interactive stories with animated scenes, voice narration, and AI twists.' },
+    { id: 'listening', label: 'Listening Pavilion', viLabel: 'Lầu Luyện Nghe', sub: 'Game 3 · AI', bg: 'images/bg-game-3-listening-practice.jpg', x: 0.62, y: 0.22, emoji: '🎧', accent: '#818CF8', guide: 'Practice natural dialogues with adjustable speed and generate fresh AI conversations.' },
+    { id: 'medical', label: 'Medical Clinic', viLabel: 'Phòng Khám Y Khoa', sub: 'Game 4', bg: 'images/bg-game-4-medical-terminology.jpg', x: 0.84, y: 0.24, emoji: '🩺', accent: '#34D399', guide: 'Study 100 medical terms with pronunciation, formal/simple Vietnamese, and AI patient roleplay.' },
+    { id: 'reading', label: 'Reading Garden', viLabel: 'Vườn Đọc Hiểu', sub: 'Game 5', bg: 'images/bg-game-5-reading-practice.jpg', x: 0.16, y: 0.56, emoji: '🌿', accent: '#34D399', guide: 'Read bilingual passages with audio playback, skill tags, and live AI inference questions.' },
+    { id: 'sentence', label: 'Sentence Bridge', viLabel: 'Cầu Ghép Câu', sub: 'Game 6', bg: 'images/bg-game-6-sentences-building.jpg', x: 0.38, y: 0.78, emoji: '🌉', accent: '#38BDF8', guide: 'Build sentences tile-by-tile to light up the bridge with grammar explanations and AI tips.' },
+    { id: 'speaking', label: 'Speaking Stage', viLabel: 'Sân Khấu Nói', sub: 'Game 7 · AI', bg: 'images/bg-game-7-speaking-practice.jpg', x: 0.62, y: 0.78, emoji: '🎤', accent: '#F472B6', guide: 'Practice speaking prompts with voice dictation, model audio, and live Gemini feedback.' },
+    { id: 'writing', label: 'Writing Atelier', viLabel: 'Xưởng Viết Luận', sub: 'Game 8 · AI', bg: 'images/bg-game-8-writing-game.jpg', x: 0.84, y: 0.56, emoji: '✍️', accent: '#FBBF24', guide: 'Write structured essays with a live rubric checklist and instant Gemini scoring.' },
+    { id: 'tools', label: 'Tools Box', viLabel: 'Kho Công Cụ', sub: 'Utilities', bg: 'images/bg-menu.jpg', x: 0.22, y: 0.82, emoji: '🧰', accent: '#818CF8', guide: 'Browse curated Vietnamese & global English study platforms in a 3x2 carousel.' },
+    { id: 'portal', label: 'Magical Tour Gate', viLabel: 'Cổng Ký Ức', sub: 'Memory Portal', bg: 'images/bg-menu.jpg', x: 0.78, y: 0.82, emoji: '🌸', accent: '#F472B6', guide: 'Teleport to Kokoro\'s Magical Tour through the intertwined memory portal.' },
   ];
 
   var stageEl = document.getElementById('hud-stage');
@@ -584,26 +656,55 @@
   }, true);
 
   var listEl = document.getElementById('station-list');
-  STATIONS.forEach(function (st) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'station-item';
-    b.setAttribute('data-guide', st.guide);
-    b.innerHTML = '<span>' + st.emoji + ' ' + st.label + '</span><span style="font-family:ui-monospace,monospace;font-size:10px;color:' + st.accent + ';">' + st.sub + '</span>';
-    b.onclick = function () { openStation(st); };
-    listEl.appendChild(b);
-  });
+  function renderStationList() {
+    listEl.innerHTML = '';
+    STATIONS.forEach(function (st) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'station-item';
+      b.setAttribute('data-guide', st.guide);
+      b.innerHTML = '<span>' + st.emoji + ' ' + (appLang === 'vi' ? st.viLabel : st.label) + '</span><span style="font-family:ui-monospace,monospace;font-size:10px;color:' + st.accent + ';">' + st.sub + '</span>';
+      b.onclick = function () { openStation(st); };
+      listEl.appendChild(b);
+    });
+  }
+  renderStationList();
+
+  var btnGlobalLang = document.getElementById('btn-lang-global');
+  function applyGlobalLangUi() {
+    if (btnGlobalLang) btnGlobalLang.textContent = appLang === 'vi' ? '🇻🇳 VN' : '🌐 EN';
+    defaultGuide = appLang === 'vi'
+      ? 'Di chuyển quanh Sân Hoa Anh Đào bằng WASD, Phím mũi tên hoặc Nhấp chuột, rồi nhấn [E] tại đèn lồng để học.'
+      : 'Walk around the Sakura Courtyard with WASD, Arrow Keys, or Click-to-Walk, then press [E] at any lantern to play.';
+    if (btnBack) btnBack.textContent = appLang === 'vi' ? '← Sân chính' : '← Courtyard';
+    setGuide(defaultGuide, null);
+    renderStationList();
+  }
+  applyGlobalLangUi();
+  if (btnGlobalLang) {
+    btnGlobalLang.onclick = function () {
+      appLang = appLang === 'en' ? 'vi' : 'en';
+      try { localStorage.setItem('kokoro_app_lang', appLang); } catch (_) {}
+      applyGlobalLangUi();
+      if (activeStation) renderModule(activeStation);
+    };
+  }
 
   async function askKokoroAi(prompt, targetEl) {
     if (!window.KokoroGemini) return;
     var key = window.KokoroGemini.getApiKey();
     if (!key) {
-      targetEl.textContent = 'Add your Gemini API key in the top HUD ("🔑 Gemini Key") to unlock live context-driven AI!';
+      targetEl.textContent = appLang === 'vi'
+        ? 'Hãy nhập Gemini API key ở thanh trên cùng ("🔑 Gemini Key") để mở khóa AI!'
+        : 'Add your Gemini API key in the top HUD ("🔑 Gemini Key") to unlock live context-driven AI!';
       return;
     }
-    targetEl.textContent = 'Thinking with latest Gemini Flash...';
+    targetEl.textContent = appLang === 'vi' ? 'Đang suy nghĩ với Gemini Flash mới nhất...' : 'Thinking with latest Gemini Flash...';
+    var finalPrompt = appLang === 'vi'
+      ? prompt + ' Respond naturally in Vietnamese (keep English example sentences in quotes where helpful).'
+      : prompt;
     try {
-      var res = await window.KokoroGemini.generateText(prompt, { temperature: 0.88 });
+      var res = await window.KokoroGemini.generateText(finalPrompt, { temperature: 0.88 });
       targetEl.textContent = '[' + res.model + '] ' + res.text;
     } catch (err) {
       targetEl.textContent = 'AI Error: ' + (err && err.message ? err.message : String(err));
@@ -628,27 +729,27 @@
     var questions = (quizData && quizData.en) || [];
     var mode = 'study';
     var page = 0;
-    var lang = 'en';
     var qIdx = 0;
     var quizScore = 0;
 
     function draw() {
+      var isVi = appLang === 'vi';
       if (mode === 'study') {
         var totalPages = Math.ceil(TENSES.length / 6);
         var slice = TENSES.slice(page * 6, page * 6 + 6);
         moduleRoot.innerHTML =
           '<div class="module-topbar">' +
-          '  <div><span class="bento-label">GAME 1 · TENSES SHRINE</span><h2 class="bento-title">Explore the 12 English Tenses</h2></div>' +
+          '  <div><span class="bento-label">' + (isVi ? 'TRÒ CHƠI 1 · ĐỀN 12 THÌ' : 'GAME 1 · TENSES SHRINE') + '</span><h2 class="bento-title">' + (isVi ? 'Khám Phá 12 Thì Tiếng Anh' : 'Explore the 12 English Tenses') + '</h2></div>' +
           '  <div class="hud-actions">' +
-          '    <button class="hud-btn" id="t-lang" data-guide="Toggle tense titles between English and Vietnamese.">' + (lang === 'en' ? '🇻🇳 Vietnamese' : '🇬🇧 English') + '</button>' +
-          '    <button class="hud-btn hud-btn-primary" id="t-mode" data-guide="Switch to interactive Tenses Quiz mode with live AI question generation.">Quiz Mode</button>' +
+          '    <button class="hud-btn" id="t-lang" data-guide="Toggle between English and Vietnamese across the whole app.">' + (isVi ? '🇬🇧 English' : '🇻🇳 Tiếng Việt') + '</button>' +
+          '    <button class="hud-btn hud-btn-primary" id="t-mode" data-guide="Switch to interactive Tenses Quiz mode with live AI question generation.">' + (isVi ? 'Làm Quiz' : 'Quiz Mode') + '</button>' +
           '  </div>' +
           '</div>' +
           '<div class="bento-3x2" id="t-grid"></div>' +
           '<div class="pager-bar">' +
-          '  <button class="hud-btn" id="t-prev" ' + (page <= 0 ? 'disabled' : '') + ' data-guide="Show the previous 6 tenses.">&lt; Prev</button>' +
-          '  <span class="bento-label">Page ' + (page + 1) + ' / ' + totalPages + '</span>' +
-          '  <button class="hud-btn" id="t-next" ' + (page >= totalPages - 1 ? 'disabled' : '') + ' data-guide="Show the next 6 tenses.">Next &gt;</button>' +
+          '  <button class="hud-btn" id="t-prev" ' + (page <= 0 ? 'disabled' : '') + ' data-guide="Show the previous 6 tenses.">&lt; ' + (isVi ? 'Trước' : 'Prev') + '</button>' +
+          '  <span class="bento-label">' + (isVi ? 'Trang ' : 'Page ') + (page + 1) + ' / ' + totalPages + '</span>' +
+          '  <button class="hud-btn" id="t-next" ' + (page >= totalPages - 1 ? 'disabled' : '') + ' data-guide="Show the next 6 tenses.">' + (isVi ? 'Sau' : 'Next') + ' &gt;</button>' +
           '</div>';
 
         var grid = document.getElementById('t-grid');
@@ -657,21 +758,26 @@
           card.type = 'button';
           card.className = 'bento-card bento-card-click';
           card.style.padding = '10px 12px';
-          card.setAttribute('data-guide', 'Open ' + t.name + ' to inspect all 3 usages, structure table, common mistakes, and an AI drill.');
+          card.setAttribute('data-guide', isVi ? ('Mở ' + t.vi + ' để xem cách dùng, công thức, lỗi sai và bài tập AI.') : ('Open ' + t.name + ' to inspect all 3 usages, structure table, common mistakes, and an AI drill.'));
           card.innerHTML =
             '<div style="display:flex;justify-content:space-between;align-items:center;width:100%;">' +
-            '  <span class="bento-title" style="font-size:14.5px;">' + t.icon + ' ' + esc(lang === 'en' ? t.name : t.vi) + '</span>' +
+            '  <span class="bento-title" style="font-size:14.5px;">' + t.icon + ' ' + esc(isVi ? t.vi : t.name) + '</span>' +
             '  <span class="bento-label">' + esc(t.form) + '</span>' +
             '</div>' +
-            renderLiveScene({ accent: '#FBBF24', timePos: t.timePos, isSpan: t.isSpan, caption: t.signals.slice(0, 2).join(' · '), fill: true }) +
+            renderLiveScene({ accent: '#FBBF24', timePos: t.timePos, isSpan: t.isSpan, action: t.action, gender: t.gender, caption: t.signals.slice(0, 2).join(' · '), fill: true }) +
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;">' +
-            '  <span class="bento-text" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">"' + esc(t.examples[0].en) + '"</span>' +
-            '  <span style="font-size:11px;color:#F472B6;font-weight:700;flex-shrink:0;">Details &rarr;</span>' +
+            '  <span class="bento-text" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">"' + esc(isVi ? t.examples[0].vi : t.examples[0].en) + '"</span>' +
+            '  <span style="font-size:11px;color:#F472B6;font-weight:700;flex-shrink:0;">' + (isVi ? 'Chi tiết →' : 'Details &rarr;') + '</span>' +
             '</div>';
           card.onclick = function () { openTenseModal(t); };
           grid.appendChild(card);
         });
-        document.getElementById('t-lang').onclick = function () { lang = lang === 'en' ? 'vi' : 'en'; draw(); };
+        document.getElementById('t-lang').onclick = function () {
+          appLang = appLang === 'en' ? 'vi' : 'en';
+          try { localStorage.setItem('kokoro_app_lang', appLang); } catch (_) {}
+          applyGlobalLangUi();
+          draw();
+        };
         document.getElementById('t-mode').onclick = function () { mode = 'quiz'; draw(); };
         document.getElementById('t-prev').onclick = function () { if (page > 0) { page--; draw(); } };
         document.getElementById('t-next').onclick = function () { if (page < totalPages - 1) { page++; draw(); } };
@@ -721,58 +827,60 @@
     function openTenseModal(t) {
       var tab = 'usage';
       function renderM() {
+        var isVi = appLang === 'vi';
         var content = '';
         if (tab === 'usage') {
+          var usageList = (isVi && t.usagesVi) ? t.usagesVi : t.usages;
           content =
-            renderLiveScene({ accent: '#FBBF24', timePos: t.timePos, isSpan: t.isSpan, caption: t.name.toUpperCase() + ' TIMELINE', height: 185 }) +
+            renderLiveScene({ accent: '#FBBF24', timePos: t.timePos, isSpan: t.isSpan, action: t.action, gender: t.gender, caption: (isVi ? t.vi : t.name).toUpperCase(), height: 185 }) +
             '<div class="bento-box-inner" style="justify-content:flex-start;">' +
-            '  <span class="bento-label">WHEN TO USE (' + esc(t.vi) + ')</span>' +
-            t.usages.map(function (u) { return '<p class="bento-text" style="font-size:13px;">• ' + esc(u) + '</p>'; }).join('') +
-            '  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="bento-label">SIGNALS:</span>' +
+            '  <span class="bento-label">' + (isVi ? 'CÁCH DÙNG (' + esc(t.name) + ')' : 'WHEN TO USE (' + esc(t.vi) + ')') + '</span>' +
+            usageList.map(function (u) { return '<p class="bento-text" style="font-size:14px;">• ' + esc(u) + '</p>'; }).join('') +
+            '  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="bento-label">' + (isVi ? 'DẤU HIỆU:' : 'SIGNALS:') + '</span>' +
             t.signals.map(function (s) { return '<span class="signal-pill">' + esc(s) + '</span>'; }).join('') +
             '  </div>' +
             '</div>';
         } else if (tab === 'form') {
           content =
-            '<div class="bento-box-inner"><table class="grammar-table"><tr><th>Form</th><th>Pattern</th></tr>' +
-            '<tr><td>Affirmative (+)</td><td><strong>' + esc(t.form) + '</strong></td></tr>' +
-            '<tr><td>Negative (-)</td><td><strong>' + esc(t.neg) + '</strong></td></tr>' +
-            '<tr><td>Question (?)</td><td><strong>' + esc(t.quest) + '</strong></td></tr></table></div>' +
+            '<div class="bento-box-inner"><table class="grammar-table"><tr><th>' + (isVi ? 'Thể' : 'Form') + '</th><th>' + (isVi ? 'Công thức' : 'Pattern') + '</th></tr>' +
+            '<tr><td>' + (isVi ? 'Khẳng định (+)' : 'Affirmative (+)') + '</td><td><strong>' + esc(t.form) + '</strong></td></tr>' +
+            '<tr><td>' + (isVi ? 'Phủ định (-)' : 'Negative (-)') + '</td><td><strong>' + esc(t.neg) + '</strong></td></tr>' +
+            '<tr><td>' + (isVi ? 'Nghi vấn (?)' : 'Question (?)') + '</td><td><strong>' + esc(t.quest) + '</strong></td></tr></table></div>' +
             '<div class="bento-2col">' +
-            '  <div class="bento-box-inner"><span class="bento-label" style="color:#FB7185;">COMMON MISTAKE</span><p class="bento-text" style="text-decoration:line-through;color:#FDA4AF;">' + esc(t.mistake) + '</p></div>' +
-            '  <div class="bento-box-inner"><span class="bento-label" style="color:#34D399;">CORRECT FIX</span><p class="bento-text" style="color:#6EE7B7;">' + esc(t.fix) + '</p></div>' +
+            '  <div class="bento-box-inner"><span class="bento-label" style="color:#FB7185;">' + (isVi ? 'LỖI HAY GẶP' : 'COMMON MISTAKE') + '</span><p class="bento-text" style="text-decoration:line-through;color:#FDA4AF;">' + esc(t.mistake) + '</p></div>' +
+            '  <div class="bento-box-inner"><span class="bento-label" style="color:#34D399;">' + (isVi ? 'CÁCH SỬA ĐÚNG' : 'CORRECT FIX') + '</span><p class="bento-text" style="color:#6EE7B7;">' + esc(t.fix) + '</p></div>' +
             '</div>';
         } else {
           content =
             '<div class="bento-box-inner" style="justify-content:flex-start;">' +
-            '  <span class="bento-label">REAL-LIFE EXAMPLES</span>' +
+            '  <span class="bento-label">' + (isVi ? 'VÍ DỤ THỰC TẾ' : 'REAL-LIFE EXAMPLES') + '</span>' +
             t.examples.map(function (ex) {
-              return '<div style="border-left:2px solid #F472B6;padding-left:8px;"><p class="bento-text" style="color:#FFF;font-weight:600;">' + esc(ex.en) + '</p><p class="bento-text" style="font-size:12px;color:#94A3B8;">' + esc(ex.vi) + '</p></div>';
+              return '<div style="border-left:2px solid #F472B6;padding-left:8px;"><p class="bento-text" style="color:#FFF;font-weight:600;">' + esc(ex.en) + '</p><p class="bento-text" style="font-size:13px;color:#94A3B8;">' + esc(ex.vi) + '</p></div>';
             }).join('') +
             '</div>' +
-            '<div class="bento-box-inner" style="flex:0 0 auto;min-height:60px;"><span class="bento-label">AI LIVE DRILL</span><p class="bento-text" id="t-modal-ai" style="font-size:12.5px;">Click "✨ Generate AI Drill" for a fresh exercise tailored to ' + esc(t.name) + '.</p></div>';
+            '<div class="bento-box-inner" style="flex:0 0 auto;min-height:60px;"><span class="bento-label">AI LIVE DRILL</span><p class="bento-text" id="t-modal-ai" style="font-size:13.5px;">' + (isVi ? 'Nhấn "✨ Tạo Bài Tập AI" để nhận câu hỏi mới.' : 'Click "✨ Generate AI Drill" for a fresh exercise tailored to ' + esc(t.name) + '.') + '</p></div>';
         }
         openModal(
           '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-          '  <div><span class="bento-label">' + t.icon + ' COMPLETE GRAMMAR GUIDE</span><h2 class="bento-title">' + esc(t.name) + ' · ' + esc(t.vi) + '</h2></div>' +
-          '  <button class="hud-btn" id="tm-close">Close [ESC]</button>' +
+          '  <div><span class="bento-label">' + t.icon + ' ' + (isVi ? 'CẨM NANG NGỮ PHÁP' : 'COMPLETE GRAMMAR GUIDE') + '</span><h2 class="bento-title">' + esc(t.name) + ' · ' + esc(t.vi) + '</h2></div>' +
+          '  <button class="hud-btn" id="tm-close">' + (isVi ? 'Đóng [ESC]' : 'Close [ESC]') + '</button>' +
           '</div>' +
           '<div class="tab-row">' +
-          '  <button class="tab-btn ' + (tab === 'usage' ? 'active' : '') + '" id="tm-u">1. Usage &amp; Timeline</button>' +
-          '  <button class="tab-btn ' + (tab === 'form' ? 'active' : '') + '" id="tm-f">2. Structure &amp; Mistakes</button>' +
-          '  <button class="tab-btn ' + (tab === 'ex' ? 'active' : '') + '" id="tm-e">3. Examples &amp; AI Drill</button>' +
+          '  <button class="tab-btn ' + (tab === 'usage' ? 'active' : '') + '" id="tm-u">' + (isVi ? '1. Cách dùng & Minh họa' : '1. Usage &amp; Timeline') + '</button>' +
+          '  <button class="tab-btn ' + (tab === 'form' ? 'active' : '') + '" id="tm-f">' + (isVi ? '2. Công thức & Lỗi sai' : '2. Structure &amp; Mistakes') + '</button>' +
+          '  <button class="tab-btn ' + (tab === 'ex' ? 'active' : '') + '" id="tm-e">' + (isVi ? '3. Ví dụ & Bài tập AI' : '3. Examples &amp; AI Drill') + '</button>' +
           '</div>' +
           content +
           '<div style="display:flex;justify-content:space-between;gap:8px;">' +
-          '  <button class="hud-btn" id="tm-say">🔊 Hear Example</button>' +
-          '  <button class="hud-btn hud-btn-primary" id="tm-ai">✨ Generate AI Drill</button>' +
+          '  <button class="hud-btn" id="tm-say">🔊 ' + (isVi ? 'Nghe Phát Âm' : 'Hear Example') + '</button>' +
+          '  <button class="hud-btn hud-btn-primary" id="tm-ai">✨ ' + (isVi ? 'Tạo Bài Tập AI' : 'Generate AI Drill') + '</button>' +
           '</div>'
         );
         document.getElementById('tm-close').onclick = closeModal;
         document.getElementById('tm-u').onclick = function () { tab = 'usage'; renderM(); };
         document.getElementById('tm-f').onclick = function () { tab = 'form'; renderM(); };
         document.getElementById('tm-e').onclick = function () { tab = 'ex'; renderM(); };
-        document.getElementById('tm-say').onclick = function () { if (window.KokoroGemini) window.KokoroGemini.speakText(t.examples[0].en); };
+        document.getElementById('tm-say').onclick = function () { speakLocalized(t.examples[0].en, t.examples[0].vi); };
         document.getElementById('tm-ai').onclick = function () {
           tab = 'ex';
           renderM();
@@ -1007,7 +1115,7 @@
         document.getElementById('mm-close').onclick = closeModal;
         document.getElementById('mm-en').onclick = function () { tab = 'en'; renderM(); };
         document.getElementById('mm-vi').onclick = function () { tab = 'vi'; renderM(); };
-        document.getElementById('mm-say').onclick = function () { if (window.KokoroGemini) window.KokoroGemini.speakText(item.term + '. ' + item.example_en); };
+        document.getElementById('mm-say').onclick = function () { speakLocalized(item.term + '. ' + item.example_en, item.vietnamese + '. ' + (item.definition_vn_simple || item.definition_vn_formal)); };
         document.getElementById('mm-ai-btn').onclick = function () {
           askKokoroAi('Write a 2-line doctor-to-patient explanation for "' + item.term + '" in warm, plain English.', document.getElementById('mm-ai'));
         };
@@ -1020,8 +1128,9 @@
   // ==================== 5. READING GARDEN ====================
   async function renderReading() {
     var passages = await loadJson('JSON/game-5-reading-practice-database.json');
-    var pIdx = 0, qIdx = 0, lang = 'en';
+    var pIdx = 0, qIdx = 0;
     function draw() {
+      var lang = appLang;
       var p = passages[pIdx % passages.length];
       var q = p.questions[qIdx % p.questions.length];
       moduleRoot.innerHTML =
@@ -1047,8 +1156,13 @@
         };
         optsEl.appendChild(b);
       });
-      document.getElementById('r-hear').onclick = function () { if (window.KokoroGemini) window.KokoroGemini.speakText(p.text.en); };
-      document.getElementById('r-lang').onclick = function () { lang = lang === 'en' ? 'vi' : 'en'; draw(); };
+      document.getElementById('r-hear').onclick = function () { speakLocalized(p.text.en, p.text.vi); };
+      document.getElementById('r-lang').onclick = function () {
+        appLang = appLang === 'en' ? 'vi' : 'en';
+        try { localStorage.setItem('kokoro_app_lang', appLang); } catch (_) {}
+        applyGlobalLangUi();
+        draw();
+      };
       document.getElementById('r-next-p').onclick = function () { pIdx = (pIdx + 1) % passages.length; qIdx = 0; draw(); };
       document.getElementById('r-next-q').onclick = function () { qIdx = (qIdx + 1) % p.questions.length; draw(); };
       document.getElementById('r-ai').onclick = function () { askKokoroAi('Based on: "' + p.text.en + '", ask 1 fresh inference question and state the short answer.', document.getElementById('r-ai-out')); };

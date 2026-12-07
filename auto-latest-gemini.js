@@ -163,18 +163,90 @@
     throw lastErr || new Error('All Gemini models failed.');
   }
 
+  var subTimer = null;
+  var subWatchdog = null;
+
+  function clearSubtitleBar() {
+    if (subTimer) { clearInterval(subTimer); subTimer = null; }
+    if (subWatchdog) { clearTimeout(subWatchdog); subWatchdog = null; }
+    var bar = document.getElementById('kokoro-subtitle-bar');
+    if (bar) { bar.style.display = 'none'; bar.innerHTML = ''; }
+  }
+
   function speakText(text, lang, rate) {
     if (!('speechSynthesis' in global)) return false;
     try {
       global.speechSynthesis.cancel();
-      var clean = String(text || '').replace(/[\u2013\u2014-]/g, ' ').trim();
+      clearSubtitleBar();
+      var clean = String(text || '').replace(/[\u2013\u2014-]/g, ' ').replace(/\s+/g, ' ').trim();
       if (!clean) return false;
+
+      var words = clean.split(' ');
+      var bar = document.getElementById('kokoro-subtitle-bar');
+      var wordEls = [];
+      if (bar) {
+        bar.innerHTML = '';
+        words.forEach(function (w, idx) {
+          var sp = document.createElement('span');
+          sp.className = 'sub-word' + (idx === 0 ? ' active' : '');
+          sp.textContent = w;
+          bar.appendChild(sp);
+          wordEls.push(sp);
+        });
+        bar.style.display = 'flex';
+      }
+
+      function highlightWord(idx) {
+        for (var i = 0; i < wordEls.length; i++) {
+          if (i === idx) wordEls[i].classList.add('active');
+          else wordEls[i].classList.remove('active');
+        }
+      }
+
+      var wordOffsets = [];
+      var pos = 0;
+      for (var i = 0; i < words.length; i++) {
+        wordOffsets.push(pos);
+        pos += words[i].length + 1;
+      }
+
       var utter = new SpeechSynthesisUtterance(clean);
-      utter.lang = lang || 'en-US';
+      var targetLang = lang || 'en-US';
+      utter.lang = targetLang;
       utter.rate = typeof rate === 'number' ? rate : 0.95;
+
+      var voices = global.speechSynthesis.getVoices ? global.speechSynthesis.getVoices() : [];
+      var langPrefix = targetLang.slice(0, 2).toLowerCase();
+      var matchedVoice = voices.find(function (v) { return (v.lang || '').toLowerCase().startsWith(langPrefix); });
+      if (matchedVoice) utter.voice = matchedVoice;
+
+      var boundaryFired = false;
+      utter.onboundary = function (ev) {
+        if (typeof ev.charIndex !== 'number') return;
+        boundaryFired = true;
+        var wIdx = 0;
+        for (var k = 0; k < wordOffsets.length; k++) {
+          if (ev.charIndex >= wordOffsets[k]) wIdx = k;
+        }
+        highlightWord(wIdx);
+      };
+
+      var fallbackIdx = 0;
+      var stepMs = Math.max(210, Math.round(350 / utter.rate));
+      subTimer = setInterval(function () {
+        if (boundaryFired) return;
+        fallbackIdx = Math.min(words.length - 1, fallbackIdx + 1);
+        highlightWord(fallbackIdx);
+      }, stepMs);
+
+      utter.onend = clearSubtitleBar;
+      utter.onerror = clearSubtitleBar;
+      subWatchdog = setTimeout(clearSubtitleBar, Math.max(4000, words.length * stepMs + 2500));
+
       global.speechSynthesis.speak(utter);
       return true;
     } catch (_) {
+      clearSubtitleBar();
       return false;
     }
   }
