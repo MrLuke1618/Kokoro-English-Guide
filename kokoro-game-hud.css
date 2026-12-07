@@ -10,13 +10,17 @@ html, body {
   background-size: cover !important;
   background-position: center center !important;
   background-attachment: fixed !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at 50% 35%, rgba(7, 10, 20, 0.45), rgba(7, 10, 20, 0.86));
+  background: radial-gradient(circle at 50% 35%, rgba(7, 10, 20, 0.42), rgba(7, 10, 20, 0.85));
   pointer-events: none;
   z-index: 0;
 }
@@ -26,58 +30,62 @@ body > * {
   z-index: 1;
 }
 
+/* Main game shells fill 16:9 viewport cleanly without clipping */
 .game-container,
 .main-container,
 .container,
 .skills-container {
   width: 100% !important;
-  max-width: 1280px !important;
+  max-width: 1220px !important;
   height: 100% !important;
-  max-height: 100% !important;
+  max-height: calc(100dvh - 20px) !important;
   margin: 0 auto !important;
   padding: 14px 18px !important;
-  background: rgba(13, 18, 36, 0.82) !important;
+  background: rgba(13, 18, 36, 0.84) !important;
   backdrop-filter: blur(10px) !important;
   border: 1px solid #1E293B !important;
   border-radius: 16px !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
-  gap: 10px !important;
+  gap: 8px !important;
   overflow: hidden !important;
   box-sizing: border-box !important;
 }
 
-/* Hide legacy Home buttons when embedded in the Courtyard iframe */
+/* Hide legacy Home buttons when inside Courtyard iframe */
 body.kokoro-embedded .home-btn,
+body.kokoro-embedded .home-button,
 body.kokoro-embedded #home-btn,
-body.kokoro-embedded a[href="index.html"] {
+body.kokoro-embedded #home-button,
+body.kokoro-embedded a[href="index.html"],
+body.kokoro-embedded button[onclick*="index.html"] {
   display: none !important;
 }
 
-/* Bento 3x2 grid for Tenses & Card Galleries */
+/* Game 1 Tenses: compact header + 3x2 Bento grid */
+body header {
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 6px 12px !important;
+}
+
 .tense-grid,
 #tenses-grid {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 10px !important;
   width: 100% !important;
+  max-width: 1180px !important;
   flex: 1 1 auto !important;
   min-height: 0 !important;
   overflow: hidden !important;
-  margin: 0 !important;
-  padding: 4px 0 !important;
-}
-
-@media (max-width: 820px) {
-  .tense-grid,
-  #tenses-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
+  margin: 0 auto !important;
+  padding: 6px !important;
 }
 
 .tense-card {
-  background: rgba(7, 10, 20, 0.86) !important;
+  background: rgba(7, 10, 20, 0.88) !important;
   border: 1px solid #1E293B !important;
   border-radius: 12px !important;
   padding: 12px !important;
@@ -85,13 +93,69 @@ body.kokoro-embedded a[href="index.html"] {
   flex-direction: column !important;
   justify-content: center !important;
   align-items: center !important;
-  transition: transform 0.16s ease, border-color 0.16s ease !important;
   min-height: 0 !important;
+  height: auto !important;
 }
 
 .tense-card:hover {
   border-color: #F472B6 !important;
   transform: translateY(-2px) !important;
+}
+
+/* Game 4 Medical: 4x3 Bento grid */
+#cardGrid,
+.card-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Game 5 Reading: compact passage + question */
+.passage-container,
+#passage-box,
+.passage-box {
+  max-height: 150px !important;
+  overflow-y: auto !important;
+  scrollbar-width: none !important;
+  padding: 10px 14px !important;
+}
+.passage-container::-webkit-scrollbar,
+#passage-box::-webkit-scrollbar { display: none !important; }
+
+/* Game 6 Sentence Building: hide noisy debug console so tiles fit cleanly */
+.debug-console,
+#debug-console,
+#debug-container {
+  display: none !important;
+}
+
+/* Game 7 Speaking Practice: 2x2 Bento grid for all 4 sections */
+.sections-grid,
+body.kokoro-game-7 .game-container {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  align-content: stretch !important;
+}
+body.kokoro-game-7 .game-container > h1,
+body.kokoro-game-7 .game-container > header,
+body.kokoro-game-7 .game-container > .header-row {
+  grid-column: 1 / -1 !important;
+}
+body.kokoro-game-7 textarea {
+  min-height: 68px !important;
+  max-height: 110px !important;
+}
+
+/* Game 8 Writing: compact textarea so action buttons never clip */
+body.kokoro-game-8 textarea,
+#writing-area {
+  flex: 1 1 auto !important;
+  min-height: 90px !important;
+  max-height: 175px !important;
 }
 
 /* Carousel Pagination Bar */
@@ -137,31 +201,26 @@ body.kokoro-embedded a[href="index.html"] {
 /* Floating Smart AI Coach Button & Bento Drawer */
 .kokoro-ai-fab {
   position: fixed;
-  bottom: 16px;
-  right: 18px;
+  bottom: 14px;
+  right: 16px;
   z-index: 9990;
   appearance: none;
   border: 1px solid rgba(244, 114, 182, 0.7);
   background: linear-gradient(135deg, #F472B6, #818CF8);
   color: #070A14;
   border-radius: 9999px;
-  padding: 9px 15px;
-  font-size: 12.5px;
+  padding: 8px 14px;
+  font-size: 12px;
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 10px 25px rgba(244, 114, 182, 0.35);
-  transition: transform 0.15s ease;
-}
-
-.kokoro-ai-fab:hover {
-  transform: translateY(-2px) scale(1.03);
 }
 
 .kokoro-ai-drawer {
   position: fixed;
   top: 14px;
   right: 14px;
-  bottom: 62px;
+  bottom: 58px;
   width: min(390px, calc(100vw - 28px));
   z-index: 9995;
   background: rgba(13, 18, 36, 0.97);
@@ -175,9 +234,7 @@ body.kokoro-embedded a[href="index.html"] {
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
 }
 
-.kokoro-ai-drawer.open {
-  display: flex;
-}
+.kokoro-ai-drawer.open { display: flex; }
 
 .kokoro-ai-output {
   flex: 1;
@@ -193,7 +250,4 @@ body.kokoro-embedded a[href="index.html"] {
   color: #E2E8F0;
   white-space: pre-wrap;
 }
-
-.kokoro-ai-output::-webkit-scrollbar {
-  display: none;
-}
+.kokoro-ai-output::-webkit-scrollbar { display: none; }

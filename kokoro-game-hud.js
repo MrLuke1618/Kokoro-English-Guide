@@ -2,6 +2,29 @@
   if (window.parent !== window) {
     document.body.classList.add('kokoro-embedded');
   }
+  var path = window.location.pathname || '';
+  if (path.indexOf('game-7') !== -1) document.body.classList.add('kokoro-game-7');
+  if (path.indexOf('game-8') !== -1) document.body.classList.add('kokoro-game-8');
+
+  // Hide any legacy Home buttons by text/class when inside Courtyard
+  function hideLegacyHomeButtons() {
+    if (window.parent === window) return;
+    var els = document.querySelectorAll('a, button');
+    for (var i = 0; i < els.length; i++) {
+      var txt = (els[i].textContent || '').replace(/\s+/g, ' ').trim();
+      if (txt === 'Home' || els[i].classList.contains('home-btn') || els[i].classList.contains('home-button')) {
+        els[i].style.display = 'none';
+      }
+    }
+    // Hide debug console blocks in game-6
+    var headings = document.querySelectorAll('h2, h3, div');
+    for (var j = 0; j < headings.length; j++) {
+      if ((headings[j].textContent || '').trim().indexOf('Debug Console') === 0 && headings[j].parentElement && headings[j].parentElement.children.length <= 3) {
+        var box = headings[j].closest('div[class*="debug"], div[id*="debug"]');
+        if (box) box.style.display = 'none';
+      }
+    }
+  }
 
   // Forward hover hints to the parent Courtyard Guide Zone
   document.addEventListener('pointerover', function (e) {
@@ -17,48 +40,66 @@
     window.parent.postMessage({ type: 'KOKORO_GUIDE', text: guide, key: el.getAttribute('data-guide-key') || null }, '*');
   });
 
-  // Auto-paginate card grids (> 6 items) into a zero-scrollbar 3x2 carousel
-  function initCarouselPagination() {
-    var grid = document.getElementById('tenses-grid') || document.querySelector('.tense-grid, .skills-container');
-    if (!grid) return;
-    var cards = Array.prototype.slice.call(grid.children).filter(function (el) {
-      return el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE';
+  // Paginate dynamic or static grids/lists into clean zero-scrollbar pages
+  function paginateContainer(container, perPage) {
+    if (!container || container.dataset.kokoroPaginated === '1') return false;
+    var items = Array.prototype.slice.call(container.children).filter(function (el) {
+      return el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE' && !el.classList.contains('kokoro-pager');
     });
-    var PER_PAGE = 6;
-    if (cards.length <= PER_PAGE) return;
+    if (items.length <= perPage) return false;
 
+    container.dataset.kokoroPaginated = '1';
     var page = 0;
-    var total = Math.ceil(cards.length / PER_PAGE);
+    var total = Math.ceil(items.length / perPage);
+
     var pager = document.createElement('div');
     pager.className = 'kokoro-pager';
     pager.innerHTML =
-      '<button type="button" class="kokoro-pager-btn" id="kokoro-prev-page" data-guide="Show the previous 6 cards in this lesson.">&lt; Prev</button>' +
-      '<span class="kokoro-pager-status" id="kokoro-page-label">1 / ' + total + '</span>' +
-      '<button type="button" class="kokoro-pager-btn" id="kokoro-next-page" data-guide="Show the next 6 cards in this lesson.">Next &gt;</button>';
+      '<button type="button" class="kokoro-pager-btn" data-guide="Show the previous page of items.">&lt; Prev</button>' +
+      '<span class="kokoro-pager-status">1 / ' + total + '</span>' +
+      '<button type="button" class="kokoro-pager-btn" data-guide="Show the next page of items.">Next &gt;</button>';
 
-    grid.parentElement.insertBefore(pager, grid.nextSibling);
-    var prevBtn = document.getElementById('kokoro-prev-page');
-    var nextBtn = document.getElementById('kokoro-next-page');
-    var labelEl = document.getElementById('kokoro-page-label');
+    container.parentElement.insertBefore(pager, container.nextSibling);
+    var prevBtn = pager.children[0];
+    var labelEl = pager.children[1];
+    var nextBtn = pager.children[2];
 
-    function renderPage() {
-      var start = page * PER_PAGE;
-      var end = start + PER_PAGE;
-      cards.forEach(function (card, idx) {
+    function render() {
+      var allItems = Array.prototype.slice.call(container.children).filter(function (el) {
+        return el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE';
+      });
+      var start = page * perPage;
+      var end = start + perPage;
+      allItems.forEach(function (card, idx) {
         card.style.display = idx >= start && idx < end ? '' : 'none';
       });
-      labelEl.textContent = (page + 1) + ' / ' + total;
+      var totalNow = Math.max(1, Math.ceil(allItems.length / perPage));
+      labelEl.textContent = (page + 1) + ' / ' + totalNow;
       prevBtn.disabled = page <= 0;
-      nextBtn.disabled = page >= total - 1;
+      nextBtn.disabled = page >= totalNow - 1;
     }
 
-    prevBtn.onclick = function () { if (page > 0) { page--; renderPage(); } };
-    nextBtn.onclick = function () { if (page < total - 1) { page++; renderPage(); } };
-    renderPage();
+    prevBtn.onclick = function () { if (page > 0) { page--; render(); } };
+    nextBtn.onclick = function () {
+      var allItems = Array.prototype.slice.call(container.children).filter(function (el) {
+        return el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE';
+      });
+      if (page < Math.ceil(allItems.length / perPage) - 1) { page++; render(); }
+    };
+    render();
+    return true;
   }
 
-  // Inject Context-Driven Smart AI Coach into every mini-game
+  function scanAndPaginate() {
+    hideLegacyHomeButtons();
+    paginateContainer(document.getElementById('tenses-grid') || document.querySelector('.tense-grid'), 6);
+    paginateContainer(document.getElementById('cardGrid') || document.querySelector('.card-grid'), 12);
+    paginateContainer(document.getElementById('story-list') || document.querySelector('.story-list, #stories-list'), 5);
+    paginateContainer(document.querySelector('.skills-container'), 6);
+  }
+
   function initSmartAiCoach() {
+    if (document.querySelector('.kokoro-ai-fab')) return;
     var fab = document.createElement('button');
     fab.type = 'button';
     fab.className = 'kokoro-ai-fab';
@@ -85,7 +126,6 @@
 
     var out = document.getElementById('kokoro-ai-out');
     var askInput = document.getElementById('kokoro-ai-ask');
-
     fab.onclick = function () { drawer.classList.toggle('open'); };
     document.getElementById('kokoro-ai-close').onclick = function () { drawer.classList.remove('open'); };
 
@@ -114,7 +154,7 @@
           'Current screen context: ' + getScreenContext() + '\n' +
           'Variation seed: #' + seed + '\n' +
           'Task: ' + userTask + '\n' +
-          'Keep your response concise, practical, and easy to read (no markdown clutter).';
+          'Keep your response concise, practical, and easy to read.';
         var res = await window.KokoroGemini.generateText(prompt, { temperature: 0.9 });
         out.textContent = '[' + res.model + ']\n\n' + res.text;
       } catch (err) {
@@ -135,13 +175,20 @@
     };
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      initCarouselPagination();
-      initSmartAiCoach();
-    });
-  } else {
-    initCarouselPagination();
+  function boot() {
+    scanAndPaginate();
     initSmartAiCoach();
+    var obs = new MutationObserver(function () {
+      scanAndPaginate();
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+    setTimeout(scanAndPaginate, 350);
+    setTimeout(scanAndPaginate, 900);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
   }
 })();
