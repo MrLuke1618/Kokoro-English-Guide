@@ -288,10 +288,26 @@
     };
     var pal = palettes[biome] || palettes.mystery;
     var accent = pal[2];
+    var vs = opts.visualState || {};
     var px = 310 + (seed % 90);
-    var hx = 100 + (seed % 110);
+    var hx = typeof vs.heroX === 'number' ? Math.round(90 + Math.max(0, Math.min(1, vs.heroX)) * 270) : (100 + (seed % 110));
     var extra = '';
     var prop = '';
+    var fxLayer = '';
+    if (vs.mood === 'danger') {
+      fxLayer += '<rect width="480" height="140" fill="#EF4444" opacity="0.16"/><circle cx="420" cy="24" r="8" fill="#EF4444" class="scene-wave"/>';
+    } else if (vs.mood === 'tense') {
+      fxLayer += '<rect width="480" height="140" fill="#F59E0B" opacity="0.12"/>';
+    } else if (vs.mood === 'triumph') {
+      fxLayer += '<rect width="480" height="140" fill="#FBBF24" opacity="0.12"/><g class="scene-float"><circle cx="160" cy="30" r="3" fill="#FDE047"/><circle cx="240" cy="22" r="4" fill="#FDE047"/><circle cx="320" cy="34" r="3" fill="#FDE047"/></g>';
+    }
+    if (vs.effect === 'sparks') {
+      fxLayer += '<g class="scene-float"><line x1="' + (hx + 22) + '" y1="62" x2="' + (hx + 34) + '" y2="52" stroke="#FBBF24" stroke-width="2.5"/><line x1="' + (hx + 26) + '" y1="74" x2="' + (hx + 40) + '" y2="78" stroke="#FB7185" stroke-width="2.5"/></g>';
+    } else if (vs.effect === 'shield' || vs.effect === 'radar') {
+      fxLayer += '<circle cx="' + hx + '" cy="78" r="28" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 4" class="scene-spin"/>';
+    } else if (vs.effect === 'fire') {
+      fxLayer += '<g class="scene-float"><circle cx="220" cy="88" r="7" fill="#FB923C" opacity="0.8"/><circle cx="245" cy="76" r="5" fill="#FBBF24" opacity="0.85"/></g>';
+    }
 
     if (biome === 'space') {
       extra = '<circle cx="' + px + '" cy="46" r="22" fill="#6366F1" opacity="0.5"/><ellipse cx="' + px + '" cy="46" rx="38" ry="8" fill="none" stroke="' + accent + '" stroke-width="2" transform="rotate(-14 ' + px + ' 46)"/>' +
@@ -333,9 +349,13 @@
       '<rect width="480" height="140" fill="url(#' + gid + ')"/>' +
       '<circle cx="' + (115 + (seed % 60)) + '" cy="24" r="1.5" fill="#FFF" opacity="0.65"/><circle cx="' + (185 + (seed % 80)) + '" cy="18" r="1.8" fill="' + accent + '" opacity="0.75"/>' +
       extra +
+      fxLayer +
       '<rect x="0" y="110" width="480" height="30" fill="#070A14" opacity="0.9"/>' +
       drawHero(hx, 80, accent, prop);
-    return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: '#' + ((idx || 0) + 1) + ' · ' + pal[3], badgeColor: accent });
+    var bottomBar = vs.consequenceBadge
+      ? '<div class="scene-timeline-bar"><span style="color:' + accent + ';">' + esc(vs.consequenceBadge) + '</span></div>'
+      : '';
+    return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: '#' + ((idx || 0) + 1) + ' · ' + pal[3], badgeColor: accent, bottomBar: bottomBar });
   }
 
   // Game 3: Listening Studio & Two-Speaker Dialogue Stage
@@ -892,6 +912,27 @@
     draw();
   }
 
+  function deriveVisualFromText(nodeText, lastChoice, stepCount, isEnd) {
+    var txt = ((nodeText || '') + ' ' + (lastChoice || '')).toLowerCase();
+    var mood = 'calm';
+    if (isEnd && /safe|win|success|save|found|escape|victory|home/.test(txt)) mood = 'triumph';
+    else if (/danger|trap|attack|alarm|explode|fail|dark|monster|fire|crash/.test(txt)) mood = 'danger';
+    else if (/override|ping|search|lock|secret|whisper|hurry|unknown/.test(txt)) mood = 'tense';
+    var effect = 'none';
+    if (/override|spark|wire|circuit|laser|power/.test(txt)) effect = 'sparks';
+    else if (/ping|scan|signal|radar|shield|protect/.test(txt)) effect = 'radar';
+    else if (/fire|dragon|burn|flame|lava/.test(txt)) effect = 'fire';
+    var badge = lastChoice
+      ? ('⚡ CONSEQUENCE: ' + lastChoice)
+      : '🎬 PREMISE SCENE · STEP 1';
+    return {
+      mood: mood,
+      effect: effect,
+      heroX: Math.min(0.88, 0.18 + (stepCount || 0) * 0.16),
+      consequenceBadge: badge,
+    };
+  }
+
   // ==================== 2. STORY LANTERNS ====================
   async function renderStories() {
     var db = await loadJson('JSON/game-2-interactive-stories-database.json');
@@ -900,21 +941,25 @@
     var nodeKey = null;
     var activeStoryTitle = '';
     var activeStoryIdx = 0;
+    var lastChoiceText = '';
+    var stepCount = 0;
+    var aiNode = null;
 
     function draw() {
-      if (!nodeKey) {
+      var isVi = appLang === 'vi';
+      if (!nodeKey && !aiNode) {
         var totalPages = Math.ceil(allStories.length / 6);
         var slice = allStories.slice(page * 6, page * 6 + 6);
         moduleRoot.innerHTML =
           '<div class="module-topbar">' +
-          '  <div><span class="bento-label">GAME 2 · STORY LANTERNS</span><h2 class="bento-title">Interactive Adventures (' + allStories.length + ' Stories)</h2></div>' +
-          '  <button class="hud-btn hud-btn-primary" id="s-rand">🎲 Random Story</button>' +
+          '  <div><span class="bento-label">' + (isVi ? 'TRÒ CHƠI 2 · ĐÈN LỒNG TRUYỆN' : 'GAME 2 · STORY LANTERNS') + '</span><h2 class="bento-title">' + (isVi ? 'Phiêu Lưu Tương Tác (' + allStories.length + ' Truyện)' : 'Interactive Adventures (' + allStories.length + ' Stories)') + '</h2></div>' +
+          '  <button class="hud-btn hud-btn-primary" id="s-rand">🎲 ' + (isVi ? 'Truyện Ngẫu Nhiên' : 'Random Story') + '</button>' +
           '</div>' +
           '<div class="bento-3x2" id="s-grid"></div>' +
           '<div class="pager-bar">' +
-          '  <button class="hud-btn" id="s-prev" ' + (page <= 0 ? 'disabled' : '') + '>&lt; Prev</button>' +
-          '  <span class="bento-label">Page ' + (page + 1) + ' / ' + totalPages + '</span>' +
-          '  <button class="hud-btn" id="s-next" ' + (page >= totalPages - 1 ? 'disabled' : '') + '>Next &gt;</button>' +
+          '  <button class="hud-btn" id="s-prev" ' + (page <= 0 ? 'disabled' : '') + '>&lt; ' + (isVi ? 'Trước' : 'Prev') + '</button>' +
+          '  <span class="bento-label">' + (isVi ? 'Trang ' : 'Page ') + (page + 1) + ' / ' + totalPages + '</span>' +
+          '  <button class="hud-btn" id="s-next" ' + (page >= totalPages - 1 ? 'disabled' : '') + '>' + (isVi ? 'Sau' : 'Next') + ' &gt;</button>' +
           '</div>';
 
         var grid = document.getElementById('s-grid');
@@ -929,7 +974,7 @@
             '<span class="bento-label">CHAPTER #' + (globalIdx + 1) + '</span>' +
             renderStoryWorldScene(st.text, globalIdx, { fill: true }) +
             '<h3 class="bento-title" style="font-size:14.5px;">' + esc(st.text) + '</h3>';
-          c.onclick = function () { nodeKey = st.next; activeStoryTitle = st.text; activeStoryIdx = globalIdx; draw(); };
+          c.onclick = function () { nodeKey = st.next; activeStoryTitle = st.text; activeStoryIdx = globalIdx; lastChoiceText = ''; stepCount = 0; aiNode = null; draw(); };
           grid.appendChild(c);
         });
         document.getElementById('s-prev').onclick = function () { if (page > 0) { page--; draw(); } };
@@ -937,48 +982,102 @@
         document.getElementById('s-rand').onclick = function () {
           var rIdx = Math.floor(Math.random() * allStories.length);
           var pick = allStories[rIdx];
-          if (pick) { nodeKey = pick.next; activeStoryTitle = pick.text; activeStoryIdx = rIdx; draw(); }
+          if (pick) { nodeKey = pick.next; activeStoryTitle = pick.text; activeStoryIdx = rIdx; lastChoiceText = ''; stepCount = 0; aiNode = null; draw(); }
         };
       } else {
-        var node = db[nodeKey] || { text: 'End of chapter!', options: [] };
+        var node = aiNode || db[nodeKey] || { text: 'End of chapter!', options: [] };
         var opts = node.options || [];
+        var vis = (aiNode && aiNode.visual) ? aiNode.visual : deriveVisualFromText(node.text, lastChoiceText, stepCount, opts.length === 0);
+        var conseqSummary = lastChoiceText
+          ? (isVi ? 'Kết quả từ lựa chọn: "' + lastChoiceText + '" → [' + vis.mood + ' · ' + vis.effect + ']' : 'Choice outcome: "' + lastChoiceText + '" → [' + vis.mood + ' · ' + vis.effect + ']')
+          : (isVi ? 'Bối cảnh mở đầu đã sẵn sàng. Chọn hành động bên dưới để thay đổi cảnh quan bên trái!' : 'Opening premise active. Choose an action below to dynamically shift the visual stage on the left!');
+
         moduleRoot.innerHTML =
           '<div class="module-topbar">' +
-          '  <div><span class="bento-label">GAME 2 · ACTIVE STORY</span><h2 class="bento-title">Interactive Adventure</h2></div>' +
+          '  <div><span class="bento-label">GAME 2 · ' + esc((activeStoryTitle || 'ACTIVE STORY').toUpperCase()) + '</span><h2 class="bento-title">' + (aiNode ? '✨ AI Dynamic Story Mode' : (isVi ? 'Phiêu Lưu Tương Tác' : 'Interactive Adventure')) + ' · Step ' + (stepCount + 1) + '</h2></div>' +
           '  <div class="hud-actions">' +
-          '    <button class="hud-btn" id="s-hear">🔊 Read Aloud</button>' +
-          '    <button class="hud-btn hud-btn-portal" id="s-ai">✨ AI Side-Twist</button>' +
-          '    <button class="hud-btn" id="s-back">All Stories</button>' +
+          '    <button class="hud-btn" id="s-hear">🔊 ' + (isVi ? 'Đọc Truyện' : 'Read Aloud') + '</button>' +
+          '    <button class="hud-btn hud-btn-portal" id="s-ai">✨ ' + (isVi ? 'AI Tiếp Diễn (JSON)' : 'AI Story Turn') + '</button>' +
+          '    <button class="hud-btn" id="s-back">' + (isVi ? 'Tất Cả Truyện' : 'All Stories') + '</button>' +
           '  </div>' +
           '</div>' +
           '<div class="bento-2col">' +
-          '  <div class="bento-card">' +
-          renderStoryWorldScene(activeStoryTitle || 'Interactive Adventure', activeStoryIdx || 0, { height: 155 }) +
-          '    <div class="bento-box-inner"><p class="bento-text" style="font-size:15px;">' + esc(node.text) + '</p></div>' +
-          '    <div class="bento-box-inner" style="flex:0 0 auto;min-height:60px;"><span class="bento-label">AI CONTINUATION</span><p class="bento-text" id="s-ai-out" style="font-size:12.5px;">Click "✨ AI Side-Twist" to improvise a fresh continuation.</p></div>' +
+          '  <div class="bento-card" style="padding:10px;">' +
+          '    <span class="bento-label">LIVE VISUAL STAGE · ' + esc((vis.mood || 'calm').toUpperCase()) + '</span>' +
+          renderStoryWorldScene(activeStoryTitle || 'Interactive Adventure', activeStoryIdx || 0, { fill: true, visualState: vis }) +
           '  </div>' +
-          '  <div class="bento-card"><span class="bento-label">CHOOSE YOUR PATH</span><div style="display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center;" id="s-opts"></div></div>' +
+          '  <div class="bento-card" style="justify-content:flex-start;gap:10px;">' +
+          '    <div class="bento-box-inner" style="flex:1.2;justify-content:flex-start;">' +
+          '      <span class="bento-label">1. ' + (isVi ? 'DIỄN BIẾN CÂU CHUYỆN' : 'STORY NARRATION') + '</span>' +
+          '      <p class="bento-text" style="font-size:15px;line-height:1.55;color:#F8FAFC;">' + esc(node.text) + '</p>' +
+          '    </div>' +
+          '    <div class="bento-box-inner" style="flex:0 0 auto;min-height:62px;">' +
+          '      <span class="bento-label">2. ' + (isVi ? 'HỆ QUẢ & ĐẠO DIỄN HÌNH ẢNH' : 'CONSEQUENCE & VISUAL DIRECTOR') + '</span>' +
+          '      <p class="bento-text" id="s-ai-out" style="font-size:13px;color:#FBBF24;">' + esc(conseqSummary) + '</p>' +
+          '    </div>' +
+          '    <div class="bento-box-inner" style="flex:1;justify-content:flex-start;">' +
+          '      <span class="bento-label">3. ' + (isVi ? 'CHỌN HƯỚNG ĐI' : 'CHOOSE YOUR PATH') + '</span>' +
+          '      <div style="display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center;" id="s-opts"></div>' +
+          '    </div>' +
+          '  </div>' +
           '</div>';
+
         var oEl = document.getElementById('s-opts');
         if (opts.length === 0) {
           oEl.innerHTML = '<p class="bento-title">Adventure Complete! ★ +20 XP</p><button class="hud-btn hud-btn-primary" id="s-done">Choose Another Story</button>';
           addXp(20);
-          document.getElementById('s-done').onclick = function () { nodeKey = null; draw(); };
+          document.getElementById('s-done').onclick = function () { nodeKey = null; aiNode = null; draw(); };
         } else {
           opts.forEach(function (o) {
             var b = document.createElement('button');
             b.type = 'button';
             b.className = 'option-btn';
             b.textContent = o.text;
-            b.onclick = function () { nodeKey = o.next; addXp(5); draw(); };
+            b.onclick = function () {
+              lastChoiceText = o.text;
+              stepCount++;
+              if (aiNode && o.isAi) {
+                triggerAiStoryTurn(o.text);
+              } else {
+                aiNode = null;
+                nodeKey = o.next;
+                addXp(5);
+                draw();
+              }
+            };
             oEl.appendChild(b);
           });
         }
-        document.getElementById('s-hear').onclick = function () { if (window.KokoroGemini) window.KokoroGemini.speakText(node.text); };
-        document.getElementById('s-back').onclick = function () { nodeKey = null; draw(); };
-        document.getElementById('s-ai').onclick = function () {
-          askKokoroAi('Continue this story scene in 2 vivid B1 English sentences with a surprise twist: "' + node.text + '"', document.getElementById('s-ai-out'));
+
+        async function triggerAiStoryTurn(chosenAction) {
+          var outEl = document.getElementById('s-ai-out');
+          if (!window.KokoroGemini || !window.KokoroGemini.getApiKey()) {
+            outEl.textContent = isVi ? 'Hãy nhập Gemini API key ở thanh trên cùng để mở khóa AI Story Director!' : 'Add your Gemini API key in the top HUD to unlock the AI Visual Director!';
+            return;
+          }
+          outEl.textContent = isVi ? 'AI Director đang dựng cảnh & lựa chọn mới...' : 'AI Director is generating the next scene & visual state...';
+          var prompt =
+            'Continue this interactive story ("' + activeStoryTitle + '"). Current scene: "' + node.text + '". ' +
+            (chosenAction ? 'Player chose: "' + chosenAction + '". ' : '') +
+            'Return ONLY valid JSON: {"text":"2 vivid sentences' + (isVi ? ' in Vietnamese' : ' in B1 English') + '","visual":{"mood":"calm|tense|danger|triumph","effect":"none|sparks|shield|radar|fire","heroX":0.2-0.85,"consequenceBadge":"short 4-word visual badge"},"options":[{"text":"Short choice 1","isAi":true},{"text":"Short choice 2","isAi":true}]}.';
+          try {
+            var res = await window.KokoroGemini.generateText(prompt, { temperature: 0.9, generationConfig: { responseMimeType: 'application/json' } });
+            var parsed = JSON.parse(res.text);
+            if (parsed && parsed.text) {
+              aiNode = parsed;
+              addXp(10);
+              draw();
+            }
+          } catch (err) {
+            outEl.textContent = 'AI Error: ' + (err && err.message ? err.message : String(err));
+          }
+        }
+
+        document.getElementById('s-hear').onclick = function () {
+          if (window.KokoroGemini) window.KokoroGemini.speakText(node.text, appLang === 'vi' ? 'vi-VN' : 'en-US');
         };
+        document.getElementById('s-back').onclick = function () { nodeKey = null; aiNode = null; draw(); };
+        document.getElementById('s-ai').onclick = function () { triggerAiStoryTurn(lastChoiceText || 'Improvise a dramatic twist'); };
       }
     }
     draw();
