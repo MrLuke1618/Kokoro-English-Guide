@@ -178,7 +178,7 @@
     return (
       '<div class="' + cls + '" style="' + st + '">' +
       badgeHtml +
-      '<svg viewBox="0 0 ' + viewW + ' ' + viewH + '" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;">' +
+      '<svg viewBox="0 0 ' + viewW + ' ' + viewH + '" preserveAspectRatio="' + (opts.preserveAspectRatio || 'xMidYMid meet') + '" style="width:100%;height:100%;display:block;">' +
       inner +
       '</svg>' +
       bottomHtml +
@@ -465,7 +465,7 @@
     var mood = opts.mood || 'idle';
     var spLower = String(speaker || '').toLowerCase();
     var isTom = /tom|alex|mark|david|host|man|officer|clerk/.test(spLower);
-    var activeX = isTom ? 225 : 75;
+    var activeX = isTom ? 218 : 82;
     var bars = [14, 26, 18, 34, 22, 30, 16, 28, 20].map(function (h, i) {
       var dur = Math.max(0.35, 0.9 / (speed || 1)).toFixed(2);
       var mult = mood === 'speaking' ? 1.25 : 0.85;
@@ -490,8 +490,8 @@
       renderMoodOverlay(mood, activeX, 148, isTom ? '#F472B6' : '#38BDF8') +
       '<rect x="24" y="172" width="252" height="10" rx="4" fill="#1E293B"/>' +
       '<rect x="0" y="182" width="300" height="38" fill="#070A14"/>' +
-      drawHero(75, 144, '#38BDF8', '<circle cx="15" cy="-6" r="4.5" fill="none" stroke="#38BDF8" stroke-width="1.5"/>', 'female') +
-      drawHero(225, 144, '#F472B6');
+      drawHero(82, 144, '#38BDF8', '<circle cx="15" cy="-6" r="4.5" fill="none" stroke="#38BDF8" stroke-width="1.5"/>', 'female') +
+      drawHero(218, 144, '#F472B6');
     return wrapScene(300, 220, inner, { fill: opts.fill !== false, height: opts.height, badge: 'ON AIR · ' + (speaker || 'SPEAKER').toUpperCase() + ' (' + (speed || 1).toFixed(1) + 'x)', badgeColor: '#F472B6' });
   }
 
@@ -597,9 +597,9 @@
       '<path d="M24,182 L24,62 Q150,18 276,62 L276,182" fill="none" stroke="#065F46" stroke-width="6" opacity="0.65"/>' +
       '<g class="scene-cloud" opacity="0.7"><circle cx="72" cy="48" r="3.5" fill="#F472B6"/><circle cx="145" cy="34" r="3" fill="#FDE047"/><circle cx="242" cy="46" r="3.5" fill="#F472B6"/></g>' +
       skillProp +
-      renderMoodOverlay(mood, 96, 148, '#34D399') +
+      renderMoodOverlay(mood, 108, 148, '#34D399') +
       '<rect x="0" y="182" width="300" height="38" fill="#070A14"/>' +
-      drawHero(96, 150, '#34D399', '', 'female');
+      drawHero(108, 150, '#34D399', '', 'female');
     return wrapScene(300, 220, inner, { fill: opts.fill !== false, height: opts.height, badge: 'SKILL: ' + (skill || 'READING').toUpperCase(), badgeColor: '#34D399' });
   }
 
@@ -669,9 +669,9 @@
       '<rect x="130" y="64" width="122" height="82" rx="5" fill="#FEF3C7" opacity="0.94" stroke="#F59E0B" stroke-width="1.2"/>' +
       linesSvg +
       '<g class="scene-float"><line x1="196" y1="98" x2="218" y2="54" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/><polygon points="218,54 226,46 212,50" fill="#FDE047"/></g>' +
-      renderMoodOverlay(mood, 76, 148, '#FBBF24') +
+      renderMoodOverlay(mood, 82, 148, '#FBBF24') +
       '<rect x="0" y="182" width="300" height="38" fill="#070A14"/>' +
-      drawHero(76, 150, '#FBBF24', '', 'female');
+      drawHero(82, 150, '#FBBF24', '', 'female');
     return wrapScene(300, 220, inner, { fill: opts.fill !== false, height: opts.height, badge: 'WRITING STUDIO · ' + words + ' WORDS', badgeColor: '#FBBF24' });
   }
 
