@@ -457,17 +457,87 @@
     return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: 'ON AIR · ' + (speaker || 'SPEAKER').toUpperCase() + ' (' + (speed || 1).toFixed(1) + 'x)', badgeColor: '#F472B6' });
   }
 
-  // Game 4: Medical Clinic & Live ECG Monitor
+  // Game 4: Medical Clinic HyperFrames Live Preview (zero stick-figure, domain-matched)
+  function getMedicalTheme(text) {
+    var s = String(text || '').toLowerCase();
+    if (/heart|card|arrhythm|pulse|hypert|angina|stroke|bp|ecg|chest|coronary/.test(s)) return { kind: 'cardiac', c1: '#F43F5E', c2: '#FB7185', bg1: '#2D0A16', label: 'CARDIAC TELEMETRY' };
+    if (/allerg|anaphyl|immun|aids|hiv|histamine|asthma|rash|autoimmun/.test(s)) return { kind: 'immune', c1: '#34D399', c2: '#2DD4BF', bg1: '#042F2E', label: 'IMMUNE RESPONSE' };
+    if (/analges|antibiot|antivir|medicat|drug|pill|dose|pharm|aspirin|insul|chem|steroid/.test(s)) return { kind: 'pharma', c1: '#38BDF8', c2: '#818CF8', bg1: '#082F49', label: 'PHARMACOLOGY' };
+    if (/anemi|blood|hem|leuk|platelet|clot|transfus|iron|plasma/.test(s)) return { kind: 'blood', c1: '#EF4444', c2: '#F97316', bg1: '#3B0A0A', label: 'HEMATOLOGY' };
+    if (/anxiet|depress|neuro|brain|migraine|seizure|sleep|psych|vertigo|coma|dement/.test(s)) return { kind: 'neural', c1: '#A855F7', c2: '#38BDF8', bg1: '#2E1065', label: 'NEUROLOGY' };
+    if (/appendect|surg|biopsy|incision|anesthes|suture|transplant|amput|catheter/.test(s)) return { kind: 'surgical', c1: '#22D3EE', c2: '#34D399', bg1: '#083344', label: 'SURGICAL SUITE' };
+    if (/vir|bacter|infect|fever|sepsis|pneumon|covid|flu|hepat|tubercul/.test(s)) return { kind: 'viral', c1: '#FBBF24', c2: '#F43F5E', bg1: '#271A06', label: 'PATHOGEN SCAN' };
+    if (/lung|breath|respir|oxygen|bronch|cough|pulmon|apnea/.test(s)) return { kind: 'respiratory', c1: '#60A5FA', c2: '#34D399', bg1: '#0C1E3A', label: 'PULMONARY FLOW' };
+    return { kind: 'vitals', c1: '#34D399', c2: '#38BDF8', bg1: '#042F2E', label: 'CLINICAL MONITOR' };
+  }
+
   function renderMedicalScene(caption, opts) {
+    opts = opts || {};
+    var th = getMedicalTheme(opts.term || caption);
+    var uid = 'mg4_' + Math.random().toString(36).slice(2, 7);
+    var visual = '';
+    if (th.kind === 'cardiac') {
+      visual =
+        '<circle cx="130" cy="110" r="64" fill="url(#' + uid + '_r)" opacity="0.55"/>' +
+        '<path d="M130,148 C96,124 80,98 88,78 C96,60 118,62 130,80 C142,62 164,60 172,78 C180,98 164,124 130,148 Z" fill="url(#' + uid + '_g)" stroke="#FFE4E6" stroke-width="1.5" class="scene-float"/>' +
+        '<rect x="28" y="160" width="204" height="44" rx="8" fill="#060B16" stroke="' + th.c1 + '" stroke-width="1.3" opacity="0.92"/>' +
+        '<polyline points="38,184 72,184 84,166 96,198 108,176 118,184 152,184 164,164 176,200 188,174 200,184 222,184" fill="none" stroke="' + th.c1 + '" stroke-width="2.4" stroke-linejoin="round"/>';
+    } else if (th.kind === 'immune') {
+      visual =
+        '<circle cx="130" cy="112" r="70" fill="url(#' + uid + '_r)" opacity="0.5"/>' +
+        '<g class="scene-spin" style="transform-origin:130px 112px;"><circle cx="130" cy="112" r="46" fill="none" stroke="' + th.c1 + '" stroke-width="2" stroke-dasharray="7 5"/><circle cx="130" cy="112" r="30" fill="none" stroke="' + th.c2 + '" stroke-width="1.5" stroke-dasharray="4 4"/></g>' +
+        '<g class="scene-float"><circle cx="130" cy="112" r="18" fill="url(#' + uid + '_g)" stroke="#ECFDF5" stroke-width="1.5"/><circle cx="88" cy="78" r="8" fill="' + th.c2 + '" opacity="0.85"/><circle cx="174" cy="144" r="9" fill="' + th.c1 + '" opacity="0.85"/><circle cx="172" cy="76" r="6" fill="#FEF08A" opacity="0.85"/></g>' +
+        '<polyline points="26,184 82,184 98,168 114,196 130,178 144,184 234,184" fill="none" stroke="' + th.c1 + '" stroke-width="2" opacity="0.8"/>';
+    } else if (th.kind === 'pharma') {
+      visual =
+        '<circle cx="130" cy="112" r="68" fill="url(#' + uid + '_r)" opacity="0.5"/>' +
+        '<g transform="translate(130,108) rotate(-28)" class="scene-float">' +
+        '  <rect x="-42" y="-16" width="42" height="32" rx="16" fill="url(#' + uid + '_g)" stroke="#E0F2FE" stroke-width="1.5"/>' +
+        '  <rect x="0" y="-16" width="42" height="32" rx="16" fill="#0F172A" stroke="' + th.c2 + '" stroke-width="1.5"/>' +
+        '  <line x1="-26" y1="-8" x2="-8" y2="-8" stroke="#FFF" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>' +
+        '</g>' +
+        '<g class="scene-cloud"><circle cx="64" cy="64" r="5" fill="' + th.c1 + '" opacity="0.65"/><circle cx="196" cy="74" r="6" fill="' + th.c2 + '" opacity="0.65"/><circle cx="188" cy="154" r="4" fill="#FEF08A" opacity="0.75"/></g>';
+    } else if (th.kind === 'neural') {
+      visual =
+        '<circle cx="130" cy="112" r="72" fill="url(#' + uid + '_r)" opacity="0.55"/>' +
+        '<g stroke="' + th.c2 + '" stroke-width="1.6" opacity="0.7"><line x1="130" y1="112" x2="74" y2="70"/><line x1="130" y1="112" x2="186" y2="72"/><line x1="130" y1="112" x2="76" y2="154"/><line x1="130" y1="112" x2="184" y2="152"/><line x1="74" y1="70" x2="186" y2="72"/></g>' +
+        '<g class="scene-float"><circle cx="130" cy="112" r="18" fill="url(#' + uid + '_g)" stroke="#F5F3FF" stroke-width="1.6"/><circle cx="74" cy="70" r="8" fill="' + th.c1 + '"/><circle cx="186" cy="72" r="8" fill="' + th.c2 + '"/><circle cx="76" cy="154" r="7" fill="' + th.c2 + '"/><circle cx="184" cy="152" r="7" fill="' + th.c1 + '"/></g>';
+    } else if (th.kind === 'blood') {
+      visual =
+        '<circle cx="130" cy="112" r="70" fill="url(#' + uid + '_r)" opacity="0.5"/>' +
+        '<g class="scene-float"><ellipse cx="102" cy="96" rx="26" ry="18" fill="url(#' + uid + '_g)" stroke="#FECACA" stroke-width="1.4"/><ellipse cx="102" cy="96" rx="11" ry="6" fill="#7F1D1D" opacity="0.6"/><ellipse cx="162" cy="126" rx="24" ry="17" fill="url(#' + uid + '_g)" stroke="#FECACA" stroke-width="1.4"/><ellipse cx="162" cy="126" rx="10" ry="6" fill="#7F1D1D" opacity="0.6"/></g>' +
+        '<g class="scene-cloud"><circle cx="168" cy="70" r="6" fill="#FCA5A5" opacity="0.6"/><circle cx="82" cy="148" r="5" fill="#FDBA74" opacity="0.6"/></g>';
+    } else if (th.kind === 'surgical') {
+      visual =
+        '<circle cx="130" cy="112" r="68" fill="url(#' + uid + '_r)" opacity="0.5"/>' +
+        '<g class="scene-spin" style="transform-origin:130px 112px;"><circle cx="130" cy="112" r="44" fill="none" stroke="' + th.c1 + '" stroke-width="2" stroke-dasharray="10 6"/></g>' +
+        '<g class="scene-float"><rect x="116" y="76" width="28" height="72" rx="6" fill="url(#' + uid + '_g)"/><rect x="94" y="98" width="72" height="28" rx="6" fill="url(#' + uid + '_g)"/></g>';
+    } else if (th.kind === 'viral') {
+      visual =
+        '<circle cx="130" cy="112" r="70" fill="url(#' + uid + '_r)" opacity="0.52"/>' +
+        '<g class="scene-spin" style="transform-origin:130px 112px;"><circle cx="130" cy="112" r="40" fill="none" stroke="' + th.c1 + '" stroke-width="2" stroke-dasharray="3 6"/></g>' +
+        '<g class="scene-float"><circle cx="130" cy="112" r="22" fill="url(#' + uid + '_g)" stroke="#FEF3C7" stroke-width="1.4"/><circle cx="130" cy="80" r="5" fill="' + th.c2 + '"/><circle cx="130" cy="144" r="5" fill="' + th.c2 + '"/><circle cx="98" cy="112" r="5" fill="' + th.c2 + '"/><circle cx="162" cy="112" r="5" fill="' + th.c2 + '"/></g>';
+    } else if (th.kind === 'respiratory') {
+      visual =
+        '<circle cx="130" cy="112" r="68" fill="url(#' + uid + '_r)" opacity="0.5"/>' +
+        '<g class="scene-float"><path d="M126,64 L126,96 M126,90 L102,102 M126,90 L150,102" stroke="#E0F2FE" stroke-width="4" stroke-linecap="round"/><path d="M118,96 Q82,92 78,130 Q76,154 106,152 Q122,150 120,124 Z" fill="url(#' + uid + '_g)" opacity="0.9"/><path d="M134,96 Q170,92 174,130 Q176,154 146,152 Q130,150 132,124 Z" fill="url(#' + uid + '_g)" opacity="0.9"/></g>';
+    } else {
+      visual =
+        '<circle cx="130" cy="112" r="70" fill="url(#' + uid + '_r)" opacity="0.5"/>' +
+        '<g class="scene-float"><rect x="118" y="66" width="24" height="60" rx="5" fill="url(#' + uid + '_g)"/><rect x="100" y="84" width="60" height="24" rx="5" fill="url(#' + uid + '_g)"/></g>' +
+        '<rect x="26" y="156" width="208" height="46" rx="8" fill="#060B16" stroke="' + th.c1 + '" stroke-width="1.4"/>' +
+        '<polyline points="36,180 72,180 86,162 98,196 112,172 124,180 158,180 172,162 184,196 198,172 210,180 224,180" fill="none" stroke="' + th.c1 + '" stroke-width="2.4" stroke-linejoin="round"/>';
+    }
     var inner =
-      '<defs><linearGradient id="mg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#042F2E"/><stop offset="100%" stop-color="#090D16"/></linearGradient></defs>' +
-      '<rect width="480" height="140" fill="url(#mg4)"/>' +
-      '<rect x="210" y="26" width="210" height="68" rx="8" fill="#070A14" stroke="#34D399" stroke-width="1.5"/>' +
-      '<polyline points="222,64 255,64 268,38 280,84 294,52 306,64 345,64 358,36 370,86 384,56 396,64 410,64" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linejoin="round"/>' +
-      '<g class="scene-float"><rect x="78" y="34" width="24" height="8" rx="2" fill="#34D399"/><rect x="86" y="26" width="8" height="24" rx="2" fill="#34D399"/></g>' +
-      '<rect x="0" y="112" width="480" height="28" fill="#070A14"/>' +
-      drawHero(145, 80, '#34D399', '', 'female');
-    return wrapScene(480, 140, inner, { fill: opts.fill, height: opts.height, badge: caption || 'CLINIC MONITOR', badgeColor: '#34D399' });
+      '<defs>' +
+      '  <linearGradient id="' + uid + '_bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + th.bg1 + '"/><stop offset="100%" stop-color="#070A14"/></linearGradient>' +
+      '  <linearGradient id="' + uid + '_g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + th.c1 + '"/><stop offset="100%" stop-color="' + th.c2 + '"/></linearGradient>' +
+      '  <radialGradient id="' + uid + '_r" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="' + th.c1 + '" stop-opacity="0.55"/><stop offset="100%" stop-color="' + th.c1 + '" stop-opacity="0"/></radialGradient>' +
+      '</defs>' +
+      '<rect width="260" height="220" fill="url(#' + uid + '_bg)"/>' +
+      '<g opacity="0.14" stroke="' + th.c2 + '" stroke-width="0.7"><line x1="0" y1="55" x2="260" y2="55"/><line x1="0" y1="110" x2="260" y2="110"/><line x1="0" y1="165" x2="260" y2="165"/><line x1="65" y1="0" x2="65" y2="220"/><line x1="130" y1="0" x2="130" y2="220"/><line x1="195" y1="0" x2="195" y2="220"/></g>' +
+      visual;
+    return wrapScene(260, 220, inner, { fill: opts.fill !== false, height: opts.height, badge: caption || th.label, badgeColor: th.c1 });
   }
 
   // Game 5: Reading Garden Gazebo & Floating Book
@@ -1230,15 +1300,15 @@
     function draw() {
       if (mode === 'study') {
         var filtered = query ? terms.filter(function (t) { return (t.term + ' ' + t.vietnamese).toLowerCase().indexOf(query.toLowerCase()) !== -1; }) : terms;
-        var totalPages = Math.max(1, Math.ceil(filtered.length / 8));
+        var totalPages = Math.max(1, Math.ceil(filtered.length / 4));
         if (page >= totalPages) page = totalPages - 1;
-        var slice = filtered.slice(page * 8, page * 8 + 8);
+        var slice = filtered.slice(page * 4, page * 4 + 4);
         moduleRoot.innerHTML =
           '<div class="module-topbar">' +
           '  <div><span class="bento-label">GAME 4 · MEDICAL CLINIC</span><h2 class="bento-title">Medical Terminology (' + filtered.length + ' Terms)</h2></div>' +
           '  <div class="hud-actions"><input id="m-search" class="bento-input" placeholder="Search term..." value="' + esc(query) + '" style="width:160px;" /><button class="hud-btn hud-btn-primary" id="m-quiz">Quiz Mode</button></div>' +
           '</div>' +
-          '<div class="bento-4x2" id="m-grid"></div>' +
+          '<div class="bento-2x2" id="m-grid"></div>' +
           '<div class="pager-bar"><button class="hud-btn" id="m-prev" ' + (page <= 0 ? 'disabled' : '') + '>&lt; Prev</button><span class="bento-label">Page ' + (page + 1) + ' / ' + totalPages + '</span><button class="hud-btn" id="m-next" ' + (page >= totalPages - 1 ? 'disabled' : '') + '>Next &gt;</button></div>';
 
         var grid = document.getElementById('m-grid');
@@ -1246,8 +1316,16 @@
           var b = document.createElement('button');
           b.type = 'button';
           b.className = 'bento-card bento-card-click';
+          b.style.cssText = 'flex-direction:row;align-items:stretch;gap:12px;padding:10px;text-align:left;';
           b.setAttribute('data-guide', 'Inspect "' + item.term + '" in English, formal Vietnamese, and simple patient language.');
-          b.innerHTML = '<span class="bento-label">' + esc(item.phonetic_en || '') + '</span><div><h3 class="bento-title" style="font-size:15px;">' + esc(item.term) + '</h3><p class="bento-text" style="font-size:12px;color:#34D399;">' + esc(item.vietnamese) + '</p></div><p class="bento-text" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(item.definition_en) + '</p>';
+          b.innerHTML =
+            '<div style="flex:0 0 42%;min-width:0;display:flex;align-items:stretch;">' + renderMedicalScene(item.term.toUpperCase(), { term: item.term, fill: true }) + '</div>' +
+            '<div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px;">' +
+            '  <span class="bento-label" style="font-size:10.5px;">' + esc(item.phonetic_en || '') + '</span>' +
+            '  <h3 class="bento-title" style="font-size:15px;line-height:1.2;">' + esc(item.term) + '</h3>' +
+            '  <p class="bento-text" style="font-size:12px;color:#34D399;font-weight:600;">' + esc(item.vietnamese) + '</p>' +
+            '  <p class="bento-text" style="font-size:11.5px;line-height:1.35;opacity:0.86;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">' + esc(item.definition_en) + '</p>' +
+            '</div>';
           b.onclick = function () { openMedicalModal(item); };
           grid.appendChild(b);
         });
@@ -1261,7 +1339,14 @@
         var opts = [q.answer_en].concat(distractors).sort();
         moduleRoot.innerHTML =
           '<div class="module-topbar"><div><span class="bento-label">GAME 4 · MEDICAL QUIZ</span><h2 class="bento-title">Question ' + (qIdx + 1) + ' / ' + quiz.length + '</h2></div><button class="hud-btn" id="m-study">Study Terms</button></div>' +
-          '<div class="bento-2col"><div class="bento-card"><span class="bento-label">CLINICAL QUESTION</span>' + renderMedicalScene('CLINICAL CHECK', { height: 145 }) + '<div class="bento-box-inner"><p class="bento-title">' + esc(q.question_en) + '</p><p class="bento-text" style="color:#34D399;">' + esc(q.question_vn) + '</p></div></div><div class="bento-card"><span class="bento-label">SELECT ANSWER</span><div style="display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center;" id="mq-opts"></div><div style="display:flex;justify-content:flex-end;"><button class="hud-btn hud-btn-primary" id="mq-next">Next &rarr;</button></div></div></div>';
+          '<div class="bento-2col">' +
+          '  <div class="bento-card" style="padding:10px;">' + renderMedicalScene('CLINICAL CHECK', { term: q.answer_en + ' ' + q.question_en, fill: true }) + '</div>' +
+          '  <div class="bento-card" style="gap:8px;justify-content:space-between;">' +
+          '    <div class="bento-box-inner" style="flex:0 0 auto;padding:10px 12px;"><span class="bento-label">CLINICAL QUESTION</span><p class="bento-title" style="font-size:14px;">' + esc(q.question_en) + '</p><p class="bento-text" style="font-size:12px;color:#34D399;">' + esc(q.question_vn) + '</p></div>' +
+          '    <div style="display:flex;flex-direction:column;gap:6px;flex:1;justify-content:center;" id="mq-opts"></div>' +
+          '    <div style="display:flex;justify-content:flex-end;"><button class="hud-btn hud-btn-primary" id="mq-next">Next &rarr;</button></div>' +
+          '  </div>' +
+          '</div>';
         var oEl = document.getElementById('mq-opts');
         opts.forEach(function (opt) {
           var b = document.createElement('button');
@@ -1283,15 +1368,19 @@
       var tab = 'en';
       function renderM() {
         var body = tab === 'en'
-          ? '<div class="bento-box-inner"><span class="bento-label">ENGLISH DEFINITION</span><p class="bento-text" style="font-size:14.5px;">' + esc(item.definition_en) + '</p><span class="bento-label" style="margin-top:8px;">EXAMPLE</span><p class="bento-text">"' + esc(item.example_en) + '"</p></div>'
-          : '<div class="bento-2col"><div class="bento-box-inner"><span class="bento-label">VIETNAMESE (FORMAL)</span><p class="bento-text">' + esc(item.definition_vn_formal) + '</p></div><div class="bento-box-inner"><span class="bento-label">PATIENT-FRIENDLY (SIMPLE)</span><p class="bento-text">' + esc(item.definition_vn_simple) + '</p></div></div>';
+          ? '<div class="bento-box-inner" style="padding:10px 14px;gap:6px;"><span class="bento-label" style="font-size:10.5px;">ENGLISH DEFINITION</span><p class="bento-text" style="font-size:13px;line-height:1.45;">' + esc(item.definition_en) + '</p><span class="bento-label" style="font-size:10.5px;margin-top:4px;">EXAMPLE</span><p class="bento-text" style="font-size:12.5px;line-height:1.4;">"' + esc(item.example_en) + '"</p></div>'
+          : '<div class="bento-2col" style="gap:8px;"><div class="bento-box-inner" style="padding:10px 12px;"><span class="bento-label" style="font-size:10.5px;">VIETNAMESE (FORMAL)</span><p class="bento-text" style="font-size:12.5px;line-height:1.4;">' + esc(item.definition_vn_formal) + '</p></div><div class="bento-box-inner" style="padding:10px 12px;"><span class="bento-label" style="font-size:10.5px;">PATIENT-FRIENDLY (SIMPLE)</span><p class="bento-text" style="font-size:12.5px;line-height:1.4;">' + esc(item.definition_vn_simple) + '</p></div></div>';
         openModal(
-          '<div style="display:flex;justify-content:space-between;align-items:center;"><div><span class="bento-label">' + esc(item.phonetic_en || '') + '</span><h2 class="bento-title">' + esc(item.term) + ' · ' + esc(item.vietnamese) + '</h2></div><button class="hud-btn" id="mm-close">Close [ESC]</button></div>' +
-          renderMedicalScene('CLINICAL BRIEFING: ' + item.term.toUpperCase(), { height: 155 }) +
-          '<div class="tab-row"><button class="tab-btn ' + (tab === 'en' ? 'active' : '') + '" id="mm-en">1. English &amp; Example</button><button class="tab-btn ' + (tab === 'vi' ? 'active' : '') + '" id="mm-vi">2. Vietnamese Formal vs Simple</button></div>' +
-          body +
-          '<div class="bento-box-inner" style="flex:0 0 auto;min-height:64px;"><p class="bento-text" id="mm-ai" style="font-size:14px;">Click "✨ AI Patient Roleplay" to practice explaining this term simply.</p></div>' +
-          '<div style="display:flex;justify-content:space-between;gap:8px;"><button class="hud-btn" id="mm-say">🔊 Pronounce</button><button class="hud-btn hud-btn-primary" id="mm-ai-btn">✨ AI Patient Roleplay</button></div>'
+          '<div style="display:flex;justify-content:space-between;align-items:center;"><div><span class="bento-label">' + esc(item.phonetic_en || '') + '</span><h2 class="bento-title" style="font-size:18px;">' + esc(item.term) + ' · ' + esc(item.vietnamese) + '</h2></div><button class="hud-btn" id="mm-close">Close [ESC]</button></div>' +
+          '<div style="display:flex;gap:14px;flex:1;min-height:0;align-items:stretch;">' +
+          '  <div style="flex:0 0 42%;min-width:0;display:flex;align-items:stretch;">' + renderMedicalScene('CLINICAL BRIEFING: ' + item.term.toUpperCase(), { term: item.term, fill: true }) + '</div>' +
+          '  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;justify-content:space-between;">' +
+          '    <div class="tab-row"><button class="tab-btn ' + (tab === 'en' ? 'active' : '') + '" id="mm-en" style="padding:6px 12px;font-size:12px;">1. English &amp; Example</button><button class="tab-btn ' + (tab === 'vi' ? 'active' : '') + '" id="mm-vi" style="padding:6px 12px;font-size:12px;">2. Vietnamese Formal vs Simple</button></div>' +
+               body +
+          '    <div class="bento-box-inner" style="flex:0 0 auto;min-height:48px;padding:8px 12px;"><p class="bento-text" id="mm-ai" style="font-size:12px;line-height:1.4;">Click "✨ AI Patient Roleplay" to practice explaining this term simply.</p></div>' +
+          '    <div style="display:flex;justify-content:space-between;gap:8px;"><button class="hud-btn" id="mm-say">🔊 Pronounce</button><button class="hud-btn hud-btn-primary" id="mm-ai-btn">✨ AI Patient Roleplay</button></div>' +
+          '  </div>' +
+          '</div>'
         );
         document.getElementById('mm-close').onclick = closeModal;
         document.getElementById('mm-en').onclick = function () { tab = 'en'; renderM(); };
