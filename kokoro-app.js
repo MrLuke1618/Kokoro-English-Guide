@@ -138,48 +138,51 @@
     var timePos = typeof opts.timePos === 'number' ? opts.timePos : 0.5; // 0.2 Past, 0.5 Now, 0.8 Future
     var isSpan = Boolean(opts.isSpan);
     var caption = opts.caption || 'LIVE SCENE';
-    var height = opts.height || 76;
-    var actorX = Math.round(timePos * 260 + 30);
+    var height = opts.height || 86;
+    var actorX = Math.round(Math.max(0.12, Math.min(0.88, timePos)) * 280 + 40);
 
     var spanRect = isSpan
-      ? '<rect x="' + (actorX - 36) + '" y="44" width="72" height="6" rx="3" fill="' + accent + '" opacity="0.45" />'
+      ? '<rect x="' + (actorX - 42) + '" y="48" width="84" height="6" rx="3" fill="' + accent + '" opacity="0.45" />'
       : '';
 
     return (
       '<div class="scene-stage" style="height:' + height + 'px;">' +
-      '<svg viewBox="0 0 320 80" preserveAspectRatio="none" style="width:100%;height:100%;display:block;">' +
+      '<svg viewBox="0 0 360 88" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;">' +
       '  <defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#070B19"/><stop offset="100%" stop-color="#151D3B"/></linearGradient></defs>' +
-      '  <rect width="320" height="80" fill="url(#skyG)"/>' +
+      '  <rect width="360" height="88" fill="url(#skyG)"/>' +
       '  <!-- Layer 1: Stars & Moon -->' +
-      '  <circle cx="38" cy="16" r="1.2" fill="#F8FAFC" opacity="0.6"/><circle cx="112" cy="11" r="1.5" fill="#FBBF24" opacity="0.7"/><circle cx="248" cy="18" r="1.2" fill="#F8FAFC" opacity="0.5"/>' +
-      '  <circle cx="282" cy="20" r="9" fill="#FBBF24" opacity="0.22"/><circle cx="282" cy="20" r="6" fill="#FBBF24" opacity="0.55"/>' +
-      '  <!-- Layer 2: Drifting Clouds -->' +
-      '  <g class="scene-cloud" opacity="0.25"><ellipse cx="75" cy="22" rx="22" ry="6" fill="#94A3B8"/><ellipse cx="195" cy="17" rx="26" ry="7" fill="#94A3B8"/></g>' +
+      '  <circle cx="46" cy="18" r="1.2" fill="#F8FAFC" opacity="0.65"/><circle cx="132" cy="12" r="1.5" fill="#FBBF24" opacity="0.7"/><circle cx="268" cy="20" r="1.2" fill="#F8FAFC" opacity="0.55"/>' +
+      '  <circle cx="318" cy="21" r="10" fill="#FBBF24" opacity="0.2"/><circle cx="318" cy="21" r="6.5" fill="#FBBF24" opacity="0.6"/>' +
+      '  <!-- Layer 2: Drifting Clouds & Sakura Petals -->' +
+      '  <g class="scene-cloud" opacity="0.28"><ellipse cx="95" cy="24" rx="24" ry="6" fill="#94A3B8"/><ellipse cx="235" cy="18" rx="28" ry="7" fill="#94A3B8"/><circle cx="155" cy="28" r="1.8" fill="#F472B6"/><circle cx="285" cy="34" r="1.6" fill="#F472B6"/></g>' +
       '  <!-- Layer 3: Distant Mountains & Sakura Hills -->' +
-      '  <polygon points="0,68 55,38 115,68" fill="#0F172A"/>' +
-      '  <polygon points="90,68 165,32 245,68" fill="#131B33"/>' +
-      '  <polygon points="205,68 275,40 320,68" fill="#0F172A"/>' +
-      '  <rect x="0" y="64" width="320" height="16" fill="#090D16"/>' +
+      '  <polygon points="0,72 62,40 130,72" fill="#0F172A"/>' +
+      '  <polygon points="105,72 185,34 270,72" fill="#131B33"/>' +
+      '  <polygon points="230,72 305,42 360,72" fill="#0F172A"/>' +
+      '  <rect x="0" y="68" width="360" height="20" fill="#090D16"/>' +
       '  <!-- Layer 4: Grammar Timeline Track -->' +
-      '  <line x1="28" y1="47" x2="292" y2="47" stroke="#334155" stroke-width="2" stroke-dasharray="4 4"/>' +
+      '  <line x1="36" y1="51" x2="324" y2="51" stroke="#334155" stroke-width="2" stroke-dasharray="4 4"/>' +
       spanRect +
-      '  <circle cx="82" cy="47" r="3" fill="#64748B"/><circle cx="160" cy="47" r="3.5" fill="#FBBF24"/><circle cx="238" cy="47" r="3" fill="#64748B"/>' +
-      '  <text x="82" y="75" fill="#94A3B8" font-size="7" font-family="monospace" text-anchor="middle">PAST</text>' +
-      '  <text x="160" y="75" fill="#FBBF24" font-size="7" font-family="monospace" font-weight="bold" text-anchor="middle">NOW</text>' +
-      '  <text x="238" y="75" fill="#94A3B8" font-size="7" font-family="monospace" text-anchor="middle">FUTURE</text>' +
-      '  <!-- Layer 5: Animated Stick-Figure Hero -->' +
-      '  <g class="scene-actor" transform="translate(' + actorX + ', 36)">' +
-      '    <ellipse cx="0" cy="24" rx="8" ry="2.5" fill="rgba(0,0,0,0.5)"/>' +
-      '    <line x1="0" y1="8" x2="-5" y2="22" stroke="#E2E8F0" stroke-width="2.5" stroke-linecap="round"/>' +
-      '    <line x1="0" y1="8" x2="5" y2="22" stroke="#E2E8F0" stroke-width="2.5" stroke-linecap="round"/>' +
-      '    <line x1="0" y1="-4" x2="0" y2="9" stroke="' + accent + '" stroke-width="4" stroke-linecap="round"/>' +
-      '    <line x1="0" y1="0" x2="-7" y2="7" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round"/>' +
-      '    <line x1="0" y1="0" x2="8" y2="5" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round"/>' +
-      '    <circle cx="0" cy="-10" r="5.5" fill="#FDE68A"/>' +
-      '    <circle cx="2" cy="-10" r="1" fill="#0F172A"/>' +
-      '    <circle cx="0" cy="11" r="14" fill="none" stroke="' + accent + '" stroke-width="1" opacity="0.35"/>' +
+      '  <circle cx="96" cy="51" r="3.2" fill="#64748B"/><circle cx="180" cy="51" r="3.8" fill="#FBBF24"/><circle cx="264" cy="51" r="3.2" fill="#64748B"/>' +
+      '  <text x="96" y="81" fill="#94A3B8" font-size="7.5" font-family="monospace" text-anchor="middle">PAST</text>' +
+      '  <text x="180" y="81" fill="#FBBF24" font-size="7.5" font-family="monospace" font-weight="bold" text-anchor="middle">NOW</text>' +
+      '  <text x="264" y="81" fill="#94A3B8" font-size="7.5" font-family="monospace" text-anchor="middle">FUTURE</text>' +
+      '  <!-- Layer 5: Animated Stick-Figure Hero (outer translate + inner walkBob) -->' +
+      '  <g transform="translate(' + actorX + ', 39)">' +
+      '    <g class="scene-actor">' +
+      '      <ellipse cx="0" cy="24" rx="8" ry="2.5" fill="rgba(0,0,0,0.55)"/>' +
+      '      <line x1="0" y1="8" x2="-5" y2="22" stroke="#E2E8F0" stroke-width="2.5" stroke-linecap="round"/>' +
+      '      <line x1="0" y1="8" x2="5" y2="22" stroke="#E2E8F0" stroke-width="2.5" stroke-linecap="round"/>' +
+      '      <line x1="0" y1="-4" x2="0" y2="9" stroke="' + accent + '" stroke-width="4" stroke-linecap="round"/>' +
+      '      <line x1="0" y1="0" x2="-7" y2="7" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round"/>' +
+      '      <line x1="0" y1="0" x2="8" y2="5" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round"/>' +
+      '      <circle cx="0" cy="-10" r="5.5" fill="#FDE68A"/>' +
+      '      <circle cx="2" cy="-10" r="1" fill="#0F172A"/>' +
+      '      <circle cx="0" cy="11" r="14" fill="none" stroke="' + accent + '" stroke-width="1" opacity="0.35"/>' +
+      '    </g>' +
       '  </g>' +
-      '  <text x="10" y="13" fill="' + accent + '" font-size="7.5" font-family="monospace" font-weight="bold">' + esc(caption) + '</text>' +
+      '  <rect x="8" y="5" width="150" height="14" rx="4" fill="rgba(9,13,22,0.75)"/>' +
+      '  <text x="14" y="14.5" fill="' + accent + '" font-size="8" font-family="monospace" font-weight="bold">' + esc(caption) + '</text>' +
       '</svg>' +
       '</div>'
     );
@@ -530,7 +533,7 @@
         var content = '';
         if (tab === 'usage') {
           content =
-            renderLiveScene({ accent: '#FBBF24', timePos: t.timePos, isSpan: t.isSpan, caption: t.name.toUpperCase() + ' TIMELINE', height: 82 }) +
+            renderLiveScene({ accent: '#FBBF24', timePos: t.timePos, isSpan: t.isSpan, caption: t.name.toUpperCase() + ' TIMELINE', height: 136 }) +
             '<div class="bento-box-inner" style="justify-content:flex-start;">' +
             '  <span class="bento-label">WHEN TO USE (' + esc(t.vi) + ')</span>' +
             t.usages.map(function (u) { return '<p class="bento-text" style="font-size:13px;">• ' + esc(u) + '</p>'; }).join('') +
@@ -799,9 +802,10 @@
           : '<div class="bento-2col"><div class="bento-box-inner"><span class="bento-label">VIETNAMESE (FORMAL)</span><p class="bento-text">' + esc(item.definition_vn_formal) + '</p></div><div class="bento-box-inner"><span class="bento-label">PATIENT-FRIENDLY (SIMPLE)</span><p class="bento-text">' + esc(item.definition_vn_simple) + '</p></div></div>';
         openModal(
           '<div style="display:flex;justify-content:space-between;align-items:center;"><div><span class="bento-label">' + esc(item.phonetic_en || '') + '</span><h2 class="bento-title">' + esc(item.term) + ' · ' + esc(item.vietnamese) + '</h2></div><button class="hud-btn" id="mm-close">Close [ESC]</button></div>' +
+          renderLiveScene({ accent: '#34D399', timePos: 0.5, isSpan: true, caption: 'CLINICAL BRIEFING: ' + item.term.toUpperCase(), height: 112 }) +
           '<div class="tab-row"><button class="tab-btn ' + (tab === 'en' ? 'active' : '') + '" id="mm-en">1. English &amp; Example</button><button class="tab-btn ' + (tab === 'vi' ? 'active' : '') + '" id="mm-vi">2. Vietnamese Formal vs Simple</button></div>' +
           body +
-          '<div class="bento-box-inner" style="flex:0 0 auto;min-height:56px;"><p class="bento-text" id="mm-ai" style="font-size:12.5px;">Click "✨ AI Patient Roleplay" to practice explaining this term simply.</p></div>' +
+          '<div class="bento-box-inner" style="flex:0 0 auto;min-height:64px;"><p class="bento-text" id="mm-ai" style="font-size:14px;">Click "✨ AI Patient Roleplay" to practice explaining this term simply.</p></div>' +
           '<div style="display:flex;justify-content:space-between;gap:8px;"><button class="hud-btn" id="mm-say">🔊 Pronounce</button><button class="hud-btn hud-btn-primary" id="mm-ai-btn">✨ AI Patient Roleplay</button></div>'
         );
         document.getElementById('mm-close').onclick = closeModal;

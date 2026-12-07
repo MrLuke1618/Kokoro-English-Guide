@@ -491,18 +491,30 @@ html, body {
 .modal-backdrop.open { display: flex; }
 
 .modal-card {
-  width: 100%;
-  max-width: 780px;
-  max-height: calc(100dvh - 80px);
-  border-radius: 16px;
-  border: 1px solid #1E293B;
+  width: min(1160px, 92vw);
+  max-width: 1160px;
+  min-height: min(600px, calc(100dvh - 88px));
+  max-height: calc(100dvh - 64px);
+  border-radius: 18px;
+  border: 1px solid #334155;
   background: #0D1224;
-  padding: 16px 18px;
+  padding: 24px 28px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 14px;
   overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
 }
+
+.modal-card .bento-title { font-size: 22px; }
+.modal-card .bento-text { font-size: 15px; line-height: 1.55; }
+.modal-card .bento-label { font-size: 12px; }
+.modal-card .bento-box-inner { padding: 14px 18px; gap: 8px; }
+.modal-card .grammar-table { font-size: 14.5px; }
+.modal-card .grammar-table th, .modal-card .grammar-table td { padding: 9px 12px; }
+.modal-card .tab-btn { padding: 8px 16px; font-size: 13.5px; }
+#key-modal .modal-card { width: min(500px, 92vw); min-height: auto; }
 
 .tab-row {
   display: flex;
