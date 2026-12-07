@@ -131,61 +131,252 @@
     });
   }
 
-  // Multi-layered Animated Stick-Figure + Scenery SVG Builder
+  function wrapScene(viewW, viewH, inner, opts) {
+    opts = opts || {};
+    var cls = opts.fill ? 'scene-stage scene-stage-fill' : 'scene-stage';
+    var st = opts.fill ? '' : 'height:' + (opts.height || 130) + 'px;';
+    return (
+      '<div class="' + cls + '" style="' + st + '">' +
+      '<svg viewBox="0 0 ' + viewW + ' ' + viewH + '" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block;">' +
+      inner +
+      '</svg></div>'
+    );
+  }
+
+  function drawHero(x, y, accent, propHtml) {
+    return (
+      '<g transform="translate(' + x + ',' + y + ')">' +
+      '  <g class="scene-actor">' +
+      '    <ellipse cx="0" cy="30" rx="11" ry="3.5" fill="rgba(0,0,0,0.55)"/>' +
+      '    <line x1="0" y1="10" x2="-7" y2="28" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>' +
+      '    <line x1="0" y1="10" x2="7" y2="28" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>' +
+      '    <line x1="0" y1="-6" x2="0" y2="11" stroke="' + accent + '" stroke-width="5" stroke-linecap="round"/>' +
+      '    <line x1="0" y1="0" x2="-10" y2="9" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round"/>' +
+      '    <line x1="0" y1="0" x2="10" y2="7" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round"/>' +
+      '    <circle cx="0" cy="-14" r="7" fill="#FDE68A"/>' +
+      '    <circle cx="2.5" cy="-14" r="1.3" fill="#0F172A"/>' +
+      '    <circle cx="0" cy="12" r="18" fill="none" stroke="' + accent + '" stroke-width="1.2" opacity="0.3"/>' +
+      (propHtml || '') +
+      '  </g>' +
+      '</g>'
+    );
+  }
+
+  // Game 1: Grammar Timeline Scene (Full-bleed 480x140)
   function renderLiveScene(opts) {
     opts = opts || {};
-    var accent = opts.accent || '#F472B6';
-    var timePos = typeof opts.timePos === 'number' ? opts.timePos : 0.5; // 0.2 Past, 0.5 Now, 0.8 Future
+    var accent = opts.accent || '#FBBF24';
+    var timePos = typeof opts.timePos === 'number' ? opts.timePos : 0.5;
     var isSpan = Boolean(opts.isSpan);
-    var caption = opts.caption || 'LIVE SCENE';
-    var height = opts.height || 86;
-    var actorX = Math.round(Math.max(0.12, Math.min(0.88, timePos)) * 280 + 40);
-
-    var spanRect = isSpan
-      ? '<rect x="' + (actorX - 42) + '" y="48" width="84" height="6" rx="3" fill="' + accent + '" opacity="0.45" />'
-      : '';
-
-    return (
-      '<div class="scene-stage" style="height:' + height + 'px;">' +
-      '<svg viewBox="0 0 360 88" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;display:block;">' +
-      '  <defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#070B19"/><stop offset="100%" stop-color="#151D3B"/></linearGradient></defs>' +
-      '  <rect width="360" height="88" fill="url(#skyG)"/>' +
-      '  <!-- Layer 1: Stars & Moon -->' +
-      '  <circle cx="46" cy="18" r="1.2" fill="#F8FAFC" opacity="0.65"/><circle cx="132" cy="12" r="1.5" fill="#FBBF24" opacity="0.7"/><circle cx="268" cy="20" r="1.2" fill="#F8FAFC" opacity="0.55"/>' +
-      '  <circle cx="318" cy="21" r="10" fill="#FBBF24" opacity="0.2"/><circle cx="318" cy="21" r="6.5" fill="#FBBF24" opacity="0.6"/>' +
-      '  <!-- Layer 2: Drifting Clouds & Sakura Petals -->' +
-      '  <g class="scene-cloud" opacity="0.28"><ellipse cx="95" cy="24" rx="24" ry="6" fill="#94A3B8"/><ellipse cx="235" cy="18" rx="28" ry="7" fill="#94A3B8"/><circle cx="155" cy="28" r="1.8" fill="#F472B6"/><circle cx="285" cy="34" r="1.6" fill="#F472B6"/></g>' +
-      '  <!-- Layer 3: Distant Mountains & Sakura Hills -->' +
-      '  <polygon points="0,72 62,40 130,72" fill="#0F172A"/>' +
-      '  <polygon points="105,72 185,34 270,72" fill="#131B33"/>' +
-      '  <polygon points="230,72 305,42 360,72" fill="#0F172A"/>' +
-      '  <rect x="0" y="68" width="360" height="20" fill="#090D16"/>' +
-      '  <!-- Layer 4: Grammar Timeline Track -->' +
-      '  <line x1="36" y1="51" x2="324" y2="51" stroke="#334155" stroke-width="2" stroke-dasharray="4 4"/>' +
+    var caption = opts.caption || 'TIMELINE';
+    var actorX = Math.round(Math.max(0.14, Math.min(0.86, timePos)) * 360 + 60);
+    var spanRect = isSpan ? '<rect x="' + (actorX - 58) + '" y="86" width="116" height="8" rx="4" fill="' + accent + '" opacity="0.45" />' : '';
+    var inner =
+      '<defs><linearGradient id="skyG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#070B19"/><stop offset="100%" stop-color="#151D3B"/></linearGradient></defs>' +
+      '<rect width="480" height="140" fill="url(#skyG1)"/>' +
+      '<circle cx="68" cy="24" r="1.6" fill="#F8FAFC" opacity="0.7"/><circle cx="176" cy="18" r="2" fill="#FBBF24" opacity="0.7"/><circle cx="330" cy="28" r="1.6" fill="#F8FAFC" opacity="0.55"/>' +
+      '<circle cx="424" cy="30" r="16" fill="#FBBF24" opacity="0.18"/><circle cx="424" cy="30" r="10" fill="#FBBF24" opacity="0.6"/>' +
+      '<g class="scene-cloud" opacity="0.28"><ellipse cx="130" cy="34" rx="34" ry="8" fill="#94A3B8"/><ellipse cx="310" cy="26" rx="38" ry="9" fill="#94A3B8"/><circle cx="215" cy="38" r="2.2" fill="#F472B6"/></g>' +
+      '<polygon points="0,114 85,62 175,114" fill="#0F172A"/><polygon points="145,114 250,52 365,114" fill="#131B33"/><polygon points="315,114 410,65 480,114" fill="#0F172A"/>' +
+      '<rect x="0" y="108" width="480" height="32" fill="#090D16"/>' +
+      '<line x1="50" y1="90" x2="430" y2="90" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 5"/>' +
       spanRect +
-      '  <circle cx="96" cy="51" r="3.2" fill="#64748B"/><circle cx="180" cy="51" r="3.8" fill="#FBBF24"/><circle cx="264" cy="51" r="3.2" fill="#64748B"/>' +
-      '  <text x="96" y="81" fill="#94A3B8" font-size="7.5" font-family="monospace" text-anchor="middle">PAST</text>' +
-      '  <text x="180" y="81" fill="#FBBF24" font-size="7.5" font-family="monospace" font-weight="bold" text-anchor="middle">NOW</text>' +
-      '  <text x="264" y="81" fill="#94A3B8" font-size="7.5" font-family="monospace" text-anchor="middle">FUTURE</text>' +
-      '  <!-- Layer 5: Animated Stick-Figure Hero (outer translate + inner walkBob) -->' +
-      '  <g transform="translate(' + actorX + ', 39)">' +
-      '    <g class="scene-actor">' +
-      '      <ellipse cx="0" cy="24" rx="8" ry="2.5" fill="rgba(0,0,0,0.55)"/>' +
-      '      <line x1="0" y1="8" x2="-5" y2="22" stroke="#E2E8F0" stroke-width="2.5" stroke-linecap="round"/>' +
-      '      <line x1="0" y1="8" x2="5" y2="22" stroke="#E2E8F0" stroke-width="2.5" stroke-linecap="round"/>' +
-      '      <line x1="0" y1="-4" x2="0" y2="9" stroke="' + accent + '" stroke-width="4" stroke-linecap="round"/>' +
-      '      <line x1="0" y1="0" x2="-7" y2="7" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round"/>' +
-      '      <line x1="0" y1="0" x2="8" y2="5" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round"/>' +
-      '      <circle cx="0" cy="-10" r="5.5" fill="#FDE68A"/>' +
-      '      <circle cx="2" cy="-10" r="1" fill="#0F172A"/>' +
-      '      <circle cx="0" cy="11" r="14" fill="none" stroke="' + accent + '" stroke-width="1" opacity="0.35"/>' +
-      '    </g>' +
-      '  </g>' +
-      '  <rect x="8" y="5" width="150" height="14" rx="4" fill="rgba(9,13,22,0.75)"/>' +
-      '  <text x="14" y="14.5" fill="' + accent + '" font-size="8" font-family="monospace" font-weight="bold">' + esc(caption) + '</text>' +
-      '</svg>' +
-      '</div>'
-    );
+      '<circle cx="130" cy="90" r="4.5" fill="#64748B"/><circle cx="240" cy="90" r="5.5" fill="#FBBF24"/><circle cx="350" cy="90" r="4.5" fill="#64748B"/>' +
+      '<text x="130" y="128" fill="#94A3B8" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">PAST</text>' +
+      '<text x="240" y="128" fill="#FBBF24" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">NOW</text>' +
+      '<text x="350" y="128" fill="#94A3B8" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">FUTURE</text>' +
+      drawHero(actorX, 66, accent) +
+      '<rect x="14" y="10" width="210" height="20" rx="5" fill="rgba(9,13,22,0.78)"/><text x="22" y="24" fill="' + accent + '" font-size="10.5" font-family="monospace" font-weight="bold">' + esc(caption) + '</text>';
+    return wrapScene(480, 140, inner, opts);
+  }
+
+  // Game 2: 50 Distinct Story World Scenes (matched by story title + deterministic seed)
+  function renderStoryWorldScene(title, idx, opts) {
+    var t = (title || '').toLowerCase();
+    var seed = (idx || 0) * 37 + t.length * 13;
+    var biome = 'mystery';
+    if (/space|probe|mars|starship|alien|cosmic|interdimensional/.test(t)) biome = 'space';
+    else if (/dragon|wizard|elven|kingdom|magic|hero|goblin|prophecy|mythical/.test(t)) biome = 'fantasy';
+    else if (/desert|egyptian|pharaoh/.test(t)) biome = 'desert';
+    else if (/pirate|sunken|undersea|shipwreck/.test(t)) biome = 'ocean';
+    else if (/haunted|vampire|ghostly|phantom|castle/.test(t)) biome = 'haunted';
+    else if (/forest|jungle|island|winds|earth's core|cave/.test(t)) biome = 'nature';
+    else if (/cyberpunk|robot|dystopian|gears|time|war/.test(t)) biome = 'cyber';
+    else if (/ice/.test(t)) biome = 'ice';
+    else if (/library|school/.test(t)) biome = 'library';
+
+    var palettes = {
+      space:   ['#030712', '#1E1B4B', '#38BDF8', 'DEEP SPACE'],
+      fantasy: ['#1C0A09', '#451A03', '#FB923C', 'REALM OF MAGIC'],
+      desert:  ['#2A1205', '#78350F', '#FBBF24', 'SUNLIT DUNES'],
+      ocean:   ['#042F2E', '#0F172A', '#2DD4BF', 'OPEN SEAS'],
+      haunted: ['#0F0720', '#2E1065', '#C084FC', 'MIDNIGHT MANOR'],
+      nature:  ['#052E16', '#064E3B', '#34D399', 'WILD FRONTIER'],
+      cyber:   ['#090D16', '#3B0764', '#F472B6', 'NEON SECTOR'],
+      ice:     ['#082F49', '#0F172A', '#7DD3FC', 'FROZEN PEAKS'],
+      library: ['#1E1B4B', '#312E81', '#FDE047', 'ARCANE ARCHIVE'],
+      mystery: ['#0F172A', '#1E293B', '#F472B6', 'CASE FILE']
+    };
+    var pal = palettes[biome] || palettes.mystery;
+    var accent = pal[2];
+    var px = 310 + (seed % 90);
+    var hx = 100 + (seed % 110);
+    var extra = '';
+    var prop = '';
+
+    if (biome === 'space') {
+      extra = '<circle cx="' + px + '" cy="46" r="22" fill="#6366F1" opacity="0.5"/><ellipse cx="' + px + '" cy="46" rx="38" ry="8" fill="none" stroke="' + accent + '" stroke-width="2" transform="rotate(-14 ' + px + ' 46)"/>' +
+        '<g class="scene-float"><rect x="200" y="28" width="26" height="16" rx="4" fill="#CBD5E1"/><rect x="176" y="32" width="22" height="8" fill="#38BDF8"/><rect x="228" y="32" width="22" height="8" fill="#38BDF8"/><circle cx="213" cy="36" r="4" fill="#F472B6"/></g>';
+      prop = '<circle cx="0" cy="-14" r="11" fill="none" stroke="#38BDF8" stroke-width="1.8" opacity="0.7"/>';
+    } else if (biome === 'fantasy') {
+      extra = '<rect x="' + (px - 30) + '" y="44" width="60" height="68" fill="#1E1B4B"/><polygon points="' + (px - 34) + ',44 ' + px + ',16 ' + (px + 34) + ',44" fill="#7C2D12"/>' +
+        '<g class="scene-float"><path d="M210,42 Q235,24 260,40 Q245,52 225,50 Z" fill="#FB923C"/><circle cx="255" cy="39" r="2" fill="#FEF08A"/></g>';
+      prop = '<line x1="10" y1="7" x2="18" y2="-16" stroke="#FBBF24" stroke-width="2.5"/><circle cx="18" cy="-17" r="4" fill="#F472B6"/>';
+    } else if (biome === 'desert') {
+      extra = '<circle cx="' + px + '" cy="36" r="20" fill="#FBBF24" opacity="0.65"/>' +
+        '<polygon points="190,112 260,44 330,112" fill="#B45309" opacity="0.85"/><polygon points="280,112 340,60 400,112" fill="#92400E" opacity="0.9"/>';
+      prop = '<path d="M-9,-18 Q0,-26 9,-18" stroke="#FBBF24" stroke-width="3" fill="none"/>';
+    } else if (biome === 'ocean') {
+      extra = '<path d="M0,96 Q60,84 120,96 T240,96 T360,96 T480,96 L480,140 L0,140 Z" fill="#0F766E" opacity="0.75"/>' +
+        '<g class="scene-float"><polygon points="' + (px - 30) + ',88 ' + (px + 30) + ',88 ' + (px + 18) + ',102 ' + (px - 20) + ',102" fill="#78350F"/><line x1="' + px + '" y1="48" x2="' + px + '" y2="88" stroke="#E2E8F0" stroke-width="2.5"/><polygon points="' + px + ',50 ' + (px + 24) + ',70 ' + px + ',76" fill="#F8FAFC" opacity="0.9"/></g>';
+      prop = '<polygon points="-10,-20 10,-20 0,-28" fill="#1E293B" stroke="#FBBF24" stroke-width="1"/>';
+    } else if (biome === 'haunted') {
+      extra = '<circle cx="' + px + '" cy="34" r="18" fill="#E9D5FF" opacity="0.4"/>' +
+        '<rect x="290" y="42" width="74" height="70" fill="#090D16"/><polygon points="284,42 327,14 370,42" fill="#1E1B4B"/><rect x="308" y="60" width="12" height="16" fill="#FBBF24" opacity="0.85"/><rect x="334" y="60" width="12" height="16" fill="#FBBF24" opacity="0.65"/>';
+      prop = '<polygon points="10,7 48,-6 48,18" fill="#FEF08A" opacity="0.22"/>';
+    } else if (biome === 'cyber') {
+      extra = '<rect x="250" y="34" width="32" height="80" fill="#0F172A" stroke="#F472B6" stroke-width="1"/><rect x="296" y="22" width="40" height="92" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/><rect x="350" y="46" width="34" height="68" fill="#0F172A" stroke="#A855F7" stroke-width="1"/>' +
+        '<g class="scene-cloud"><rect x="160" y="30" width="54" height="10" rx="4" fill="#38BDF8" opacity="0.75"/></g>';
+      prop = '<rect x="-6" y="-17" width="14" height="5" rx="2" fill="#38BDF8"/>';
+    } else if (biome === 'ice') {
+      extra = '<path d="M40,36 Q180,10 320,38 T460,26" fill="none" stroke="#34D399" stroke-width="6" opacity="0.35"/><polygon points="210,112 280,40 350,112" fill="#BAE6FD" opacity="0.45"/><polygon points="300,112 370,32 440,112" fill="#E0F2FE" opacity="0.55"/>';
+    } else if (biome === 'library') {
+      extra = '<rect x="260" y="22" width="180" height="90" fill="#1E1B4B" stroke="#FBBF24" stroke-width="1" opacity="0.7"/><line x1="265" y1="48" x2="435" y2="48" stroke="#FBBF24" stroke-width="2" opacity="0.5"/><line x1="265" y1="76" x2="435" y2="76" stroke="#FBBF24" stroke-width="2" opacity="0.5"/>' +
+        '<g class="scene-float"><rect x="200" y="44" width="28" height="20" rx="2" fill="#FEF08A" opacity="0.85"/></g>';
+    } else {
+      extra = '<polygon points="230,112 290,46 350,112" fill="#065F46"/><polygon points="310,112 375,38 440,112" fill="#047857"/>' +
+        '<g class="scene-cloud"><circle cx="210" cy="48" r="2.5" fill="#FDE047"/><circle cx="275" cy="34" r="2" fill="#FDE047"/><circle cx="340" cy="54" r="2.5" fill="#FDE047"/></g>';
+    }
+
+    var gid = 'sg_' + (idx || 0);
+    var inner =
+      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + pal[0] + '"/><stop offset="100%" stop-color="' + pal[1] + '"/></linearGradient></defs>' +
+      '<rect width="480" height="140" fill="url(#' + gid + ')"/>' +
+      '<circle cx="' + (45 + (seed % 60)) + '" cy="24" r="1.5" fill="#FFF" opacity="0.65"/><circle cx="' + (150 + (seed % 80)) + '" cy="18" r="1.8" fill="' + accent + '" opacity="0.75"/>' +
+      extra +
+      '<rect x="0" y="110" width="480" height="30" fill="#070A14" opacity="0.9"/>' +
+      drawHero(hx, 80, accent, prop) +
+      '<rect x="14" y="10" width="230" height="20" rx="5" fill="rgba(7,10,20,0.8)"/><text x="22" y="24" fill="' + accent + '" font-size="10" font-family="monospace" font-weight="bold">#' + ((idx || 0) + 1) + ' · ' + pal[3] + '</text>';
+    return wrapScene(480, 140, inner, opts);
+  }
+
+  // Game 3: Listening Studio & Two-Speaker Dialogue Stage
+  function renderListeningScene(speaker, speed, opts) {
+    var bars = [18, 32, 24, 42, 28, 36, 20, 38, 26].map(function (h, i) {
+      return '<rect class="scene-wave" x="' + (182 + i * 13) + '" y="' + (82 - h) + '" width="7" height="' + h + '" rx="3.5" fill="#818CF8" style="animation-delay:' + (i * 0.1) + 's"/>';
+    }).join('');
+    var inner =
+      '<defs><linearGradient id="lg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0B1026"/><stop offset="100%" stop-color="#1E1B4B"/></linearGradient></defs>' +
+      '<rect width="480" height="140" fill="url(#lg3)"/>' +
+      '<rect x="170" y="14" width="140" height="22" rx="6" fill="rgba(244,114,182,0.18)" stroke="#F472B6" stroke-width="1"/>' +
+      '<text x="240" y="29" fill="#F472B6" font-size="10.5" font-family="monospace" font-weight="bold" text-anchor="middle">ON AIR · ' + esc((speaker || 'SPEAKER').toUpperCase()) + ' (' + (speed || 1).toFixed(1) + 'x)</text>' +
+      bars +
+      '<rect x="40" y="106" width="400" height="10" rx="4" fill="#1E293B"/>' +
+      '<rect x="0" y="114" width="480" height="26" fill="#070A14"/>' +
+      drawHero(110, 76, '#38BDF8', '<circle cx="16" cy="-6" r="5" fill="none" stroke="#38BDF8" stroke-width="1.5"/>') +
+      drawHero(370, 76, '#F472B6');
+    return wrapScene(480, 140, inner, opts);
+  }
+
+  // Game 4: Medical Clinic & Live ECG Monitor
+  function renderMedicalScene(caption, opts) {
+    var inner =
+      '<defs><linearGradient id="mg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#042F2E"/><stop offset="100%" stop-color="#090D16"/></linearGradient></defs>' +
+      '<rect width="480" height="140" fill="url(#mg4)"/>' +
+      '<rect x="210" y="22" width="230" height="72" rx="8" fill="#070A14" stroke="#34D399" stroke-width="1.5"/>' +
+      '<polyline points="222,62 255,62 268,36 280,82 294,50 306,62 355,62 368,34 380,84 394,54 408,62 428,62" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linejoin="round"/>' +
+      '<g class="scene-float"><rect x="48" y="28" width="26" height="8" rx="2" fill="#34D399"/><rect x="57" y="19" width="8" height="26" rx="2" fill="#34D399"/></g>' +
+      '<rect x="0" y="112" width="480" height="28" fill="#070A14"/>' +
+      drawHero(135, 80, '#34D399') +
+      '<rect x="14" y="10" width="180" height="18" rx="4" fill="rgba(7,10,20,0.8)"/><text x="20" y="23" fill="#34D399" font-size="9.5" font-family="monospace" font-weight="bold">' + esc(caption || 'CLINIC MONITOR') + '</text>';
+    return wrapScene(480, 140, inner, opts);
+  }
+
+  // Game 5: Reading Garden Gazebo & Floating Book
+  function renderReadingScene(skill, opts) {
+    var inner =
+      '<defs><linearGradient id="rg5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#052E16"/><stop offset="100%" stop-color="#0F172A"/></linearGradient></defs>' +
+      '<rect width="480" height="140" fill="url(#rg5)"/>' +
+      '<g class="scene-cloud" opacity="0.6"><circle cx="140" cy="30" r="3" fill="#F472B6"/><circle cx="290" cy="24" r="3" fill="#F472B6"/><circle cx="380" cy="40" r="2.5" fill="#FDE047"/></g>' +
+      '<g class="scene-float"><rect x="240" y="42" width="44" height="30" rx="3" fill="#FEF3C7"/><rect x="286" y="42" width="44" height="30" rx="3" fill="#FDE68A"/><line x1="248" y1="52" x2="276" y2="52" stroke="#92400E" stroke-width="2"/><line x1="294" y1="52" x2="322" y2="52" stroke="#92400E" stroke-width="2"/></g>' +
+      '<rect x="0" y="112" width="480" height="28" fill="#070A14"/>' +
+      drawHero(135, 80, '#34D399') +
+      '<rect x="14" y="10" width="210" height="18" rx="4" fill="rgba(7,10,20,0.8)"/><text x="20" y="23" fill="#34D399" font-size="9.5" font-family="monospace" font-weight="bold">SKILL: ' + esc((skill || 'READING').toUpperCase()) + '</text>';
+    return wrapScene(480, 140, inner, opts);
+  }
+
+  // Game 6: Sentence Lantern Suspension Bridge
+  function renderBridgeScene(pct, opts) {
+    var heroX = Math.round(70 + Math.max(0, Math.min(1, pct || 0)) * 340);
+    var lanterns = [0, 1, 2, 3, 4, 5].map(function (i) {
+      var lx = 90 + i * 60;
+      var lit = (i / 5) <= (pct || 0);
+      return '<circle cx="' + lx + '" cy="86" r="6" fill="' + (lit ? '#FBBF24' : '#334155') + '" opacity="' + (lit ? '0.95' : '0.45') + '"/>';
+    }).join('');
+    var inner =
+      '<defs><linearGradient id="bg6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#082F49"/><stop offset="100%" stop-color="#090D16"/></linearGradient></defs>' +
+      '<rect width="480" height="140" fill="url(#bg6)"/>' +
+      '<path d="M0,124 Q120,114 240,124 T480,124 L480,140 L0,140 Z" fill="#0369A1" opacity="0.45"/>' +
+      '<rect x="0" y="98" width="480" height="8" fill="#334155"/>' +
+      lanterns +
+      drawHero(heroX, 68, '#38BDF8') +
+      '<rect x="14" y="10" width="190" height="18" rx="4" fill="rgba(7,10,20,0.8)"/><text x="20" y="23" fill="#38BDF8" font-size="9.5" font-family="monospace" font-weight="bold">BRIDGE: ' + Math.round((pct || 0) * 100) + '% COMPLETE</text>';
+    return wrapScene(480, 140, inner, opts);
+  }
+
+  // Game 7: Speaking Spotlight Stage
+  function renderSpeakingScene(category, opts) {
+    var inner =
+      '<defs><linearGradient id="spg7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2E1065"/><stop offset="100%" stop-color="#090D16"/></linearGradient></defs>' +
+      '<rect width="480" height="140" fill="url(#spg7)"/>' +
+      '<polygon points="240,0 130,120 350,120" fill="#F472B6" opacity="0.16"/>' +
+      '<rect x="0" y="0" width="38" height="140" fill="#831843" opacity="0.75"/><rect x="442" y="0" width="38" height="140" fill="#831843" opacity="0.75"/>' +
+      '<line x1="275" y1="54" x2="275" y2="112" stroke="#CBD5E1" stroke-width="3"/><circle cx="275" cy="50" r="6" fill="#F472B6"/>' +
+      '<rect x="0" y="112" width="480" height="28" fill="#070A14"/>' +
+      drawHero(225, 80, '#F472B6') +
+      '<rect x="48" y="10" width="210" height="18" rx="4" fill="rgba(7,10,20,0.8)"/><text x="54" y="23" fill="#F472B6" font-size="9.5" font-family="monospace" font-weight="bold">STAGE: ' + esc((category || 'SPEAKING').toUpperCase()) + '</text>';
+    return wrapScene(480, 140, inner, opts);
+  }
+
+  // Game 8: Writing Atelier Desk & Quill
+  function renderWritingScene(opts) {
+    var inner =
+      '<defs><linearGradient id="wg8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1C1917"/><stop offset="100%" stop-color="#090D16"/></linearGradient></defs>' +
+      '<rect width="480" height="140" fill="url(#wg8)"/>' +
+      '<circle cx="380" cy="40" r="32" fill="#FBBF24" opacity="0.15"/><rect x="374" y="42" width="12" height="34" rx="2" fill="#FEF3C7"/><circle cx="380" cy="36" r="5" fill="#FBBF24"/>' +
+      '<rect x="200" y="46" width="130" height="58" rx="4" fill="#FEF3C7" opacity="0.92"/>' +
+      '<line x1="216" y1="62" x2="312" y2="62" stroke="#78350F" stroke-width="2.5"/><line x1="216" y1="76" x2="296" y2="76" stroke="#78350F" stroke-width="2.5"/><line x1="216" y1="90" x2="275" y2="90" stroke="#78350F" stroke-width="2.5"/>' +
+      '<rect x="0" y="112" width="480" height="28" fill="#070A14"/>' +
+      drawHero(125, 80, '#FBBF24') +
+      '<rect x="14" y="10" width="200" height="18" rx="4" fill="rgba(7,10,20,0.8)"/><text x="20" y="23" fill="#FBBF24" font-size="9.5" font-family="monospace" font-weight="bold">WRITING RUBRIC STUDIO</text>';
+    return wrapScene(480, 140, inner, opts);
+  }
+
+  // Tools Box: Distinct Utility Mini-Preview
+  function renderToolScene(category, idx, opts) {
+    var colors = ['#818CF8', '#38BDF8', '#34D399', '#F472B6', '#FBBF24', '#A78BFA'];
+    var c = colors[(idx || 0) % colors.length];
+    var bars = [1, 2, 3, 4].map(function (n) {
+      return '<rect x="' + (150 + n * 48) + '" y="' + (42 + ((n + idx) % 3) * 10) + '" width="36" height="44" rx="5" fill="rgba(15,23,42,0.9)" stroke="' + c + '" stroke-width="1.2"/>';
+    }).join('');
+    var inner =
+      '<rect width="480" height="140" fill="#070B19"/>' +
+      '<circle cx="' + (90 + ((idx * 55) % 280)) + '" cy="36" r="46" fill="' + c + '" opacity="0.12"/>' +
+      bars +
+      '<rect x="0" y="112" width="480" height="28" fill="#090D16"/>' +
+      drawHero(92, 80, c) +
+      '<rect x="14" y="10" width="180" height="18" rx="4" fill="rgba(7,10,20,0.8)"/><text x="20" y="23" fill="' + c + '" font-size="9.5" font-family="monospace" font-weight="bold">' + esc((category || 'STUDY TOOL').toUpperCase()) + '</text>';
+    return wrapScene(480, 140, inner, opts);
   }
 
   // Rich, thoroughly researched 12 English Tenses curriculum
@@ -472,7 +663,7 @@
             '  <span class="bento-title" style="font-size:14.5px;">' + t.icon + ' ' + esc(lang === 'en' ? t.name : t.vi) + '</span>' +
             '  <span class="bento-label">' + esc(t.form) + '</span>' +
             '</div>' +
-            renderLiveScene({ accent: '#FBBF24', timePos: t.timePos, isSpan: t.isSpan, caption: t.signals.slice(0, 2).join(' · '), height: 74 }) +
+            renderLiveScene({ accent: '#FBBF24', timePos: t.timePos, isSpan: t.isSpan, caption: t.signals.slice(0, 2).join(' · '), fill: true }) +
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;">' +
             '  <span class="bento-text" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">"' + esc(t.examples[0].en) + '"</span>' +
             '  <span style="font-size:11px;color:#F472B6;font-weight:700;flex-shrink:0;">Details &rarr;</span>' +
@@ -497,7 +688,7 @@
           '<div class="bento-2col">' +
           '  <div class="bento-card">' +
           '    <span class="bento-label">CHALLENGE PROMPT</span>' +
-          '    ' + renderLiveScene({ accent: '#FBBF24', timePos: 0.5, isSpan: true, caption: 'TENSE CHALLENGE', height: 84 }) +
+          '    ' + renderLiveScene({ accent: '#FBBF24', timePos: 0.5, isSpan: true, caption: 'TENSE CHALLENGE', height: 150 }) +
           '    <div class="bento-box-inner"><p class="bento-title" style="font-size:17px;" id="tq-text">' + esc(q.question) + '</p></div>' +
           '    <div class="bento-box-inner" style="flex:0 0 auto;min-height:66px;"><span class="bento-label">GRAMMAR EXPLANATION</span><p class="bento-text" id="tq-exp">Choose an answer on the right to see why it works.</p></div>' +
           '  </div>' +
@@ -533,7 +724,7 @@
         var content = '';
         if (tab === 'usage') {
           content =
-            renderLiveScene({ accent: '#FBBF24', timePos: t.timePos, isSpan: t.isSpan, caption: t.name.toUpperCase() + ' TIMELINE', height: 136 }) +
+            renderLiveScene({ accent: '#FBBF24', timePos: t.timePos, isSpan: t.isSpan, caption: t.name.toUpperCase() + ' TIMELINE', height: 185 }) +
             '<div class="bento-box-inner" style="justify-content:flex-start;">' +
             '  <span class="bento-label">WHEN TO USE (' + esc(t.vi) + ')</span>' +
             t.usages.map(function (u) { return '<p class="bento-text" style="font-size:13px;">• ' + esc(u) + '</p>'; }).join('') +
@@ -599,6 +790,8 @@
     var allStories = (db.intro && db.intro.options) || [];
     var page = 0;
     var nodeKey = null;
+    var activeStoryTitle = '';
+    var activeStoryIdx = 0;
 
     function draw() {
       if (!nodeKey) {
@@ -618,22 +811,25 @@
 
         var grid = document.getElementById('s-grid');
         slice.forEach(function (st, idx) {
+          var globalIdx = page * 6 + idx;
           var c = document.createElement('button');
           c.type = 'button';
           c.className = 'bento-card bento-card-click';
+          c.style.padding = '10px 12px';
           c.setAttribute('data-guide', 'Play "' + st.text + '" and make choices to practice reading comprehension.');
           c.innerHTML =
-            '<span class="bento-label">CHAPTER #' + (page * 6 + idx + 1) + '</span>' +
-            renderLiveScene({ accent: '#F472B6', timePos: 0.3 + (idx % 3) * 0.2, caption: 'ADVENTURE', height: 64 }) +
+            '<span class="bento-label">CHAPTER #' + (globalIdx + 1) + '</span>' +
+            renderStoryWorldScene(st.text, globalIdx, { fill: true }) +
             '<h3 class="bento-title" style="font-size:14.5px;">' + esc(st.text) + '</h3>';
-          c.onclick = function () { nodeKey = st.next; draw(); };
+          c.onclick = function () { nodeKey = st.next; activeStoryTitle = st.text; activeStoryIdx = globalIdx; draw(); };
           grid.appendChild(c);
         });
         document.getElementById('s-prev').onclick = function () { if (page > 0) { page--; draw(); } };
         document.getElementById('s-next').onclick = function () { if (page < totalPages - 1) { page++; draw(); } };
         document.getElementById('s-rand').onclick = function () {
-          var pick = allStories[Math.floor(Math.random() * allStories.length)];
-          if (pick) { nodeKey = pick.next; draw(); }
+          var rIdx = Math.floor(Math.random() * allStories.length);
+          var pick = allStories[rIdx];
+          if (pick) { nodeKey = pick.next; activeStoryTitle = pick.text; activeStoryIdx = rIdx; draw(); }
         };
       } else {
         var node = db[nodeKey] || { text: 'End of chapter!', options: [] };
@@ -649,7 +845,7 @@
           '</div>' +
           '<div class="bento-2col">' +
           '  <div class="bento-card">' +
-          renderLiveScene({ accent: '#F472B6', timePos: 0.5, isSpan: true, caption: 'STORY SCENE', height: 80 }) +
+          renderStoryWorldScene(activeStoryTitle || 'Interactive Adventure', activeStoryIdx || 0, { height: 155 }) +
           '    <div class="bento-box-inner"><p class="bento-text" style="font-size:15px;">' + esc(node.text) + '</p></div>' +
           '    <div class="bento-box-inner" style="flex:0 0 auto;min-height:60px;"><span class="bento-label">AI CONTINUATION</span><p class="bento-text" id="s-ai-out" style="font-size:12.5px;">Click "✨ AI Side-Twist" to improvise a fresh continuation.</p></div>' +
           '  </div>' +
@@ -701,7 +897,7 @@
         '</div>' +
         '<div class="bento-2col">' +
         '  <div class="bento-card">' +
-        renderLiveScene({ accent: '#818CF8', timePos: 0.5, isSpan: true, caption: 'SPEAKER: ' + cur.speaker.toUpperCase(), height: 84 }) +
+        renderListeningScene(cur.speaker, speed, { height: 165 }) +
         '    <div class="bento-box-inner" style="align-items:center;text-align:center;">' +
         '      <button class="hud-btn hud-btn-primary" id="l-play" style="padding:10px 22px;font-size:14px;">🔊 Play Sentence</button>' +
         '      <div style="display:flex;align-items:center;gap:10px;margin-top:6px;"><span class="bento-text">Speed: <strong id="l-spd-val">' + speed.toFixed(1) + 'x</strong></span><input id="l-spd" type="range" min="0.6" max="1.4" step="0.1" value="' + speed + '" /></div>' +
@@ -776,7 +972,7 @@
         var opts = [q.answer_en].concat(distractors).sort();
         moduleRoot.innerHTML =
           '<div class="module-topbar"><div><span class="bento-label">GAME 4 · MEDICAL QUIZ</span><h2 class="bento-title">Question ' + (qIdx + 1) + ' / ' + quiz.length + '</h2></div><button class="hud-btn" id="m-study">Study Terms</button></div>' +
-          '<div class="bento-2col"><div class="bento-card"><span class="bento-label">CLINICAL QUESTION</span>' + renderLiveScene({ accent: '#34D399', timePos: 0.5, caption: 'CLINICAL CHECK', height: 80 }) + '<div class="bento-box-inner"><p class="bento-title">' + esc(q.question_en) + '</p><p class="bento-text" style="color:#34D399;">' + esc(q.question_vn) + '</p></div></div><div class="bento-card"><span class="bento-label">SELECT ANSWER</span><div style="display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center;" id="mq-opts"></div><div style="display:flex;justify-content:flex-end;"><button class="hud-btn hud-btn-primary" id="mq-next">Next &rarr;</button></div></div></div>';
+          '<div class="bento-2col"><div class="bento-card"><span class="bento-label">CLINICAL QUESTION</span>' + renderMedicalScene('CLINICAL CHECK', { height: 145 }) + '<div class="bento-box-inner"><p class="bento-title">' + esc(q.question_en) + '</p><p class="bento-text" style="color:#34D399;">' + esc(q.question_vn) + '</p></div></div><div class="bento-card"><span class="bento-label">SELECT ANSWER</span><div style="display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center;" id="mq-opts"></div><div style="display:flex;justify-content:flex-end;"><button class="hud-btn hud-btn-primary" id="mq-next">Next &rarr;</button></div></div></div>';
         var oEl = document.getElementById('mq-opts');
         opts.forEach(function (opt) {
           var b = document.createElement('button');
@@ -802,7 +998,7 @@
           : '<div class="bento-2col"><div class="bento-box-inner"><span class="bento-label">VIETNAMESE (FORMAL)</span><p class="bento-text">' + esc(item.definition_vn_formal) + '</p></div><div class="bento-box-inner"><span class="bento-label">PATIENT-FRIENDLY (SIMPLE)</span><p class="bento-text">' + esc(item.definition_vn_simple) + '</p></div></div>';
         openModal(
           '<div style="display:flex;justify-content:space-between;align-items:center;"><div><span class="bento-label">' + esc(item.phonetic_en || '') + '</span><h2 class="bento-title">' + esc(item.term) + ' · ' + esc(item.vietnamese) + '</h2></div><button class="hud-btn" id="mm-close">Close [ESC]</button></div>' +
-          renderLiveScene({ accent: '#34D399', timePos: 0.5, isSpan: true, caption: 'CLINICAL BRIEFING: ' + item.term.toUpperCase(), height: 112 }) +
+          renderMedicalScene('CLINICAL BRIEFING: ' + item.term.toUpperCase(), { height: 155 }) +
           '<div class="tab-row"><button class="tab-btn ' + (tab === 'en' ? 'active' : '') + '" id="mm-en">1. English &amp; Example</button><button class="tab-btn ' + (tab === 'vi' ? 'active' : '') + '" id="mm-vi">2. Vietnamese Formal vs Simple</button></div>' +
           body +
           '<div class="bento-box-inner" style="flex:0 0 auto;min-height:64px;"><p class="bento-text" id="mm-ai" style="font-size:14px;">Click "✨ AI Patient Roleplay" to practice explaining this term simply.</p></div>' +
@@ -834,7 +1030,7 @@
         '  <div class="hud-actions"><button class="hud-btn" id="r-hear">🔊 Listen</button><button class="hud-btn" id="r-lang">' + (lang === 'en' ? '🇻🇳 Tiếng Việt' : '🇬🇧 English') + '</button><button class="hud-btn hud-btn-portal" id="r-ai">✨ AI Extra Question</button><button class="hud-btn hud-btn-primary" id="r-next-p">Next Passage &rarr;</button></div>' +
         '</div>' +
         '<div class="bento-left-wide">' +
-        '  <div class="bento-card">' + renderLiveScene({ accent: '#34D399', timePos: 0.5, isSpan: true, caption: 'SKILL: ' + (p.skill || 'COMPREHENSION').toUpperCase(), height: 68 }) + '<div class="bento-box-inner"><p class="bento-text" style="font-size:14px;line-height:1.55;">' + esc(p.text[lang]) + '</p></div><div class="bento-box-inner" style="flex:0 0 auto;min-height:54px;"><span class="bento-label">AI COACH</span><p class="bento-text" id="r-ai-out" style="font-size:12.5px;">Click "✨ AI Extra Question" to test deeper comprehension.</p></div></div>' +
+        '  <div class="bento-card">' + renderReadingScene(p.skill, { height: 120 }) + '<div class="bento-box-inner"><p class="bento-text" style="font-size:14px;line-height:1.55;">' + esc(p.text[lang]) + '</p></div><div class="bento-box-inner" style="flex:0 0 auto;min-height:54px;"><span class="bento-label">AI COACH</span><p class="bento-text" id="r-ai-out" style="font-size:12.5px;">Click "✨ AI Extra Question" to test deeper comprehension.</p></div></div>' +
         '  <div class="bento-card"><span class="bento-label">QUESTION ' + (qIdx + 1) + ' / ' + p.questions.length + '</span><h3 class="bento-title" style="font-size:15px;">' + esc(q.q[lang]) + '</h3><div style="display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center;" id="r-opts"></div><div style="display:flex;justify-content:flex-end;"><button class="hud-btn" id="r-next-q">Next Question &rarr;</button></div></div>' +
         '</div>';
       var optsEl = document.getElementById('r-opts');
@@ -874,7 +1070,7 @@
         '<div class="module-topbar"><div><span class="bento-label">GAME 6 · SENTENCE BRIDGE · ' + esc(item.grammar_focus || '') + '</span><h2 class="bento-title">' + level + ' · Sentence ' + (idx + 1) + ' / ' + list.length + '</h2></div><div class="hud-actions"><select id="sb-lvl" class="bento-select"><option ' + (level === 'Easy' ? 'selected' : '') + '>Easy</option><option ' + (level === 'Medium' ? 'selected' : '') + '>Medium</option><option ' + (level === 'Hard' ? 'selected' : '') + '>Hard</option></select><button class="hud-btn hud-btn-portal" id="sb-ai">✨ AI Grammar Tip</button></div></div>' +
         '<div class="bento-2col">' +
         '  <div class="bento-card"><span class="bento-label">YOUR SENTENCE (CLICK TILES TO BUILD)</span><div class="bento-box-inner" style="flex-direction:row;flex-wrap:wrap;align-content:flex-start;" id="sb-answer"></div><span class="bento-label">WORD BANK</span><div class="bento-box-inner" style="flex-direction:row;flex-wrap:wrap;align-content:flex-start;" id="sb-bank"></div></div>' +
-        '  <div class="bento-card"><span class="bento-label">BRIDGE PROGRESS &amp; COACH</span>' + renderLiveScene({ accent: '#38BDF8', timePos: 0.15 + pct * 0.7, isSpan: true, caption: 'BRIDGE PROGRESS: ' + Math.round(pct * 100) + '%', height: 80 }) + '<div class="bento-box-inner"><p class="bento-text" id="sb-fb">Hint: ' + esc(item.hint) + '</p></div><div style="display:flex;gap:8px;justify-content:space-between;"><button class="hud-btn" id="sb-clear">Clear</button><div style="display:flex;gap:6px;"><button class="hud-btn hud-btn-primary" id="sb-check">Check</button><button class="hud-btn" id="sb-next">Next &rarr;</button></div></div></div>' +
+        '  <div class="bento-card"><span class="bento-label">BRIDGE PROGRESS &amp; COACH</span>' + renderBridgeScene(pct, { height: 155 }) + '<div class="bento-box-inner"><p class="bento-text" id="sb-fb">Hint: ' + esc(item.hint) + '</p></div><div style="display:flex;gap:8px;justify-content:space-between;"><button class="hud-btn" id="sb-clear">Clear</button><div style="display:flex;gap:6px;"><button class="hud-btn hud-btn-primary" id="sb-check">Check</button><button class="hud-btn" id="sb-next">Next &rarr;</button></div></div></div>' +
         '</div>';
       var ansEl = document.getElementById('sb-answer'), bankEl = document.getElementById('sb-bank');
       chosen.forEach(function (w, i) { var b = document.createElement('button'); b.className = 'hud-btn hud-btn-primary'; b.textContent = w; b.onclick = function () { chosen.splice(i, 1); draw(); }; ansEl.appendChild(b); });
@@ -901,7 +1097,7 @@
       moduleRoot.innerHTML =
         '<div class="module-topbar"><div><span class="bento-label">GAME 7 · SPEAKING STAGE</span><h2 class="bento-title">' + esc(cur.category) + ' · Prompt ' + (idx + 1) + ' / ' + prompts.length + '</h2></div><div class="hud-actions"><button class="hud-btn" id="sp-prev">&lt; Prev</button><button class="hud-btn hud-btn-primary" id="sp-next">Next Prompt &rarr;</button></div></div>' +
         '<div class="bento-2x2">' +
-        '  <div class="bento-card"><span class="bento-label">SPEAKING PROMPT</span>' + renderLiveScene({ accent: '#F472B6', timePos: 0.5, caption: 'ON STAGE', height: 64 }) + '<div class="bento-box-inner"><p class="bento-title" style="font-size:15px;">' + esc(cur.question) + '</p></div><button class="hud-btn" id="sp-say-q">🔊 Hear Question</button></div>' +
+        '  <div class="bento-card"><span class="bento-label">SPEAKING PROMPT</span>' + renderSpeakingScene(cur.category, { height: 105 }) + '<div class="bento-box-inner"><p class="bento-title" style="font-size:15px;">' + esc(cur.question) + '</p></div><button class="hud-btn" id="sp-say-q">🔊 Hear Question</button></div>' +
         '  <div class="bento-card"><span class="bento-label">MODEL ANSWER</span><div class="bento-box-inner"><p class="bento-text" id="sp-model">' + esc(cur.aiAnswer) + '</p></div><div style="display:flex;gap:6px;"><button class="hud-btn" id="sp-say-a">🔊 Listen Model</button><button class="hud-btn hud-btn-portal" id="sp-ai-a">✨ Fresh AI Answer</button></div></div>' +
         '  <div class="bento-card"><span class="bento-label">YOUR SPOKEN RESPONSE</span><textarea id="sp-user" class="bento-textarea" placeholder="Type or dictate your spoken answer here..."></textarea></div>' +
         '  <div class="bento-card"><span class="bento-label">AI EXAMINER FEEDBACK</span><div class="bento-box-inner"><p class="bento-text" id="sp-fb">Click "Evaluate with Latest Gemini" to get natural phrasing &amp; band feedback.</p></div><button class="hud-btn hud-btn-primary" id="sp-eval">✨ Evaluate with Latest Gemini</button></div>' +
@@ -932,7 +1128,7 @@
         '<div class="module-topbar"><div><span class="bento-label">GAME 8 · WRITING ATELIER</span><h2 class="bento-title">Prompt ' + (idx + 1) + ' / ' + prompts.length + '</h2></div><div class="hud-actions"><button class="hud-btn" id="w-outline">✨ AI Outline</button><button class="hud-btn" id="w-next">Random Prompt</button><button class="hud-btn hud-btn-primary" id="w-analyze">✨ Analyze Writing</button></div></div>' +
         '<div class="bento-left-wide">' +
         '  <div class="bento-card"><span class="bento-label">WRITING PROMPT</span><p class="bento-title" style="font-size:15px;">' + esc(cur.prompt) + '</p><textarea id="w-text" class="bento-textarea" placeholder="Write your paragraph here... Hint: ' + esc(cur.hint) + '"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="signal-pill">1. Hook</span><span class="signal-pill">2. Supporting Detail</span><span class="signal-pill">3. Linking Words</span><span class="signal-pill">4. Conclusion</span></div></div>' +
-        '  <div class="bento-card"><span class="bento-label">AI WRITING COACH</span>' + renderLiveScene({ accent: '#FBBF24', timePos: 0.5, isSpan: true, caption: 'WRITING RUBRIC STUDIO', height: 74 }) + '<div class="bento-box-inner"><p class="bento-text" id="w-out">Write your response on the left and click "✨ Analyze Writing" for grammar, vocabulary, and CEFR/IELTS feedback.</p></div></div>' +
+        '  <div class="bento-card"><span class="bento-label">AI WRITING COACH</span>' + renderWritingScene({ height: 155 }) + '<div class="bento-box-inner"><p class="bento-text" id="w-out">Write your response on the left and click "✨ Analyze Writing" for grammar, vocabulary, and CEFR/IELTS feedback.</p></div></div>' +
         '</div>';
       document.getElementById('w-next').onclick = function () { idx = (idx + 1) % prompts.length; draw(); };
       document.getElementById('w-outline').onclick = function () { askKokoroAi('Give a crisp 3-bullet outline (Topic, Detail, Conclusion) for this prompt: "' + cur.prompt + '"', document.getElementById('w-out')); };
@@ -964,7 +1160,7 @@
         a.href = tl.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
         a.className = 'bento-card bento-card-click'; a.style.textDecoration = 'none';
         a.setAttribute('data-guide', 'Open external resource: ' + tl.title);
-        a.innerHTML = '<span class="bento-label">' + esc(tl.category || 'TOOL') + '</span>' + renderLiveScene({ accent: '#818CF8', timePos: 0.25 + (idx % 3) * 0.25, caption: 'STUDY RESOURCE', height: 58 }) + '<h3 class="bento-title" style="font-size:14.5px;">' + esc(tl.title) + '</h3><p class="bento-text" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(tl.description) + '</p>';
+        a.innerHTML = '<span class="bento-label">' + esc(tl.category || 'TOOL') + '</span>' + renderToolScene(tl.category, page * 6 + idx, { fill: true }) + '<h3 class="bento-title" style="font-size:14.5px;">' + esc(tl.title) + '</h3><p class="bento-text" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(tl.description) + '</p>';
         grid.appendChild(a);
       });
       document.getElementById('tb-prev').onclick = function () { if (page > 0) { page--; draw(); } };

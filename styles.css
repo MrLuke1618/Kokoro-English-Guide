@@ -624,6 +624,16 @@ html, body {
   50% { transform: scaleY(1.15); opacity: 1; }
 }
 
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes spinSlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
 .scene-stage {
   width: 100%;
   border-radius: 10px;
@@ -631,11 +641,20 @@ html, body {
   background: linear-gradient(180deg, #070B19 0%, #101730 100%);
   overflow: hidden;
   position: relative;
+  flex-shrink: 0;
+}
+
+.scene-stage-fill {
+  flex: 1;
+  min-height: 112px;
+  height: auto !important;
 }
 
 .scene-cloud { animation: floatCloud 6s ease-in-out infinite; }
 .scene-actor { animation: walkBob 1.4s ease-in-out infinite; transform-origin: center; }
 .scene-wave { animation: wavePulse 1s ease-in-out infinite; transform-origin: center bottom; }
+.scene-float { animation: floatBob 3s ease-in-out infinite; }
+.scene-spin { animation: spinSlow 12s linear infinite; transform-origin: center; }
 
 .signal-pill {
   display: inline-block;
