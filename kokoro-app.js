@@ -1571,68 +1571,70 @@
       for (var pi = 0; pi < STATIONS.length; pi++) { ctx.beginPath(); ctx.moveTo(w * 0.5, h * 0.52); ctx.lineTo(STATIONS[pi].x * w, STATIONS[pi].y * h + 8); ctx.stroke(); }
       ctx.restore();
 
-      // Unlocked & Toggled Courtyard Props
-      if (isPropActive('flowers')) {
-        for (var fl = 0; fl < 14; fl++) {
-          var fx = ((fl * 79 + 40) % 100) * 0.01 * w;
-          var fy = h * 0.68 + ((fl * 31) % 24) * 0.01 * h + Math.sin(now * 0.002 + fl) * 2;
-          ctx.fillStyle = fl % 2 === 0 ? '#F472B6' : '#FBBF24';
-          ctx.beginPath(); ctx.arc(fx, fy, 4, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#FEF08A'; ctx.beginPath(); ctx.arc(fx, fy, 1.5, 0, Math.PI * 2); ctx.fill();
+      // Unlocked & Toggled Courtyard Props (all 20 HyperFrames kinds)
+      for (var pi2 = 0; pi2 < shopState.propsOn.length; pi2++) {
+        var prObj = SHOP_PROPS.find(function (p) { return p.id === shopState.propsOn[pi2]; });
+        if (!prObj) continue;
+        var pk = prObj.kind || prObj.id, pc = prObj.color || '#F472B6', pa = prObj.accent || '#FDE047';
+        if (pk === 'flowers') {
+          for (var fl = 0; fl < 14; fl++) {
+            var fx = ((fl * 79 + 40) % 100) * 0.01 * w;
+            var fy = h * 0.68 + ((fl * 31) % 24) * 0.01 * h + Math.sin(now * 0.002 + fl) * 2;
+            ctx.fillStyle = fl % 2 === 0 ? pc : pa;
+            ctx.beginPath(); ctx.arc(fx, fy, 4.2, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#FEF08A'; ctx.beginPath(); ctx.arc(fx, fy, 1.5, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (pk === 'fireflies') {
+          for (var ff = 0; ff < 18; ff++) {
+            var ffx = ((Math.sin(now * 0.0005 + ff * 1.7) * 0.4 + 0.5)) * w;
+            var ffy = ((Math.cos(now * 0.0007 + ff * 2.1) * 0.35 + 0.5)) * h;
+            ctx.globalAlpha = 0.45 + Math.sin(now * 0.006 + ff) * 0.45;
+            ctx.fillStyle = pc; ctx.beginPath(); ctx.arc(ffx, ffy, 3.2, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        } else if (pk === 'lanterns') {
+          for (var ln = 0; ln < 6; ln++) {
+            var lx = (0.12 + ln * 0.15) * w + Math.sin(now * 0.001 + ln) * 8;
+            var ly = h * 0.14 + Math.cos(now * 0.0014 + ln * 2) * 10;
+            ctx.fillStyle = 'rgba(251,191,36,0.22)'; ctx.beginPath(); ctx.arc(lx, ly, 16, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = pc; ctx.beginPath(); ctx.roundRect(lx - 6, ly - 9, 12, 16, 4); ctx.fill();
+          }
+        } else if (pk === 'birds') {
+          for (var bd = 0; bd < 4; bd++) {
+            var bx = ((now * 0.04 + bd * 220) % (w + 60)) - 30;
+            var by = h * (0.12 + bd * 0.06) + Math.sin(now * 0.004 + bd) * 6;
+            var flap = Math.sin(now * 0.015 + bd) * 5;
+            ctx.strokeStyle = pc; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(bx - 8, by + flap); ctx.quadraticCurveTo(bx - 3, by - 4, bx, by); ctx.quadraticCurveTo(bx + 3, by - 4, bx + 8, by + flap); ctx.stroke();
+          }
+        } else if (pk === 'aurora') {
+          var aurG = ctx.createLinearGradient(0, 0, w, h * 0.35);
+          aurG.addColorStop(0, pc + '44'); aurG.addColorStop(0.5, pa + '44'); aurG.addColorStop(1, 'rgba(244,114,182,0.26)');
+          ctx.strokeStyle = aurG; ctx.lineWidth = 18;
+          ctx.beginPath(); ctx.moveTo(0, h * 0.14); ctx.bezierCurveTo(w * 0.3, h * 0.04 + Math.sin(now * 0.001) * 14, w * 0.7, h * 0.24 + Math.cos(now * 0.0012) * 14, w, h * 0.1); ctx.stroke();
+        } else if (pk === 'torii') {
+          ctx.save(); ctx.globalAlpha = 0.55; ctx.fillStyle = pa;
+          ctx.fillRect(w * 0.44, h * 0.28, 8, h * 0.26); ctx.fillRect(w * 0.55, h * 0.28, 8, h * 0.26);
+          ctx.fillStyle = pc; ctx.fillRect(w * 0.41, h * 0.27, w * 0.18, 7); ctx.fillRect(w * 0.43, h * 0.33, w * 0.14, 5);
+          ctx.restore();
+        } else if (pk === 'fireworks') {
+          var fwPhase = (now * 0.0012 + pi2 * 0.3) % 1;
+          var fwx = w * (0.25 + (Math.floor(now * 0.0012 + pi2) % 3) * 0.25), fwy = h * 0.24;
+          ctx.globalAlpha = Math.max(0, 1 - fwPhase);
+          for (var sp = 0; sp < 10; sp++) {
+            var ang = (sp / 10) * Math.PI * 2;
+            ctx.fillStyle = sp % 2 === 0 ? pc : pa;
+            ctx.beginPath(); ctx.arc(fwx + Math.cos(ang) * fwPhase * 42, fwy + Math.sin(ang) * fwPhase * 42, 2.5, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.globalAlpha = 1;
         }
-      }
-      if (isPropActive('fireflies')) {
-        for (var ff = 0; ff < 18; ff++) {
-          var ffx = ((Math.sin(now * 0.0005 + ff * 1.7) * 0.4 + 0.5)) * w;
-          var ffy = ((Math.cos(now * 0.0007 + ff * 2.1) * 0.35 + 0.5)) * h;
-          ctx.globalAlpha = 0.45 + Math.sin(now * 0.006 + ff) * 0.45;
-          ctx.fillStyle = '#BEF264'; ctx.beginPath(); ctx.arc(ffx, ffy, 2.8, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-      }
-      if (isPropActive('lanterns')) {
-        for (var ln = 0; ln < 6; ln++) {
-          var lx = (0.12 + ln * 0.15) * w + Math.sin(now * 0.001 + ln) * 8;
-          var ly = h * 0.14 + Math.cos(now * 0.0014 + ln * 2) * 10;
-          ctx.fillStyle = 'rgba(251,191,36,0.22)'; ctx.beginPath(); ctx.arc(lx, ly, 16, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#F59E0B'; ctx.beginPath(); ctx.roundRect(lx - 6, ly - 9, 12, 16, 4); ctx.fill();
-        }
-      }
-      if (isPropActive('birds')) {
-        for (var bd = 0; bd < 4; bd++) {
-          var bx = ((now * 0.04 + bd * 220) % (w + 60)) - 30;
-          var by = h * (0.12 + bd * 0.06) + Math.sin(now * 0.004 + bd) * 6;
-          var flap = Math.sin(now * 0.015 + bd) * 5;
-          ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.moveTo(bx - 8, by + flap); ctx.quadraticCurveTo(bx - 3, by - 4, bx, by); ctx.quadraticCurveTo(bx + 3, by - 4, bx + 8, by + flap); ctx.stroke();
-        }
-      }
-      if (isPropActive('aurora')) {
-        var aurG = ctx.createLinearGradient(0, 0, w, h * 0.35);
-        aurG.addColorStop(0, 'rgba(52,211,153,0.22)'); aurG.addColorStop(0.5, 'rgba(56,189,248,0.24)'); aurG.addColorStop(1, 'rgba(244,114,182,0.22)');
-        ctx.strokeStyle = aurG; ctx.lineWidth = 18;
-        ctx.beginPath(); ctx.moveTo(0, h * 0.14); ctx.bezierCurveTo(w * 0.3, h * 0.04 + Math.sin(now * 0.001) * 14, w * 0.7, h * 0.24 + Math.cos(now * 0.0012) * 14, w, h * 0.1); ctx.stroke();
-      }
-      if (isPropActive('torii')) {
-        ctx.save(); ctx.globalAlpha = 0.55; ctx.fillStyle = '#DC2626';
-        ctx.fillRect(w * 0.44, h * 0.28, 8, h * 0.26); ctx.fillRect(w * 0.55, h * 0.28, 8, h * 0.26);
-        ctx.fillStyle = '#EF4444'; ctx.fillRect(w * 0.41, h * 0.27, w * 0.18, 7); ctx.fillRect(w * 0.43, h * 0.33, w * 0.14, 5);
-        ctx.restore();
-      }
-      if (isPropActive('fireworks')) {
-        var fwPhase = (now * 0.0012) % 1;
-        var fwx = w * (0.25 + (Math.floor(now * 0.0012) % 3) * 0.25), fwy = h * 0.24;
-        var fwc = ['#F472B6', '#38BDF8', '#FBBF24'][Math.floor(now * 0.0012) % 3];
-        ctx.globalAlpha = Math.max(0, 1 - fwPhase);
-        for (var sp = 0; sp < 10; sp++) {
-          var ang = (sp / 10) * Math.PI * 2;
-          ctx.fillStyle = fwc;
-          ctx.beginPath(); ctx.arc(fwx + Math.cos(ang) * fwPhase * 42, fwy + Math.sin(ang) * fwPhase * 42, 2.5, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.globalAlpha = 1;
       }
 
-      var pCount = isPropActive('sakura_storm') ? petals.length : Math.min(18, petals.length);
+      var hasStorm = shopState.propsOn.some(function (id) {
+        var pr = SHOP_PROPS.find(function (p) { return p.id === id; });
+        return pr && (pr.kind === 'sakura_storm' || pr.id === 'sakura_storm');
+      });
+      var pCount = hasStorm ? petals.length : Math.min(18, petals.length);
       for (var pIdx = 0; pIdx < pCount; pIdx++) {
         var pt = petals[pIdx]; pt.x = (pt.x + pt.vx * (isPropActive('sakura_storm') ? 2.4 : 1) + 1) % 1; pt.y = (pt.y + pt.vy * (isPropActive('sakura_storm') ? 1.8 : 1)) % 1; pt.phase += dt * 2;
         ctx.globalAlpha = 0.45 + Math.sin(pt.phase) * 0.25; ctx.fillStyle = '#F472B6';
@@ -1650,18 +1652,32 @@
       var px = player.x * w, py = player.y * h, leg = Math.sin(player.walkPhase) * 6, arm = Math.cos(player.walkPhase) * 5, bob = Math.abs(Math.sin(player.walkPhase)) * 3;
       ctx.save(); ctx.translate(px, py - bob); ctx.scale(1.75, 1.75);
       ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.ellipse(0, 18 + bob / 1.75, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
-      if (isCosmeticActive('aura')) {
-        ctx.strokeStyle = 'rgba(251, 191, 36, ' + (0.45 + Math.sin(now * 0.006) * 0.25) + ')';
+      var hasCosKind = function (k) {
+        return shopState.equipped.find(function (id) {
+          var c = SHOP_COSMETICS.find(function (x) { return x.id === id; });
+          return c && (c.kind === k || c.id === k);
+        }) || null;
+      };
+      var auraCos = hasCosKind('aura'), haloCos = hasCosKind('halo'), wingsCos = hasCosKind('wings'), capeCos = hasCosKind('cape');
+      if (auraCos) {
+        ctx.strokeStyle = auraCos.color || '#A855F7';
+        ctx.globalAlpha = 0.5 + Math.sin(now * 0.006) * 0.25;
         ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 24 + Math.sin(now * 0.005) * 2, 0, Math.PI * 2); ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      if (haloCos) {
+        ctx.strokeStyle = haloCos.color || '#38BDF8'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.arc(0, -21, 15, 0, Math.PI * 2); ctx.stroke();
       }
       ctx.scale(player.facing, 1);
-      if (isCosmeticActive('wings')) {
-        ctx.fillStyle = 'rgba(244,114,182,0.55)';
+      if (wingsCos) {
+        ctx.fillStyle = wingsCos.color || '#F9A8D4'; ctx.globalAlpha = 0.65;
         ctx.beginPath(); ctx.ellipse(-14, -4, 12, 5, -0.5, 0, Math.PI * 2); ctx.fill();
         ctx.beginPath(); ctx.ellipse(-12, 3, 9, 4, -0.2, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
       }
-      if (isCosmeticActive('cape')) {
-        ctx.fillStyle = '#10B981'; ctx.beginPath(); ctx.moveTo(-4, -8); ctx.lineTo(-16, 12); ctx.lineTo(-2, 10); ctx.closePath(); ctx.fill();
+      if (capeCos) {
+        ctx.fillStyle = capeCos.color || '#10B981'; ctx.beginPath(); ctx.moveTo(-4, -8); ctx.lineTo(-16, 12); ctx.lineTo(-2, 10); ctx.closePath(); ctx.fill();
       }
       // Back flowing female hair + swaying ponytail
       var sway = Math.sin(now * 0.005 + player.walkPhase) * 2;
@@ -1684,15 +1700,16 @@
       ctx.fillStyle = '#1E1B4B';
       ctx.beginPath(); ctx.arc(0, -23.5, 10, Math.PI * 0.95, Math.PI * 2.05); ctx.lineTo(6, -21); ctx.lineTo(1, -24); ctx.lineTo(-4, -20.5); ctx.closePath(); ctx.fill();
       ctx.beginPath(); ctx.roundRect(-10.5, -23, 3.5, 13, 1.5); ctx.fill();
-      if (isCosmeticActive('ribbon')) {
-        ctx.fillStyle = '#F472B6'; ctx.beginPath(); ctx.arc(-8, -28, 3.8, 0, Math.PI * 2); ctx.fill();
+      var ribbonCos = hasCosKind('ribbon'), crownCos = hasCosKind('crown'), kitsuneCos = hasCosKind('kitsune');
+      if (ribbonCos) {
+        ctx.fillStyle = ribbonCos.color || '#F472B6'; ctx.beginPath(); ctx.arc(-8, -28, 3.8, 0, Math.PI * 2); ctx.fill();
       }
-      if (isCosmeticActive('crown')) {
-        ctx.fillStyle = '#FBBF24'; ctx.beginPath(); ctx.moveTo(-7, -30); ctx.lineTo(-5, -36); ctx.lineTo(0, -32); ctx.lineTo(5, -36); ctx.lineTo(7, -30); ctx.closePath(); ctx.fill();
+      if (crownCos) {
+        ctx.fillStyle = crownCos.color || '#FBBF24'; ctx.beginPath(); ctx.moveTo(-7, -30); ctx.lineTo(-5, -36); ctx.lineTo(0, -32); ctx.lineTo(5, -36); ctx.lineTo(7, -30); ctx.closePath(); ctx.fill();
       }
-      if (isCosmeticActive('kitsune')) {
+      if (kitsuneCos) {
         ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(5, -24, 4.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#EF4444'; ctx.beginPath(); ctx.arc(6.5, -24, 1.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = kitsuneCos.color || '#EF4444'; ctx.beginPath(); ctx.arc(6.5, -24, 1.2, 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
 
@@ -1780,36 +1797,92 @@
   function isPropActive(id) { return shopState.propsOn.indexOf(id) !== -1; }
 
   var SHOP_OUTFITS = [
-    { id: 'outfit_sakura', name: 'Sakura Dojo Haori', vi: 'Áo Haori Hoa Anh Đào', cost: 0, color: '#F472B6', trim: '#FBBF24', desc: 'Default signature sakura tunic with gold obi sash.' },
-    { id: 'outfit_scholar', name: 'Midnight Scholar Coat', vi: 'Áo Choàng Học Giả', cost: 80, color: '#38BDF8', trim: '#E2E8F0', desc: 'Cerulean academy coat tailored for top grammar strategists.' },
-    { id: 'outfit_royal', name: 'Imperial Gold Kimono', vi: 'Kimono Hoàng Kim', cost: 160, color: '#FBBF24', trim: '#78350F', desc: '24K golden festival kimono with shimmering trim.' },
-    { id: 'outfit_cyber', name: 'Neon Tokyo Jacket', vi: 'Áo Khoác Neon Tokyo', cost: 220, color: '#A855F7', trim: '#38BDF8', desc: 'Futuristic glowing synth-violet jacket.' },
+    { id: 'outfit_sakura', name: 'Sakura Dojo Haori', vi: 'Áo Haori Hoa Anh Đào', cost: 0, color: '#F472B6', trim: '#FBBF24', accent: '#FBCFE8', cut: 'haori', desc: 'Default signature sakura tunic with gilded obi sash.' },
+    { id: 'outfit_scholar', name: 'Midnight Scholar Coat', vi: 'Áo Choàng Học Giả', cost: 80, color: '#38BDF8', trim: '#E2E8F0', accent: '#7DD3FC', cut: 'scholar', desc: 'Cerulean academy coat tailored for top grammar strategists.' },
+    { id: 'outfit_royal', name: 'Imperial Gold Kimono', vi: 'Kimono Hoàng Kim', cost: 160, color: '#FBBF24', trim: '#78350F', accent: '#FEF08A', cut: 'kimono', desc: '24K golden festival kimono with shimmering brocade sleeves.' },
+    { id: 'outfit_cyber', name: 'Neon Tokyo Jacket', vi: 'Áo Khoác Neon Tokyo', cost: 220, color: '#A855F7', trim: '#38BDF8', accent: '#E879F9', cut: 'cyber', desc: 'Futuristic glowing synth-violet jacket with neon piping.' },
+    { id: 'outfit_miko', name: 'Vermilion Shrine Hakama', vi: 'Hakama Đền Thờ Đỏ', cost: 95, color: '#EF4444', trim: '#F8FAFC', accent: '#FCA5A5', cut: 'shrine', desc: 'Traditional crimson shrine maiden robes with crisp white collar.' },
+    { id: 'outfit_bamboo', name: 'Jade Bamboo Yukata', vi: 'Yukata Trúc Lục', cost: 110, color: '#10B981', trim: '#FEF08A', accent: '#6EE7B7', cut: 'kimono', desc: 'Cool emerald summer yukata woven with bamboo leaf patterns.' },
+    { id: 'outfit_moon', name: 'Lunar Crescent Robe', vi: 'Áo Choàng Trăng Non', cost: 135, color: '#6366F1', trim: '#FDE047', accent: '#A5B4FC', cut: 'star', desc: 'Indigo evening robe embroidered with silver crescent moons.' },
+    { id: 'outfit_crimson', name: 'Crimson Ronin Haori', vi: 'Áo Haori Lãng Khách', cost: 150, color: '#BE123C', trim: '#FBBF24', accent: '#FDA4AF', cut: 'haori', desc: 'Deep ruby battle haori lined with golden crest stitching.' },
+    { id: 'outfit_frost', name: 'Glacier Frost Cloak', vi: 'Áo Choàng Băng Giá', cost: 170, color: '#06B6D4', trim: '#F8FAFC', accent: '#A5F3FC', cut: 'scholar', desc: 'Crystalline ice-blue winter cloak trimmed in silver frost.' },
+    { id: 'outfit_plum', name: 'Plum Blossom Furisode', vi: 'Furisode Hoa Mơ', cost: 185, color: '#EC4899', trim: '#FDE047', accent: '#F9A8D4', cut: 'kimono', desc: 'Flowing long-sleeved plum kimono for spring festivals.' },
+    { id: 'outfit_starlight', name: 'Astral Starlight Dress', vi: 'Váy Tinh Tú Huyền Ảo', cost: 200, color: '#8B5CF6', trim: '#38BDF8', accent: '#DDD6FE', cut: 'star', desc: 'Nebula-dyed gown shimmering with constellation thread.' },
+    { id: 'outfit_emerald', name: 'Emerald Sage Coat', vi: 'Áo Choàng Hiền Giả', cost: 140, color: '#059669', trim: '#FCD34D', accent: '#34D399', cut: 'scholar', desc: 'Tailored forest-sage overcoat worn by dojo masters.' },
+    { id: 'outfit_sunset', name: 'Twilight Sunset Obi', vi: 'Kimono Hoàng Hôn', cost: 165, color: '#F97316', trim: '#FDE047', accent: '#FDBA74', cut: 'kimono', desc: 'Warm amber-and-coral sunset silk with woven sunbeams.' },
+    { id: 'outfit_shadow', name: 'Obsidian Shinobi Garb', vi: 'Trang Phục Nhẫn Giả', cost: 190, color: '#334155', trim: '#F43F5E', accent: '#94A3B8', cut: 'cyber', desc: 'Sleek midnight stealth tunic with crimson sash wraps.' },
+    { id: 'outfit_lotus', name: 'Celadon Lotus Tunic', vi: 'Áo Sen Thanh Ngọc', cost: 120, color: '#14B8A6', trim: '#FBCFE8', accent: '#5EEAD4', cut: 'haori', desc: 'Soft celadon silk inspired by dawn-lit lotus ponds.' },
+    { id: 'outfit_phoenix', name: 'Solar Phoenix Regalia', vi: 'Phụng Bào Rực Rỡ', cost: 260, color: '#DC2626', trim: '#FBBF24', accent: '#FB923C', cut: 'shrine', desc: 'Radiant scarlet-and-gold ceremonial regalia of rebirth.' },
+    { id: 'outfit_violet', name: 'Wisteria Noble Gown', vi: 'Lễ Phục Tử Đằng', cost: 175, color: '#9333EA', trim: '#FDE047', accent: '#D8B4FE', cut: 'kimono', desc: 'Graceful wisteria-purple kimono with golden floral trim.' },
+    { id: 'outfit_mint', name: 'Mint Breeze Uniform', vi: 'Đồng Phục Bạc Hà', cost: 90, color: '#2DD4BF', trim: '#FFFFFF', accent: '#99F6E4', cut: 'haori', desc: 'Crisp mint-teal academy uniform with ribboned collar.' },
+    { id: 'outfit_aurora', name: 'Aurora Prism Mantle', vi: 'Áo Choàng Cực Quang', cost: 245, color: '#22D3EE', trim: '#F472B6', accent: '#A78BFA', cut: 'star', desc: 'Iridescent prism cloak shifting between cyan and rose.' },
+    { id: 'outfit_grandmaster', name: 'Dojo Grandmaster Silk', vi: 'Tông Sư Hoàng Bào', cost: 300, color: '#F59E0B', trim: '#FEF08A', accent: '#F8FAFC', cut: 'shrine', desc: 'Supreme luminous white-and-gold master robe of Kokoro Dojo.' },
   ];
   var SHOP_COSMETICS = [
-    { id: 'ribbon', name: 'Sakura Silk Ribbon', vi: 'Nơ Lụa Anh Đào', cost: 50, color: '#F472B6', desc: 'Double-looped silk bow with flowing ribbon tails and soft glow.' },
-    { id: 'crown', name: 'Imperial Scholar Crown', vi: 'Vương Miện Hoàng Kim', cost: 120, color: '#FBBF24', desc: '3-peak filigree gold crown inlaid with crimson & cyan gems.' },
-    { id: 'cape', name: 'Emerald Wind Mantle', vi: 'Áo Choàng Lục Bảo', cost: 150, color: '#10B981', desc: 'Layered emerald-and-gold mantle billowing in the twilight breeze.' },
-    { id: 'kitsune', name: 'Crimson Kitsune Mask', vi: 'Mặt Nạ Kitsune Đỏ', cost: 180, color: '#FB7185', desc: 'Sculpted festival fox mask with pointed ears and crimson markings.' },
-    { id: 'wings', name: 'Seraphic Sakura Wings', vi: 'Đôi Cánh Anh Đào', cost: 200, color: '#F9A8D4', desc: 'Translucent layered petal wings shimmering behind Kokoro.' },
-    { id: 'fan', name: 'Gilded Sensu Fan', vi: 'Quạt Xếp Hoàng Gia', cost: 130, color: '#FDE047', desc: 'Ornate pleated gold-and-sakura folding fan held gracefully.' },
-    { id: 'halo', name: 'Celestial Torii Halo', vi: 'Vòng Sáng Thần Đạo', cost: 230, color: '#38BDF8', desc: 'Luminous solar ring orbiting behind Kokoro with light motes.' },
-    { id: 'aura', name: 'Starlight Constellation Aura', vi: 'Hào Quang Tinh Tú', cost: 250, color: '#A855F7', desc: 'Dual counter-rotating rune rings with orbiting star sparkles.' },
+    { id: 'ribbon', name: 'Sakura Silk Ribbon', vi: 'Nơ Lụa Anh Đào', cost: 50, color: '#F472B6', glow: '#FBCFE8', kind: 'ribbon', desc: 'Double-looped silk bow with flowing ribbon tails and soft glow.' },
+    { id: 'crown', name: 'Imperial Scholar Crown', vi: 'Vương Miện Hoàng Kim', cost: 120, color: '#FBBF24', glow: '#FEF08A', kind: 'crown', desc: '3-peak filigree gold crown inlaid with crimson & cyan gems.' },
+    { id: 'cape', name: 'Emerald Wind Mantle', vi: 'Áo Choàng Lục Bảo', cost: 150, color: '#10B981', glow: '#6EE7B7', kind: 'cape', desc: 'Layered emerald-and-gold mantle billowing in the twilight breeze.' },
+    { id: 'kitsune', name: 'Crimson Kitsune Mask', vi: 'Mặt Nạ Kitsune Đỏ', cost: 180, color: '#FB7185', glow: '#FECDD3', kind: 'kitsune', desc: 'Sculpted festival fox mask with pointed ears and crimson markings.' },
+    { id: 'wings', name: 'Seraphic Sakura Wings', vi: 'Đôi Cánh Anh Đào', cost: 200, color: '#F9A8D4', glow: '#FCE7F3', kind: 'wings', desc: 'Translucent layered petal wings shimmering behind Kokoro.' },
+    { id: 'fan', name: 'Gilded Sensu Fan', vi: 'Quạt Xếp Hoàng Gia', cost: 130, color: '#FDE047', glow: '#FEF9C3', kind: 'fan', desc: 'Ornate pleated gold-and-sakura folding fan held gracefully.' },
+    { id: 'halo', name: 'Celestial Torii Halo', vi: 'Vòng Sáng Thần Đạo', cost: 230, color: '#38BDF8', glow: '#BAE6FD', kind: 'halo', desc: 'Luminous solar ring orbiting behind Kokoro with light motes.' },
+    { id: 'aura', name: 'Starlight Constellation Aura', vi: 'Hào Quang Tinh Tú', cost: 250, color: '#A855F7', glow: '#E9D5FF', kind: 'aura', desc: 'Dual counter-rotating rune rings with orbiting star sparkles.' },
+    { id: 'ribbon_azure', name: 'Azure Sky Bow', vi: 'Nơ Lụa Thiên Thanh', cost: 65, color: '#38BDF8', glow: '#E0F2FE', kind: 'ribbon', desc: 'Crisp sky-blue satin hair bow edged in silver thread.' },
+    { id: 'ribbon_crimson', name: 'Ruby Shrine Ribbon', vi: 'Nơ Đỏ Đền Thờ', cost: 75, color: '#EF4444', glow: '#FECACA', kind: 'ribbon', desc: 'Festive vermilion shrine ribbon tied with golden bells.' },
+    { id: 'crown_star', name: 'Astral Starlight Tiara', vi: 'Vương Miện Tinh Tú', cost: 165, color: '#A78BFA', glow: '#EDE9FE', kind: 'crown', desc: 'Delicate silver tiara crowned with glowing star sapphires.' },
+    { id: 'crown_jade', name: 'Jade Emperor Circlet', vi: 'Ngọc Bội Vương Quan', cost: 175, color: '#34D399', glow: '#D1FAE5', kind: 'crown', desc: 'Carved imperial jade circlet framed in hammered gold.' },
+    { id: 'cape_midnight', name: 'Midnight Star Cloak', vi: 'Áo Choàng Đêm Sao', cost: 185, color: '#6366F1', glow: '#C7D2FE', kind: 'cape', desc: 'Velvet indigo traveler cloak dusted with cosmic sparkles.' },
+    { id: 'cape_crimson', name: 'Vermilion Duelist Cape', vi: 'Áo Choàng Kiếm Sĩ', cost: 195, color: '#E11D48', glow: '#FFE4E6', kind: 'cape', desc: 'Dramatic scarlet half-cape with gilded shoulder clasp.' },
+    { id: 'kitsune_gold', name: 'Gilded Sun Kitsune Mask', vi: 'Mặt Nạ Hồ Ly Vàng', cost: 210, color: '#F59E0B', glow: '#FEF3C7', kind: 'kitsune', desc: 'Ceremonial gold-leaf fox mask with solar crest.' },
+    { id: 'kitsune_frost', name: 'Frost Spirit Fox Mask', vi: 'Mặt Nạ Băng Hồ', cost: 215, color: '#22D3EE', glow: '#CFFAFE', kind: 'kitsune', desc: 'Porcelain ice-fox mask etched with cyan frost runes.' },
+    { id: 'wings_cyan', name: 'Crystal Prism Wings', vi: 'Đôi Cánh Pha Lê', cost: 240, color: '#22D3EE', glow: '#E0F2FE', kind: 'wings', desc: 'Faceted translucent crystal wings refracting moonlight.' },
+    { id: 'wings_gold', name: 'Solar Phoenix Wings', vi: 'Đôi Cánh Phượng Hoàng', cost: 270, color: '#FB923C', glow: '#FFEDD5', kind: 'wings', desc: 'Radiant golden-flame wings sweeping gracefully outward.' },
+    { id: 'fan_plum', name: 'Plum Ink Folding Fan', vi: 'Quạt Thủy Mặc Hoa Mơ', cost: 145, color: '#EC4899', glow: '#FCE7F3', kind: 'fan', desc: 'Painted rice-paper sensu fan with lacquered ebony ribs.' },
+    { id: 'aura_solar', name: 'Solar Eclipse Mandala', vi: 'Pháp Luân Nhật Thực', cost: 290, color: '#FBBF24', glow: '#FEF08A', kind: 'aura', desc: 'Sacred golden mandala rings rotating in radiant harmony.' },
   ];
   var SHOP_SPIRITS = [
-    { id: 'spirit_wisp', name: 'Lantern Wisp', vi: 'Tinh Linh Đèn Lồng', cost: 90, color: '#FBBF24', glow: 'rgba(251,191,36,0.28)', perk: '+10% Bonus XP', desc: 'Warm floating flame spirit that lights your courtyard path.' },
-    { id: 'spirit_crane', name: 'Origami Sakura Crane', vi: 'Hạc Giấy Anh Đào', cost: 110, color: '#F472B6', glow: 'rgba(244,114,182,0.28)', perk: '+10% Bonus XP', desc: 'Graceful paper crane gliding beside your hero.' },
-    { id: 'spirit_fox', name: 'Nine-Tail Kitsune Spirit', vi: 'Hồ Ly Chín Đuôi', cost: 150, color: '#F8FAFC', glow: 'rgba(248,250,252,0.28)', perk: '+15% Bonus XP', desc: 'Mythic white fox guardian of the shrine.' },
-    { id: 'spirit_dragon', name: 'Azure Mini Dragon', vi: 'Thanh Long Tí Hon', cost: 220, color: '#38BDF8', glow: 'rgba(56,189,248,0.32)', perk: '+20% Bonus XP', desc: 'Radiant cyan sky dragon orbiting your character.' },
+    { id: 'spirit_wisp', name: 'Lantern Wisp', vi: 'Tinh Linh Đèn Lồng', cost: 90, color: '#FBBF24', glow: 'rgba(251,191,36,0.32)', shape: 'wisp', perk: '+10% Bonus XP', desc: 'Warm floating flame spirit that lights your courtyard path.' },
+    { id: 'spirit_crane', name: 'Origami Sakura Crane', vi: 'Hạc Giấy Anh Đào', cost: 110, color: '#F472B6', glow: 'rgba(244,114,182,0.32)', shape: 'crane', perk: '+10% Bonus XP', desc: 'Graceful paper crane gliding beside your hero.' },
+    { id: 'spirit_fox', name: 'Nine-Tail Kitsune Spirit', vi: 'Hồ Ly Chín Đuôi', cost: 150, color: '#F8FAFC', glow: 'rgba(248,250,252,0.32)', shape: 'fox', perk: '+15% Bonus XP', desc: 'Mythic white fox guardian of the shrine.' },
+    { id: 'spirit_dragon', name: 'Azure Mini Dragon', vi: 'Thanh Long Tí Hon', cost: 220, color: '#38BDF8', glow: 'rgba(56,189,248,0.34)', shape: 'dragon', perk: '+20% Bonus XP', desc: 'Radiant cyan sky dragon orbiting your character.' },
+    { id: 'spirit_owl', name: 'Moonlight Scholar Owl', vi: 'Cú Mèo Học Giả', cost: 120, color: '#A78BFA', glow: 'rgba(167,139,250,0.32)', shape: 'owl', perk: '+12% Bonus XP', desc: 'Wise violet owl perched in midair with glowing eyes.' },
+    { id: 'spirit_koi', name: 'Golden Koi Spirit', vi: 'Cá Chép Vàng Linh', cost: 130, color: '#FB923C', glow: 'rgba(251,146,60,0.32)', shape: 'koi', perk: '+12% Bonus XP', desc: 'Luminous sky-swimming koi trailing amber water ripples.' },
+    { id: 'spirit_wisp_jade', name: 'Jade Forest Will-o-Wisp', vi: 'Linh Hỏa Rừng Ngọc', cost: 100, color: '#34D399', glow: 'rgba(52,211,153,0.32)', shape: 'wisp', perk: '+10% Bonus XP', desc: 'Emerald forest ember spirit humming with calm energy.' },
+    { id: 'spirit_wisp_rose', name: 'Sakura Petal Wisp', vi: 'Tinh Linh Cánh Hoa', cost: 105, color: '#FB7185', glow: 'rgba(251,113,133,0.32)', shape: 'wisp', perk: '+10% Bonus XP', desc: 'Rose-quartz flame spirit orbited by tiny blossom sparks.' },
+    { id: 'spirit_crane_gold', name: 'Gilded Imperial Crane', vi: 'Hạc Vàng Hoàng Gia', cost: 145, color: '#FDE047', glow: 'rgba(253,224,71,0.32)', shape: 'crane', perk: '+14% Bonus XP', desc: 'Folded gold-foil crane shimmering with festival luck.' },
+    { id: 'spirit_crane_cyan', name: 'Glacier Sky Crane', vi: 'Hạc Băng Tuyết', cost: 140, color: '#22D3EE', glow: 'rgba(34,211,238,0.32)', shape: 'crane', perk: '+14% Bonus XP', desc: 'Translucent frost-blue origami crane gliding on crisp air.' },
+    { id: 'spirit_fox_ember', name: 'Crimson Flame Kitsune', vi: 'Hồ Ly Lửa Đỏ', cost: 175, color: '#EF4444', glow: 'rgba(239,68,68,0.32)', shape: 'fox', perk: '+16% Bonus XP', desc: 'Fiery shrine fox with glowing ember-tipped ears.' },
+    { id: 'spirit_fox_star', name: 'Starlight Celestial Fox', vi: 'Hồ Ly Tinh Tú', cost: 190, color: '#C084FC', glow: 'rgba(192,132,252,0.34)', shape: 'fox', perk: '+18% Bonus XP', desc: 'Astral lavender fox woven from twilight stardust.' },
+    { id: 'spirit_dragon_gold', name: 'Solar Gold Dragonet', vi: 'Kim Long Tí Hon', cost: 250, color: '#FBBF24', glow: 'rgba(251,191,36,0.36)', shape: 'dragon', perk: '+22% Bonus XP', desc: 'Sun-forged miniature imperial dragon with golden whiskers.' },
+    { id: 'spirit_dragon_jade', name: 'Emerald Wind Dragon', vi: 'Bích Long Gió', cost: 235, color: '#10B981', glow: 'rgba(16,185,129,0.34)', shape: 'dragon', perk: '+20% Bonus XP', desc: 'Swift jade serpent dragon riding courtyard currents.' },
+    { id: 'spirit_owl_snow', name: 'Snowy Temple Owl', vi: 'Cú Tuyết Đền Cổ', cost: 155, color: '#E2E8F0', glow: 'rgba(226,232,240,0.32)', shape: 'owl', perk: '+15% Bonus XP', desc: 'Silvery winter owl guarding ancient vocabulary scrolls.' },
+    { id: 'spirit_owl_amber', name: 'Amber Clockwork Owl', vi: 'Cú Hổ Phách', cost: 165, color: '#F59E0B', glow: 'rgba(245,158,11,0.32)', shape: 'owl', perk: '+16% Bonus XP', desc: 'Golden-eyed nocturnal owl with gilded feather tips.' },
+    { id: 'spirit_koi_sapphire', name: 'Sapphire Tide Koi', vi: 'Cá Chép Lam Ngọc', cost: 160, color: '#3B82F6', glow: 'rgba(59,130,246,0.34)', shape: 'koi', perk: '+15% Bonus XP', desc: 'Deep-blue ocean koi spirit dancing through night mist.' },
+    { id: 'spirit_koi_sakura', name: 'Sakura Pearl Koi', vi: 'Cá Chép Hoa Đào', cost: 170, color: '#F472B6', glow: 'rgba(244,114,182,0.34)', shape: 'koi', perk: '+16% Bonus XP', desc: 'Iridescent rose-pearl koi blessed by spring petals.' },
+    { id: 'spirit_wisp_void', name: 'Nebula Prism Wisp', vi: 'Tinh Linh Tinh Vân', cost: 210, color: '#E879F9', glow: 'rgba(232,121,249,0.36)', shape: 'wisp', perk: '+18% Bonus XP', desc: 'Cosmic magenta spirit orb pulsing with starlight rings.' },
+    { id: 'spirit_dragon_prism', name: 'Celestial Star Dragon', vi: 'Thần Long Tinh Tú', cost: 300, color: '#F472B6', glow: 'rgba(244,114,182,0.38)', shape: 'dragon', perk: '+25% Bonus XP', desc: 'Supreme mythic star-dragon companion of Kokoro Dojo.' },
   ];
   var SHOP_PROPS = [
-    { id: 'flowers', name: 'Sakura & Lotus Blossoms', vi: 'Hoa Anh Đào & Sen Nở', cost: 60, color: '#F472B6', desc: '5-petal layered blossoms with golden stamens across the meadow.' },
-    { id: 'fireflies', name: 'Twilight Spirit Fireflies', vi: 'Đom Đóm Linh Hồn', cost: 80, color: '#BEF264', desc: 'Soft radial-glow fireflies drifting with warm trailing halos.' },
-    { id: 'birds', name: 'Soaring Songbirds', vi: 'Chim Én Bay Lượn', cost: 90, color: '#E2E8F0', desc: 'Multi-segment soaring birds gliding across the twilight sky.' },
-    { id: 'lanterns', name: 'Gilded Sky Lanterns', vi: 'Đèn Trời Hoàng Kim', cost: 120, color: '#F59E0B', desc: 'Hexagonal paper lanterns with wooden frames and inner flame glow.' },
-    { id: 'torii', name: 'Luminous Torii Shrine Arch', vi: 'Cổng Torii Linh Thiêng', cost: 160, color: '#EF4444', desc: 'Vermilion layered Torii gate framing the courtyard horizon.' },
-    { id: 'sakura_storm', name: 'Swirling Petal Vortex', vi: 'Bão Cánh Hoa Anh Đào', cost: 170, color: '#F9A8D4', desc: 'Dense swirling sakura petals sweeping across the courtyard.' },
-    { id: 'aurora', name: 'Twilight Aurora Ribbon', vi: 'Dải Cực Quang Hoàng Hôn', cost: 190, color: '#34D399', desc: 'Undulating emerald-and-magenta aurora ribbon across the night sky.' },
-    { id: 'fireworks', name: 'Chrysanthemum Fireworks', vi: 'Pháo Hoa Cúc Vàng', cost: 200, color: '#FBBF24', desc: 'Multi-ring starburst fireworks with cascading golden spark trails.' },
+    { id: 'flowers', name: 'Sakura & Lotus Blossoms', vi: 'Hoa Anh Đào & Sen Nở', cost: 60, color: '#F472B6', accent: '#FDE047', kind: 'flowers', desc: '5-petal layered blossoms with golden stamens across the meadow.' },
+    { id: 'fireflies', name: 'Twilight Spirit Fireflies', vi: 'Đom Đóm Linh Hồn', cost: 80, color: '#BEF264', accent: '#ECFCCB', kind: 'fireflies', desc: 'Soft radial-glow fireflies drifting with warm trailing halos.' },
+    { id: 'birds', name: 'Soaring Songbirds', vi: 'Chim Én Bay Lượn', cost: 90, color: '#E2E8F0', accent: '#94A3B8', kind: 'birds', desc: 'Multi-segment soaring birds gliding across the twilight sky.' },
+    { id: 'lanterns', name: 'Gilded Sky Lanterns', vi: 'Đèn Trời Hoàng Kim', cost: 120, color: '#F59E0B', accent: '#FEF08A', kind: 'lanterns', desc: 'Hexagonal paper lanterns with wooden frames and inner flame glow.' },
+    { id: 'torii', name: 'Luminous Torii Shrine Arch', vi: 'Cổng Torii Linh Thiêng', cost: 160, color: '#EF4444', accent: '#B91C1C', kind: 'torii', desc: 'Vermilion layered Torii gate framing the courtyard horizon.' },
+    { id: 'sakura_storm', name: 'Swirling Petal Vortex', vi: 'Bão Cánh Hoa Anh Đào', cost: 170, color: '#F9A8D4', accent: '#F472B6', kind: 'sakura_storm', desc: 'Dense swirling sakura petals sweeping across the courtyard.' },
+    { id: 'aurora', name: 'Twilight Aurora Ribbon', vi: 'Dải Cực Quang Hoàng Hôn', cost: 190, color: '#34D399', accent: '#38BDF8', kind: 'aurora', desc: 'Undulating emerald-and-magenta aurora ribbon across the night sky.' },
+    { id: 'fireworks', name: 'Chrysanthemum Fireworks', vi: 'Pháo Hoa Cúc Vàng', cost: 200, color: '#FBBF24', accent: '#F472B6', kind: 'fireworks', desc: 'Multi-ring starburst fireworks with cascading golden spark trails.' },
+    { id: 'flowers_blue', name: 'Azure Hydrangea Meadow', vi: 'Vườn Cẩm Tú Cầu Lam', cost: 70, color: '#38BDF8', accent: '#E0F2FE', kind: 'flowers', desc: 'Cool cerulean hydrangea clusters blooming along the stone path.' },
+    { id: 'flowers_gold', name: 'Golden Marigold Border', vi: 'Hoa Cúc Vạn Thọ Vàng', cost: 85, color: '#FBBF24', accent: '#EA580C', kind: 'flowers', desc: 'Sunlit golden blossoms swaying along the dojo terrace.' },
+    { id: 'fireflies_cyan', name: 'Cyan Frost Wisps', vi: 'Đom Đóm Băng Lam', cost: 95, color: '#22D3EE', accent: '#CFFAFE', kind: 'fireflies', desc: 'Luminous ice-blue motes floating lazily above the courtyard.' },
+    { id: 'fireflies_rose', name: 'Sakura Ember Sparks', vi: 'Đom Đóm Hồng Ngọc', cost: 105, color: '#FB7185', accent: '#FFE4E6', kind: 'fireflies', desc: 'Warm rose-tinted spirit sparks drifting through the night air.' },
+    { id: 'birds_cranes', name: 'Twilight Silver Cranes', vi: 'Đàn Hạc Bạc Hoàng Hôn', cost: 115, color: '#F8FAFC', accent: '#38BDF8', kind: 'birds', desc: 'Graceful silver cranes gliding high across the moonlit sky.' },
+    { id: 'lanterns_sakura', name: 'Rosy Festival Lanterns', vi: 'Đèn Lồng Lễ Hội Hồng', cost: 135, color: '#F472B6', accent: '#FDE047', kind: 'lanterns', desc: 'Glowing rose-silk festival lanterns floating gently upward.' },
+    { id: 'lanterns_jade', name: 'Jade Temple Lanterns', vi: 'Đèn Lồng Ngọc Bích', cost: 145, color: '#10B981', accent: '#D1FAE5', kind: 'lanterns', desc: 'Serene emerald-glass temple lanterns illuminating the eaves.' },
+    { id: 'torii_gold', name: 'Imperial Gold Torii', vi: 'Cổng Torii Hoàng Kim', cost: 210, color: '#FBBF24', accent: '#B45309', kind: 'torii', desc: 'Gilded ceremonial Torii arch gleaming under starlight.' },
+    { id: 'sakura_storm_gold', name: 'Golden Ginkgo Flurry', vi: 'Cơn Mưa Lá Ngân Hạnh', cost: 185, color: '#FACC15', accent: '#FEF08A', kind: 'sakura_storm', desc: 'Whirling autumn ginkgo leaves shimmering in golden gusts.' },
+    { id: 'aurora_violet', name: 'Nebula Rose Aurora', vi: 'Cực Quang Tinh Vân Hồng', cost: 220, color: '#C084FC', accent: '#F472B6', kind: 'aurora', desc: 'Dreamy violet-and-rose cosmic ribbons rippling overhead.' },
+    { id: 'fireworks_azure', name: 'Sapphire Skybursts', vi: 'Pháo Hoa Lam Ngọc', cost: 230, color: '#38BDF8', accent: '#A78BFA', kind: 'fireworks', desc: 'Dazzling sapphire-and-violet bursts blooming across the night.' },
+    { id: 'fireworks_sakura', name: 'Grand Sakura Finale', vi: 'Pháo Hoa Anh Đào Đại Lễ', cost: 260, color: '#F472B6', accent: '#FDE047', kind: 'fireworks', desc: 'Festival-grade sakura & gold chrysanthemum sky blossoms.' },
   ];
 
   function getEquippedOutfit() {
@@ -1821,27 +1894,99 @@
 
   function renderPropEmblemSvg(item, tab) {
     var col = item.color || '#F472B6';
+    var acc = item.accent || item.trim || item.glow || '#FDE047';
+    var gid = 'em_' + String(item.id || 'x').replace(/[^a-z0-9]/gi, '_');
     var shape = '';
     if (tab === 'outfits') {
-      shape = '<polygon points="24,14 40,14 46,48 18,48" fill="url(#emG)" stroke="' + (item.trim || '#FBBF24') + '" stroke-width="1.8"/><rect x="25" y="14" width="14" height="5" fill="' + (item.trim || '#FBBF24') + '"/>';
+      var cut = item.cut || 'haori';
+      if (cut === 'kimono') {
+        shape =
+          '<path d="M18,16 L46,16 L54,34 L44,36 L47,52 L17,52 L20,36 L10,34 Z" fill="url(#' + gid + ')" stroke="' + acc + '" stroke-width="1.4"/>' +
+          '<rect x="21" y="30" width="22" height="6" rx="1.5" fill="' + (item.trim || '#FBBF24') + '"/>' +
+          '<path d="M24,16 L32,27 L40,16" fill="none" stroke="#FFF" stroke-width="1.6" opacity="0.85"/>';
+      } else if (cut === 'scholar') {
+        shape =
+          '<polygon points="22,14 42,14 48,52 16,52" fill="url(#' + gid + ')" stroke="' + acc + '" stroke-width="1.4"/>' +
+          '<polygon points="25,14 32,26 39,14" fill="' + (item.trim || '#E2E8F0') + '" opacity="0.9"/>' +
+          '<line x1="32" y1="26" x2="32" y2="52" stroke="' + (item.trim || '#E2E8F0') + '" stroke-width="1.8"/>';
+      } else if (cut === 'cyber') {
+        shape =
+          '<polygon points="20,16 44,16 50,48 14,48" fill="url(#' + gid + ')" stroke="' + (item.trim || '#38BDF8') + '" stroke-width="1.6"/>' +
+          '<path d="M22,26 L42,26 M20,36 L44,36" stroke="' + (item.trim || '#38BDF8') + '" stroke-width="1.8" opacity="0.85"/>' +
+          '<polygon points="26,16 38,16 35,23 29,23" fill="' + acc + '"/>';
+      } else if (cut === 'shrine') {
+        shape =
+          '<polygon points="24,14 40,14 43,29 21,29" fill="#F8FAFC" stroke="' + acc + '" stroke-width="1.2"/>' +
+          '<polygon points="20,29 44,29 49,52 15,52" fill="url(#' + gid + ')" stroke="' + (item.trim || '#FBBF24') + '" stroke-width="1.4"/>' +
+          '<rect x="21" y="27" width="22" height="4" rx="1" fill="' + (item.trim || '#FBBF24') + '"/>';
+      } else if (cut === 'star') {
+        shape =
+          '<polygon points="23,14 41,14 48,51 16,51" fill="url(#' + gid + ')" stroke="' + acc + '" stroke-width="1.4"/>' +
+          '<circle cx="32" cy="34" r="7" fill="none" stroke="#FFF" stroke-width="1.2" opacity="0.8"/>' +
+          '<polygon points="32,26 34,32 40,34 34,36 32,42 30,36 24,34 30,32" fill="#FEF08A"/>';
+      } else {
+        shape =
+          '<polygon points="22,14 42,14 47,50 17,50" fill="url(#' + gid + ')" stroke="' + (item.trim || '#FBBF24') + '" stroke-width="1.6"/>' +
+          '<rect x="23" y="26" width="18" height="4.5" rx="1.5" fill="' + (item.trim || '#FBBF24') + '"/>' +
+          '<path d="M25,14 L32,24 L39,14" fill="none" stroke="#FFF" stroke-width="1.5" opacity="0.85"/>';
+      }
     } else if (tab === 'spirits') {
-      shape = '<circle cx="32" cy="32" r="18" fill="' + (item.glow || 'rgba(244,114,182,0.25)') + '"/><circle cx="32" cy="32" r="10" fill="url(#emG)"/><path d="M24,24 Q32,14 40,24" stroke="#FFF" stroke-width="1.5" fill="none"/>';
-    } else if (item.id === 'crown') {
-      shape = '<polygon points="14,42 18,22 26,30 32,16 38,30 46,22 50,42" fill="url(#emG)" stroke="#FEF08A" stroke-width="1.5"/><circle cx="32" cy="33" r="3" fill="#EF4444"/><circle cx="22" cy="35" r="2.2" fill="#38BDF8"/><circle cx="42" cy="35" r="2.2" fill="#38BDF8"/>';
-    } else if (item.id === 'wings') {
-      shape = '<path d="M32,36 Q12,14 10,28 Q16,38 30,38 Z" fill="url(#emG)" opacity="0.9"/><path d="M32,36 Q52,14 54,28 Q48,38 34,38 Z" fill="url(#emG)" opacity="0.9"/>';
-    } else if (item.id === 'fan') {
-      shape = '<path d="M32,46 L14,22 A24,24 0 0,1 50,22 Z" fill="url(#emG)" stroke="#FEF08A" stroke-width="1.5"/><line x1="32" y1="46" x2="24" y2="20" stroke="#78350F" stroke-width="1.2"/><line x1="32" y1="46" x2="40" y2="20" stroke="#78350F" stroke-width="1.2"/>';
-    } else if (item.id === 'lanterns') {
-      shape = '<polygon points="24,18 40,18 44,32 40,46 24,46 20,32" fill="url(#emG)" stroke="#FEF08A" stroke-width="1.5"/><line x1="32" y1="46" x2="32" y2="54" stroke="#F472B6" stroke-width="2"/>';
-    } else if (item.id === 'torii') {
-      shape = '<rect x="14" y="16" width="36" height="5" rx="2" fill="#EF4444"/><rect x="18" y="24" width="28" height="4" fill="#DC2626"/><rect x="21" y="20" width="4" height="28" fill="#DC2626"/><rect x="39" y="20" width="4" height="28" fill="#DC2626"/>';
-    } else if (item.id === 'flowers') {
-      shape = '<g transform="translate(32,32)"><circle cx="0" cy="-10" r="6" fill="url(#emG)"/><circle cx="9.5" cy="-3" r="6" fill="url(#emG)"/><circle cx="6" cy="8" r="6" fill="url(#emG)"/><circle cx="-6" cy="8" r="6" fill="url(#emG)"/><circle cx="-9.5" cy="-3" r="6" fill="url(#emG)"/><circle cx="0" cy="0" r="4.5" fill="#FDE047"/></g>';
+      var spShape = item.shape || 'wisp';
+      var halo = '<circle cx="32" cy="32" r="22" fill="url(#' + gid + '_r)" opacity="0.75"/><circle cx="32" cy="32" r="19" fill="none" stroke="' + col + '" stroke-width="1" stroke-dasharray="3 4" opacity="0.6"/>';
+      if (spShape === 'crane') {
+        shape = halo + '<polygon points="12,34 32,24 52,20 38,38 30,48 26,38" fill="url(#' + gid + ')" stroke="#FFF" stroke-width="1.2"/><polygon points="32,24 20,14 38,26" fill="' + col + '" opacity="0.85"/>';
+      } else if (spShape === 'fox') {
+        shape = halo + '<polygon points="20,22 26,14 30,22 34,22 38,14 44,22 42,38 32,44 22,38" fill="url(#' + gid + ')" stroke="#FFF" stroke-width="1.2"/><circle cx="28" cy="31" r="1.8" fill="#0F172A"/><circle cx="36" cy="31" r="1.8" fill="#0F172A"/><polygon points="32,37 30,35 34,35" fill="#EF4444"/>';
+      } else if (spShape === 'dragon') {
+        shape = halo + '<path d="M16,40 Q24,18 36,24 Q46,28 48,18" fill="none" stroke="url(#' + gid + ')" stroke-width="6" stroke-linecap="round"/><circle cx="44" cy="22" r="5" fill="url(#' + gid + ')"/><polygon points="42,17 44,11 47,17" fill="#FEF08A"/><circle cx="45" cy="21" r="1.3" fill="#0F172A"/>';
+      } else if (spShape === 'owl') {
+        shape = halo + '<ellipse cx="32" cy="34" rx="11" ry="13" fill="url(#' + gid + ')" stroke="#FFF" stroke-width="1.2"/><polygon points="23,23 21,16 28,21" fill="' + col + '"/><polygon points="41,23 43,16 36,21" fill="' + col + '"/><circle cx="28" cy="30" r="3" fill="#FEF08A"/><circle cx="36" cy="30" r="3" fill="#FEF08A"/><circle cx="28" cy="30" r="1.4" fill="#0F172A"/><circle cx="36" cy="30" r="1.4" fill="#0F172A"/><polygon points="32,35 30,32 34,32" fill="#F59E0B"/>';
+      } else if (spShape === 'koi') {
+        shape = halo + '<path d="M16,32 Q26,20 42,28 Q48,32 42,36 Q26,44 16,32 Z" fill="url(#' + gid + ')" stroke="#FFF" stroke-width="1.2"/><polygon points="16,32 10,24 12,32 10,40" fill="' + col + '"/><circle cx="38" cy="30" r="1.5" fill="#0F172A"/>';
+      } else {
+        shape = halo + '<path d="M32,14 Q42,26 40,36 A10,10 0 1,1 24,36 Q22,26 32,14 Z" fill="url(#' + gid + ')" stroke="#FFF" stroke-width="1.2"/><circle cx="32" cy="34" r="4" fill="#FEF08A" opacity="0.9"/>';
+      }
     } else {
-      shape = '<circle cx="32" cy="32" r="18" fill="none" stroke="url(#emG)" stroke-width="2.5" stroke-dasharray="6 4" class="scene-spin"/><polygon points="32,16 36,28 48,32 36,36 32,48 28,36 16,32 28,28" fill="url(#emG)"/>';
+      var k = item.kind || item.id;
+      if (k === 'ribbon') {
+        shape = '<circle cx="32" cy="32" r="20" fill="url(#' + gid + '_r)" opacity="0.55"/><polygon points="32,30 14,18 16,36" fill="url(#' + gid + ')" stroke="#FFF" stroke-width="1.2"/><polygon points="32,30 50,18 48,36" fill="url(#' + gid + ')" stroke="#FFF" stroke-width="1.2"/><path d="M29,33 L21,50 L27,46 Z M35,33 L43,50 L37,46 Z" fill="' + col + '"/><circle cx="32" cy="31" r="4.5" fill="#FEF08A" stroke="' + col + '" stroke-width="1.5"/>';
+      } else if (k === 'crown') {
+        shape = '<circle cx="32" cy="32" r="21" fill="url(#' + gid + '_r)" opacity="0.55"/><polygon points="14,44 18,22 26,30 32,15 38,30 46,22 50,44" fill="url(#' + gid + ')" stroke="#FEF08A" stroke-width="1.5"/><circle cx="32" cy="34" r="3.2" fill="#EF4444"/><circle cx="22" cy="36" r="2.2" fill="#38BDF8"/><circle cx="42" cy="36" r="2.2" fill="#38BDF8"/>';
+      } else if (k === 'cape') {
+        shape = '<circle cx="32" cy="32" r="21" fill="url(#' + gid + '_r)" opacity="0.5"/><path d="M22,16 L42,16 L52,48 Q32,54 12,48 Z" fill="url(#' + gid + ')" stroke="#FEF08A" stroke-width="1.4"/><circle cx="25" cy="18" r="2.5" fill="#FBBF24"/><circle cx="39" cy="18" r="2.5" fill="#FBBF24"/>';
+      } else if (k === 'kitsune') {
+        shape = '<circle cx="32" cy="32" r="21" fill="url(#' + gid + '_r)" opacity="0.55"/><polygon points="18,22 24,13 30,22 34,22 40,13 46,22 43,41 32,48 21,41" fill="#F8FAFC" stroke="' + col + '" stroke-width="1.6"/><path d="M24,29 L29,31 M40,29 L35,31" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/><path d="M22,36 L27,37 M42,36 L37,37" stroke="' + col + '" stroke-width="1.6"/>';
+      } else if (k === 'wings') {
+        shape = '<circle cx="32" cy="32" r="21" fill="url(#' + gid + '_r)" opacity="0.55"/><path d="M32,36 Q10,12 10,28 Q16,40 30,38 Z" fill="url(#' + gid + ')" stroke="#FFF" stroke-width="1.2"/><path d="M32,36 Q54,12 54,28 Q48,40 34,38 Z" fill="url(#' + gid + ')" stroke="#FFF" stroke-width="1.2"/>';
+      } else if (k === 'fan') {
+        shape = '<circle cx="32" cy="32" r="20" fill="url(#' + gid + '_r)" opacity="0.5"/><path d="M32,48 L12,22 A26,26 0 0,1 52,22 Z" fill="url(#' + gid + ')" stroke="#FEF08A" stroke-width="1.5"/><line x1="32" y1="48" x2="22" y2="19" stroke="#78350F" stroke-width="1.2"/><line x1="32" y1="48" x2="32" y2="17" stroke="#78350F" stroke-width="1.2"/><line x1="32" y1="48" x2="42" y2="19" stroke="#78350F" stroke-width="1.2"/>';
+      } else if (k === 'halo') {
+        shape = '<circle cx="32" cy="32" r="22" fill="url(#' + gid + '_r)" opacity="0.65"/><circle cx="32" cy="32" r="16" fill="none" stroke="url(#' + gid + ')" stroke-width="3.5"/><circle cx="32" cy="14" r="2.5" fill="#FEF08A"/><circle cx="16" cy="32" r="2" fill="#FFF"/><circle cx="48" cy="32" r="2" fill="#FFF"/>';
+      } else if (k === 'aura') {
+        shape = '<circle cx="32" cy="32" r="22" fill="url(#' + gid + '_r)" opacity="0.65"/><circle cx="32" cy="32" r="18" fill="none" stroke="url(#' + gid + ')" stroke-width="2.4" stroke-dasharray="6 4" class="scene-spin"/><polygon points="32,16 36,28 48,32 36,36 32,48 28,36 16,32 28,28" fill="url(#' + gid + ')"/>';
+      } else if (k === 'lanterns') {
+        shape = '<circle cx="32" cy="32" r="21" fill="url(#' + gid + '_r)" opacity="0.6"/><polygon points="24,16 40,16 45,31 40,46 24,46 19,31" fill="url(#' + gid + ')" stroke="#FEF08A" stroke-width="1.5"/><line x1="32" y1="46" x2="32" y2="54" stroke="#F472B6" stroke-width="2"/>';
+      } else if (k === 'torii') {
+        shape = '<circle cx="32" cy="32" r="21" fill="url(#' + gid + '_r)" opacity="0.45"/><path d="M12,17 Q32,12 52,17 L50,22 Q32,18 14,22 Z" fill="url(#' + gid + ')"/><rect x="17" y="25" width="30" height="4" fill="' + acc + '"/><rect x="20" y="21" width="4.5" height="29" fill="' + acc + '"/><rect x="39.5" y="21" width="4.5" height="29" fill="' + acc + '"/>';
+      } else if (k === 'flowers') {
+        shape = '<circle cx="32" cy="32" r="20" fill="url(#' + gid + '_r)" opacity="0.55"/><g transform="translate(32,32)"><circle cx="0" cy="-10" r="6" fill="url(#' + gid + ')"/><circle cx="9.5" cy="-3" r="6" fill="url(#' + gid + ')"/><circle cx="6" cy="8" r="6" fill="url(#' + gid + ')"/><circle cx="-6" cy="8" r="6" fill="url(#' + gid + ')"/><circle cx="-9.5" cy="-3" r="6" fill="url(#' + gid + ')"/><circle cx="0" cy="0" r="4.5" fill="#FDE047"/></g>';
+      } else if (k === 'fireflies') {
+        shape = '<circle cx="32" cy="32" r="21" fill="url(#' + gid + '_r)" opacity="0.65"/><circle cx="24" cy="24" r="6" fill="' + col + '" opacity="0.35"/><circle cx="24" cy="24" r="2.8" fill="#FEF9C3"/><circle cx="41" cy="38" r="7" fill="' + col + '" opacity="0.35"/><circle cx="41" cy="38" r="3" fill="#FEF9C3"/><circle cx="38" cy="21" r="2" fill="#FFF"/>';
+      } else if (k === 'birds') {
+        shape = '<circle cx="32" cy="32" r="20" fill="url(#' + gid + '_r)" opacity="0.45"/><path d="M14,28 Q23,18 32,28 Q41,18 50,28" fill="none" stroke="url(#' + gid + ')" stroke-width="2.6" stroke-linecap="round"/><path d="M20,40 Q27,32 34,40 Q41,32 48,40" fill="none" stroke="' + acc + '" stroke-width="2" stroke-linecap="round"/>';
+      } else if (k === 'aurora') {
+        shape = '<circle cx="32" cy="32" r="21" fill="url(#' + gid + '_r)" opacity="0.55"/><path d="M10,36 Q24,18 36,34 T54,24" fill="none" stroke="url(#' + gid + ')" stroke-width="7" stroke-linecap="round" opacity="0.9"/>';
+      } else if (k === 'sakura_storm') {
+        shape = '<circle cx="32" cy="32" r="21" fill="url(#' + gid + '_r)" opacity="0.55"/><ellipse cx="22" cy="22" rx="6" ry="3" fill="url(#' + gid + ')" transform="rotate(28 22 22)"/><ellipse cx="42" cy="28" rx="6" ry="3" fill="url(#' + gid + ')" transform="rotate(-24 42 28)"/><ellipse cx="30" cy="42" rx="6" ry="3" fill="url(#' + gid + ')" transform="rotate(18 30 42)"/>';
+      } else {
+        shape = '<circle cx="32" cy="32" r="21" fill="url(#' + gid + '_r)" opacity="0.65"/><circle cx="32" cy="32" r="16" fill="none" stroke="url(#' + gid + ')" stroke-width="2.5" stroke-dasharray="4 4" class="scene-spin"/><polygon points="32,16 36,28 48,32 36,36 32,48 28,36 16,32 28,28" fill="url(#' + gid + ')"/>';
+      }
     }
-    return '<svg width="64" height="64" viewBox="0 0 64 64" style="flex-shrink:0;border-radius:12px;background:#070A14;border:1px solid #1E293B;"><defs><linearGradient id="emG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + col + '"/><stop offset="100%" stop-color="#F8FAFC"/></linearGradient></defs>' + shape + '</svg>';
+    return '<svg width="64" height="64" viewBox="0 0 64 64" style="flex-shrink:0;border-radius:12px;background:radial-gradient(circle at 50% 30%, #131B2E, #060913);border:1px solid #1E293B;box-shadow:inset 0 0 12px rgba(56,189,248,0.08);">' +
+      '<defs>' +
+      '  <linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + col + '"/><stop offset="100%" stop-color="' + acc + '"/></linearGradient>' +
+      '  <radialGradient id="' + gid + '_r" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="' + col + '" stop-opacity="0.65"/><stop offset="100%" stop-color="' + col + '" stop-opacity="0"/></radialGradient>' +
+      '</defs>' + shape + '</svg>';
   }
 
   function renderShopPreviewSvg(ov) {
@@ -1849,39 +1994,61 @@
     var eq = ov.equipped || shopState.equipped;
     var sp = SHOP_SPIRITS.find(function (s) { return s.id === (ov.spirit !== undefined ? ov.spirit : shopState.spirit); }) || null;
     var pr = ov.propsOn || shopState.propsOn;
-    var has = function (arr, id) { return arr.indexOf(id) !== -1; };
 
     var bgProps = '';
-    if (has(pr, 'aurora')) bgProps += '<path d="M0,26 Q110,6 220,28 T360,18" fill="none" stroke="url(#aurGrad)" stroke-width="14" opacity="0.55"/>';
-    if (has(pr, 'torii')) bgProps += '<g opacity="0.72"><rect x="242" y="42" width="7" height="66" fill="#B91C1C"/><rect x="305" y="42" width="7" height="66" fill="#B91C1C"/><path d="M228,40 Q277,32 326,40 L322,46 Q277,40 232,46 Z" fill="#EF4444"/><rect x="236" y="54" width="82" height="5" fill="#DC2626"/></g>';
-    if (has(pr, 'lanterns')) bgProps += '<g class="scene-float"><polygon points="62,18 76,18 80,32 76,44 62,44 58,32" fill="url(#lanGrad)" stroke="#FEF08A" stroke-width="1"/><line x1="69" y1="44" x2="69" y2="52" stroke="#F472B6" stroke-width="1.5"/><polygon points="292,14 306,14 310,28 306,40 292,40 288,28" fill="url(#lanGrad)" stroke="#FEF08A" stroke-width="1"/><line x1="299" y1="40" x2="299" y2="48" stroke="#F472B6" stroke-width="1.5"/></g>';
-    if (has(pr, 'birds')) bgProps += '<g class="scene-cloud"><path d="M108,28 Q116,20 124,28 Q132,20 140,28" stroke="#E2E8F0" stroke-width="2" fill="none"/><path d="M132,38 Q138,32 144,38 Q150,32 156,38" stroke="#CBD5E1" stroke-width="1.6" fill="none"/></g>';
-    if (has(pr, 'fireworks')) bgProps += '<g transform="translate(268,36)"><g class="scene-spin"><circle cx="0" cy="0" r="18" fill="none" stroke="#F472B6" stroke-width="2" stroke-dasharray="3 4"/><circle cx="0" cy="0" r="10" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-dasharray="2 3"/></g></g>';
-    if (has(pr, 'flowers')) bgProps += '<g transform="translate(76,115)"><circle cx="0" cy="-4" r="3" fill="#F472B6"/><circle cx="4" cy="0" r="3" fill="#F472B6"/><circle cx="-4" cy="0" r="3" fill="#F472B6"/><circle cx="0" cy="0" r="2" fill="#FDE047"/></g><g transform="translate(274,116)"><circle cx="0" cy="-4" r="3" fill="#38BDF8"/><circle cx="4" cy="0" r="3" fill="#38BDF8"/><circle cx="-4" cy="0" r="3" fill="#38BDF8"/><circle cx="0" cy="0" r="2" fill="#FDE047"/></g>';
-    if (has(pr, 'fireflies')) bgProps += '<g class="scene-float"><circle cx="96" cy="70" r="5" fill="#BEF264" opacity="0.25"/><circle cx="96" cy="70" r="2" fill="#ECFCCB"/><circle cx="255" cy="58" r="5" fill="#BEF264" opacity="0.25"/><circle cx="255" cy="58" r="2" fill="#ECFCCB"/></g>';
-    if (has(pr, 'sakura_storm')) bgProps += '<g class="scene-cloud"><ellipse cx="88" cy="48" rx="4" ry="2" fill="#F9A8D4" transform="rotate(25 88 48)"/><ellipse cx="145" cy="64" rx="4" ry="2" fill="#F472B6" transform="rotate(-20 145 64)"/><ellipse cx="240" cy="46" rx="4" ry="2" fill="#F9A8D4" transform="rotate(35 240 46)"/></g>';
+    for (var pi = 0; pi < pr.length; pi++) {
+      var pObj = SHOP_PROPS.find(function (p) { return p.id === pr[pi]; });
+      if (!pObj) continue;
+      var pk = pObj.kind || pObj.id, pc = pObj.color || '#F472B6', pa = pObj.accent || '#FDE047';
+      if (pk === 'aurora') bgProps += '<path d="M0,26 Q110,6 220,28 T360,18" fill="none" stroke="' + pc + '" stroke-width="13" opacity="0.45"/><path d="M0,32 Q120,12 230,32 T360,22" fill="none" stroke="' + pa + '" stroke-width="6" opacity="0.45"/>';
+      else if (pk === 'torii') bgProps += '<g opacity="0.78"><rect x="242" y="42" width="7" height="66" fill="' + pa + '"/><rect x="305" y="42" width="7" height="66" fill="' + pa + '"/><path d="M228,40 Q277,32 326,40 L322,46 Q277,40 232,46 Z" fill="' + pc + '"/><rect x="236" y="54" width="82" height="5" fill="' + pa + '"/></g>';
+      else if (pk === 'lanterns') bgProps += '<g class="scene-float"><polygon points="62,18 76,18 80,32 76,44 62,44 58,32" fill="' + pc + '" stroke="' + pa + '" stroke-width="1.2"/><line x1="69" y1="44" x2="69" y2="52" stroke="#F472B6" stroke-width="1.5"/><polygon points="292,14 306,14 310,28 306,40 292,40 288,28" fill="' + pc + '" stroke="' + pa + '" stroke-width="1.2"/><line x1="299" y1="40" x2="299" y2="48" stroke="#F472B6" stroke-width="1.5"/></g>';
+      else if (pk === 'birds') bgProps += '<g class="scene-cloud"><path d="M108,28 Q116,20 124,28 Q132,20 140,28" stroke="' + pc + '" stroke-width="2" fill="none"/><path d="M132,38 Q138,32 144,38 Q150,32 156,38" stroke="' + pa + '" stroke-width="1.6" fill="none"/></g>';
+      else if (pk === 'fireworks') bgProps += '<g transform="translate(268,36)"><g class="scene-spin"><circle cx="0" cy="0" r="18" fill="none" stroke="' + pc + '" stroke-width="2.2" stroke-dasharray="3 4"/><circle cx="0" cy="0" r="10" fill="none" stroke="' + pa + '" stroke-width="1.8" stroke-dasharray="2 3"/></g></g>';
+      else if (pk === 'flowers') bgProps += '<g transform="translate(76,115)"><circle cx="0" cy="-4" r="3" fill="' + pc + '"/><circle cx="4" cy="0" r="3" fill="' + pc + '"/><circle cx="-4" cy="0" r="3" fill="' + pc + '"/><circle cx="0" cy="0" r="2" fill="' + pa + '"/></g><g transform="translate(274,116)"><circle cx="0" cy="-4" r="3" fill="' + pc + '"/><circle cx="4" cy="0" r="3" fill="' + pc + '"/><circle cx="-4" cy="0" r="3" fill="' + pc + '"/><circle cx="0" cy="0" r="2" fill="' + pa + '"/></g>';
+      else if (pk === 'fireflies') bgProps += '<g class="scene-float"><circle cx="96" cy="70" r="6" fill="' + pc + '" opacity="0.28"/><circle cx="96" cy="70" r="2.2" fill="' + pa + '"/><circle cx="255" cy="58" r="6" fill="' + pc + '" opacity="0.28"/><circle cx="255" cy="58" r="2.2" fill="' + pa + '"/></g>';
+      else if (pk === 'sakura_storm') bgProps += '<g class="scene-cloud"><ellipse cx="88" cy="48" rx="4.5" ry="2.2" fill="' + pc + '" transform="rotate(25 88 48)"/><ellipse cx="145" cy="64" rx="4.5" ry="2.2" fill="' + pa + '" transform="rotate(-20 145 64)"/><ellipse cx="240" cy="46" rx="4.5" ry="2.2" fill="' + pc + '" transform="rotate(35 240 46)"/></g>';
+    }
 
     var acc = '';
-    if (has(eq, 'aura')) acc += '<circle cx="0" cy="4" r="32" fill="none" stroke="#A855F7" stroke-width="1.8" stroke-dasharray="6 4" class="scene-spin"/><circle cx="0" cy="4" r="26" fill="none" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="3 5"/>';
-    if (has(eq, 'halo')) acc += '<circle cx="0" cy="-19" r="17" fill="none" stroke="#38BDF8" stroke-width="2" opacity="0.75"/>';
-    if (has(eq, 'wings')) acc += '<path d="M-6,-4 Q-28,-22 -24,-2 Q-18,10 -5,8 Z" fill="#F9A8D4" opacity="0.75"/><path d="M6,-4 Q28,-22 24,-2 Q18,10 5,8 Z" fill="#F9A8D4" opacity="0.75"/>';
-    if (has(eq, 'cape')) acc += '<path d="M-7,-8 L-24,22 Q-12,26 -2,18 Z" fill="#10B981"/><path d="M7,-8 L22,20 Q12,24 2,18 Z" fill="#059669"/>';
-    if (has(eq, 'ribbon')) acc += '<polygon points="-10,-26 -17,-30 -15,-22" fill="#F472B6"/><polygon points="-10,-26 -5,-31 -4,-23" fill="#F9A8D4"/><circle cx="-10" cy="-26" r="2.2" fill="#FDE047"/>';
-    if (has(eq, 'crown')) acc += '<polygon points="-9,-27 -7,-37 -2,-31 0,-39 2,-31 7,-37 9,-27" fill="#FBBF24" stroke="#FEF08A" stroke-width="0.8"/><circle cx="0" cy="-31" r="1.5" fill="#EF4444"/>';
-    if (has(eq, 'kitsune')) acc += '<polygon points="2,-24 9,-26 11,-17 3,-15" fill="#FFF"/><circle cx="7" cy="-20" r="1.3" fill="#EF4444"/><line x1="4" y1="-17" x2="9" y2="-16" stroke="#EF4444" stroke-width="1"/>';
-    if (has(eq, 'fan')) acc += '<path d="M14,4 L6,-8 A14,14 0 0,1 24,-4 Z" fill="#FDE047" stroke="#F472B6" stroke-width="1.2"/>';
+    for (var ci = 0; ci < eq.length; ci++) {
+      var cObj = SHOP_COSMETICS.find(function (c) { return c.id === eq[ci]; });
+      if (!cObj) continue;
+      var ck = cObj.kind || cObj.id, cc = cObj.color || '#F472B6', cg = cObj.glow || '#FEF08A';
+      if (ck === 'aura') acc += '<circle cx="0" cy="4" r="32" fill="none" stroke="' + cc + '" stroke-width="1.8" stroke-dasharray="6 4" class="scene-spin"/><circle cx="0" cy="4" r="26" fill="none" stroke="' + cg + '" stroke-width="1.2" stroke-dasharray="3 5"/>';
+      else if (ck === 'halo') acc += '<circle cx="0" cy="-19" r="17" fill="none" stroke="' + cc + '" stroke-width="2.2" opacity="0.8"/>';
+      else if (ck === 'wings') acc += '<path d="M-6,-4 Q-28,-22 -24,-2 Q-18,10 -5,8 Z" fill="' + cc + '" opacity="0.78"/><path d="M6,-4 Q28,-22 24,-2 Q18,10 5,8 Z" fill="' + cc + '" opacity="0.78"/>';
+      else if (ck === 'cape') acc += '<path d="M-7,-8 L-24,22 Q-12,26 -2,18 Z" fill="' + cc + '"/><path d="M7,-8 L22,20 Q12,24 2,18 Z" fill="' + cc + '" opacity="0.85"/>';
+      else if (ck === 'ribbon') acc += '<polygon points="-10,-26 -17,-30 -15,-22" fill="' + cc + '"/><polygon points="-10,-26 -5,-31 -4,-23" fill="' + cg + '"/><circle cx="-10" cy="-26" r="2.2" fill="#FDE047"/>';
+      else if (ck === 'crown') acc += '<polygon points="-9,-27 -7,-37 -2,-31 0,-39 2,-31 7,-37 9,-27" fill="' + cc + '" stroke="' + cg + '" stroke-width="0.9"/><circle cx="0" cy="-31" r="1.5" fill="#EF4444"/>';
+      else if (ck === 'kitsune') acc += '<polygon points="2,-24 9,-26 11,-17 3,-15" fill="#FFF" stroke="' + cc + '" stroke-width="0.8"/><circle cx="7" cy="-20" r="1.3" fill="' + cc + '"/><line x1="4" y1="-17" x2="9" y2="-16" stroke="' + cc + '" stroke-width="1"/>';
+      else if (ck === 'fan') acc += '<path d="M14,4 L6,-8 A14,14 0 0,1 24,-4 Z" fill="' + cc + '" stroke="' + cg + '" stroke-width="1.2"/>';
+    }
 
-    var spiritSvg = sp
-      ? '<g transform="translate(96,66)"><g class="scene-float"><circle cx="0" cy="0" r="20" fill="' + sp.glow + '"/><circle cx="0" cy="0" r="10" fill="' + sp.color + '"/><circle cx="3" cy="-1" r="1.6" fill="#0F172A"/></g></g>'
-      : '';
+    var spiritSvg = '';
+    if (sp) {
+      var sShape = sp.shape || 'wisp';
+      var sBody = '<circle cx="0" cy="0" r="10" fill="' + sp.color + '"/><circle cx="3" cy="-1" r="1.6" fill="#0F172A"/>';
+      if (sShape === 'crane') sBody = '<polygon points="-12,2 0,-6 14,-8 4,6 -2,12" fill="' + sp.color + '" stroke="#FFF" stroke-width="0.8"/>';
+      else if (sShape === 'fox') sBody = '<polygon points="-8,-6 -5,-13 -1,-6 3,-6 7,-13 10,-6 8,6 0,10 -6,6" fill="' + sp.color + '" stroke="#FFF" stroke-width="0.8"/><circle cx="-2" cy="0" r="1.3" fill="#0F172A"/><circle cx="4" cy="0" r="1.3" fill="#0F172A"/>';
+      else if (sShape === 'dragon') sBody = '<path d="M-12,6 Q-4,-10 6,-4 Q12,0 12,-8" fill="none" stroke="' + sp.color + '" stroke-width="4" stroke-linecap="round"/><circle cx="9" cy="-4" r="3.5" fill="' + sp.color + '"/>';
+      else if (sShape === 'owl') sBody = '<ellipse cx="0" cy="1" rx="8" ry="10" fill="' + sp.color + '"/><circle cx="-3" cy="-2" r="2.2" fill="#FEF08A"/><circle cx="3" cy="-2" r="2.2" fill="#FEF08A"/><circle cx="-3" cy="-2" r="1" fill="#0F172A"/><circle cx="3" cy="-2" r="1" fill="#0F172A"/>';
+      else if (sShape === 'koi') sBody = '<path d="M-10,0 Q0,-9 11,-2 Q14,0 11,2 Q0,9 -10,0 Z" fill="' + sp.color + '"/><polygon points="-10,0 -15,-6 -13,0 -15,6" fill="' + sp.color + '"/>';
+      spiritSvg = '<g transform="translate(96,66)"><g class="scene-float"><circle cx="0" cy="0" r="22" fill="' + sp.glow + '"/>' + sBody + '</g></g>';
+    }
 
     var sleeveHtml = '';
-    if (outfit.id === 'outfit_royal') {
+    var oCut = outfit.cut || 'haori';
+    if (oCut === 'kimono') {
       sleeveHtml = '<polygon points="-10,-8 -20,10 -10,12" fill="' + outfit.color + '"/><polygon points="10,-8 20,10 10,12" fill="' + outfit.color + '"/><line x1="-10" y1="2" x2="10" y2="2" stroke="' + outfit.trim + '" stroke-width="3"/>';
-    } else if (outfit.id === 'outfit_scholar') {
-      sleeveHtml = '<polygon points="-10,-10 -14,18 14,18 10,-10" fill="' + outfit.color + '" opacity="0.9"/><line x1="0" y1="-10" x2="0" y2="18" stroke="' + outfit.trim + '" stroke-width="2"/>';
-    } else if (outfit.id === 'outfit_cyber') {
-      sleeveHtml = '<line x1="-10" y1="-6" x2="-15" y2="6" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/><line x1="10" y1="-6" x2="15" y2="6" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/><rect x="-7" y="-2" width="14" height="3" fill="#38BDF8"/>';
+    } else if (oCut === 'scholar') {
+      sleeveHtml = '<polygon points="-10,-10 -14,18 14,18 10,-10" fill="' + outfit.color + '" opacity="0.92"/><line x1="0" y1="-10" x2="0" y2="18" stroke="' + outfit.trim + '" stroke-width="2"/>';
+    } else if (oCut === 'cyber') {
+      sleeveHtml = '<line x1="-10" y1="-6" x2="-15" y2="6" stroke="' + outfit.trim + '" stroke-width="3.5" stroke-linecap="round"/><line x1="10" y1="-6" x2="15" y2="6" stroke="' + outfit.trim + '" stroke-width="3.5" stroke-linecap="round"/><rect x="-7" y="-2" width="14" height="3" fill="' + outfit.trim + '"/>';
+    } else if (oCut === 'shrine') {
+      sleeveHtml = '<polygon points="-8,-10 8,-10 10,0 -10,0" fill="#F8FAFC"/><rect x="-8" y="-1" width="16" height="3" fill="' + outfit.trim + '"/>';
+    } else if (oCut === 'star') {
+      sleeveHtml = '<circle cx="0" cy="4" r="4.5" fill="none" stroke="' + outfit.trim + '" stroke-width="1.2"/><polygon points="0,-1 1.5,3 5,4 1.5,5 0,9 -1.5,5 -5,4 -1.5,3" fill="#FEF08A"/>';
     }
 
     var inner =
