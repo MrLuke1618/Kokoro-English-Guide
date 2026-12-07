@@ -1246,24 +1246,33 @@
     var speed = 1.0;
     function draw() {
       var cur = turns[idx] || turns[0];
+      var topicEl = document.getElementById('l-topic');
+      var topicVal = topicEl ? topicEl.value : 'Daily Life';
+      var topicIdx = ['Daily Life', 'Business Meeting', 'Travel & Airport', 'Academic Discussion'].indexOf(topicVal);
+      if (topicIdx < 0) topicIdx = 0;
+      var presetIdx = (topicIdx * 7 + idx * 3 + 2) % STORY_PRESETS.length;
       moduleRoot.innerHTML =
         '<div class="module-topbar">' +
         '  <div><span class="bento-label">GAME 3 · LISTENING PAVILION</span><h2 class="bento-title">Turn ' + (idx + 1) + ' / ' + turns.length + ' · Speaker: ' + esc(cur.speaker) + '</h2></div>' +
         '  <div class="hud-actions">' +
-        '    <select id="l-topic" class="bento-select"><option>Daily Life</option><option>Business Meeting</option><option>Travel &amp; Airport</option><option>Academic Discussion</option></select>' +
+        '    <select id="l-topic" class="bento-select"><option' + (topicVal === 'Daily Life' ? ' selected' : '') + '>Daily Life</option><option' + (topicVal === 'Business Meeting' ? ' selected' : '') + '>Business Meeting</option><option' + (topicVal === 'Travel &amp; Airport' || topicVal === 'Travel & Airport' ? ' selected' : '') + '>Travel &amp; Airport</option><option' + (topicVal === 'Academic Discussion' ? ' selected' : '') + '>Academic Discussion</option></select>' +
         '    <button class="hud-btn hud-btn-primary" id="l-gen">✨ New AI Dialogue</button>' +
         '  </div>' +
         '</div>' +
-        '<div class="bento-2col">' +
-        '  <div class="bento-card">' +
-        renderListeningScene(cur.speaker, speed, { height: 165 }) +
-        '    <div class="bento-box-inner" style="align-items:center;text-align:center;">' +
-        '      <button class="hud-btn hud-btn-primary" id="l-play" style="padding:10px 22px;font-size:14px;">🔊 Play Sentence</button>' +
-        '      <div style="display:flex;align-items:center;gap:10px;margin-top:6px;"><span class="bento-text">Speed: <strong id="l-spd-val">' + speed.toFixed(1) + 'x</strong></span><input id="l-spd" type="range" min="0.6" max="1.4" step="0.1" value="' + speed + '" /></div>' +
+        '<div style="display:grid;grid-template-columns:40fr 60fr;gap:12px;flex:1;min-height:0;">' +
+        '  <div class="bento-card" style="padding:10px;gap:10px;">' +
+        '    <div style="flex:1;min-height:0;display:flex;align-items:stretch;">' + renderStoryWorldScene(topicVal + ' · ' + cur.speaker, presetIdx, { fill: true, visualState: { consequenceBadge: 'ON AIR · ' + cur.speaker.toUpperCase() + ' (' + speed.toFixed(1) + 'x)' } }) + '</div>' +
+        '    <div class="bento-box-inner" style="flex:0 0 auto;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;">' +
+        '      <button class="hud-btn hud-btn-primary" id="l-play">🔊 Play Sentence</button>' +
+        '      <div style="display:flex;align-items:center;gap:8px;"><span class="bento-text" style="font-size:12px;">Speed: <strong id="l-spd-val">' + speed.toFixed(1) + 'x</strong></span><input id="l-spd" type="range" min="0.6" max="1.4" step="0.1" value="' + speed + '" style="width:90px;" /></div>' +
         '    </div>' +
-        '    <div class="bento-box-inner" style="flex:0 0 auto;min-height:60px;"><span class="bento-label">STATUS / TRANSCRIPT</span><p class="bento-text" id="l-status">Press Play Sentence, then type what you hear on the right.</p></div>' +
         '  </div>' +
-        '  <div class="bento-card"><span class="bento-label">YOUR DICTATION</span><textarea id="l-input" class="bento-textarea" placeholder="Type the exact sentence you heard..."></textarea><div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;"><div style="display:flex;gap:6px;"><button class="hud-btn" id="l-hint">Hint</button><button class="hud-btn" id="l-reveal">Reveal</button></div><div style="display:flex;gap:6px;"><button class="hud-btn hud-btn-primary" id="l-check">Check Answer</button><button class="hud-btn" id="l-next">Next Turn &rarr;</button></div></div></div>' +
+        '  <div class="bento-card" style="gap:10px;">' +
+        '    <div class="bento-box-inner" style="flex:0 0 auto;min-height:54px;padding:8px 12px;"><span class="bento-label">STATUS / AI DIALOGUE &amp; TRANSCRIPT</span><p class="bento-text" id="l-status" style="font-size:13px;">Press Play Sentence, then type what you hear below.</p></div>' +
+        '    <span class="bento-label">YOUR DICTATION</span>' +
+        '    <textarea id="l-input" class="bento-textarea" placeholder="Type the exact sentence you heard..." style="flex:1;min-height:0;"></textarea>' +
+        '    <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;"><div style="display:flex;gap:6px;"><button class="hud-btn" id="l-hint">Hint</button><button class="hud-btn" id="l-reveal">Reveal</button></div><div style="display:flex;gap:6px;"><button class="hud-btn hud-btn-primary" id="l-check">Check Answer</button><button class="hud-btn" id="l-next">Next Turn &rarr;</button></div></div>' +
+        '  </div>' +
         '</div>';
       document.getElementById('l-spd').oninput = function (e) { speed = parseFloat(e.target.value); document.getElementById('l-spd-val').textContent = speed.toFixed(1) + 'x'; };
       document.getElementById('l-play').onclick = function () { if (window.KokoroGemini) window.KokoroGemini.speakText(cur.text, 'en-US', speed); };
@@ -1408,9 +1417,13 @@
         '  <div><span class="bento-label">GAME 5 · READING GARDEN · ' + esc((p.skill || 'READING').toUpperCase()) + '</span><h2 class="bento-title">Passage ' + (pIdx + 1) + ' / ' + passages.length + ': ' + esc(p.title[lang]) + '</h2></div>' +
         '  <div class="hud-actions"><button class="hud-btn" id="r-hear">🔊 Listen</button><button class="hud-btn" id="r-lang">' + (lang === 'en' ? '🇻🇳 Tiếng Việt' : '🇬🇧 English') + '</button><button class="hud-btn hud-btn-portal" id="r-ai">✨ AI Extra Question</button><button class="hud-btn hud-btn-primary" id="r-next-p">Next Passage &rarr;</button></div>' +
         '</div>' +
-        '<div class="bento-left-wide">' +
-        '  <div class="bento-card">' + renderReadingScene(p.skill, { height: 120 }) + '<div class="bento-box-inner"><p class="bento-text" style="font-size:14px;line-height:1.55;">' + esc(p.text[lang]) + '</p></div><div class="bento-box-inner" style="flex:0 0 auto;min-height:54px;"><span class="bento-label">AI COACH</span><p class="bento-text" id="r-ai-out" style="font-size:12.5px;">Click "✨ AI Extra Question" to test deeper comprehension.</p></div></div>' +
-        '  <div class="bento-card"><span class="bento-label">QUESTION ' + (qIdx + 1) + ' / ' + p.questions.length + '</span><h3 class="bento-title" style="font-size:15px;">' + esc(q.q[lang]) + '</h3><div style="display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center;" id="r-opts"></div><div style="display:flex;justify-content:flex-end;"><button class="hud-btn" id="r-next-q">Next Question &rarr;</button></div></div>' +
+        '<div style="display:grid;grid-template-columns:40fr 60fr;gap:12px;flex:1;min-height:0;">' +
+        '  <div class="bento-card" style="padding:10px;">' + renderStoryWorldScene((p.skill || 'READING') + ' · ' + p.title[lang], (pIdx * 5 + 3) % STORY_PRESETS.length, { fill: true, visualState: { consequenceBadge: 'SKILL: ' + String(p.skill || 'READING').toUpperCase() } }) + '</div>' +
+        '  <div class="bento-card" style="gap:8px;">' +
+        '    <div class="bento-box-inner" style="flex:0 0 auto;padding:10px 12px;"><span class="bento-label">PASSAGE</span><p class="bento-text" style="font-size:13px;line-height:1.45;">' + esc(p.text[lang]) + '</p></div>' +
+        '    <div class="bento-box-inner" style="flex:1;min-height:0;padding:10px 12px;gap:6px;"><span class="bento-label">QUESTION ' + (qIdx + 1) + ' / ' + p.questions.length + '</span><h3 class="bento-title" style="font-size:14px;">' + esc(q.q[lang]) + '</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;align-content:center;" id="r-opts"></div><div style="display:flex;justify-content:flex-end;"><button class="hud-btn" id="r-next-q">Next Question &rarr;</button></div></div>' +
+        '    <div class="bento-box-inner" style="flex:0 0 auto;min-height:48px;padding:8px 12px;"><span class="bento-label">AI COACH</span><p class="bento-text" id="r-ai-out" style="font-size:12px;">Click "✨ AI Extra Question" to test deeper comprehension.</p></div>' +
+        '  </div>' +
         '</div>';
       var optsEl = document.getElementById('r-opts');
       q.options.forEach(function (opt, idx) {
@@ -1450,11 +1463,18 @@
       var remaining = item.scrambled.slice();
       chosen.forEach(function (w) { var pos = remaining.indexOf(w); if (pos !== -1) remaining.splice(pos, 1); });
       var pct = Math.min(1, chosen.length / Math.max(1, item.scrambled.length));
+      var lvlOffset = level === 'Easy' ? 0 : (level === 'Medium' ? 15 : 30);
+      var sbPreset = (lvlOffset + idx * 3 + 6) % STORY_PRESETS.length;
       moduleRoot.innerHTML =
         '<div class="module-topbar"><div><span class="bento-label">GAME 6 · SENTENCE BRIDGE · ' + esc(item.grammar_focus || '') + '</span><h2 class="bento-title">' + level + ' · Sentence ' + (idx + 1) + ' / ' + list.length + '</h2></div><div class="hud-actions"><select id="sb-lvl" class="bento-select"><option ' + (level === 'Easy' ? 'selected' : '') + '>Easy</option><option ' + (level === 'Medium' ? 'selected' : '') + '>Medium</option><option ' + (level === 'Hard' ? 'selected' : '') + '>Hard</option></select><button class="hud-btn hud-btn-portal" id="sb-ai">✨ AI Grammar Tip</button></div></div>' +
-        '<div class="bento-2col">' +
-        '  <div class="bento-card"><span class="bento-label">YOUR SENTENCE (CLICK TILES TO BUILD)</span><div class="bento-box-inner" style="flex-direction:row;flex-wrap:wrap;align-content:flex-start;" id="sb-answer"></div><span class="bento-label">WORD BANK</span><div class="bento-box-inner" style="flex-direction:row;flex-wrap:wrap;align-content:flex-start;" id="sb-bank"></div></div>' +
-        '  <div class="bento-card"><span class="bento-label">BRIDGE PROGRESS &amp; COACH</span>' + renderBridgeScene(pct, { height: 155 }) + '<div class="bento-box-inner"><p class="bento-text" id="sb-fb">Hint: ' + esc(item.hint) + '</p></div><div style="display:flex;gap:8px;justify-content:space-between;"><button class="hud-btn" id="sb-clear">Clear</button><div style="display:flex;gap:6px;"><button class="hud-btn hud-btn-primary" id="sb-check">Check</button><button class="hud-btn" id="sb-next">Next &rarr;</button></div></div></div>' +
+        '<div style="display:grid;grid-template-columns:40fr 60fr;gap:12px;flex:1;min-height:0;">' +
+        '  <div class="bento-card" style="padding:10px;">' + renderStoryWorldScene(item.grammar_focus || level, sbPreset, { fill: true, visualState: { heroX: pct, consequenceBadge: 'BRIDGE: ' + Math.round(pct * 100) + '%' } }) + '</div>' +
+        '  <div class="bento-card" style="gap:8px;">' +
+        '    <span class="bento-label">YOUR SENTENCE (CLICK TILES TO BUILD)</span><div class="bento-box-inner" style="flex-direction:row;flex-wrap:wrap;align-content:flex-start;min-height:46px;" id="sb-answer"></div>' +
+        '    <span class="bento-label">WORD BANK</span><div class="bento-box-inner" style="flex-direction:row;flex-wrap:wrap;align-content:flex-start;" id="sb-bank"></div>' +
+        '    <div class="bento-box-inner" style="flex:0 0 auto;min-height:48px;padding:8px 12px;"><span class="bento-label">COACH &amp; AI GRAMMAR TIP</span><p class="bento-text" id="sb-fb" style="font-size:12.5px;">Hint: ' + esc(item.hint) + '</p></div>' +
+        '    <div style="display:flex;gap:8px;justify-content:space-between;"><button class="hud-btn" id="sb-clear">Clear</button><div style="display:flex;gap:6px;"><button class="hud-btn hud-btn-primary" id="sb-check">Check</button><button class="hud-btn" id="sb-next">Next &rarr;</button></div></div>' +
+        '  </div>' +
         '</div>';
       var ansEl = document.getElementById('sb-answer'), bankEl = document.getElementById('sb-bank');
       chosen.forEach(function (w, i) { var b = document.createElement('button'); b.className = 'hud-btn hud-btn-primary'; b.textContent = w; b.onclick = function () { chosen.splice(i, 1); draw(); }; ansEl.appendChild(b); });
@@ -1480,11 +1500,14 @@
       var cur = prompts[idx % prompts.length];
       moduleRoot.innerHTML =
         '<div class="module-topbar"><div><span class="bento-label">GAME 7 · SPEAKING STAGE</span><h2 class="bento-title">' + esc(cur.category) + ' · Prompt ' + (idx + 1) + ' / ' + prompts.length + '</h2></div><div class="hud-actions"><button class="hud-btn" id="sp-prev">&lt; Prev</button><button class="hud-btn hud-btn-primary" id="sp-next">Next Prompt &rarr;</button></div></div>' +
-        '<div class="bento-2x2">' +
-        '  <div class="bento-card"><span class="bento-label">SPEAKING PROMPT</span>' + renderSpeakingScene(cur.category, { height: 105 }) + '<div class="bento-box-inner"><p class="bento-title" style="font-size:15px;">' + esc(cur.question) + '</p></div><button class="hud-btn" id="sp-say-q">🔊 Hear Question</button></div>' +
-        '  <div class="bento-card"><span class="bento-label">MODEL ANSWER</span><div class="bento-box-inner"><p class="bento-text" id="sp-model">' + esc(cur.aiAnswer) + '</p></div><div style="display:flex;gap:6px;"><button class="hud-btn" id="sp-say-a">🔊 Listen Model</button><button class="hud-btn hud-btn-portal" id="sp-ai-a">✨ Fresh AI Answer</button></div></div>' +
-        '  <div class="bento-card"><span class="bento-label">YOUR SPOKEN RESPONSE</span><textarea id="sp-user" class="bento-textarea" placeholder="Type or dictate your spoken answer here..."></textarea></div>' +
-        '  <div class="bento-card"><span class="bento-label">AI EXAMINER FEEDBACK</span><div class="bento-box-inner"><p class="bento-text" id="sp-fb">Click "Evaluate with Latest Gemini" to get natural phrasing &amp; band feedback.</p></div><button class="hud-btn hud-btn-primary" id="sp-eval">✨ Evaluate with Latest Gemini</button></div>' +
+        '<div style="display:grid;grid-template-columns:40fr 60fr;gap:12px;flex:1;min-height:0;">' +
+        '  <div class="bento-card" style="padding:10px;">' + renderStoryWorldScene(cur.category, (idx * 3 + 11) % STORY_PRESETS.length, { fill: true, visualState: { consequenceBadge: 'STAGE: ' + String(cur.category || 'SPEAKING').toUpperCase() } }) + '</div>' +
+        '  <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;min-height:0;">' +
+        '    <div class="bento-card"><span class="bento-label">SPEAKING PROMPT</span><div class="bento-box-inner"><p class="bento-title" style="font-size:14px;">' + esc(cur.question) + '</p></div><button class="hud-btn" id="sp-say-q">🔊 Hear Question</button></div>' +
+        '    <div class="bento-card"><span class="bento-label">MODEL ANSWER</span><div class="bento-box-inner"><p class="bento-text" id="sp-model" style="font-size:12.5px;">' + esc(cur.aiAnswer) + '</p></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="hud-btn" id="sp-say-a">🔊 Listen</button><button class="hud-btn hud-btn-portal" id="sp-ai-a">✨ Fresh AI Answer</button></div></div>' +
+        '    <div class="bento-card"><span class="bento-label">YOUR SPOKEN RESPONSE</span><textarea id="sp-user" class="bento-textarea" placeholder="Type or dictate your spoken answer here..."></textarea></div>' +
+        '    <div class="bento-card"><span class="bento-label">AI EXAMINER FEEDBACK</span><div class="bento-box-inner"><p class="bento-text" id="sp-fb" style="font-size:12.5px;">Click "Evaluate with Latest Gemini" to get natural phrasing &amp; band feedback.</p></div><button class="hud-btn hud-btn-primary" id="sp-eval">✨ Evaluate with Latest Gemini</button></div>' +
+        '  </div>' +
         '</div>';
       document.getElementById('sp-prev').onclick = function () { idx = (idx - 1 + prompts.length) % prompts.length; draw(); };
       document.getElementById('sp-next').onclick = function () { idx = (idx + 1) % prompts.length; draw(); };
@@ -1510,9 +1533,14 @@
       var cur = prompts[idx % prompts.length];
       moduleRoot.innerHTML =
         '<div class="module-topbar"><div><span class="bento-label">GAME 8 · WRITING ATELIER</span><h2 class="bento-title">Prompt ' + (idx + 1) + ' / ' + prompts.length + '</h2></div><div class="hud-actions"><button class="hud-btn" id="w-outline">✨ AI Outline</button><button class="hud-btn" id="w-next">Random Prompt</button><button class="hud-btn hud-btn-primary" id="w-analyze">✨ Analyze Writing</button></div></div>' +
-        '<div class="bento-left-wide">' +
-        '  <div class="bento-card"><span class="bento-label">WRITING PROMPT</span><p class="bento-title" style="font-size:15px;">' + esc(cur.prompt) + '</p><textarea id="w-text" class="bento-textarea" placeholder="Write your paragraph here... Hint: ' + esc(cur.hint) + '"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="signal-pill">1. Hook</span><span class="signal-pill">2. Supporting Detail</span><span class="signal-pill">3. Linking Words</span><span class="signal-pill">4. Conclusion</span></div></div>' +
-        '  <div class="bento-card"><span class="bento-label">AI WRITING COACH</span>' + renderWritingScene({ height: 155 }) + '<div class="bento-box-inner"><p class="bento-text" id="w-out">Write your response on the left and click "✨ Analyze Writing" for grammar, vocabulary, and CEFR/IELTS feedback.</p></div></div>' +
+        '<div style="display:grid;grid-template-columns:40fr 60fr;gap:12px;flex:1;min-height:0;">' +
+        '  <div class="bento-card" style="padding:10px;">' + renderStoryWorldScene('Writing · #' + (idx + 1), (idx * 5 + 17) % STORY_PRESETS.length, { fill: true, visualState: { consequenceBadge: 'WRITING ATELIER · #' + (idx + 1) } }) + '</div>' +
+        '  <div class="bento-card" style="gap:8px;">' +
+        '    <span class="bento-label">WRITING PROMPT</span><p class="bento-title" style="font-size:14.5px;">' + esc(cur.prompt) + '</p>' +
+        '    <textarea id="w-text" class="bento-textarea" placeholder="Write your paragraph here... Hint: ' + esc(cur.hint) + '" style="flex:1;min-height:0;"></textarea>' +
+        '    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="signal-pill">1. Hook</span><span class="signal-pill">2. Supporting Detail</span><span class="signal-pill">3. Linking Words</span><span class="signal-pill">4. Conclusion</span></div>' +
+        '    <div class="bento-box-inner" style="flex:0 0 auto;min-height:58px;padding:8px 12px;"><span class="bento-label">AI WRITING COACH</span><p class="bento-text" id="w-out" style="font-size:12.5px;">Write your response above and click "✨ Analyze Writing" for grammar, vocabulary, and CEFR/IELTS feedback.</p></div>' +
+        '  </div>' +
         '</div>';
       document.getElementById('w-next').onclick = function () { idx = (idx + 1) % prompts.length; draw(); };
       document.getElementById('w-outline').onclick = function () { askKokoroAi('Give a crisp 3-bullet outline (Topic, Detail, Conclusion) for this prompt: "' + cur.prompt + '"', document.getElementById('w-out')); };
