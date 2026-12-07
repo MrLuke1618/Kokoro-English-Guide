@@ -187,21 +187,31 @@
   }
 
   function drawHero(x, y, accent, propHtml, gender) {
-    var hair = gender === 'female'
-      ? '<circle cx="-7" cy="-16" r="4" fill="#1E1B4B"/><path d="M-6,-19 Q0,-24 6,-19" stroke="#1E1B4B" stroke-width="3" fill="none"/><polygon points="-7,12 7,12 4,-2 -4,-2" fill="' + accent + '"/>'
+    var backHair = gender === 'female'
+      ? '<path d="M-9,-17 Q-13,-4 -11,8 Q-6,12 -3,6 L3,6 Q6,12 11,8 Q13,-4 9,-17 Z" fill="#1E1B4B"/>' +
+        '<path d="M-8,-15 Q-14,-10 -13,0" stroke="#4338CA" stroke-width="2" fill="none" stroke-linecap="round"/>'
       : '';
+    var frontHair = gender === 'female'
+      ? '<path d="M-7.5,-15 Q-3,-22 0,-18 Q4,-22 7.5,-15 Q3,-18 0,-15 Q-3,-18 -7.5,-15 Z" fill="#1E1B4B"/>' +
+        '<path d="M-7,-14 Q-9,-6 -7,1 M7,-14 Q9,-6 7,1" stroke="#1E1B4B" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="-3" cy="-12" r="1.2" fill="#F472B6" opacity="0.55"/><circle cx="4.5" cy="-12" r="1.2" fill="#F472B6" opacity="0.55"/>'
+      : '<path d="M-7,-16 A7.5,7.5 0 0,1 7,-16 Z" fill="#1E1B4B"/>';
+    var tunic = gender === 'female'
+      ? '<polygon points="-4,-5 4,-5 8,12 -8,12" fill="' + accent + '"/>'
+      : '<line x1="0" y1="-6" x2="0" y2="11" stroke="' + accent + '" stroke-width="5" stroke-linecap="round"/>';
     return (
       '<g transform="translate(' + x + ',' + y + ')">' +
       '  <g class="scene-actor">' +
       '    <ellipse cx="0" cy="30" rx="11" ry="3.5" fill="rgba(0,0,0,0.55)"/>' +
-      '    <line x1="0" y1="10" x2="-7" y2="28" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>' +
-      '    <line x1="0" y1="10" x2="7" y2="28" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>' +
-      '    <line x1="0" y1="-6" x2="0" y2="11" stroke="' + accent + '" stroke-width="5" stroke-linecap="round"/>' +
-      hair +
+      backHair +
+      '    <line x1="0" y1="10" x2="-6" y2="28" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>' +
+      '    <line x1="0" y1="10" x2="6" y2="28" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>' +
+      tunic +
       '    <line x1="0" y1="0" x2="-10" y2="9" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round"/>' +
       '    <line x1="0" y1="0" x2="10" y2="7" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round"/>' +
       '    <circle cx="0" cy="-14" r="7" fill="#FDE68A"/>' +
-      '    <circle cx="2.5" cy="-14" r="1.3" fill="#0F172A"/>' +
+      '    <circle cx="-2" cy="-14" r="1.1" fill="#0F172A"/><circle cx="3" cy="-14" r="1.1" fill="#0F172A"/>' +
+      frontHair +
       (propHtml || '') +
       '  </g>' +
       '</g>'
@@ -1576,7 +1586,7 @@
         drawLiveGate(st, sx, sy, now, active);
       }
 
-      // 1.75x Larger Courtyard Stick-Figure Hero + Equipped Cosmetics
+      // 1.75x Larger Courtyard Female Stick-Figure Hero (Kokoro) + Equipped Cosmetics
       var px = player.x * w, py = player.y * h, leg = Math.sin(player.walkPhase) * 6, arm = Math.cos(player.walkPhase) * 5, bob = Math.abs(Math.sin(player.walkPhase)) * 3;
       ctx.save(); ctx.translate(px, py - bob); ctx.scale(1.75, 1.75);
       ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.ellipse(0, 18 + bob / 1.75, 14, 5, 0, 0, Math.PI * 2); ctx.fill();
@@ -1588,18 +1598,29 @@
       if (isCosmeticActive('cape')) {
         ctx.fillStyle = '#10B981'; ctx.beginPath(); ctx.moveTo(-4, -8); ctx.lineTo(-16, 12); ctx.lineTo(-2, 10); ctx.closePath(); ctx.fill();
       }
-      ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(-4, 6); ctx.lineTo(-4 + leg, 16); ctx.moveTo(4, 6); ctx.lineTo(4 - leg, 16); ctx.stroke();
+      // Back flowing female hair + swaying ponytail
+      var sway = Math.sin(now * 0.005 + player.walkPhase) * 2;
+      ctx.fillStyle = '#1E1B4B';
+      ctx.beginPath(); ctx.moveTo(-10, -24); ctx.quadraticCurveTo(-15 + sway, -6, -11 + sway, 6); ctx.lineTo(9, 6); ctx.quadraticCurveTo(12, -8, 9, -24); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-4, 7); ctx.lineTo(-4 + leg, 16); ctx.moveTo(4, 7); ctx.lineTo(4 - leg, 16); ctx.stroke();
       var outfitObj = getEquippedOutfit();
-      ctx.fillStyle = outfitObj.color; ctx.beginPath(); ctx.roundRect(-8, -11, 16, 19, 6); ctx.fill();
-      ctx.fillStyle = outfitObj.trim; ctx.fillRect(-6, -11, 12, 4);
-      ctx.strokeStyle = '#FDE68A'; ctx.lineWidth = 3;
+      // Flared A-line tunic/skirt
+      ctx.fillStyle = outfitObj.color;
+      ctx.beginPath(); ctx.moveTo(-7, -11); ctx.lineTo(7, -11); ctx.lineTo(11, 10); ctx.lineTo(-11, 10); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = outfitObj.trim; ctx.fillRect(-7, -11, 14, 3.5);
+      ctx.strokeStyle = '#FDE68A'; ctx.lineWidth = 2.8;
       ctx.beginPath(); ctx.moveTo(-8, -7); ctx.lineTo(-13 + arm * 0.6, 3); ctx.moveTo(8, -7); ctx.lineTo(13 - arm * 0.6, 3); ctx.stroke();
+      // Face + twin eyes + sakura blush
       ctx.fillStyle = '#FDE68A'; ctx.beginPath(); ctx.arc(0, -21, 9.5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#1E1B4B'; ctx.beginPath(); ctx.arc(0, -24, 10, Math.PI, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#0F172A'; ctx.beginPath(); ctx.arc(3.2, -21, 1.4, 0, Math.PI * 2); ctx.arc(7, -21, 1.4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(244,114,182,0.45)'; ctx.beginPath(); ctx.arc(-2, -18.5, 1.8, 0, Math.PI * 2); ctx.arc(6.5, -18.5, 1.8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0F172A'; ctx.beginPath(); ctx.arc(-0.5, -21, 1.3, 0, Math.PI * 2); ctx.arc(5, -21, 1.3, 0, Math.PI * 2); ctx.fill();
+      // Parted front bangs + side-locks
+      ctx.fillStyle = '#1E1B4B';
+      ctx.beginPath(); ctx.arc(0, -23.5, 10, Math.PI * 0.95, Math.PI * 2.05); ctx.lineTo(6, -21); ctx.lineTo(1, -24); ctx.lineTo(-4, -20.5); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(-10.5, -23, 3.5, 13, 1.5); ctx.fill();
       if (isCosmeticActive('ribbon')) {
-        ctx.fillStyle = '#F472B6'; ctx.beginPath(); ctx.arc(-8, -26, 3.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#F472B6'; ctx.beginPath(); ctx.arc(-8, -28, 3.8, 0, Math.PI * 2); ctx.fill();
       }
       if (isCosmeticActive('crown')) {
         ctx.fillStyle = '#FBBF24'; ctx.beginPath(); ctx.moveTo(-7, -30); ctx.lineTo(-5, -36); ctx.lineTo(0, -32); ctx.lineTo(5, -36); ctx.lineTo(7, -30); ctx.closePath(); ctx.fill();
@@ -1771,16 +1792,20 @@
       '  <g class="scene-actor">' +
       acc +
       '    <ellipse cx="0" cy="28" rx="13" ry="3.5" fill="rgba(0,0,0,0.55)"/>' +
-      '    <line x1="-5" y1="12" x2="-7" y2="27" stroke="#E2E8F0" stroke-width="3.5" stroke-linecap="round"/>' +
-      '    <line x1="5" y1="12" x2="7" y2="27" stroke="#E2E8F0" stroke-width="3.5" stroke-linecap="round"/>' +
-      '    <rect x="-10" y="-10" width="20" height="24" rx="7" fill="' + outfit.color + '"/>' +
-      '    <rect x="-8" y="-10" width="16" height="5" fill="' + outfit.trim + '"/>' +
+      '    <path d="M-11,-23 Q-17,-6 -13,10 Q-7,14 -4,8 L4,8 Q7,14 13,10 Q17,-6 11,-23 Z" fill="#1E1B4B"/>' +
+      '    <path d="M-11,-20 Q-18,-10 -15,3" stroke="#4338CA" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '    <line x1="-5" y1="12" x2="-6.5" y2="27" stroke="#E2E8F0" stroke-width="3.2" stroke-linecap="round"/>' +
+      '    <line x1="5" y1="12" x2="6.5" y2="27" stroke="#E2E8F0" stroke-width="3.2" stroke-linecap="round"/>' +
+      '    <polygon points="-9,-10 9,-10 13,15 -13,15" fill="' + outfit.color + '"/>' +
+      '    <rect x="-8" y="-10" width="16" height="4.5" rx="1.5" fill="' + outfit.trim + '"/>' +
       sleeveHtml +
-      '    <line x1="-10" y1="-6" x2="-15" y2="5" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>' +
-      '    <line x1="10" y1="-6" x2="15" y2="5" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>' +
+      '    <line x1="-9" y1="-6" x2="-15" y2="5" stroke="#FDE68A" stroke-width="2.8" stroke-linecap="round"/>' +
+      '    <line x1="9" y1="-6" x2="15" y2="5" stroke="#FDE68A" stroke-width="2.8" stroke-linecap="round"/>' +
       '    <circle cx="0" cy="-19" r="9.5" fill="#FDE68A"/>' +
-      '    <path d="M-9.5,-21 A10,10 0 0,1 9.5,-21 Z" fill="#1E1B4B"/>' +
-      '    <circle cx="3.5" cy="-19" r="1.5" fill="#0F172A"/>' +
+      '    <circle cx="-4.5" cy="-16.5" r="1.7" fill="#F472B6" opacity="0.45"/><circle cx="4.5" cy="-16.5" r="1.7" fill="#F472B6" opacity="0.45"/>' +
+      '    <circle cx="-3" cy="-19" r="1.4" fill="#0F172A"/><circle cx="3" cy="-19" r="1.4" fill="#0F172A"/>' +
+      '    <path d="M-10,-21 Q-5,-30 0,-26 Q5,-30 10,-21 Q5,-24 0,-20 Q-5,-24 -10,-21 Z" fill="#1E1B4B"/>' +
+      '    <path d="M-9.5,-20 Q-12,-10 -9.5,-1 M9.5,-20 Q12,-10 9.5,-1" stroke="#1E1B4B" stroke-width="3" fill="none" stroke-linecap="round"/>' +
       '  </g>' +
       '</g>';
     return wrapScene(360, 140, inner, { fill: true, badge: 'LIVE PREVIEW · ' + outfit.name.toUpperCase(), badgeColor: outfit.color });
