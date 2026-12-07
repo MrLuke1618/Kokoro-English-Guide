@@ -188,11 +188,11 @@
 
   function drawHero(x, y, accent, propHtml, gender) {
     var backHair = gender === 'female'
-      ? '<path d="M-9,-17 Q-13,-4 -11,8 Q-6,12 -3,6 L3,6 Q6,12 11,8 Q13,-4 9,-17 Z" fill="#1E1B4B"/>' +
-        '<path d="M-8,-15 Q-14,-10 -13,0" stroke="#4338CA" stroke-width="2" fill="none" stroke-linecap="round"/>'
+      ? '<circle cx="0" cy="-15.5" r="8.2" fill="#1E1B4B"/>' +
+        '<path d="M-8.5,-16 Q-12.5,-4 -10.5,8 Q-5.5,12 -3,6 L3,6 Q5.5,12 10.5,8 Q12.5,-4 8.5,-16 Z" fill="#1E1B4B"/>'
       : '';
     var frontHair = gender === 'female'
-      ? '<path d="M-7.5,-15 Q-3,-22 0,-18 Q4,-22 7.5,-15 Q3,-18 0,-15 Q-3,-18 -7.5,-15 Z" fill="#1E1B4B"/>' +
+      ? '<path d="M-7.8,-15 Q-7.8,-23 0,-23 Q7.8,-23 7.8,-15 Q3.5,-18.5 0,-15.5 Q-3.5,-18.5 -7.8,-15 Z" fill="#1E1B4B"/>' +
         '<path d="M-7,-14 Q-9,-6 -7,1 M7,-14 Q9,-6 7,1" stroke="#1E1B4B" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
         '<circle cx="-3" cy="-12" r="1.2" fill="#F472B6" opacity="0.55"/><circle cx="4.5" cy="-12" r="1.2" fill="#F472B6" opacity="0.55"/>'
       : '<path d="M-7,-16 A7.5,7.5 0 0,1 7,-16 Z" fill="#1E1B4B"/>';
@@ -1839,8 +1839,9 @@
       '  <g class="scene-actor">' +
       acc +
       '    <ellipse cx="0" cy="28" rx="13" ry="3.5" fill="rgba(0,0,0,0.55)"/>' +
-      '    <path d="M-11,-23 Q-17,-6 -13,10 Q-7,14 -4,8 L4,8 Q7,14 13,10 Q17,-6 11,-23 Z" fill="#1E1B4B"/>' +
-      '    <path d="M-11,-20 Q-18,-10 -15,3" stroke="#4338CA" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '    <circle cx="0" cy="-21" r="11" fill="#1E1B4B"/>' +
+      '    <path d="M-11,-22 Q-16,-5 -13,11 Q-7,15 -4,8 L4,8 Q7,15 13,11 Q16,-5 11,-22 Z" fill="#1E1B4B"/>' +
+      '    <path d="M-11,-19 Q-17,-9 -14,4" stroke="#4338CA" stroke-width="2" fill="none" stroke-linecap="round"/>' +
       '    <line x1="-5" y1="12" x2="-6.5" y2="27" stroke="#E2E8F0" stroke-width="3.2" stroke-linecap="round"/>' +
       '    <line x1="5" y1="12" x2="6.5" y2="27" stroke="#E2E8F0" stroke-width="3.2" stroke-linecap="round"/>' +
       '    <polygon points="-9,-10 9,-10 13,15 -13,15" fill="' + outfit.color + '"/>' +
@@ -1851,7 +1852,7 @@
       '    <circle cx="0" cy="-19" r="9.5" fill="#FDE68A"/>' +
       '    <circle cx="-4.5" cy="-16.5" r="1.7" fill="#F472B6" opacity="0.45"/><circle cx="4.5" cy="-16.5" r="1.7" fill="#F472B6" opacity="0.45"/>' +
       '    <circle cx="-3" cy="-19" r="1.4" fill="#0F172A"/><circle cx="3" cy="-19" r="1.4" fill="#0F172A"/>' +
-      '    <path d="M-10,-21 Q-5,-30 0,-26 Q5,-30 10,-21 Q5,-24 0,-20 Q-5,-24 -10,-21 Z" fill="#1E1B4B"/>' +
+      '    <path d="M-10.4,-20.5 Q-10.4,-30.5 0,-30.5 Q10.4,-30.5 10.4,-20.5 Q5,-24.5 0,-21 Q-5,-24.5 -10.4,-20.5 Z" fill="#1E1B4B"/>' +
       '    <path d="M-9.5,-20 Q-12,-10 -9.5,-1 M9.5,-20 Q12,-10 9.5,-1" stroke="#1E1B4B" stroke-width="3" fill="none" stroke-linecap="round"/>' +
       '  </g>' +
       '</g>';
