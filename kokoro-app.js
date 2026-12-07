@@ -1749,8 +1749,17 @@
     if (has(eq, 'kitsune')) acc += '<circle cx="6" cy="-19" r="5.5" fill="#FFFFFF"/><circle cx="8" cy="-19" r="1.5" fill="#EF4444"/>';
 
     var spiritSvg = sp
-      ? '<g transform="translate(120,66)" class="scene-float"><circle cx="0" cy="0" r="18" fill="' + sp.glow + '"/><circle cx="0" cy="0" r="9" fill="' + sp.color + '"/><circle cx="3" cy="-1" r="1.5" fill="#0F172A"/></g>'
+      ? '<g transform="translate(105,66)"><g class="scene-float"><circle cx="0" cy="0" r="18" fill="' + sp.glow + '"/><circle cx="0" cy="0" r="9.5" fill="' + sp.color + '"/><circle cx="3" cy="-1" r="1.6" fill="#0F172A"/></g></g>'
       : '';
+
+    var sleeveHtml = '';
+    if (outfit.id === 'outfit_royal') {
+      sleeveHtml = '<polygon points="-10,-8 -20,10 -10,12" fill="' + outfit.color + '"/><polygon points="10,-8 20,10 10,12" fill="' + outfit.color + '"/><line x1="-10" y1="2" x2="10" y2="2" stroke="' + outfit.trim + '" stroke-width="3"/>';
+    } else if (outfit.id === 'outfit_scholar') {
+      sleeveHtml = '<polygon points="-10,-10 -14,18 14,18 10,-10" fill="' + outfit.color + '" opacity="0.9"/><line x1="0" y1="-10" x2="0" y2="18" stroke="' + outfit.trim + '" stroke-width="2"/>';
+    } else if (outfit.id === 'outfit_cyber') {
+      sleeveHtml = '<line x1="-10" y1="-6" x2="-15" y2="6" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/><line x1="10" y1="-6" x2="15" y2="6" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/><rect x="-7" y="-2" width="14" height="3" fill="#38BDF8"/>';
+    }
 
     var inner =
       '<defs><linearGradient id="shpG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#090D16"/><stop offset="100%" stop-color="#1E1B4B"/></linearGradient></defs>' +
@@ -1758,13 +1767,21 @@
       bgProps +
       '<rect x="0" y="108" width="360" height="32" fill="#070A14"/>' +
       spiritSvg +
-      '<g transform="translate(190,76)" class="scene-actor">' +
+      '<g transform="translate(185,72) scale(1.32)">' +
+      '  <g class="scene-actor">' +
       acc +
-      '<line x1="-5" y1="12" x2="-7" y2="28" stroke="#E2E8F0" stroke-width="3.5" stroke-linecap="round"/>' +
-      '<line x1="5" y1="12" x2="7" y2="28" stroke="#E2E8F0" stroke-width="3.5" stroke-linecap="round"/>' +
-      '<rect x="-10" y="-10" width="20" height="24" rx="7" fill="' + outfit.color + '"/>' +
-      '<rect x="-8" y="-10" width="16" height="5" fill="' + outfit.trim + '"/>' +
-      '<circle cx="0" cy="-19" r="9.5" fill="#FDE68A"/><circle cx="3.5" cy="-19" r="1.5" fill="#0F172A"/>' +
+      '    <ellipse cx="0" cy="28" rx="13" ry="3.5" fill="rgba(0,0,0,0.55)"/>' +
+      '    <line x1="-5" y1="12" x2="-7" y2="27" stroke="#E2E8F0" stroke-width="3.5" stroke-linecap="round"/>' +
+      '    <line x1="5" y1="12" x2="7" y2="27" stroke="#E2E8F0" stroke-width="3.5" stroke-linecap="round"/>' +
+      '    <rect x="-10" y="-10" width="20" height="24" rx="7" fill="' + outfit.color + '"/>' +
+      '    <rect x="-8" y="-10" width="16" height="5" fill="' + outfit.trim + '"/>' +
+      sleeveHtml +
+      '    <line x1="-10" y1="-6" x2="-15" y2="5" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>' +
+      '    <line x1="10" y1="-6" x2="15" y2="5" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>' +
+      '    <circle cx="0" cy="-19" r="9.5" fill="#FDE68A"/>' +
+      '    <path d="M-9.5,-21 A10,10 0 0,1 9.5,-21 Z" fill="#1E1B4B"/>' +
+      '    <circle cx="3.5" cy="-19" r="1.5" fill="#0F172A"/>' +
+      '  </g>' +
       '</g>';
     return wrapScene(360, 140, inner, { fill: true, badge: 'LIVE PREVIEW · ' + outfit.name.toUpperCase(), badgeColor: outfit.color });
   }
