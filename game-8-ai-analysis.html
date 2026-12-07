@@ -6,6 +6,7 @@
         <title>Magical English Guide - AI Writing Analysis</title>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" />
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+        <script src="auto-latest-gemini.js"></script>
         <style>
             * {
                 box-sizing: border-box;
@@ -288,7 +289,7 @@
 
         <script>
             // API key for Gemini (same as your working code)
-            const GEMINI_API_KEY = "AIzaSyDmKfMMah0cBthsv5YpqxfVP0rV8te-wE4";
+            const GEMINI_API_KEY = (window.KokoroGemini && window.KokoroGemini.getApiKey()) || "";
 
             // DOM elements
             const phaseIndicator = document.getElementById("phaseIndicator");
@@ -394,29 +395,14 @@
                 analysisResult.style.display = "block";
             }
 
-            // Using the same pattern as your working game-7 code
             async function generateContent(userQuery, systemPrompt) {
                 try {
-                    const payload = {
-                        contents: [{ parts: [{ text: userQuery }] }],
-                        systemInstruction: { parts: [{ text: systemPrompt }] },
-                    };
-
-                    // Using the same API endpoint pattern as your working code
-                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${GEMINI_API_KEY}`;
-
-                    const resp = await fetch(apiUrl, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify(payload),
+                    const res = await window.KokoroGemini.generateText(userQuery, {
+                        systemInstruction: systemPrompt,
+                        temperature: 0.75,
                     });
+                    const raw = res.text || null;
 
-                    if (!resp.ok) throw new Error(`API error ${resp.status}`);
-
-                    const json = await resp.json();
-                    const raw = json?.candidates?.[0]?.content?.parts?.[0]?.text || null;
-
-                    // Clean up the response
                     if (raw && typeof raw === "string") {
                         return raw
                             .replace(/[`*_#~►•→←↑↓•◦–—▪▫]/g, "")

@@ -392,11 +392,11 @@
             </div>
         </div>
 
+        <script src="auto-latest-gemini.js"></script>
         <script>
-            // Corrected API key from your previous conversation.
-            const API_KEY = "AIzaSyDmKfMMah0cBthsv5YpqxfVP0rV8te-wE4";
-            const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${API_KEY}`;
-            const TTS_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${API_KEY}`;
+            function getActiveApiKey() {
+                return (window.KokoroGemini && window.KokoroGemini.getApiKey()) || "";
+            }
 
             let currentConversation = [];
             let currentTurnIndex = 0;
@@ -540,52 +540,31 @@
                 hideTranscript();
 
                 const conversationType = conversationSelect.value.replace(/_/g, " ");
-                const prompt = `Generate a 5-turn English conversation for listening practice. The topic should be "${conversationType}". The conversation should be between two speakers. For each turn, provide the speaker name and the sentence. The speakers should have natural names like 'Joe' and 'Jane' for the first two speakers, 'Mark' and 'Emily' for business, 'Sarah' and 'Tom' for daily conversation, 'Man' and 'Woman' for test conversations, 'Nurse' and 'Patient' and 'Doctor' for medical, 'Agent' and 'Passenger' for travel, and 'Professor' and 'Student' for academic discussions. Ensure the sentences are concise and clear for listening practice. Return the response as a JSON array of objects with 'speaker' and 'text' properties.`;
+                const seedAngle = Math.floor(Math.random() * 1000);
+                const prompt = `Generate a fresh 5-turn English conversation (variation #${seedAngle}) for listening practice. The topic should be "${conversationType}". The conversation should be between two speakers. For each turn, provide the speaker name and the sentence. Ensure the sentences are concise and clear for listening practice. Return the response as a JSON array of objects with 'speaker' and 'text' properties.`;
 
-                const payload = {
-                    contents: [
-                        {
-                            parts: [{ text: prompt }],
-                        },
-                    ],
-                    generationConfig: {
-                        responseMimeType: "application/json",
-                        responseSchema: {
-                            type: "ARRAY",
-                            items: {
-                                type: "OBJECT",
-                                properties: {
-                                    speaker: { type: "STRING" },
-                                    text: { type: "STRING" },
+                try {
+                    const { text: rawText } = await window.KokoroGemini.generateText(prompt, {
+                        temperature: 0.9,
+                        generationConfig: {
+                            responseMimeType: "application/json",
+                            responseSchema: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        speaker: { type: "STRING" },
+                                        text: { type: "STRING" },
+                                    },
                                 },
                             },
                         },
-                    },
-                };
-
-                try {
-                    const response = await fetchWithExponentialBackoff(API_URL, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify(payload),
                     });
 
-                    if (!response.ok) {
-                        throw new Error("API response was not ok.");
-                    }
-
-                    const result = await response.json();
-
-                    // Add a check to ensure the response structure is as expected
-                    if (!result.candidates || !result.candidates[0] || !result.candidates[0].content || !result.candidates[0].content.parts || !result.candidates[0].content.parts[0]) {
-                        throw new Error("Invalid API response structure.");
-                    }
-
-                    const rawText = result.candidates[0].content.parts[0].text;
                     const cleanedText = cleanJsonResponse(rawText);
                     const conversationText = JSON.parse(cleanedText);
 
-                    currentConversation = conversationText.map((turn, index) => ({
+                    currentConversation = conversationText.map((turn) => ({
                         ...turn,
                     }));
 
@@ -593,7 +572,7 @@
                     startConversation();
                 } catch (error) {
                     console.error("Failed to generate conversation:", error);
-                    feedbackDiv.textContent = "Failed to generate conversation. Please check your API key or try again later.";
+                    feedbackDiv.textContent = error && error.message ? error.message : "Failed to generate conversation. Please check your Gemini API key in the Courtyard HUD.";
                     feedbackDiv.className = "feedback-message incorrect";
                     setLoading(false);
                     resetGame();
@@ -604,70 +583,13 @@
                 const currentTurn = currentConversation[currentTurnIndex];
                 if (!currentTurn) return;
 
-                // Use the TTS API to get the audio
-                const payload = {
-                    contents: [
-                        {
-                            parts: [{ text: currentTurn.text }],
-                        },
-                    ],
-                    generationConfig: {
-                        responseModalities: ["AUDIO"],
-                        speechConfig: {
-                            voiceConfig: {
-                                prebuiltVoiceConfig: { voiceName: "Puck" },
-                            },
-                        },
-                    },
-                };
-
-                playBtn.disabled = true;
-                feedbackDiv.textContent = "Generating audio...";
-
-                try {
-                    const response = await fetchWithExponentialBackoff(TTS_API_URL, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify(payload),
-                    });
-
-                    if (!response.ok) {
-                        throw new Error("TTS API response was not ok.");
-                    }
-
-                    const result = await response.json();
-                    const audioData = result?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
-                    const mimeType = result?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.mimeType;
-
-                    if (audioData && mimeType && mimeType.startsWith("audio/")) {
-                        const sampleRateMatch = mimeType.match(/rate=(\d+)/);
-                        const sampleRate = sampleRateMatch ? parseInt(sampleRateMatch[1], 10) : 16000;
-                        const pcmData = base64ToArrayBuffer(audioData);
-                        const pcm16 = new Int16Array(pcmData);
-                        const wavBlob = pcmToWav(pcm16, sampleRate);
-                        const audioUrl = URL.createObjectURL(wavBlob);
-
-                        if (audio) {
-                            audio.pause();
-                            audio.currentTime = 0;
-                        }
-                        audio = new Audio(audioUrl);
-                        audio.playbackRate = speedSlider.value;
-                        audio.play();
-
-                        audio.onended = () => {
-                            playBtn.disabled = false;
-                            feedbackDiv.textContent = "Listen again or type your answer and click 'Check Answer'.";
-                        };
-                    } else {
-                        throw new Error("Invalid audio data from TTS API.");
-                    }
-                } catch (error) {
-                    console.error("Failed to play turn:", error);
-                    feedbackDiv.textContent = "Failed to play audio. Please try again.";
-                    feedbackDiv.className = "feedback-message incorrect";
-                    playBtn.disabled = false;
+                playBtn.disabled = false;
+                feedbackDiv.textContent = "Playing voice cue...";
+                if (window.KokoroGemini && window.KokoroGemini.speakText(currentTurn.text, "en-US", parseFloat(speedSlider.value || "1"))) {
+                    feedbackDiv.textContent = "";
+                    return;
                 }
+                feedbackDiv.textContent = "Speech synthesis unavailable in this browser.";
             }
 
             function startConversation() {

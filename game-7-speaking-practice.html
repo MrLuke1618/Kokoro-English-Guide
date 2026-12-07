@@ -6,6 +6,7 @@
         <title>Magical English Guide - Speaking Practice</title>
         <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+        <script src="auto-latest-gemini.js"></script>
 
         <style>
             :root {
@@ -747,23 +748,15 @@
                 return t;
             }
 
-            // --- Generate content (AI) ---
-            // NOTE: keeps the API key inline as earlier; for production, move key server-side!
+            // --- Generate content (AI via Auto-Latest Gemini) ---
             async function generateContent(userQuery, systemPrompt) {
                 try {
-                    const payload = {
-                        contents: [{ parts: [{ text: userQuery }] }],
-                        systemInstruction: { parts: [{ text: systemPrompt }] },
-                    };
-                    const apiKey = "AIzaSyDmKfMMah0cBthsv5YpqxfVP0rV8te-wE4"; // <-- keep safe
-                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
-                    const resp = await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-                    if (!resp.ok) throw new Error(`API error ${resp.status}`);
-                    const json = await resp.json();
-                    const raw = json?.candidates?.[0]?.content?.parts?.[0]?.text || null;
-                    const cleaned = sanitizeAIText(raw);
-                    debugLog("AI raw (preview):", raw ? raw.substring(0, 600) : raw);
-                    debugLog("AI cleaned (preview):", cleaned ? cleaned.substring(0, 600) : cleaned);
+                    const res = await window.KokoroGemini.generateText(userQuery, {
+                        systemInstruction: systemPrompt,
+                        temperature: 0.85,
+                    });
+                    const cleaned = sanitizeAIText(res.text);
+                    debugLog("AI model:", res.model);
                     return cleaned;
                 } catch (err) {
                     console.error("generateContent failed:", err);
@@ -772,35 +765,10 @@
                 }
             }
 
-            // --- Generate TTS via Gemini (optional) ---
+            // --- Generate TTS (Web Speech API clean synthesis) ---
             async function generateTTS(text) {
-                try {
-                    const payload = {
-                        contents: [{ parts: [{ text }] }],
-                        generationConfig: {
-                            responseModalities: ["AUDIO"],
-                            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Zephyr" } } },
-                        },
-                    };
-                    const apiKey = "AIzaSyDmKfMMah0cBthsv5YpqxfVP0rV8te-wE4";
-                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
-                    const resp = await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-                    if (!resp.ok) throw new Error(`TTS API ${resp.status}`);
-                    const json = await resp.json();
-                    const part = json?.candidates?.[0]?.content?.parts?.[0];
-                    const audioData = part?.inlineData?.data;
-                    const mimeType = part?.inlineData?.mimeType || "";
-                    if (audioData && mimeType && mimeType.startsWith("audio/")) {
-                        const sampleRateMatch = mimeType.match(/rate=(\d+)/);
-                        const sampleRate = parseInt(sampleRateMatch?.[1] || "24000", 10);
-                        const pcm = base64ToArrayBuffer(audioData);
-                        const pcm16 = new Int16Array(pcm);
-                        const wav = pcmToWav(pcm16, sampleRate);
-                        return URL.createObjectURL(wav);
-                    }
-                } catch (err) {
-                    console.error("generateTTS failed:", err);
-                    debugLog("TTS failed:", err.message || err);
+                if (window.KokoroGemini && window.KokoroGemini.speakText(text, "en-US", 0.95)) {
+                    return null;
                 }
                 return null;
             }
