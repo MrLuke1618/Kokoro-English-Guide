@@ -3,324 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kokoro English Guide · Sakura Courtyard | MrLuke1618 Ecosystem</title>
+    <title>Kokoro English Guide · 2027 Sakura Dojo | MrLuke1618</title>
+    <link rel="stylesheet" href="styles.css" />
     <script src="auto-latest-gemini.js"></script>
-    <style>
-      *, *::before, *::after { box-sizing: border-box; }
-      html, body {
-        margin: 0;
-        padding: 0;
-        width: 100vw;
-        height: 100dvh;
-        overflow: hidden;
-        background: #070A14;
-        color: #F8FAFC;
-        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        user-select: none;
-      }
-      .hud-shell {
-        display: flex;
-        flex-direction: column;
-        width: 100vw;
-        height: 100dvh;
-        overflow: hidden;
-        background: #070A14;
-      }
-      .hud-header {
-        min-height: 52px;
-        flex-shrink: 0;
-        border-bottom: 1px solid #1E293B;
-        background: #0D1224;
-        padding: 6px 14px;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-      }
-      .hud-brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        min-width: 0;
-      }
-      .hud-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        border-radius: 9999px;
-        padding: 4px 10px;
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        background: rgba(244, 114, 182, 0.16);
-        color: #F472B6;
-        border: 1px solid rgba(244, 114, 182, 0.4);
-        flex-shrink: 0;
-      }
-      .hud-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 9999px;
-        background: #F472B6;
-        animation: hudPulse 1.6s infinite ease-in-out;
-      }
-      .hud-title {
-        font-size: 15px;
-        font-weight: 800;
-        color: #FFFFFF;
-        margin: 0;
-        white-space: nowrap;
-      }
-      .hud-watermark {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 11px;
-        color: #94A3B8;
-        margin-left: 6px;
-        white-space: nowrap;
-      }
-      @media (max-width: 1120px) {
-        .hud-watermark { display: none; }
-      }
-      .hud-actions {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        flex-wrap: wrap;
-      }
-      .hud-btn {
-        appearance: none;
-        border: 1px solid #1E293B;
-        background: #070A14;
-        color: #E2E8F0;
-        border-radius: 8px;
-        padding: 6px 10px;
-        font-size: 12px;
-        font-weight: 700;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        text-decoration: none;
-        transition: all 0.15s ease;
-      }
-      .hud-btn:hover {
-        color: #FFFFFF;
-        border-color: #F472B6;
-        transform: translateY(-1px);
-      }
-      .hud-btn-portal {
-        border-color: rgba(251, 191, 36, 0.5);
-        background: rgba(251, 191, 36, 0.12);
-        color: #FBBF24;
-      }
-      .hud-btn-portal:hover {
-        border-color: #FBBF24;
-        background: rgba(251, 191, 36, 0.22);
-      }
-      .hud-main {
-        flex: 1;
-        min-height: 0;
-        padding: 10px 14px;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        overflow: hidden;
-        position: relative;
-      }
-      .courtyard-wrap {
-        flex: 1;
-        min-height: 0;
-        display: grid;
-        grid-template-columns: 1fr 250px;
-        gap: 10px;
-        overflow: hidden;
-      }
-      @media (max-width: 960px) {
-        .courtyard-wrap {
-          grid-template-columns: 1fr;
-        }
-        .station-rail {
-          display: none !important;
-        }
-      }
-      .canvas-box {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        min-height: 0;
-        border-radius: 14px;
-        border: 1px solid #1E293B;
-        overflow: hidden;
-        background: #070A14;
-      }
-      #courtyard-canvas {
-        width: 100%;
-        height: 100%;
-        display: block;
-        cursor: pointer;
-      }
-      .station-rail {
-        background: #0D1224;
-        border: 1px solid #1E293B;
-        border-radius: 14px;
-        padding: 10px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 6px;
-        overflow: hidden;
-      }
-      .station-list {
-        flex: 1;
-        min-height: 0;
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 5px;
-        overflow: hidden;
-      }
-      .station-item {
-        appearance: none;
-        width: 100%;
-        text-align: left;
-        background: #070A14;
-        border: 1px solid #1E293B;
-        border-radius: 9px;
-        padding: 6px 9px;
-        color: #E2E8F0;
-        font-size: 11.5px;
-        font-weight: 700;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6px;
-        transition: all 0.15s ease;
-      }
-      .station-item:hover {
-        border-color: #F472B6;
-        background: #131933;
-        transform: translateX(2px);
-      }
-      .game-stage {
-        flex: 1;
-        min-height: 0;
-        display: none;
-        flex-direction: column;
-        border-radius: 14px;
-        border: 1px solid #1E293B;
-        background: #0D1224;
-        overflow: hidden;
-      }
-      .game-stage.open {
-        display: flex;
-      }
-      .game-stage-bar {
-        flex-shrink: 0;
-        padding: 8px 12px;
-        border-bottom: 1px solid #1E293B;
-        background: #0D1224;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-      }
-      .game-frame {
-        flex: 1;
-        min-height: 0;
-        width: 100%;
-        border: 0;
-        background: #070A14;
-      }
-      .memory-toast {
-        position: absolute;
-        top: 16px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 30;
-        background: rgba(13, 18, 36, 0.96);
-        border: 1px solid #F472B6;
-        color: #FCE7F3;
-        padding: 8px 16px;
-        border-radius: 9999px;
-        font-size: 12.5px;
-        font-weight: 700;
-        box-shadow: 0 10px 30px rgba(244, 114, 182, 0.25);
-        display: none;
-      }
-      .hud-guide-bar {
-        min-height: 52px;
-        flex-shrink: 0;
-        border-top: 1px solid #1E293B;
-        background: #0D1224;
-        padding: 8px 16px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .hud-guide-pill {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        padding: 3px 9px;
-        border-radius: 9999px;
-        border: 1px solid rgba(244, 114, 182, 0.45);
-        background: rgba(244, 114, 182, 0.14);
-        color: #F472B6;
-        flex-shrink: 0;
-      }
-      .hud-guide-text {
-        font-size: 14px;
-        font-weight: 500;
-        color: #F8FAFC;
-        margin: 0;
-        line-height: 1.35;
-        flex: 1;
-        min-width: 0;
-      }
-      .hud-guide-key {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 11px;
-        font-weight: 700;
-        padding: 3px 8px;
-        border-radius: 6px;
-        border: 1px solid #334155;
-        background: #070A14;
-        color: #CBD5E1;
-        flex-shrink: 0;
-      }
-      .modal-backdrop {
-        position: fixed;
-        inset: 0;
-        z-index: 60;
-        background: rgba(7, 10, 20, 0.84);
-        backdrop-filter: blur(6px);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 16px;
-      }
-      .modal-backdrop.open { display: flex; }
-      .modal-card {
-        width: 100%;
-        max-width: 460px;
-        border-radius: 16px;
-        border: 1px solid #1E293B;
-        background: #0D1224;
-        padding: 20px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-      @keyframes hudPulse {
-        0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.45; transform: scale(0.85); }
-      }
-    </style>
   </head>
   <body>
     <div class="hud-shell">
@@ -332,9 +17,27 @@
         </div>
 
         <div class="hud-actions">
+          <button
+            type="button"
+            id="btn-courtyard-back"
+            class="hud-btn"
+            style="display:none;"
+            data-guide="Return to the playable 2.5D Sakura Courtyard."
+            data-guide-key="[ESC]"
+          >
+            &larr; Courtyard
+          </button>
           <span id="xp-pill" class="hud-btn" style="cursor:default;color:#FBBF24;border-color:rgba(251,191,36,0.35);">
             ★ 0 XP
           </span>
+          <button
+            type="button"
+            id="btn-bgm"
+            class="hud-btn"
+            data-guide="Toggle ambient Studio Ghibli-inspired background music across the Courtyard and mini-games."
+          >
+            ♪ BGM: Off
+          </button>
           <a
             id="btn-memory-portal"
             href="https://mrluke1618.github.io/Kokoro-Magical-Tour/"
@@ -347,7 +50,7 @@
             type="button"
             id="btn-api-key"
             class="hud-btn"
-            data-guide="Add or update your Gemini API key so Listening, Speaking, and Writing AI use the newest Gemini Flash model."
+            data-guide="Connect your Gemini API key so every module uses the latest Gemini Flash model."
           >
             🔑 Gemini Key
           </button>
@@ -363,13 +66,14 @@
         </div>
       </header>
 
-      <main class="hud-main">
+      <main id="hud-stage" class="hud-stage" style="background-image:url('images/bg-menu.jpg');">
         <div id="memory-toast" class="memory-toast"></div>
 
+        <!-- Playable 2.5D Sakura Courtyard -->
         <div id="courtyard-wrap" class="courtyard-wrap">
           <div class="canvas-box">
             <canvas id="courtyard-canvas"></canvas>
-            <div style="position:absolute;top:12px;left:12px;pointer-events:none;display:flex;gap:8px;flex-wrap:wrap;">
+            <div style="position:absolute;top:12px;left:12px;pointer-events:none;">
               <span style="padding:4px 10px;border-radius:9999px;background:rgba(13,18,36,0.9);border:1px solid #1E293B;font-family:ui-monospace,monospace;font-size:11px;font-weight:700;color:#F8FAFC;">
                 WASD / Arrows / Click to Walk · [E] Enter Station
               </span>
@@ -377,39 +81,21 @@
             <button
               type="button"
               id="btn-enter-nearby"
-              style="display:none;position:absolute;bottom:14px;right:14px;padding:8px 14px;border-radius:10px;background:#0D1224;border:2px solid #F472B6;color:#FFFFFF;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,0.45);"
+              style="display:none;position:absolute;bottom:14px;right:14px;padding:8px 14px;border-radius:10px;background:#0D1224;border:2px solid #F472B6;color:#FFFFFF;font-size:12px;font-weight:800;cursor:pointer;"
             ></button>
           </div>
 
           <aside class="station-rail" aria-label="Courtyard Quick Stations">
             <div style="display:flex;align-items:center;justify-content:space-between;">
-              <span style="font-family:ui-monospace,monospace;font-size:11px;font-weight:700;color:#F472B6;letter-spacing:0.06em;">
-                SAKURA COURTYARD
-              </span>
+              <span class="bento-label">SAKURA COURTYARD</span>
               <span style="font-family:ui-monospace,monospace;font-size:10px;color:#94A3B8;">10 STOPS</span>
             </div>
             <div id="station-list" class="station-list"></div>
           </aside>
         </div>
 
-        <div id="game-stage" class="game-stage">
-          <div class="game-stage-bar">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <button
-                type="button"
-                id="btn-back-courtyard"
-                class="hud-btn"
-                data-guide="Leave this module and return to the playable 2.5D Sakura Courtyard."
-                data-guide-key="[ESC]"
-              >
-                &larr; Back to Courtyard
-              </button>
-              <span id="active-station-title" style="font-size:13px;font-weight:800;color:#FFFFFF;"></span>
-            </div>
-            <span style="font-family:ui-monospace,monospace;font-size:11px;color:#F472B6;">+25 XP PER SESSION</span>
-          </div>
-          <iframe id="game-frame" class="game-frame" title="Kokoro English Module"></iframe>
-        </div>
+        <!-- Active 16:9 Bento Module View -->
+        <div id="module-root" class="module-shell" style="display:none;"></div>
       </main>
 
       <footer class="hud-guide-bar" role="status" aria-live="polite">
@@ -421,429 +107,30 @@
       </footer>
     </div>
 
+    <!-- Gemini Key Modal -->
     <div id="key-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-      <div class="modal-card">
+      <div class="modal-card" style="max-width:460px;">
         <div style="display:flex;align-items:center;justify-content:space-between;">
           <span class="hud-badge"><span class="hud-dot"></span><span>AUTO-LATEST GEMINI</span></span>
           <button type="button" id="btn-close-key" class="hud-btn">Close</button>
         </div>
-        <h2 style="margin:0;font-size:17px;font-weight:800;color:#FFFFFF;">Connect Your Gemini API Key</h2>
-        <p style="margin:0;font-size:12.5px;color:#CBD5E1;line-height:1.5;">
-          Stored locally in your browser only. Kokoro automatically picks the newest available Gemini Flash model for Listening, Speaking, and Writing coaching.
+        <h2 class="bento-title">Connect Your Gemini API Key</h2>
+        <p class="bento-text">
+          Stored locally in your browser only. Every Kokoro module automatically resolves the newest Gemini Flash model for live drills and feedback.
         </p>
-        <input
-          id="input-gemini-key"
-          type="password"
-          placeholder="AIza..."
-          style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #1E293B;background:#070A14;color:#FFFFFF;font-family:ui-monospace,monospace;font-size:13px;"
-        />
+        <input id="input-gemini-key" type="password" class="bento-input" placeholder="AIza..." />
         <div style="display:flex;gap:8px;justify-content:flex-end;">
           <button type="button" id="btn-clear-key" class="hud-btn">Clear</button>
-          <button
-            type="button"
-            id="btn-save-key"
-            class="hud-btn"
-            style="background:#F472B6;color:#070A14;border-color:#F472B6;font-weight:800;"
-          >
-            Save Key
-          </button>
+          <button type="button" id="btn-save-key" class="hud-btn hud-btn-primary">Save Key</button>
         </div>
       </div>
     </div>
 
-    <script>
-      (function () {
-        var year = new Date().getFullYear();
-        var wm = document.getElementById("hud-watermark");
-        if (wm) wm.textContent = "2025-" + year + " Developed by MrLuke1618.";
+    <!-- Unified Zero-Scrollbar Popup Modal -->
+    <div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+      <div class="modal-card" id="info-modal-card"></div>
+    </div>
 
-        var XP_KEY = "kokoro_shared_xp";
-        var xp = Number(localStorage.getItem(XP_KEY) || "0") || 0;
-        var xpPill = document.getElementById("xp-pill");
-        function renderXp() {
-          if (xpPill) xpPill.textContent = "★ " + xp + " XP";
-          var portalBtn = document.getElementById("btn-memory-portal");
-          if (portalBtn) {
-            portalBtn.href = "https://mrluke1618.github.io/Kokoro-Magical-Tour/#memory=from=english-guide&xp=" + xp;
-          }
-        }
-        function addXp(amount) {
-          xp += amount;
-          try { localStorage.setItem(XP_KEY, String(xp)); } catch (_) {}
-          renderXp();
-        }
-        renderXp();
-
-        // Check incoming #memory= from Kokoro-Magical-Tour
-        if (window.location.hash && window.location.hash.indexOf("memory=") !== -1) {
-          var toast = document.getElementById("memory-toast");
-          if (toast) {
-            toast.textContent = "🌸 Welcome back from Kokoro's Magical Tour! Your memories & progress are synced.";
-            toast.style.display = "block";
-            setTimeout(function () { toast.style.display = "none"; }, 5500);
-          }
-        }
-
-        var STATIONS = [
-          { id: "tenses", label: "Tenses Shrine", sub: "Game 1", url: "game-1-english-tenses.html", x: 0.16, y: 0.24, emoji: "⏳", accent: "#FBBF24", guide: "Master English verb tenses through interactive shrine challenges." },
-          { id: "stories", label: "Story Lanterns", sub: "Game 2", url: "game-2-interactive-stories.html", x: 0.38, y: 0.22, emoji: "📖", accent: "#F472B6", guide: "Read branching interactive English stories and choose your path." },
-          { id: "listening", label: "Listening Pavilion", sub: "Game 3 · AI", url: "game-3-listening-practice.html", x: 0.62, y: 0.22, emoji: "🎧", accent: "#818CF8", guide: "Generate fresh AI dialogues with the latest Gemini Flash and test your listening." },
-          { id: "medical", label: "Medical Clinic", sub: "Game 4", url: "game-4-medical-terminology.html", x: 0.84, y: 0.24, emoji: "🩺", accent: "#34D399", guide: "Practice essential medical English terms and patient scenarios." },
-          { id: "reading", label: "Reading Garden", sub: "Game 5", url: "game-5-reading-practice.html", x: 0.16, y: 0.56, emoji: "🌿", accent: "#34D399", guide: "Sharpen reading comprehension with curated passages." },
-          { id: "sentence", label: "Sentence Bridge", sub: "Game 6", url: "game-6-sentence-building.html", x: 0.38, y: 0.78, emoji: "🌉", accent: "#38BDF8", guide: "Rebuild scrambled English phrases into natural sentences." },
-          { id: "speaking", label: "Speaking Stage", sub: "Game 7 · AI", url: "game-7-speaking-practice.html", x: 0.62, y: 0.78, emoji: "🎤", accent: "#F472B6", guide: "Practice speaking prompts and get live AI model answers powered by latest Gemini." },
-          { id: "writing", label: "Writing Atelier", sub: "Game 8 · AI", url: "game-8-writing-practice-phase-1.html", x: 0.84, y: 0.56, emoji: "✍️", accent: "#FBBF24", guide: "Write essays and receive context-driven Gemini coaching." },
-          { id: "tools", label: "Tools Box", sub: "Utilities", url: "tools-box.html", x: 0.22, y: 0.82, emoji: "🧰", accent: "#818CF8", guide: "Open study utilities, flashcards, and reference helpers." },
-          { id: "portal", label: "Magical Tour Gate", sub: "Memory Portal", url: "PORTAL", x: 0.78, y: 0.82, emoji: "🌸", accent: "#F472B6", guide: "Teleport to Kokoro's Magical Tour through the intertwined memory portal." }
-        ];
-
-        var defaultGuide = "Walk around the Sakura Courtyard with WASD, Arrow Keys, or Click-to-Walk, then press [E] at any lantern to play.";
-        var guideTextEl = document.getElementById("hud-guide-text");
-        var guideKeyEl = document.getElementById("hud-guide-key");
-        function setGuide(text, key) {
-          if (guideTextEl) guideTextEl.textContent = text || defaultGuide;
-          if (guideKeyEl) {
-            if (key) { guideKeyEl.textContent = key; guideKeyEl.style.display = "inline-block"; }
-            else { guideKeyEl.style.display = "none"; }
-          }
-        }
-
-        document.addEventListener("pointerover", function (e) {
-          var el = e.target && e.target.closest ? e.target.closest("[data-guide]") : null;
-          if (el) setGuide(el.getAttribute("data-guide"), el.getAttribute("data-guide-key"));
-        });
-        document.addEventListener("pointerout", function (e) {
-          var rel = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest("[data-guide]") : null;
-          if (!rel) setGuide(defaultGuide, null);
-        });
-
-        // Build right-side quick station rail
-        var listEl = document.getElementById("station-list");
-        STATIONS.forEach(function (st) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "station-item";
-          btn.setAttribute("data-guide", st.guide);
-          btn.innerHTML = '<span>' + st.emoji + ' ' + st.label + '</span><span style="font-family:ui-monospace,monospace;font-size:10px;color:' + st.accent + ';">' + st.sub + '</span>';
-          btn.onclick = function () { openStation(st); };
-          listEl.appendChild(btn);
-        });
-
-        var courtyardWrap = document.getElementById("courtyard-wrap");
-        var gameStage = document.getElementById("game-stage");
-        var gameFrame = document.getElementById("game-frame");
-        var activeTitle = document.getElementById("active-station-title");
-
-        function openStation(st) {
-          if (st.url === "PORTAL") {
-            window.location.href = "https://mrluke1618.github.io/Kokoro-Magical-Tour/#memory=from=english-guide&xp=" + xp;
-            return;
-          }
-          addXp(25);
-          courtyardWrap.style.display = "none";
-          gameStage.classList.add("open");
-          activeTitle.textContent = st.emoji + " " + st.label;
-          gameFrame.src = st.url;
-        }
-
-        function closeStation() {
-          gameStage.classList.remove("open");
-          gameFrame.src = "about:blank";
-          courtyardWrap.style.display = "grid";
-        }
-
-        document.getElementById("btn-back-courtyard").onclick = closeStation;
-
-        // Key modal
-        var keyModal = document.getElementById("key-modal");
-        var keyInput = document.getElementById("input-gemini-key");
-        var btnApiKey = document.getElementById("btn-api-key");
-        function refreshKeyBadge() {
-          var k = window.KokoroGemini ? window.KokoroGemini.getApiKey() : "";
-          btnApiKey.textContent = k ? "🔑 Key Ready" : "🔑 Gemini Key";
-        }
-        refreshKeyBadge();
-        btnApiKey.onclick = function () {
-          keyInput.value = window.KokoroGemini ? window.KokoroGemini.getApiKey() : "";
-          keyModal.classList.add("open");
-        };
-        document.getElementById("btn-close-key").onclick = function () { keyModal.classList.remove("open"); };
-        document.getElementById("btn-save-key").onclick = function () {
-          if (window.KokoroGemini) window.KokoroGemini.setApiKey(keyInput.value);
-          refreshKeyBadge();
-          keyModal.classList.remove("open");
-        };
-        document.getElementById("btn-clear-key").onclick = function () {
-          if (window.KokoroGemini) window.KokoroGemini.setApiKey("");
-          keyInput.value = "";
-          refreshKeyBadge();
-        };
-
-        document.getElementById("btn-fullscreen").onclick = function () {
-          if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(function () {});
-          } else {
-            document.exitFullscreen && document.exitFullscreen().catch(function () {});
-          }
-        };
-
-        // Listen for hover guide updates from embedded mini-game iframes
-        window.addEventListener("message", function (e) {
-          if (e && e.data && e.data.type === "KOKORO_GUIDE") {
-            setGuide(e.data.text, e.data.key || null);
-          }
-        });
-
-        window.addEventListener("keydown", function (e) {
-          if (e.key === "Escape" && gameStage.classList.contains("open")) {
-            closeStation();
-            return;
-          }
-          if (e.key === "F10" && window.parent !== window) {
-            e.preventDefault();
-            e.stopPropagation();
-            window.parent.postMessage({ type: "PORTFOLIO_EXIT_GAME" }, "*");
-          }
-        }, true);
-
-        // Playable 2.5D Sakura Courtyard Canvas
-        var canvas = document.getElementById("courtyard-canvas");
-        var ctx = canvas.getContext("2d");
-        var btnNearby = document.getElementById("btn-enter-nearby");
-        var player = { x: 0.5, y: 0.5, vx: 0, vy: 0, facing: 1, walkPhase: 0, targetX: null, targetY: null, pending: null };
-        var keys = new Set();
-        var petals = Array.from({ length: 30 }, function () {
-          return { x: Math.random(), y: Math.random(), r: 2 + Math.random() * 2.5, vx: (Math.random() - 0.3) * 0.0008, vy: 0.0005 + Math.random() * 0.0008, phase: Math.random() * 6.28 };
-        });
-        var hoverStation = null;
-        var nearStation = null;
-
-        function resizeCanvas() {
-          var rect = canvas.parentElement.getBoundingClientRect();
-          var dpr = Math.min(window.devicePixelRatio || 1, 2);
-          canvas.width = Math.max(320, rect.width) * dpr;
-          canvas.height = Math.max(240, rect.height) * dpr;
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-        resizeCanvas();
-        window.addEventListener("resize", resizeCanvas);
-
-        // Listen for hover guide updates from embedded mini-game iframes
-        window.addEventListener("message", function (e) {
-          if (e && e.data && e.data.type === "KOKORO_GUIDE") {
-            setGuide(e.data.text, e.data.key || null);
-          }
-        });
-
-        window.addEventListener("keydown", function (e) {
-          if (gameStage.classList.contains("open") || keyModal.classList.contains("open")) return;
-          var k = e.key.toLowerCase();
-          if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright"].indexOf(k) !== -1) {
-            keys.add(k);
-            player.targetX = null;
-            player.targetY = null;
-            player.pending = null;
-          }
-          if ((k === "e" || k === " ") && nearStation) {
-            e.preventDefault();
-            openStation(nearStation);
-          }
-        });
-        window.addEventListener("keyup", function (e) { keys.delete(e.key.toLowerCase()); });
-
-        canvas.addEventListener("click", function (e) {
-          var rect = canvas.getBoundingClientRect();
-          var nx = (e.clientX - rect.left) / rect.width;
-          var ny = (e.clientY - rect.top) / rect.height;
-          var hit = null;
-          for (var i = 0; i < STATIONS.length; i++) {
-            if (Math.abs(nx - STATIONS[i].x) < 0.08 && Math.abs(ny - STATIONS[i].y) < 0.11) { hit = STATIONS[i]; break; }
-          }
-          player.targetX = hit ? hit.x : Math.max(0.06, Math.min(0.94, nx));
-          player.targetY = hit ? hit.y : Math.max(0.14, Math.min(0.88, ny));
-          player.pending = hit;
-        });
-
-        canvas.addEventListener("mousemove", function (e) {
-          var rect = canvas.getBoundingClientRect();
-          var nx = (e.clientX - rect.left) / rect.width;
-          var ny = (e.clientY - rect.top) / rect.height;
-          var hit = null;
-          for (var i = 0; i < STATIONS.length; i++) {
-            if (Math.abs(nx - STATIONS[i].x) < 0.08 && Math.abs(ny - STATIONS[i].y) < 0.11) { hit = STATIONS[i]; break; }
-          }
-          hoverStation = hit;
-          if (hit) setGuide(hit.guide, "[Click / E]");
-        });
-
-        btnNearby.onclick = function () { if (nearStation) openStation(nearStation); };
-
-        var bgImg = new Image();
-        var bgLoaded = false;
-        bgImg.onload = function () { bgLoaded = true; };
-        bgImg.src = "images/bg-menu.jpg";
-
-        var lastT = performance.now();
-        function loop(now) {
-          var dt = Math.min(0.05, (now - lastT) / 1000);
-          lastT = now;
-          var w = canvas.clientWidth;
-          var h = canvas.clientHeight;
-
-          var dx = 0, dy = 0;
-          if (keys.has("w") || keys.has("arrowup")) dy -= 1;
-          if (keys.has("s") || keys.has("arrowdown")) dy += 1;
-          if (keys.has("a") || keys.has("arrowleft")) dx -= 1;
-          if (keys.has("d") || keys.has("arrowright")) dx += 1;
-          if (dx === 0 && dy === 0 && player.targetX !== null) {
-            var tx = player.targetX - player.x, ty = player.targetY - player.y;
-            var dist = Math.hypot(tx, ty);
-            if (dist < 0.025) {
-              player.targetX = null; player.targetY = null;
-              if (player.pending) { var p = player.pending; player.pending = null; openStation(p); }
-            } else { dx = tx / dist; dy = ty / dist; }
-          }
-          var len = Math.hypot(dx, dy);
-          if (len > 0) {
-            dx /= len; dy /= len;
-            player.vx = dx * 0.28; player.vy = dy * 0.28;
-            if (Math.abs(dx) > 0.05) player.facing = dx >= 0 ? 1 : -1;
-            player.walkPhase += dt * 11;
-          } else {
-            player.vx *= 0.72; player.vy *= 0.72;
-            if (Math.hypot(player.vx, player.vy) < 0.005) { player.vx = 0; player.vy = 0; player.walkPhase = 0; }
-          }
-          player.x = Math.max(0.06, Math.min(0.94, player.x + player.vx * dt));
-          player.y = Math.max(0.14, Math.min(0.88, player.y + player.vy * dt));
-
-          var closest = null, bestD = 0.13;
-          for (var i = 0; i < STATIONS.length; i++) {
-            var d = Math.hypot(STATIONS[i].x - player.x, STATIONS[i].y - player.y);
-            if (d < bestD) { bestD = d; closest = STATIONS[i]; }
-          }
-          nearStation = closest;
-          if (closest) {
-            btnNearby.style.display = "inline-flex";
-            btnNearby.style.borderColor = closest.accent;
-            btnNearby.textContent = "Enter " + closest.label + " [E]";
-          } else {
-            btnNearby.style.display = "none";
-          }
-
-          var grad = ctx.createLinearGradient(0, 0, 0, h);
-          grad.addColorStop(0, "#070A14");
-          grad.addColorStop(1, "#13162D");
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, w, h);
-
-          if (bgLoaded) {
-            ctx.save();
-            ctx.globalAlpha = 0.34;
-            var scale = Math.max(w / bgImg.width, h / bgImg.height);
-            var dw = bgImg.width * scale;
-            var dh = bgImg.height * scale;
-            ctx.drawImage(bgImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
-            ctx.restore();
-          }
-
-          // Stepping stone paths from courtyard center to each station
-          ctx.save();
-          ctx.strokeStyle = "rgba(251, 191, 36, 0.18)";
-          ctx.lineWidth = 2;
-          ctx.setLineDash([6, 8]);
-          for (var pathIdx = 0; pathIdx < STATIONS.length; pathIdx++) {
-            ctx.beginPath();
-            ctx.moveTo(w * 0.5, h * 0.52);
-            ctx.lineTo(STATIONS[pathIdx].x * w, STATIONS[pathIdx].y * h + 8);
-            ctx.stroke();
-          }
-          ctx.restore();
-
-          ctx.strokeStyle = "rgba(244, 114, 182, 0.1)";
-          ctx.lineWidth = 1;
-          for (var c = 0; c <= 12; c++) { ctx.beginPath(); ctx.moveTo((c / 12) * w, 0); ctx.lineTo((c / 12) * w, h); ctx.stroke(); }
-          for (var r = 0; r <= 8; r++) { ctx.beginPath(); ctx.moveTo(0, (r / 8) * h); ctx.lineTo(w, (r / 8) * h); ctx.stroke(); }
-
-          for (var pIdx = 0; pIdx < petals.length; pIdx++) {
-            var pt = petals[pIdx];
-            pt.x = (pt.x + pt.vx + 1) % 1;
-            pt.y = (pt.y + pt.vy) % 1;
-            pt.phase += dt * 2;
-            ctx.globalAlpha = 0.4 + Math.sin(pt.phase) * 0.25;
-            ctx.fillStyle = "#F472B6";
-            ctx.beginPath();
-            ctx.ellipse(pt.x * w, pt.y * h, pt.r * 1.4, pt.r * 0.8, pt.phase, 0, Math.PI * 2);
-            ctx.fill();
-          }
-          ctx.globalAlpha = 1;
-
-          for (var sIdx = 0; sIdx < STATIONS.length; sIdx++) {
-            var st = STATIONS[sIdx];
-            var sx = st.x * w, sy = st.y * h;
-            var active = (nearStation && nearStation.id === st.id) || (hoverStation && hoverStation.id === st.id);
-            var pulse = 1 + Math.sin(now * 0.004 + st.x * 5) * 0.07;
-
-            ctx.beginPath();
-            ctx.ellipse(sx, sy + 10, 32 * pulse, 14 * pulse, 0, 0, Math.PI * 2);
-            ctx.fillStyle = active ? st.accent + "33" : st.accent + "18";
-            ctx.fill();
-            ctx.lineWidth = active ? 2.2 : 1.2;
-            ctx.strokeStyle = active ? st.accent : st.accent + "77";
-            ctx.stroke();
-
-            ctx.fillStyle = st.url === "PORTAL" ? "#1E1035" : "#0D1224";
-            ctx.strokeStyle = active ? st.accent : "#1E293B";
-            ctx.beginPath();
-            ctx.roundRect(sx - 56, sy - 38, 112, 36, 9);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.font = "bold 11.5px Inter, sans-serif";
-            ctx.fillStyle = "#F8FAFC";
-            ctx.textAlign = "center";
-            ctx.fillText(st.emoji + " " + st.label, sx, sy - 22);
-            ctx.font = "10px ui-monospace, monospace";
-            ctx.fillStyle = st.accent;
-            ctx.fillText(nearStation && nearStation.id === st.id ? "[E] ENTER" : st.sub, sx, sy - 9);
-          }
-
-          // Articulated Kokoro Avatar
-          var px = player.x * w, py = player.y * h;
-          var leg = Math.sin(player.walkPhase) * 6;
-          var arm = Math.cos(player.walkPhase) * 5;
-          var bob = Math.abs(Math.sin(player.walkPhase)) * 2.5;
-
-          ctx.save();
-          ctx.translate(px, py - bob);
-          ctx.fillStyle = "rgba(0,0,0,0.45)";
-          ctx.beginPath();
-          ctx.ellipse(0, 18 + bob, 14, 5, 0, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.scale(player.facing, 1);
-          ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 4; ctx.lineCap = "round";
-          ctx.beginPath(); ctx.moveTo(-4, 6); ctx.lineTo(-4 + leg, 16); ctx.moveTo(4, 6); ctx.lineTo(4 - leg, 16); ctx.stroke();
-
-          ctx.fillStyle = "#F472B6";
-          ctx.beginPath(); ctx.roundRect(-9, -11, 18, 19, 6); ctx.fill();
-          ctx.fillStyle = "#FBBF24";
-          ctx.fillRect(-7, -11, 14, 4);
-
-          ctx.strokeStyle = "#FDE68A"; ctx.lineWidth = 3.5;
-          ctx.beginPath(); ctx.moveTo(-9, -7); ctx.lineTo(-13 + arm * 0.6, 3); ctx.moveTo(9, -7); ctx.lineTo(13 - arm * 0.6, 3); ctx.stroke();
-
-          ctx.fillStyle = "#FDE68A";
-          ctx.beginPath(); ctx.arc(0, -21, 10, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#1E1B4B";
-          ctx.beginPath(); ctx.arc(0, -24, 10.5, Math.PI, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#0F172A";
-          ctx.beginPath(); ctx.arc(3.5, -21, 1.5, 0, Math.PI * 2); ctx.arc(7.5, -21, 1.5, 0, Math.PI * 2); ctx.fill();
-          ctx.restore();
-
-          requestAnimationFrame(loop);
-        }
-        requestAnimationFrame(loop);
-      })();
-    </script>
+    <script src="kokoro-app.js"></script>
   </body>
 </html>
